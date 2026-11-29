@@ -2,8 +2,8 @@
 """Fix audited prayer mismatches from issues #257 and #258.
 
 #257 Whitehaven: congregation settings for 2026-11-29 only (do not extrapolate).
-#258 Wybourn homepage cards; Madni Mawaqit day 29; Hanfia Facebook Isha jamaat;
-     Baitul Mukarram Firestore iqamah for today.
+#258 Wybourn homepage cards; Madni Mawaqit day 29; Baitul Mukarram Firestore
+     iqamah for today. Hanfia: follow MasjidBox Isha iqamah 18:30 (not Facebook).
 """
 from __future__ import annotations
 
@@ -12,9 +12,12 @@ import re
 import urllib.request
 from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 UA = {"User-Agent": "sheffield-masjids/1.0"}
+LONDON = ZoneInfo("Europe/London")
+MASJIDBOX_APIKEY = "JejYcMS7hsOsZTPDk2ZhKOAlW9IyQ6Px"
 
 
 def load_month(city: str, mosque_id: str, month: str) -> tuple[Path, dict]:
@@ -208,15 +211,39 @@ def patch_madni() -> list[str]:
 
 
 def patch_hanfia() -> list[str]:
-    """#258: Facebook Nov timetable — Isha jamaat 19:00 from 25 Nov row, for 29 Nov."""
+    """#258: prefer MasjidBox Isha iqamah 18:30 over the Facebook timetable image."""
+    url = (
+        "https://api.masjidbox.com/1.0/masjidbox/landing/athany/"
+        "hanfia-masjid-and-islamic-cultural-centre?get=at&days=7&begin=2026-11-29"
+    )
+    req = urllib.request.Request(url, headers={**UA, "apikey": MASJIDBOX_APIKEY})
+    timetable = json.loads(urllib.request.urlopen(req, timeout=45).read()).get(
+        "timetable"
+    ) or []
+    day = next(t for t in timetable if str(t.get("date", "")).startswith("2026-11-29"))
+    isha = (day.get("iqamah") or {}).get("isha")
+    if isinstance(isha, list):
+        isha = isha[0] if isha else None
+    if isinstance(isha, str) and "T" in isha:
+        isha = (
+            datetime.fromisoformat(isha.replace("Z", "+00:00"))
+            .astimezone(LONDON)
+            .strftime("%H:%M")
+        )
+    assert isha == "18:30", isha
+
     path, month = load_month(
         "sheffield", "hanfia-masjid-and-islamic-cultural-centre", "november"
     )
     iq = get_iqamah_row(month, 29)
     assert iq is not None
     changes: list[str] = []
-    if set_field(iq, "isha", "19:00", "hanfia 2026-11-29 iqamah", changes):
+    if set_field(iq, "isha", isha, "hanfia 2026-11-29 iqamah (MasjidBox)", changes):
         save_month(path, month)
+    else:
+        changes.append(
+            "hanfia 2026-11-29 iqamah isha already 18:30 (MasjidBox; Facebook 19:00 ignored)"
+        )
     return changes
 
 
@@ -322,7 +349,7 @@ def verify() -> None:
             29,
             "iqamah",
             "isha",
-            "19:00",
+            "18:30",
         ),
         (
             "sheffield",
