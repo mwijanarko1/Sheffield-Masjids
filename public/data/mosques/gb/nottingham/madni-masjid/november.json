@@ -266,10 +266,10 @@
       "date": 30,
       "fajr": "06:07",
       "shurooq": "07:51",
-      "dhuhr": "11:58",
+      "dhuhr": "11:59",
       "asr": "14:05",
-      "maghrib": "15:53",
-      "isha": "17:36"
+      "maghrib": "15:55",
+      "isha": "17:35"
     }
   ],
   "iqamah_times": [
@@ -507,11 +507,11 @@
     },
     {
       "date_range": "30",
-      "fajr": "06:32",
+      "fajr": "07:00",
       "dhuhr": "13:00",
-      "asr": "18:00",
-      "maghrib": "15:55",
-      "isha": "21:15"
+      "asr": "14:15",
+      "maghrib": "15:57",
+      "isha": "19:00"
     }
   ],
   "jummah_iqamah": "14:00"
