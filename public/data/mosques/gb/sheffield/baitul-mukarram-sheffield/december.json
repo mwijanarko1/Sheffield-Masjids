@@ -3,12 +3,12 @@
   "prayer_times": [
     {
       "date": 1,
-      "fajr": "06:17",
+      "fajr": "06:16",
       "shurooq": "07:58",
-      "dhuhr": "12:00",
-      "asr": "14:04",
-      "maghrib": "15:55",
-      "isha": "17:29"
+      "dhuhr": "11:59",
+      "asr": "14:05",
+      "maghrib": "15:56",
+      "isha": "17:30"
     },
     {
       "date": 2,
@@ -281,6 +281,15 @@
       "isha": "17:38"
     }
   ],
-  "iqamah_times": [],
+  "iqamah_times": [
+    {
+      "date_range": "1",
+      "fajr": "06:32",
+      "dhuhr": "13:00",
+      "asr": "14:45",
+      "maghrib": "16:01",
+      "isha": "18:45"
+    }
+  ],
   "jummah_iqamah": "12:45 / 13:30"
 }
