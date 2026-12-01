@@ -283,12 +283,12 @@
   ],
   "iqamah_times": [
     {
-      "date_range": "1-31",
+      "date_range": "1-10",
       "fajr": "06:45",
       "dhuhr": "12:30",
-      "asr": "Entry Time",
-      "maghrib": "sunset",
-      "isha": "Entry Time"
+      "asr": "13:45",
+      "maghrib": "Adhan+5",
+      "isha": "19:00"
     }
   ],
   "jummah_iqamah": "12:30"
