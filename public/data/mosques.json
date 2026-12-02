@@ -7501,6 +7501,20 @@
       "timezone": "America/Chicago",
       "isHidden": false,
       "website": "https://www.nahda.us/"
+    },
+    {
+      "id": "al-falah-west-drayton",
+      "name": "Al Falah Islamic Education Centre (West Drayton)",
+      "address": "The Forge, St Stephens Road, Yiewsley, West Drayton UB7 7RL, United Kingdom",
+      "lat": 51.512468,
+      "lng": -0.47454,
+      "slug": "al-falah-west-drayton",
+      "citySlug": "london",
+      "cityName": "London",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "isHidden": false,
+      "website": "https://www.alfalahcentre.org"
     }
   ]
 }
