@@ -68,8 +68,6 @@ const KNOWN_SUSPECT_FILES = new Set([
   "gb/loughborough/loughborough-mosque/february.json",
   "gb/loughborough/loughborough-mosque/january.json",
   "gb/loughborough/loughborough-mosque/march.json",
-  "gb/loughborough/loughborough-mosque/november.json",
-  "gb/loughborough/loughborough-mosque/october.json",
   "gb/manchester/masjid-e-hidayah/august.json",
   "gb/oldham/european-islamic-centre/april.json",
   "gb/oldham/european-islamic-centre/august.json",

@@ -7515,6 +7515,20 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://www.alfalahcentre.org"
+    },
+    {
+      "id": "masjid-e-taqwa-blackburn",
+      "name": "Masjid E Taqwa",
+      "address": "216 Pleckgate Road, Blackburn BB1 8QW, United Kingdom",
+      "lat": 53.771187,
+      "lng": -2.485015,
+      "slug": "masjid-e-taqwa-blackburn",
+      "citySlug": "blackburn",
+      "cityName": "Blackburn",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "isHidden": false,
+      "website": "https://time.my-masjid.com/timingscreen/6f18bfdf-1d87-4028-bb2c-0e9194be846a"
     }
   ]
 }
