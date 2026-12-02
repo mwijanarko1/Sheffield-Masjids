@@ -181,6 +181,21 @@
       "website": "https://www.lma.org.au/"
     },
     {
+      "id": "the-mosque-of-aylmer",
+      "name": "Aylmer Mosque",
+      "address": "21 Rue Park, Gatineau, QC J9H 4J6",
+      "lat": 45.3956226,
+      "lng": -75.8448102,
+      "slug": "the-mosque-of-aylmer",
+      "citySlug": "aylmer",
+      "cityName": "Aylmer",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "timezone": "America/Toronto",
+      "isHidden": false,
+      "website": "http://www.mosque-aylmer.ca/"
+    },
+    {
       "id": "jamiat-ul-ansar-of-brampton",
       "name": "Jamiat Ul Ansar of Brampton",
       "address": "291 Great Lakes Drive, Brampton, ON L6R 2Z4",
@@ -241,6 +256,21 @@
       "website": "http://www.markaz.ca"
     },
     {
+      "id": "masjid-al-ansar-edmonton",
+      "name": "Masjid Al Ansar",
+      "address": "11210 120 St NW, Edmonton, AB T5G 0W5, Canada",
+      "lat": 53.5606189,
+      "lng": -113.5300214,
+      "slug": "masjid-al-ansar-edmonton",
+      "citySlug": "edmonton",
+      "cityName": "Edmonton",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "timezone": "America/Edmonton",
+      "isHidden": false,
+      "website": "https://masjidalansar.ca/"
+    },
+    {
       "id": "masjid-at-taqwa-edmonton",
       "name": "Masjid at-Taqwa",
       "address": "10654 101 Street Northwest, Edmonton, AB T5H 2S1",
@@ -269,6 +299,21 @@
       "timezone": "America/Edmonton",
       "isHidden": false,
       "website": "https://centres.macnet.ca/rahmamosque/"
+    },
+    {
+      "id": "islamic-center-of-outaouais",
+      "name": "Mosqu\u00e9e de Gatineau - CIO",
+      "address": "4 Rue Lois, Gatineau, QC J8Y 3R1",
+      "lat": 45.4290189,
+      "lng": -75.732133,
+      "slug": "islamic-center-of-outaouais",
+      "citySlug": "gatineau",
+      "cityName": "Gatineau",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "timezone": "America/Toronto",
+      "isHidden": false,
+      "website": "https://cio-oic.com"
     },
     {
       "id": "kitchener-masjid",
@@ -301,6 +346,21 @@
       "website": "https://markhammasjid.ca/"
     },
     {
+      "id": "anatolia-islamic-centre",
+      "name": "Anatolia Islamic Centre",
+      "address": "5280 Maingate Drive, Mississauga, ON L4W 1G5",
+      "lat": 43.6332305,
+      "lng": -79.6325084,
+      "slug": "anatolia-islamic-centre",
+      "citySlug": "mississauga",
+      "cityName": "Mississauga",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "timezone": "America/Toronto",
+      "isHidden": false,
+      "website": "https://anatoliacentre.ca/"
+    },
+    {
       "id": "icco-mississauga",
       "name": "Islamic Community Centre of Ontario (ICCO)",
       "address": "2550 Dunwin Dr, Mississauga, ON L5L 1T1, Canada",
@@ -316,6 +376,51 @@
       "website": "https://centres.macnet.ca/icco/"
     },
     {
+      "id": "aisha-islamic-center-montreal",
+      "name": "Aisha Islamic Center",
+      "address": "425 Rue de l'Aqueduc, Montr\u00e9al, QC H3C 4J8, Canada",
+      "lat": 45.492,
+      "lng": -73.565,
+      "slug": "aisha-islamic-center-montreal",
+      "citySlug": "montreal",
+      "cityName": "Montreal",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "timezone": "America/Toronto",
+      "isHidden": false,
+      "website": "https://aishaic.org/"
+    },
+    {
+      "id": "islamic-centre-of-quebec",
+      "name": "Islamic Centre of Quebec",
+      "address": "2520 Chemin Laval, Saint-Laurent, QC H4L 3A1, Canada",
+      "lat": 45.5213,
+      "lng": -73.7048,
+      "slug": "islamic-centre-of-quebec",
+      "citySlug": "montreal",
+      "cityName": "Montreal",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "timezone": "America/Toronto",
+      "isHidden": false,
+      "website": "https://icqmontreal.com/"
+    },
+    {
+      "id": "mosqu-e-imam-warch",
+      "name": "Mosqu\u00e9e Imam Warch - \u0645\u0633\u062c\u062f \u0627\u0644\u0625\u0645\u0627\u0645 \u0648\u0631\u0634",
+      "address": "3210 Boulevard Henri-Bourassa Est, Montr\u00e9al Nord, QC H1H 5T1",
+      "lat": 45.5831793,
+      "lng": -73.6502414,
+      "slug": "mosqu-e-imam-warch",
+      "citySlug": "montreal",
+      "cityName": "Montr\u00e9al Nord",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "timezone": "America/Toronto",
+      "isHidden": false,
+      "website": "https://www.imamwarch.ca/"
+    },
+    {
       "id": "jami-omar-mosque",
       "name": "Jami Omar Mosque",
       "address": "3990 Richmond Rd, Ottawa, ON K2B 7Y6, Canada",
@@ -329,6 +434,21 @@
       "timezone": "America/Toronto",
       "isHidden": false,
       "website": "https://www.jamiomar.org/"
+    },
+    {
+      "id": "markaz-at-tawheed-ottawa",
+      "name": "Markaz at-Tawheed Ottawa",
+      "address": "2835 Dumaurier Avenue, Ottawa, ON K2B 7W3",
+      "lat": 45.350423,
+      "lng": -75.793509,
+      "slug": "markaz-at-tawheed-ottawa",
+      "citySlug": "ottawa",
+      "cityName": "Ottawa",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "timezone": "America/Toronto",
+      "isHidden": false,
+      "website": "https://Tawheed.ca/"
     },
     {
       "id": "ottawa-mosque",
@@ -358,7 +478,7 @@
       "countryName": "Canada",
       "timezone": "America/Vancouver",
       "isHidden": false,
-      "website": "https://thebcma.com/"
+      "website": "https://org.thebcma.com/richmond"
     },
     {
       "id": "islamic-foundation-toronto",
@@ -389,6 +509,21 @@
       "timezone": "America/Toronto",
       "isHidden": false,
       "website": "https://masjidomarfarooq.com/"
+    },
+    {
+      "id": "masjid-ur-rahmah-surrey",
+      "name": "Masjid-Ur-Rahmah",
+      "address": "13585 62 Avenue, Surrey, BC V3X 2J3, Canada",
+      "lat": 49.115575,
+      "lng": -122.845728,
+      "slug": "masjid-ur-rahmah-surrey",
+      "citySlug": "surrey",
+      "cityName": "Surrey",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "timezone": "America/Vancouver",
+      "isHidden": false,
+      "website": "https://timing.athanplus.com/masjid/widgets/embed?theme=1&masjid_id=MA587NLr"
     },
     {
       "id": "surrey-jamea-masjid",
@@ -5928,6 +6063,21 @@
       "website": "https://coislamiccenter.com"
     },
     {
+      "id": "north-austin-muslim-community-center",
+      "name": "North Austin Muslim Community Center",
+      "address": "11900 North Lamar Boulevard, Austin, TX 78753, USA",
+      "lat": 30.39019,
+      "lng": -97.68398,
+      "slug": "north-austin-muslim-community-center",
+      "citySlug": "austin",
+      "cityName": "Austin",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/Chicago",
+      "isHidden": false,
+      "website": "https://www.namcc.org/"
+    },
+    {
       "id": "nueces-mosque",
       "name": "Nueces Mosque",
       "address": "1906 Nueces Street, Austin, TX 78705",
@@ -6046,6 +6196,21 @@
       "timezone": "America/Chicago",
       "isHidden": false,
       "website": "https://www.mosquefoundation.org"
+    },
+    {
+      "id": "lovejoy-madinah-masjid",
+      "name": "Lovejoy Madinah Masjid",
+      "address": "1030 East Lovejoy Street",
+      "lat": 42.8904,
+      "lng": -78.8099,
+      "slug": "lovejoy-madinah-masjid",
+      "citySlug": "buffalo",
+      "cityName": "Buffalo",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/New_York",
+      "isHidden": false,
+      "website": "https://lovejoymadinahmasjid.org"
     },
     {
       "id": "islamic-center-of-burlington",
@@ -6408,6 +6573,21 @@
       "website": "https://makmasjid.com"
     },
     {
+      "id": "masjid-darul-uloom",
+      "name": "Masjid Darul Uloom",
+      "address": "2350 Old Vineland Road, Kissimmee, FL 34746",
+      "lat": 28.3138501,
+      "lng": -81.4615805,
+      "slug": "masjid-darul-uloom",
+      "citySlug": "kissimmee",
+      "cityName": "Kissimmee",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/New_York",
+      "isHidden": false,
+      "website": "https://darululoomflorida.org/"
+    },
+    {
       "id": "rocky-mountain-islamic-center",
       "name": "Rocky Mountain Islamic Center",
       "address": "7510 W Mississippi Ave, Lakewood, CO 80226",
@@ -6498,6 +6678,21 @@
       "website": "https://www.aubreymasjid.org"
     },
     {
+      "id": "islamic-center-of-livermore",
+      "name": "Islamic Center of Livermore",
+      "address": "Livermore, CA, USA",
+      "lat": 37.680033,
+      "lng": -121.754272,
+      "slug": "islamic-center-of-livermore",
+      "citySlug": "livermore",
+      "cityName": "Livermore",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/Los_Angeles",
+      "isHidden": false,
+      "website": "https://iclivermore.org/"
+    },
+    {
       "id": "islamic-center-of-south-bay",
       "name": "Islamic Center of South Bay",
       "address": "25816 Walnut Street, Lomita, CA 90717",
@@ -6511,6 +6706,51 @@
       "timezone": "America/New_York",
       "isHidden": false,
       "website": "https://www.masjidalnoor.org"
+    },
+    {
+      "id": "masjid-sabireen",
+      "name": "MASJID SABIREEN - POMONA",
+      "address": "805 South Garey Avenue, Pomona, CA 91766",
+      "lat": 34.0521852,
+      "lng": -117.7503941,
+      "slug": "masjid-sabireen",
+      "citySlug": "los-angeles",
+      "cityName": "Pomona",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/Los_Angeles",
+      "isHidden": false,
+      "website": "https://www.masjidsabireen.com/"
+    },
+    {
+      "id": "the-muslim-community-center-of-louisville",
+      "name": "The Muslim Community Center of Louisville",
+      "address": "8215 Old Westport Road, Louisville, KY",
+      "lat": 38.2783165,
+      "lng": -85.6002884,
+      "slug": "the-muslim-community-center-of-louisville",
+      "citySlug": "louisville",
+      "cityName": "Louisville",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/Kentucky/Louisville",
+      "isHidden": false,
+      "website": "https://mcclou.org/"
+    },
+    {
+      "id": "masjid-al-huda-manor",
+      "name": "Masjid Al-Huda, Manor",
+      "address": "19549 Melber Lane",
+      "lat": 30.4531,
+      "lng": -97.5304,
+      "slug": "masjid-al-huda-manor",
+      "citySlug": "manor",
+      "cityName": "Manor",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/Chicago",
+      "isHidden": false,
+      "website": "https://alhudamcc.org"
     },
     {
       "id": "masjid-al-noor",
@@ -6603,6 +6843,51 @@
       "website": "http://www.aimom.org"
     },
     {
+      "id": "al-madina-association",
+      "name": "Al-Madina Association",
+      "address": "2038 Bonaire Path W, Rosemount, MN 55068",
+      "lat": 44.753630238936,
+      "lng": -93.10627763846,
+      "slug": "al-madina-association",
+      "citySlug": "minneapolis",
+      "cityName": "Rosemount",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/Chicago",
+      "isHidden": false,
+      "website": "https://almadinaassociation.org/"
+    },
+    {
+      "id": "eastern-twin-cities-islamic-center",
+      "name": "Eastern Twin Cities Islamic Center",
+      "address": "12585 Hudson Road South, Afton, MN 55001",
+      "lat": 44.944913,
+      "lng": -92.852004,
+      "slug": "eastern-twin-cities-islamic-center",
+      "citySlug": "minneapolis",
+      "cityName": "Afton",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/Chicago",
+      "isHidden": false,
+      "website": "https://www.etcic.org/donate/"
+    },
+    {
+      "id": "masjid-al-israa",
+      "name": "Masjid Al-Israa",
+      "address": "6831 Hwy 65 NE, Fridley, MN 55432",
+      "lat": 45.0906,
+      "lng": -93.2426,
+      "slug": "masjid-al-israa",
+      "citySlug": "minneapolis",
+      "cityName": "Fridley",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/New_York",
+      "isHidden": false,
+      "website": "https://www.masjidalisraa.org"
+    },
+    {
       "id": "islamic-center-naperville",
       "name": "Islamic Center of Naperville (ICN 75th)",
       "address": "25W530 75th St, Naperville, IL 60565, United States",
@@ -6680,7 +6965,7 @@
     {
       "id": "al-medina-education-center",
       "name": "Al Medina Education Center",
-      "address": "5880 Thornton Avenue",
+      "address": "Newark, CA, USA",
       "lat": 37.5382,
       "lng": -122.0284,
       "slug": "al-medina-education-center",
@@ -6688,9 +6973,9 @@
       "cityName": "Newark",
       "countryCode": "US",
       "countryName": "United States",
-      "timezone": "America/New_York",
+      "timezone": "America/Los_Angeles",
       "isHidden": false,
-      "website": "http://www.mec1.org"
+      "website": "https://www.mec1.org/"
     },
     {
       "id": "nia-masjid-community-center",
@@ -6708,6 +6993,21 @@
       "website": "https://www.NIAmasjid.org"
     },
     {
+      "id": "masjid-ikhlas",
+      "name": "Masjid Ikhlas - NORTHGLENN",
+      "address": "11141 Irma Drive, Northglenn, CO 80233",
+      "lat": 39.898,
+      "lng": -104.967,
+      "slug": "masjid-ikhlas",
+      "citySlug": "northglenn",
+      "cityName": "Northglenn",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/New_York",
+      "isHidden": false,
+      "website": "https://www.MasjidIkhlas.org/"
+    },
+    {
       "id": "masjid-omar-al-farouq",
       "name": "Masjid Omar Al-Farouq",
       "address": "8701 Cottington Rd, Nottingham, MD 21236",
@@ -6723,6 +7023,36 @@
       "website": "https://masjidalfarouq.org"
     },
     {
+      "id": "masjid-tazkiah",
+      "name": "Masjid Tazkiah",
+      "address": "120 Floral Street, Ocoee, FL 34761",
+      "lat": 28.5679115,
+      "lng": -81.5461657,
+      "slug": "masjid-tazkiah",
+      "citySlug": "ocoee",
+      "cityName": "Ocoee",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/New_York",
+      "isHidden": false,
+      "website": "https://www.foundationoflights.com/"
+    },
+    {
+      "id": "aisha-cultural-center",
+      "name": "Aisha Cultural Center",
+      "address": "422 South Alafaya Trail, Orlando, FL, USA",
+      "lat": 28.5106,
+      "lng": -81.1976,
+      "slug": "aisha-cultural-center",
+      "citySlug": "orlando",
+      "cityName": "Orlando",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/New_York",
+      "isHidden": false,
+      "website": "https://aishacenter.com/"
+    },
+    {
       "id": "islamic-center-orlando",
       "name": "Islamic Center of Orlando",
       "address": "11543 Ruby Lake Rd, Orlando, FL 32836, United States",
@@ -6736,6 +7066,21 @@
       "timezone": "America/New_York",
       "isHidden": false,
       "website": "https://icorlando.org/"
+    },
+    {
+      "id": "masjid-al-aziz",
+      "name": "Masjid Al-Aziz",
+      "address": "9501 Satellite Boulevard, Orlando, FL 32837",
+      "lat": 28.420643,
+      "lng": -81.400826,
+      "slug": "masjid-al-aziz",
+      "citySlug": "orlando",
+      "cityName": "Orlando",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/New_York",
+      "isHidden": false,
+      "website": "https://iscf.org/masjid/masjid-al-azziz/"
     },
     {
       "id": "islamic-center-of-owings-mills",
@@ -6888,6 +7233,36 @@
       "website": "https://www.tarbiya.org"
     },
     {
+      "id": "islamic-center-of-north-sacramento",
+      "name": "Islamic Center of North Sacramento",
+      "address": "5149 Madison Ave, Sacramento, CA 95841",
+      "lat": 38.6613899,
+      "lng": -121.3445743,
+      "slug": "islamic-center-of-north-sacramento",
+      "citySlug": "sacramento",
+      "cityName": "Sacramento",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/Los_Angeles",
+      "isHidden": false,
+      "website": "https://www.iconsacramento.org/"
+    },
+    {
+      "id": "salam-islamic-center",
+      "name": "Salam Islamic Center",
+      "address": "4545 College Oak Drive, Sacramento, CA 95841",
+      "lat": 38.64738,
+      "lng": -121.35121,
+      "slug": "salam-islamic-center",
+      "citySlug": "sacramento",
+      "cityName": "Sacramento",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/Los_Angeles",
+      "isHidden": false,
+      "website": "https://salamcenter.org/"
+    },
+    {
       "id": "islamic-center-san-antonio",
       "name": "Islamic Center of San Antonio (ICSA)",
       "address": "8638 Fairhaven St, San Antonio, TX 78229, United States",
@@ -6901,6 +7276,36 @@
       "timezone": "America/Chicago",
       "isHidden": false,
       "website": "https://icsaonline.org/"
+    },
+    {
+      "id": "muslim-community-center-of-greater-san-diego",
+      "name": "Muslim Community Center of Greater San Diego",
+      "address": "14698 Via Fiesta, San Diego, CA 92127, USA",
+      "lat": 32.991923,
+      "lng": -117.164873,
+      "slug": "muslim-community-center-of-greater-san-diego",
+      "citySlug": "san-diego",
+      "cityName": "San Diego",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/Los_Angeles",
+      "isHidden": false,
+      "website": "https://mccsandiego.org/"
+    },
+    {
+      "id": "islamic-community-of-bay-area-bosniaks",
+      "name": "Islamic Community of Bay Area Bosniaks - SAN JOSE",
+      "address": "345 Northlake Drive, San Jose, CA",
+      "lat": 37.3219889,
+      "lng": -121.9688861,
+      "slug": "islamic-community-of-bay-area-bosniaks",
+      "citySlug": "san-jose",
+      "cityName": "San Jose",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/Los_Angeles",
+      "isHidden": false,
+      "website": "https://icbab.org/"
     },
     {
       "id": "masjid-al-huda-midwest",
