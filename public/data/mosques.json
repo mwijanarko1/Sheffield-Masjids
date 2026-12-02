@@ -7529,6 +7529,20 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://time.my-masjid.com/timingscreen/6f18bfdf-1d87-4028-bb2c-0e9194be846a"
+    },
+    {
+      "id": "musalla-maryam",
+      "name": "Musalla Maryam",
+      "address": "Former St. Mary's College, Shear Brow, Blackburn BB1 8DX, United Kingdom",
+      "lat": 53.760641,
+      "lng": -2.486808,
+      "slug": "musalla-maryam",
+      "citySlug": "blackburn",
+      "cityName": "Blackburn",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "isHidden": false,
+      "website": "https://www.musallamaryam.com"
     }
   ]
 }
