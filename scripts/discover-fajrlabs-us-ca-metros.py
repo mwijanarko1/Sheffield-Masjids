@@ -23,38 +23,38 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; Sheffield-Masjids/1.0)"}
 
 METROS = {
     # slug: (countryCode, label, our citySlugs that count toward the 5)
-    "atlanta": ("US", "Atlanta", ["atlanta"]),
-    "austin": ("US", "Austin", ["austin"]),
-    "baltimore": ("US", "Baltimore", ["baltimore"]),
-    "bay-area": ("US", "Bay Area", ["san-francisco", "san-jose", "oakland", "santa-clara", "fremont", "sunnyvale", "milpitas", "santa-clara", "hayward", "berkeley"]),
-    "boston": ("US", "Boston", ["boston", "cambridge"]),
+    "atlanta": ("US", "Atlanta", ["atlanta", "lilburn", "lawrenceville", "suwanee", "marietta", "norcross", "duluth"]),
+    "austin": ("US", "Austin", ["austin", "manor", "round-rock", "pflugerville"]),
+    "baltimore": ("US", "Baltimore", ["baltimore", "ellicott-city", "owings-mills", "windsor-mill", "nottingham", "catonsville"]),
+    "bay-area": ("US", "Bay Area", ["san-francisco", "san-jose", "oakland", "santa-clara", "fremont", "sunnyvale", "milpitas", "hayward", "berkeley", "alameda", "newark", "livermore"]),
+    "boston": ("US", "Boston", ["boston", "cambridge", "billerica", "burlington", "somerville", "malden"]),
     "brampton": ("CA", "Brampton", ["brampton"]),
-    "buffalo": ("US", "Buffalo", ["buffalo"]),
+    "buffalo": ("US", "Buffalo", ["buffalo", "clarence", "amherst", "cheektowaga"]),
     "calgary": ("CA", "Calgary", ["calgary"]),
-    "chicago": ("US", "Chicago", ["chicago", "naperville", "skokie", "bridgeview", "des-plaines"]),
-    "columbus": ("US", "Columbus", ["columbus"]),
-    "dallas": ("US", "Dallas", ["dallas", "irving", "richardson", "plano", "garland", "carrollton", "frisco"]),
-    "denver": ("US", "Denver", ["denver", "aurora"]),
-    "detroit": ("US", "Detroit", ["detroit", "dearborn", "hamtramck", "warren"]),
+    "chicago": ("US", "Chicago", ["chicago", "naperville", "skokie", "bridgeview", "des-plaines", "schaumburg", "worth", "barrington-hills"]),
+    "columbus": ("US", "Columbus", ["columbus", "dublin", "westerville"]),
+    "dallas": ("US", "Dallas", ["dallas", "irving", "richardson", "plano", "garland", "carrollton", "frisco", "mckinney", "little-elm", "allen", "arlington"]),
+    "denver": ("US", "Denver", ["denver", "aurora", "lakewood", "centennial", "englewood", "northglenn"]),
+    "detroit": ("US", "Detroit", ["detroit", "dearborn", "hamtramck", "warren", "troy", "canton", "rochester-hills", "lincoln-park"]),
     "edmonton": ("CA", "Edmonton", ["edmonton"]),
     "houston": ("US", "Houston", ["houston", "sugar-land", "katy", "stafford", "pearland"]),
     "indianapolis": ("US", "Indianapolis", ["indianapolis"]),
-    "los-angeles": ("US", "Los Angeles", ["los-angeles", "anaheim", "garden-grove", "orange", "torrance", "northridge", "hollywood"]),
+    "los-angeles": ("US", "Los Angeles", ["los-angeles", "anaheim", "garden-grove", "orange", "torrance", "northridge", "lomita", "inglewood", "irvine", "glendale", "hawthorne", "reseda"]),
     "louisville": ("US", "Louisville", ["louisville"]),
-    "minneapolis": ("US", "Minneapolis", ["minneapolis", "st-paul"]),
+    "minneapolis": ("US", "Minneapolis", ["minneapolis", "st-paul", "bloomington", "brooklyn-park", "rosemount"]),
     "mississauga": ("CA", "Mississauga", ["mississauga"]),
     "montreal": ("CA", "Montreal", ["montreal", "laval"]),
-    "new-jersey": ("US", "New Jersey", ["paterson", "jersey-city", "newark", "edison", "parsippany", "south-brunswick", "piscataway"]),
-    "new-york": ("US", "New York", ["new-york", "brooklyn", "queens", "bronx", "staten-island", "manhattan"]),
-    "orlando": ("US", "Orlando", ["orlando"]),
-    "ottawa": ("CA", "Ottawa", ["ottawa"]),
-    "philadelphia": ("US", "Philadelphia", ["philadelphia"]),
-    "sacramento": ("US", "Sacramento", ["sacramento"]),
-    "san-diego": ("US", "San Diego", ["san-diego"]),
-    "seattle": ("US", "Seattle", ["seattle", "bellevue", "redmond"]),
+    "new-jersey": ("US", "New Jersey", ["paterson", "jersey-city", "newark", "edison", "parsippany", "south-brunswick", "piscataway", "boonton", "carteret", "south-river"]),
+    "new-york": ("US", "New York", ["new-york", "brooklyn", "queens", "bronx", "staten-island", "manhattan", "astoria", "richmond-hill", "jamaica", "flushing"]),
+    "orlando": ("US", "Orlando", ["orlando", "ocoee", "kissimmee"]),
+    "ottawa": ("CA", "Ottawa", ["ottawa", "gatineau", "kanata", "nepean", "aylmer"]),
+    "philadelphia": ("US", "Philadelphia", ["philadelphia", "norristown"]),
+    "sacramento": ("US", "Sacramento", ["sacramento", "folsom", "roseville", "elk-grove", "rancho-cordova"]),
+    "san-diego": ("US", "San Diego", ["san-diego", "chula-vista", "el-cajon"]),
+    "seattle": ("US", "Seattle", ["seattle", "bellevue", "redmond", "tukwila", "seatac", "kent", "kirkland", "renton"]),
     "toronto": ("CA", "Toronto", ["toronto", "scarborough", "markham", "north-york", "etobicoke", "vaughan"]),
     "vancouver": ("CA", "Vancouver", ["vancouver", "richmond", "surrey", "burnaby", "coquitlam"]),
-    "washington-dc": ("US", "Washington DC", ["washington-dc", "falls-church", "sterling", "lanham", "fairfax", "alexandria", "ashburn", "herndon"]),
+    "washington-dc": ("US", "Washington DC", ["washington-dc", "falls-church", "sterling", "lanham", "fairfax", "alexandria", "ashburn", "herndon", "fort-washington", "silver-spring"]),
 }
 
 TARGET = 5
@@ -194,6 +194,15 @@ def probe_website(url: str) -> dict:
         result["athanplus_id"] = ap[0]
         return result
 
+    # Mawaqit
+    mq = re.findall(r"mawaqit\.net/(?:[a-z]{2}/)?(?:w/|m/)?([A-Za-z0-9_-]+)", html, re.I)
+    mq = [s for s in mq if s.lower() not in {"w", "m", "en", "fr", "de", "nl", "www", "assets"}]
+    if mq:
+        result["kind"] = "mawaqit"
+        result["masjidbox_slug"] = mq[0]  # reuse field for downstream scripts
+        result["notes"].append(f"mawaqit:{mq[0]}")
+        return result
+
     # MasjidBox
     mb = re.findall(r"masjidbox\.com/prayer-times/([A-Za-z0-9_-]+)", html, re.I)
     mb += re.findall(r"api\.masjidbox\.com/[^\"'\s<>]*/([A-Za-z0-9_-]+)", html, re.I)
@@ -331,7 +340,7 @@ def main() -> None:
         extractable = [
             c
             for c in probed
-            if c.probe.get("kind") in {"athanplus", "masjidbox", "sheets", "wordpress_dpt", "html_table"}
+            if c.probe.get("kind") in {"athanplus", "masjidbox", "mawaqit", "sheets", "wordpress_dpt", "html_table"}
         ]
         report["metros"][metro] = {
             "countryCode": cc,
