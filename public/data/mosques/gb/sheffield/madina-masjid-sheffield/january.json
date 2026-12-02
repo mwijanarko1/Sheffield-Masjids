@@ -284,7 +284,7 @@
   "iqamah_times": [
     {
       "date_range": "1",
-      "fajr": "07:30",
+      "fajr": "07:15",
       "dhuhr": "13:00",
       "asr": "14:45",
       "maghrib": "16:01",
@@ -531,5 +531,5 @@
       "isha": "19:00"
     }
   ],
-  "jummah_iqamah": "14:00"
+  "jummah_iqamah": "13:00"
 }

@@ -76,7 +76,7 @@
     {
       "date": 9,
       "fajr": "02:17",
-      "shurooq": "05:50",
+      "shurooq": "04:50",
       "dhuhr": "13:13",
       "asr": "18:49",
       "maghrib": "21:36",
@@ -531,5 +531,5 @@
       "isha": "22:45"
     }
   ],
-  "jummah_iqamah": "14:00"
+  "jummah_iqamah": "13:00"
 }
