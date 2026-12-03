@@ -60,19 +60,63 @@ function isFriday(dateStr) {
   return new Date(Date.UTC(y, mo - 1, d, 12, 0, 0)).getUTCDay() === 5;
 }
 
-/** "Jummah: 1.30pm & 2.15pm" -> "13:30 / 14:15" */
-function parseJummahSetting(value) {
+/** "Jummah: 1.30pm & 2.15pm" -> ["13:30", "14:15"] */
+function parseJummahTimes(value) {
+  const text = String(value || '');
+  const to24 = (h, m, ap) => {
+    let hour = parseInt(h, 10);
+    const meridiem = (ap || '').toLowerCase();
+    if (meridiem === 'pm' && hour !== 12) hour += 12;
+    if (meridiem === 'am' && hour === 12) hour = 0;
+    return `${String(hour).padStart(2, '0')}:${m}`;
+  };
+
   const times = [];
   const re = /(\d{1,2})[.:](\d{2})\s*(am|pm)/gi;
   let m;
-  while ((m = re.exec(String(value || '')))) {
-    let h = parseInt(m[1], 10);
-    const ap = m[3].toLowerCase();
-    if (ap === 'pm' && h !== 12) h += 12;
-    if (ap === 'am' && h === 12) h = 0;
-    times.push(`${String(h).padStart(2, '0')}:${m[2]}`);
-  }
-  return times.join(' / ');
+  while ((m = re.exec(text))) times.push(to24(m[1], m[2], m[3]));
+  if (times.length > 0) return times;
+
+  // Already-normalised "12:45 / 13:30" (the form written to repo JSON): keep the
+  // 24-hour clock as-is rather than re-deriving a meridiem.
+  const bare = /(\d{1,2}):(\d{2})/g;
+  while ((m = bare.exec(text))) times.push(to24(m[1], m[2], ''));
+  return times;
+}
+
+/** "Jummah: 1.30pm & 2.15pm" -> "13:30 / 14:15" */
+function parseJummahSetting(value) {
+  return parseJummahTimes(value).join(' / ');
+}
+
+function toMinutes(hhmm) {
+  const [h, m] = String(hhmm).split(':').map(Number);
+  return h * 60 + m;
+}
+
+function addMinutes(hhmm, minutes) {
+  const total = (toMinutes(hhmm) + minutes) % (24 * 60);
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
+/**
+ * Minutes each Jumu'ah sitting runs after the first one.
+ *
+ * The `jummah-times` setting only reflects whatever the mosque has published
+ * *today*, but the first sitting tracks the clocks (13:30 in BST, 12:45 in GMT),
+ * so stamping the live setting across all twelve months is wrong for the other
+ * season. The setting still tells us how many sittings there are and how far
+ * apart they run ("1.30pm & 2.15pm" and "12:45pm & 1.30pm" are both 45 minutes),
+ * so anchor the first sitting to each Friday's own published zuhr jamat and
+ * reuse these offsets for the rest.
+ */
+function jummahOffsets(value) {
+  const times = parseJummahTimes(value);
+  if (times.length === 0) return [0];
+  const base = toMinutes(times[0]);
+  return times.map((t) => (toMinutes(t) - base + 24 * 60) % (24 * 60));
 }
 
 function assertLondonConversion() {
@@ -82,6 +126,14 @@ function assertLondonConversion() {
   if (winter !== '06:43') throw new Error(`GMT convert failed: ${winter}`);
   const jummah = parseJummahSetting('Jummah: 1.30pm & 2.15pm');
   if (jummah !== '13:30 / 14:15') throw new Error(`Jummah parse failed: ${jummah}`);
+
+  // Both seasons the mosque has published space the two sittings 45 minutes
+  // apart, so the offsets must survive the seasonal re-anchor.
+  const summerOffsets = jummahOffsets('Jummah: 1.30pm & 2.15pm');
+  const winterOffsets = jummahOffsets('Jummah: 12:45pm & 1.30pm');
+  if (summerOffsets.join(',') !== '0,45') throw new Error(`summer Jummah offsets: ${summerOffsets}`);
+  if (winterOffsets.join(',') !== '0,45') throw new Error(`winter Jummah offsets: ${winterOffsets}`);
+  if (addMinutes('12:45', 45) !== '13:30') throw new Error('addMinutes broke');
 }
 
 async function fetchJummahSetting() {
@@ -100,17 +152,17 @@ async function fetchMonth(monthNum, year) {
   return res.json();
 }
 
-function convertMonth(entries, monthName, jummahFromSettings) {
+function convertMonth(entries, monthName, jummahOffsetsForMonth) {
   const prayerTimes = [];
   const iqamahTimes = [];
-  let jummah = jummahFromSettings || '';
+  /** Friday first-sitting zuhr jamat -> full "12:45 / 13:30" for that month. */
+  const fridayJummahByTime = new Map();
 
   for (const e of entries) {
     const d = /-(\d{2})$/.exec(e.date || '');
     const date = d ? parseInt(d[1], 10) : NaN;
     if (!Number.isFinite(date)) continue;
     const dateStr = e.date;
-    if (!jummah && isFriday(dateStr) && e.zhurJamat) jummah = toHHMM(e.zhurJamat, dateStr);
 
     prayerTimes.push({
       date,
@@ -121,15 +173,33 @@ function convertMonth(entries, monthName, jummahFromSettings) {
       maghrib: toHHMM(e.magrib, dateStr),
       isha: toHHMM(e.ishaStart, dateStr)
     });
-    iqamahTimes.push({
+
+    const dhuhrJamat = toHHMM(e.zhurJamat, dateStr);
+    const iqamah = {
       date_range: String(date),
       fajr: toHHMM(e.fajrJamat, dateStr),
-      dhuhr: toHHMM(e.zhurJamat, dateStr),
+      dhuhr: dhuhrJamat,
       asr: toHHMM(e.asrJamat, dateStr),
       maghrib: toHHMM(e.magrib, dateStr) || '',
       isha: toHHMM(e.ishaJamat, dateStr)
-    });
+    };
+
+    if (isFriday(dateStr) && dhuhrJamat) {
+      // First sitting is the Friday zuhr jamat the mosque publishes; later
+      // sittings keep the spacing from the live jummah-times setting.
+      const sitting = jummahOffsetsForMonth.map((o) => addMinutes(dhuhrJamat, o)).join(' / ');
+      iqamah.jummah = sitting;
+      fridayJummahByTime.set(dhuhrJamat, sitting);
+    }
+
+    iqamahTimes.push(iqamah);
   }
+
+  // Month-level fallback: the value the month's first Friday resolves to. Months
+  // that all sit inside one season get that season's value; a month straddling
+  // the clock change keeps the correct value per day through per-row `jummah`
+  // above, so this only matters for consumers that ignore per-row overrides.
+  const jummah = fridayJummahByTime.values().next().value ?? '';
 
   return { month: monthName, prayer_times: prayerTimes, iqamah_times: iqamahTimes, jummah_iqamah: jummah };
 }
@@ -139,7 +209,11 @@ async function main() {
   const { citySlug, slug, country } = parseArgs(process.argv);
   const year = 2026;
   const jummahFromSettings = await fetchJummahSetting();
-  if (!jummahFromSettings) console.error('No jummah-times setting; falling back to Friday zuhr jamat');
+  if (!jummahFromSettings) {
+    throw new Error('No jummah-times setting published; refusing to guess Jumu\'ah sittings');
+  }
+  const offsets = jummahOffsets(jummahFromSettings);
+  console.log(`Jummah sittings: ${jummahFromSettings} (offsets after first: ${offsets.join(', ')} min)`);
   const outDir = mosqueDataFsDir(process.cwd(), slug, { countryCode: country, citySlug });
   mkdirSync(outDir, { recursive: true });
 
@@ -152,7 +226,7 @@ async function main() {
       console.error(`  SKIP ${MONTH_NAMES[m - 1]}: ${err.message}`);
       continue;
     }
-    const converted = convertMonth(entries, MONTH_NAMES[m - 1], jummahFromSettings);
+    const converted = convertMonth(entries, MONTH_NAMES[m - 1], offsets);
     const outPath = `${outDir}/${MONTH_FILES[m - 1]}.json`;
     writeFileSync(outPath, JSON.stringify(converted, null, 2));
     console.log(`  Wrote ${outPath} (${converted.prayer_times.length} days, jummah ${converted.jummah_iqamah})`);
