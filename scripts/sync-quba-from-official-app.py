@@ -31,6 +31,7 @@ import argparse
 import json
 import os
 import subprocess
+from datetime import date
 from pathlib import Path
 
 SLUG = "masjid-quba-education-centre"
@@ -177,7 +178,13 @@ def main() -> None:
             print(f"{month}: no repo file, skipping")
             continue
         doc = json.loads(path.read_text())
-        app_rows = app[month]
+        # The cache can hold this year followed by next year in the same array
+        # (e.g. 62 December rows = 2026 + 2027). Keep only the year being seeded
+        # so the day-count check below compares like for like.
+        year_suffix = f"/{date.today().year}"
+        app_rows = [
+            r for r in app[month] if str(r.get("Date", "")).endswith(year_suffix)
+        ]
 
         if len(app_rows) != len(doc["prayer_times"]):
             print(

@@ -153,6 +153,13 @@ def cell_problem(row: dict, field: str) -> str | None:
         a, i = to_min(row.get("isha")), to_min(val)
         if a is not None and i is not None and i < a:
             return f"isha iqamah {val} precedes isha adhan {row.get('isha')}"
+    if field == "isha":
+        # The app sometimes publishes the Isha adhan in the morning (e.g.
+        # December 2026 days 1-17 read 06:08 instead of 17:08), which is always
+        # an AM/PM conversion defect — Isha adhan never falls before Dhuhr.
+        a, d = to_min(val), to_min(row.get("dhuhur"))
+        if a is not None and d is not None and a < d:
+            return f"isha adhan {val} precedes dhuhr {row.get('dhuhur')}"
     if field.startswith("fajr_iqamah"):
         a, i = to_min(row.get("fajr")), to_min(val)
         if a is not None and i is not None and i < a:
