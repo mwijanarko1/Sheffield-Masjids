@@ -349,10 +349,18 @@
     {
       "fajr": "07:00",
       "dhuhr": "12:30",
+      "asr": "14:15",
+      "maghrib": "15:55",
+      "isha": "18:15",
+      "date_range": "11"
+    },
+    {
+      "fajr": "07:00",
+      "dhuhr": "12:30",
       "asr": "14:00",
       "maghrib": "15:55",
       "isha": "18:15",
-      "date_range": "11-16"
+      "date_range": "12-16"
     },
     {
       "date_range": "17-19",
