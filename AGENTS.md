@@ -242,6 +242,7 @@ Batley/Dewsbury/Scunthorpe are the three iOS "Salaah Times" apps (Dewsbury and B
 - City slugs use `gb/` prefix (country code ISO 3166-1 alpha-2)
 - When seeding is requested, seed **production only** by default. Dev seeding requires an explicit request; never automatically seed both.
 - Use `--changed` for incremental seeding when possible
+- **Clean up branches after merge.** Once a PR is merged, delete its remote branch (`git push origin --delete <branch>`). Keep `origin` limited to `main` plus branches that are still unmerged and actively in progress. Squash merges leave the remote head behind unless you delete it — do not assume GitHub auto-delete or `git branch --merged` will catch them.
 
 ---
 
@@ -250,6 +251,7 @@ Batley/Dewsbury/Scunthorpe are the three iOS "Salaah Times" apps (Dewsbury and B
 - Next.js 16: open previews at `http://localhost:<port>`, not `127.0.0.1`. `allowedDevOrigins` is set; 127.0.0.1 without it looks like a dead non-hydrated page.
 - Before starting a second Next server, inspect the existing listener cwd (`lsof -iTCP:<port> -sTCP:LISTEN`). Port 3000/3001 often already serve this repo or another project.
 - Remote is `mwijanarko1/Sheffield-Masjids`. Run `gh api user --jq .login` and switch to the `mwijanarko1` GitHub account before commit/push. `paretoeducation` gets 403.
+- After merging a PR, delete the remote feature branch. Stale squash-merged heads clutter `origin` and are easy to miss because `git branch -r --merged main` often does not list them.
 - Playwright MCP screenshots go under `/tmp/playwright-mcp`, never the repo root.
 - Read the exact discovered component path. Do not guess a subdirectory.
 - ImageMagick is not assumed. Use Pillow (`python3` + `PIL`) for lossless RGBA conversion.
