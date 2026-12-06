@@ -4,6 +4,7 @@ Source: public Firestore on `wakefield-central-mosque` (https://wakefieldcentral
 
 - Adhan / sunrise: `artifacts/masjid-connect-app/public/data/prayerCalendar/{DD}-{MM}` (full year available upstream)
 - Jamaat (Fajr/Zuhr/Asr/Isha/Jummah): live `.../prayerTimes/today`
+  (current Dec 2026 values: Fajr=07:00, Zuhr=13:00, Asr=14:15, Isha=18:00, Jummah=12:40 / 13:35)
 - Maghrib jamaat = Maghrib start (site `prayerTimetable.mjs`)
 
 Only months where the live jamaat schedule is consistent with adhan times
