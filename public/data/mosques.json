@@ -7517,6 +7517,20 @@
       "website": "https://www.alfalahcentre.org"
     },
     {
+      "id": "muslim-world-league-london",
+      "name": "Muslim World League London Office",
+      "address": "46 Goodge Street, London W1T 4LU, United Kingdom",
+      "lat": 51.5194617,
+      "lng": -0.1359108,
+      "slug": "muslim-world-league-london",
+      "citySlug": "london",
+      "cityName": "London",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "isHidden": false,
+      "website": "https://www.mwllo.org.uk/"
+    },
+    {
       "id": "masjid-e-taqwa-blackburn",
       "name": "Masjid E Taqwa",
       "address": "216 Pleckgate Road, Blackburn BB1 8QW, United Kingdom",
