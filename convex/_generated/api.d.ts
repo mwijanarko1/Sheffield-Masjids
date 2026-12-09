@@ -9,6 +9,7 @@
  */
 
 import type * as admin from "../admin.js";
+import type * as crons from "../crons.js";
 import type * as feedback from "../feedback.js";
 import type * as lib_feedbackIntake from "../lib/feedbackIntake.js";
 import type * as lib_feedbackLimits from "../lib/feedbackLimits.js";
@@ -33,6 +34,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   admin: typeof admin;
+  crons: typeof crons;
   feedback: typeof feedback;
   "lib/feedbackIntake": typeof lib_feedbackIntake;
   "lib/feedbackLimits": typeof lib_feedbackLimits;

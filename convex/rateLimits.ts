@@ -1,4 +1,5 @@
-import { mutation } from "./_generated/server";
+import { internal } from "./_generated/api";
+import { mutation, internalMutation } from "./_generated/server";
 import { v } from "convex/values";
 import { requireReadSecret } from "./lib/readAccess";
 import { evaluateBucket } from "./lib/rateLimitBuckets";
@@ -6,7 +7,8 @@ import { evaluateBucket } from "./lib/rateLimitBuckets";
 const KEY_RE = /^api:[a-z0-9-]{1,32}:[A-Za-z0-9_-]{8,128}$/;
 const MAX_LIMIT = 10_000;
 const MAX_WINDOW_MS = 24 * 60 * 60 * 1000;
-const PRUNE_BATCH = 20;
+/** Index rows read per `pruneExpired` run. Keeps each mutation well inside Convex limits. */
+const SCAN_BATCH = 200;
 
 /**
  * Shared per-client rate limit for the public Next.js API routes
@@ -14,8 +16,8 @@ const PRUNE_BATCH = 20;
  * this; it authenticates with CONVEX_READ_SECRET. Keys are an HMAC of the
  * client IP computed on the web server, so raw IPs are never stored.
  *
- * Writes only to `rateLimitBuckets`, under the `api:` key prefix, and prunes a
- * few expired `api:` buckets per call so the table does not grow without bound.
+ * Writes only to `rateLimitBuckets`, under the `api:` key prefix. Expired
+ * buckets are removed by the hourly `pruneExpired` job, not by this mutation.
  */
 export const consume = mutation({
   args: {
@@ -49,14 +51,38 @@ export const consume = mutation({
       }
     }
 
-    const stale = await ctx.db
+    return { allowed: decision.allowed, remaining: decision.remaining, resetAt: decision.resetAt };
+  },
+});
+
+/**
+ * Delete expired `api:` buckets. Runs hourly from crons.ts instead of inside
+ * `consume`, so the request path no longer reads or deletes rows that other
+ * callers are writing.
+ *
+ * The table also holds three `push.*.global` buckets. They stay in place, but
+ * cannot fill a batch on their own. Each follow-up scan starts at the oldest
+ * remaining row so buckets with the same timestamp are not skipped.
+ */
+export const pruneExpired = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    const cutoff = Date.now() - MAX_WINDOW_MS;
+    const rows = await ctx.db
       .query("rateLimitBuckets")
-      .withIndex("by_window_start", (q) => q.lt("windowStart", now - MAX_WINDOW_MS))
-      .take(PRUNE_BATCH);
-    for (const row of stale) {
-      if (row.key.startsWith("api:") && row.key !== args.key) await ctx.db.delete(row._id);
+      .withIndex("by_window_start", (q) => q.lt("windowStart", cutoff))
+      .take(SCAN_BATCH);
+
+    let deleted = 0;
+    for (const row of rows) {
+      if (!row.key.startsWith("api:")) continue;
+      await ctx.db.delete(row._id);
+      deleted += 1;
     }
 
-    return { allowed: decision.allowed, remaining: decision.remaining, resetAt: decision.resetAt };
+    if (rows.length === SCAN_BATCH && deleted > 0) {
+      await ctx.scheduler.runAfter(0, internal.rateLimits.pruneExpired, {});
+    }
+    return { deleted };
   },
 });

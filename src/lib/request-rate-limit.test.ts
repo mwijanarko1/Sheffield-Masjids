@@ -30,3 +30,29 @@ test("without Convex configured the shared limiter falls back to the local one",
   assert.equal(first.allowed, true);
   assert.equal(second.allowed, false);
 });
+
+test("the web limiter sends one compatible mutation to an existing Convex deployment", async () => {
+  const { startFakeConvex, withConvexEnv } = await import("@/lib/testing/fake-convex");
+  const { checkSharedRateLimit } = await import("./request-rate-limit");
+  const fake = await startFakeConvex();
+  try {
+    fake.handlers.set("rateLimits:consume", (args) => {
+      if ("shard" in args) throw new Error("Object contains extra field `shard`");
+      return { allowed: false, remaining: 0, resetAt: 1_000 };
+    });
+
+    await withConvexEnv({ CONVEX_URL: fake.url, CONVEX_READ_SECRET: "integration-only" }, async () => {
+      const result = await checkSharedRateLimit({
+        scope: "prayer-times",
+        headers: new Headers({ "x-forwarded-for": "203.0.113.9" }),
+        limit: 60,
+        windowMs: 60_000,
+      });
+      assert.deepEqual(result, { allowed: false, remaining: 0, resetAt: 1_000, store: "shared" });
+    });
+
+    assert.equal(fake.calls.length, 1, "the existing deployment must accept the first request");
+  } finally {
+    await fake.close();
+  }
+});
