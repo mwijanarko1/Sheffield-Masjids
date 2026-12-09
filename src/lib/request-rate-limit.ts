@@ -49,11 +49,23 @@ export function checkRequestRateLimit(
   };
 }
 
+// Mirrors SHARD_COUNT in convex/lib/rateLimitBuckets.ts. The caller picks a shard
+// per request so concurrent calls for one client spread across shard documents
+// instead of conflicting on a single row (issue #211).
+const RATE_LIMIT_SHARDS = 8;
+
 const consumeRef = makeFunctionReference<
   "mutation",
-  { readSecret: string; key: string; limit: number; windowMs: number },
+  { readSecret: string; key: string; limit: number; windowMs: number; shard?: number },
   { allowed: boolean; remaining: number; resetAt: number }
 >("rateLimits:consume");
+
+/** Uniform random shard index, so one client's burst spreads over all shards. */
+export function pickRateLimitShard(random: () => number = Math.random): number {
+  const value = random();
+  const clamped = Number.isFinite(value) ? Math.min(Math.max(value, 0), 0.999999) : 0;
+  return Math.floor(clamped * RATE_LIMIT_SHARDS);
+}
 
 const SHARED_TIMEOUT_MS = 1_500;
 const SCOPE_RE = /^[a-z0-9-]{1,32}$/;
@@ -99,13 +111,33 @@ export async function checkSharedRateLimit(args: {
       SHARED_TIMEOUT_MS,
     );
     try {
-      const result = await convex.clientWithSignal(controller.signal).mutation(consumeRef, {
-        readSecret: convex.readSecret,
-        key: sharedRateLimitKey(args.scope, ip, convex.readSecret),
-        limit: args.limit,
-        windowMs: args.windowMs,
-      });
-      return { ...result, store: "shared" };
+      const key = sharedRateLimitKey(args.scope, ip, convex.readSecret);
+      const shard = pickRateLimitShard();
+      const client = convex.clientWithSignal(controller.signal);
+      try {
+        const result = await client.mutation(consumeRef, {
+          readSecret: convex.readSecret,
+          key,
+          limit: args.limit,
+          windowMs: args.windowMs,
+          shard,
+        });
+        return { ...result, store: "shared" };
+      } catch (error) {
+        // Deploy order safety: if the web server ships before the Convex
+        // deployment learns the `shard` argument, the call fails validation.
+        // Retry once without it so the shared limit is still enforced (the
+        // unsharded path) instead of silently dropping to the per-instance one.
+        if (!/shard/i.test(error instanceof Error ? error.message : String(error))) throw error;
+        const result = await client.mutation(consumeRef, {
+          readSecret: convex.readSecret,
+          key,
+          limit: args.limit,
+          windowMs: args.windowMs,
+          shard: undefined,
+        });
+        return { ...result, store: "shared" };
+      }
     } catch (error) {
       console.warn("Shared rate limit unavailable, using per-instance limiter.", error);
     } finally {
