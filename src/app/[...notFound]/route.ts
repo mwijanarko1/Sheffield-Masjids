@@ -6,11 +6,11 @@ const NOT_FOUND_MARKDOWN = `# Page not found
 
 The requested Sheffield Masjids page does not exist.
 
-- [Today's prayer times](https://www.sheffieldmasjids.com/)
-- [Mosque timetables](https://www.sheffieldmasjids.com/timetable)
-- [Compare mosques](https://www.sheffieldmasjids.com/compare)
-- [Agent instructions](https://www.sheffieldmasjids.com/llms.txt)
-- [Sitemap](https://www.sheffieldmasjids.com/sitemap.xml)
+- [Today's prayer times](https://masjidly.com/)
+- [Mosque timetables](https://masjidly.com/timetable)
+- [Compare mosques](https://masjidly.com/compare)
+- [Agent instructions](https://masjidly.com/llms.txt)
+- [Sitemap](https://masjidly.com/sitemap.xml)
 `;
 
 export function GET(request: NextRequest) {

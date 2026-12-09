@@ -25,7 +25,7 @@ test("canonical URLs default to the public domain without deployment configurati
   try {
     for (const value of ["", "not-a-url"]) {
       process.env.NEXT_PUBLIC_SITE_URL = value;
-      assert.equal(getBaseUrl(), "https://www.sheffieldmasjids.com");
+      assert.equal(getBaseUrl(), "https://masjidly.com");
     }
     process.env.NEXT_PUBLIC_SITE_URL = "https://www.sheffieldmasjids.com/";
     assert.equal(getBaseUrl(), "https://www.sheffieldmasjids.com");

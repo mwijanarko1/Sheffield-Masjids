@@ -12,7 +12,9 @@
   "preview_urls": false,
   "routes": [
     { "pattern": "sheffieldmasjids.com", "custom_domain": true },
-    { "pattern": "www.sheffieldmasjids.com", "custom_domain": true }
+    { "pattern": "www.sheffieldmasjids.com", "custom_domain": true },
+    { "pattern": "masjidly.com", "custom_domain": true },
+    { "pattern": "www.masjidly.com", "custom_domain": true }
   ],
   "observability": {
     "enabled": true

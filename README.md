@@ -67,7 +67,7 @@ OPENAI_APPS_CHALLENGE_TOKEN=<token>  # Optional - OpenAI plugin domain verificat
 Streamable HTTP MCP endpoint:
 
 ```text
-https://www.sheffieldmasjids.com/mcp
+https://masjidly.com/mcp
 ```
 
 (`/mcp` rewrites to `/api/mcp`.) Tools:

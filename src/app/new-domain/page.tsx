@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function NewDomainPage() {
-  const newDomain = "https://www.sheffieldmasjids.com";
+  const newDomain = "https://masjidly.com";
 
   return (
     <main className="relative min-h-[100dvh] text-white">
