@@ -256,3 +256,4 @@ Batley/Dewsbury/Scunthorpe are the three iOS "Salaah Times" apps (Dewsbury and B
 - Read the exact discovered component path. Do not guess a subdirectory.
 - ImageMagick is not assumed. Use Pillow (`python3` + `PIL`) for lossless RGBA conversion.
 - Mosque PDF/HTML months from the same publisher vary: case-insensitive day names, strip `*` date affixes (`*16`, `16*`), and resolve Maghrib/Isha jamaat by min/max of the last two times rather than a fixed column index.
+- Never write a publisher's Firebase Web API key into a repo file, `SOURCE.md`, commit message, or issue. Record *how to read it from the public bundle* instead. GitHub secret scanning flags these on push, and the resulting alert buries real leaks. Firebase web keys are public by design but still trigger it.
