@@ -31,29 +31,14 @@ test("without Convex configured the shared limiter falls back to the local one",
   assert.equal(second.allowed, false);
 });
 
-test("the shard picker always returns an in-range shard of the Convex shard count", async () => {
-  const { pickRateLimitShard } = await import("./request-rate-limit");
-  // Boundary and out-of-range random sources must still map inside the shard set.
-  for (const value of [0, 0.124, 0.5, 0.999, 1, -3, Number.NaN, Number.POSITIVE_INFINITY]) {
-    const shard = pickRateLimitShard(() => value);
-    assert.ok(Number.isInteger(shard), `${value} -> ${shard}`);
-    assert.ok(shard >= 0 && shard < 8, `${value} -> ${shard}`);
-  }
-  // A uniform source should reach every shard, so one client's burst spreads.
-  const seen = new Set<number>();
-  for (let i = 0; i < 400; i++) seen.add(pickRateLimitShard(() => i / 400));
-  assert.equal(seen.size, 8);
-});
-
-test("a Convex deployment that predates the shard argument still enforces the shared limit", async () => {
+test("the web limiter sends one compatible mutation to an existing Convex deployment", async () => {
   const { startFakeConvex, withConvexEnv } = await import("@/lib/testing/fake-convex");
   const { checkSharedRateLimit } = await import("./request-rate-limit");
   const fake = await startFakeConvex();
   try {
-    // Simulate an older deployment: the validator rejects any call carrying `shard`.
     fake.handlers.set("rateLimits:consume", (args) => {
       if ("shard" in args) throw new Error("Object contains extra field `shard`");
-      return { allowed: true, remaining: 41, resetAt: 1_000 };
+      return { allowed: false, remaining: 0, resetAt: 1_000 };
     });
 
     await withConvexEnv({ CONVEX_URL: fake.url, CONVEX_READ_SECRET: "integration-only" }, async () => {
@@ -63,15 +48,10 @@ test("a Convex deployment that predates the shard argument still enforces the sh
         limit: 60,
         windowMs: 60_000,
       });
-      // Still answered by the shared store, not degraded to the per-instance limiter.
-      assert.equal(result.store, "shared");
-      assert.equal(result.remaining, 41);
+      assert.deepEqual(result, { allowed: false, remaining: 0, resetAt: 1_000, store: "shared" });
     });
 
-    const shardCalls = fake.calls.filter((call) => "shard" in call.args);
-    assert.equal(shardCalls.length, 1, "first attempt carries the shard");
-    assert.equal(fake.calls.length, 2, "exactly one retry without the shard");
-    assert.equal("shard" in fake.calls[1].args, false);
+    assert.equal(fake.calls.length, 1, "the existing deployment must accept the first request");
   } finally {
     await fake.close();
   }
