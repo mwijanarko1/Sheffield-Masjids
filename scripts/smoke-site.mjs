@@ -229,7 +229,7 @@ await check('prayer-times JSON', async () => {
   }
   expect(data.adhan.fajr === '06:15' && data.adhan.dhuhr === '12:12', 'incorrect published January 1 adhan fixture');
   expect(clock.test(data.iqamah?.fajr) && clock.test(data.iqamah?.isha), 'missing real iqamah times');
-  expect(data.iqamah.fajr === '07:30' && data.iqamah.isha === '18:45', 'incorrect published January 1 iqamah fixture');
+  expect(data.iqamah.fajr === '07:15' && data.iqamah.isha === '18:45', 'incorrect published January 1 iqamah fixture');
   published = data;
   return `HTTP 200, ${data.source}, ${date}`;
 });

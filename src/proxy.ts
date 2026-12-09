@@ -47,12 +47,12 @@ If WebMCP is unavailable, resolve a slug from \`GET /data/mosques.json\`, then c
 
 Ask the user to name their mosque when they request an iqamah time without specifying one, because congregation times vary by mosque.
 
-- [Today's prayer times](https://www.sheffieldmasjids.com/)
-- [Mosques by city](https://www.sheffieldmasjids.com/mosques)
-- [All timetables](https://www.sheffieldmasjids.com/timetable)
-- [Compare mosques](https://www.sheffieldmasjids.com/compare)
-- [Agent instructions](https://www.sheffieldmasjids.com/llms.txt)
-- [Sitemap](https://www.sheffieldmasjids.com/sitemap.xml)
+- [Today's prayer times](https://masjidly.com/)
+- [Mosques by city](https://masjidly.com/mosques)
+- [All timetables](https://masjidly.com/timetable)
+- [Compare mosques](https://masjidly.com/compare)
+- [Agent instructions](https://masjidly.com/llms.txt)
+- [Sitemap](https://masjidly.com/sitemap.xml)
 `;
 
 function normalizeDomain(value: string): string {

@@ -96,5 +96,5 @@ git push origin main
 
 echo ""
 echo "🎉 Done! Published Masjidly Android v${ANDROID_VERSION}"
-echo "   JSON: https://sheffieldmasjids.com/masjidly/latest.json"
+echo "   JSON: https://masjidly.com/masjidly/latest.json"
 echo "   Play: $PLAY_STORE_URL"

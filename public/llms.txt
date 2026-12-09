@@ -6,7 +6,7 @@ Sheffield Masjids publishes prayer times for mosques and masjids in Sheffield, o
 
 Prefer the remote MCP server when your runtime supports Streamable HTTP MCP:
 
-1. Connect to `https://www.sheffieldmasjids.com/mcp` (no authentication).
+1. Connect to `https://masjidly.com/mcp` (no authentication).
 2. Call `search_mosques` to resolve the mosque name or slug.
 3. Call `get_prayer_times` with that mosque and an optional `YYYY-MM-DD` date.
 4. Report adhan and iqamah separately, with the returned date and timezone.
@@ -17,8 +17,8 @@ If neither MCP nor WebMCP is available, use the HTTP API instead. Do not scrape 
 
 ## HTTP API fallback
 
-1. Resolve a mosque slug from `GET https://www.sheffieldmasjids.com/data/mosques.json`.
-2. Request `GET https://www.sheffieldmasjids.com/api/prayer-times?mosque={slug}&date={YYYY-MM-DD}`.
+1. Resolve a mosque slug from `GET https://masjidly.com/data/mosques.json`.
+2. Request `GET https://masjidly.com/api/prayer-times?mosque={slug}&date={YYYY-MM-DD}`.
 3. The `date` parameter is optional and defaults to today in Europe/London.
 
 A successful response contains mosque details, date, timezone, separate `adhan` and `iqamah` objects, and a `source` field: `"convex"` when the answer came from the live published timetable database, or `"published-static-data"` when the server fell back to the bundled timetable files during a database outage. `iqamah` is `null` when the mosque publishes adhan times but no iqamah (congregation) times for that day; report the adhan times and say that iqamah is not published. Never infer iqamah from adhan. Inside an `iqamah` object, `"-"` means that prayer's jamaat cell is blank in the source. A `400` means the mosque slug or date is malformed, or the date is outside the published timetable years. A `404` means the mosque or that day's adhan times are not published. The endpoint reads the published timetable from Convex on the server (browsers and agents never call Convex directly) and falls back to the bundled static files only if Convex is unavailable. It allows 60 requests per minute per client IP, counted across all servers, returns `429` with `Retry-After` when exceeded, and supplies `RateLimit-*` headers.
@@ -27,9 +27,9 @@ A successful response contains mosque details, date, timezone, separate `adhan` 
 
 If the API returns an error you cannot interpret, the documentation is unclear, or published data is missing, report it. No GitHub account is needed.
 
-1. `GET https://www.sheffieldmasjids.com/api/feedback` returns the schema, limits, and an example.
-2. `POST https://www.sheffieldmasjids.com/api/feedback` with `Content-Type: application/json` and a body of at most 8 KiB. Required fields: `schemaVersion` (1), `category` (`request_error`, `documentation`, `unexpected_response`, `missing_data`), `summary`, `request` (`method`, `path`, `query`), `expected`, `actual`, `reproduction`. Optional: `response` (`status`, `contentType`, `bodyExcerpt`) and `agent` (`name`, `version`).
-3. If you cannot POST, a browsing tool can use the form at https://www.sheffieldmasjids.com/report-api-issue.
+1. `GET https://masjidly.com/api/feedback` returns the schema, limits, and an example.
+2. `POST https://masjidly.com/api/feedback` with `Content-Type: application/json` and a body of at most 8 KiB. Required fields: `schemaVersion` (1), `category` (`request_error`, `documentation`, `unexpected_response`, `missing_data`), `summary`, `request` (`method`, `path`, `query`), `expected`, `actual`, `reproduction`. Optional: `response` (`status`, `contentType`, `bodyExcerpt`) and `agent` (`name`, `version`).
+3. If you cannot POST, a browsing tool can use the form at https://masjidly.com/report-api-issue.
 
 A `202` response means the report was received, not reproduced or fixed. There is no status polling. Limits are 2 reports per client per hour and 5 per day, with a shared global cap. On `429` or `503`, wait for `Retry-After` and do not resend the same report. Do not include credentials, cookies, or personal data. Reports are private and deleted after 90 days. This channel reports integration friction only. It does not calculate prayer times and does not promise a fix.
 
@@ -51,14 +51,14 @@ Do not present one mosque's iqamah time as a city-wide time. Ask which mosque th
 
 ## Preferred entry points
 
-- Home and today's times: https://www.sheffieldmasjids.com/
-- Mosques by city and country: https://www.sheffieldmasjids.com/mosques
-- All timetables: https://www.sheffieldmasjids.com/timetable
-- Compare mosques: https://www.sheffieldmasjids.com/compare
-- Sitemap: https://www.sheffieldmasjids.com/sitemap.xml
-- Privacy: https://www.sheffieldmasjids.com/privacy
-- About: https://www.sheffieldmasjids.com/about
-- Contact: https://www.sheffieldmasjids.com/contact
+- Home and today's times: https://masjidly.com/
+- Mosques by city and country: https://masjidly.com/mosques
+- All timetables: https://masjidly.com/timetable
+- Compare mosques: https://masjidly.com/compare
+- Sitemap: https://masjidly.com/sitemap.xml
+- Privacy: https://masjidly.com/privacy
+- About: https://masjidly.com/about
+- Contact: https://masjidly.com/contact
 
 ## MCP / WebMCP tool reference
 
@@ -72,6 +72,6 @@ WebMCP only (browser page):
 - `open_mosque` - open a mosque detail page
 - `select_mosque` - set the preferred home mosque and open `/`
 
-Privacy: https://www.sheffieldmasjids.com/privacy
-Terms: https://www.sheffieldmasjids.com/terms
-Contact: https://www.sheffieldmasjids.com/contact
+Privacy: https://masjidly.com/privacy
+Terms: https://masjidly.com/terms
+Contact: https://masjidly.com/contact

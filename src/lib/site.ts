@@ -33,7 +33,7 @@ export const MOSQUE_NAMES = [
   "Sheffield Ummah Center",
 ] as const;
 
-const DEFAULT_SITE_URL = "https://www.sheffieldmasjids.com";
+const DEFAULT_SITE_URL = "https://masjidly.com";
 
 export const HIDDEN_MOSQUE_SLUGS = new Set<string>();
 
