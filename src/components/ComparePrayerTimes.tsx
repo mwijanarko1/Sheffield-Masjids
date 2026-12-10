@@ -155,7 +155,7 @@ export default function ComparePrayerTimes({
       {!standalone && (
         <Button
           onClick={() => setIsOpen(!isOpen)}
-          className="w-full sm:w-auto h-12 rounded-xl bg-[var(--theme-accent-countdown)] text-[var(--theme-bg)] font-bold hover:bg-[var(--theme-accent-countdown-deep)] transition-colors shadow-lg"
+          className="liquid-glass w-full sm:w-auto h-12 rounded-full font-bold"
           aria-expanded={isOpen}
           aria-controls="compare-mosques-table"
         >
@@ -196,7 +196,7 @@ export default function ComparePrayerTimes({
                   size="icon"
                   onClick={goToPrevDay}
                   aria-label="Previous day"
-                  className="min-h-10 min-w-10 rounded-full border border-white/25 bg-white/5 text-[var(--theme-fg,#fff)] shadow-sm transition-all duration-300 hover:scale-105 hover:bg-white/10 focus-visible:ring-[var(--theme-ring-focus)] touch-manipulation"
+                  className="liquid-glass min-h-10 min-w-10 rounded-full touch-manipulation"
                 >
                   <svg
                     className="size-4"
@@ -220,7 +220,7 @@ export default function ComparePrayerTimes({
                   size="icon"
                   onClick={goToNextDay}
                   aria-label="Next day"
-                  className="min-h-10 min-w-10 rounded-full border border-white/25 bg-white/5 text-[var(--theme-fg,#fff)] shadow-sm transition-all duration-300 hover:scale-105 hover:bg-white/10 focus-visible:ring-[var(--theme-ring-focus)] touch-manipulation"
+                  className="liquid-glass min-h-10 min-w-10 rounded-full touch-manipulation"
                 >
                   <svg
                     className="size-4"

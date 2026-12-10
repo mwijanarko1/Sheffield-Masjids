@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import AppLayout from "@/components/AppLayout";
-import MasjidlyContentShell from "@/components/masjidly-ui/MasjidlyContentShell";
+import { ContentPage } from "@/components/marketing/PageShells";
 import { getMosques } from "@/lib/mosques";
 import { getMosqueCities } from "@/lib/mosque-cities";
 
@@ -36,8 +35,7 @@ export default async function CityPage({ params }: CityPageProps) {
   const city = await getCity(params);
   if (!city) notFound();
   return (
-    <AppLayout>
-      <MasjidlyContentShell title={`${city.name} mosques and prayer times`} backHref="/mosques" backLabel="All cities and mosques">
+    <ContentPage title={`${city.name} mosques and prayer times`} backHref="/mosques" backLabel="All cities and mosques">
         <p>
           Find prayer times and iqamah schedules for {city.mosques.length} {city.mosques.length === 1 ? "mosque" : "mosques"} in {city.name}, {city.countryName}.
           Choose a mosque below for its daily adhan and congregation times, monthly timetable and location.
@@ -59,7 +57,6 @@ export default async function CityPage({ params }: CityPageProps) {
             Check the date on the timetable and confirm short-notice changes with the mosque before travelling.
           </p>
         </section>
-      </MasjidlyContentShell>
-    </AppLayout>
+      </ContentPage>
   );
 }

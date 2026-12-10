@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import DynamicBackground from "@/components/DynamicBackground";
 import { MasjidlyPromoOverlayProvider } from "@/contexts/MasjidlyPromoOverlayContext";
 import { MasjidlyThemeProvider } from "@/contexts/MasjidlyThemeContext";
+import { hind, khand } from "@/lib/fonts";
 import {
   getBaseUrl,
   MOSQUE_NAMES,
@@ -91,7 +92,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${hind.variable} ${khand.variable}`}>
       <body className="antialiased text-foreground">
         <MasjidlyThemeProvider>
           <MasjidlyPromoOverlayProvider>

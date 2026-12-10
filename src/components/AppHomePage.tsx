@@ -15,8 +15,8 @@ import {
 } from "@/lib/prayer-times";
 import { DailyPrayerTimes, DailyIqamahTimes } from "@/types/prayer-times";
 import MasjidlyHomeHero, { type HeroPrayerItem } from "@/components/MasjidlyHomeHero";
-import MasjidlyHomePopup from "@/components/MasjidlyHomePopup";
 import { useMasjidlyTheme } from "@/contexts/MasjidlyThemeContext";
+import { displayIqamah } from "@/lib/display-iqamah";
 import type { InitialHomePrayerWidgetData } from "@/lib/home-prayer-widget-data";
 import {
     mutedTextForTheme,
@@ -183,7 +183,7 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
 
     const heroPrayers = useMemo<HeroPrayerItem[]>(() => {
         if (!prayerTimes || !mosque) return [];
-        const iq = iqamahTimes;
+        const iq = iqamahTimes ? displayIqamah(iqamahTimes, prayerTimes) : null;
         const getIq = (key: string): string => {
             if (!iq) return "-";
             switch (key) {
@@ -274,7 +274,7 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
 
     if (!mosque) {
         return (
-            <div className="relative isolate flex h-full w-full min-h-[100dvh] flex-col font-sans" style={{ color: fg }}>
+            <div className="relative isolate flex h-full w-full min-h-[calc(100dvh-var(--nav-space,0px))] flex-col font-sans" style={{ color: fg }}>
                 <div className="flex flex-1 items-center justify-center px-4 text-center" style={{ color: fgMuted }}>
                     Loading mosque prayer times...
                 </div>
@@ -297,8 +297,7 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
     };
 
     return (
-        <div className="relative isolate min-h-[100dvh] w-full">
-            <MasjidlyHomePopup />
+        <div className="relative isolate min-h-[calc(100dvh-var(--nav-space,0px))] w-full">
             <h1 className="sr-only">
                 UK mosque prayer times - adhan and iqamah in Sheffield and other cities
             </h1>

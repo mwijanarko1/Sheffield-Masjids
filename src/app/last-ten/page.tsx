@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AppLayout from "@/components/AppLayout";
+import { AppPage } from "@/components/marketing/PageShells";
 import LastTenNightsPage from "@/components/LastTenNightsPage";
 import { SITE_NAME } from "@/lib/site";
 
@@ -28,8 +28,8 @@ export const metadata: Metadata = {
 
 export default function LastTenPage() {
   return (
-    <AppLayout>
+    <AppPage>
       <LastTenNightsPage />
-    </AppLayout>
+    </AppPage>
   );
 }

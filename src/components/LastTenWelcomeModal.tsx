@@ -57,7 +57,7 @@ export default function LastTenWelcomeModal() {
                     type="button"
                     onClick={dismiss}
                     aria-label="Close"
-                    className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg text-white/40 transition-colors hover:bg-white/8 hover:text-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-ring-focus)]"
+                    className="liquid-glass absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full"
                 >
                     <X className="h-4 w-4" />
                 </button>
@@ -89,7 +89,7 @@ export default function LastTenWelcomeModal() {
                 <button
                     type="button"
                     onClick={dismiss}
-                    className="w-full min-h-[48px] rounded-2xl bg-[var(--theme-accent-countdown)] px-6 py-3 text-sm font-semibold text-[var(--theme-bg)] shadow-lg transition-all hover:bg-[var(--theme-highlight-cream)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-ring-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--theme-bg)] active:scale-[0.98]"
+                    className="liquid-glass w-full min-h-[48px] rounded-full px-6 py-3 text-sm font-semibold"
                 >
                     Get Started
                 </button>

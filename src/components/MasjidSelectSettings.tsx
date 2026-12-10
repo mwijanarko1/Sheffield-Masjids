@@ -230,7 +230,7 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
           Settings
         </h1>
         <Link
-          href="/"
+          href="/prayer-times"
           aria-label="Close settings"
           className="inline-flex h-9 w-9 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
           style={{ background: `${fg}1A`, color: fg }}
@@ -327,7 +327,7 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
               <p className="mb-2 text-[17px] font-medium" style={{ color: fg }}>
                 Sky theme
               </p>
-              <div className="inline-flex rounded-full p-1" style={{ background: `${fg}14` }}>
+              <div className="inline-flex gap-2">
                 {(["dynamic", "fixed"] satisfies MasjidlyThemeMode[]).map((mode) => {
                   const active = themeMode === mode;
                   return (
@@ -335,11 +335,8 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
                       key={mode}
                       type="button"
                       onClick={() => setThemeMode(mode)}
-                      className="rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-                      style={{
-                        background: active ? "#47A6FF" : "transparent",
-                        color: active ? "#fff" : fg,
-                      }}
+                      aria-pressed={active}
+                      className="liquid-glass rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider"
                     >
                       {mode}
                     </button>
@@ -406,7 +403,7 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
               <RowLink href="/contact" label="Contact page" fg={fg} />
               <Divider fg={fg} />
               <RowLink
-                href="/masjidly"
+                href="/"
                 label="Masjidly app"
                 fg={fg}
               />

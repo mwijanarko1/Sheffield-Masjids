@@ -416,7 +416,7 @@ export default function PrayerTimesWidget({
                 )}
               </h2>
               <div className="flex items-center justify-center gap-1 sm:gap-2 md:gap-4 xl:gap-5">
-                <button onClick={goToPreviousDay} className="p-2 -m-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-white/40 hover:text-white active:text-white transition-colors touch-manipulation" aria-label="Previous day">
+                <button onClick={goToPreviousDay} className="liquid-glass rounded-full p-2 -m-2 min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" aria-label="Previous day">
                   <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M15 19l-7-7 7-7" /></svg>
                 </button>
                 <div className="flex items-center justify-center gap-1 sm:gap-2 md:gap-4">
@@ -439,18 +439,18 @@ export default function PrayerTimesWidget({
                     <div className="text-[9px] sm:text-[10px] uppercase tracking-widest text-[#FFB380]/70">sec</div>
                   </div>
                 </div>
-                <button onClick={goToNextDay} className="p-2 -m-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-white/40 hover:text-white active:text-white transition-colors touch-manipulation" aria-label="Next day">
+                <button onClick={goToNextDay} className="liquid-glass rounded-full p-2 -m-2 min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" aria-label="Next day">
                   <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 5l7 7-7 7" /></svg>
                 </button>
               </div>
             </>
           ) : (
             <div className="flex justify-center items-center gap-2 sm:gap-4 mb-3 sm:mb-4">
-              <button onClick={goToPreviousDay} className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-white/40 hover:text-white active:text-white transition-colors touch-manipulation" aria-label="Previous day">
+              <button onClick={goToPreviousDay} className="liquid-glass rounded-full p-2 min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" aria-label="Previous day">
                 <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M15 19l-7-7 7-7" /></svg>
               </button>
               <h2 className="flex-1 min-w-0 text-center text-sm font-bold sm:text-base md:text-lg xl:text-xl">Prayer Times for {formatDateForDisplay(selectedDate)}</h2>
-              <button onClick={goToNextDay} className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-white/40 hover:text-white active:text-white transition-colors touch-manipulation" aria-label="Next day">
+              <button onClick={goToNextDay} className="liquid-glass rounded-full p-2 min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" aria-label="Next day">
                 <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 5l7 7-7 7" /></svg>
               </button>
             </div>
@@ -495,7 +495,7 @@ export default function PrayerTimesWidget({
                   >
                     <div className="grid w-full grid-cols-3 items-center gap-2 px-4 py-3 sm:px-6 sm:py-4 xl:px-8 xl:py-5">
                       <div className="flex flex-col items-start">
-                        <div className={`text-sm font-serif font-bold italic capitalize sm:text-base md:text-xl xl:text-2xl ${isUpcoming ? 'text-white' : 'text-white/80'}`}>
+                        <div className={`text-sm font-heading font-bold capitalize sm:text-base md:text-xl xl:text-2xl ${isUpcoming ? 'text-white' : 'text-white/80'}`}>
                           {prayer.name.toLowerCase()}
                         </div>
                       </div>
@@ -545,7 +545,7 @@ export default function PrayerTimesWidget({
             <Button
               asChild
               variant="secondary"
-              className="w-full min-h-[44px] touch-manipulation bg-gradient-to-br from-white/10 to-transparent text-white hover:bg-white/20 shadow-md border border-white/20 backdrop-blur-md"
+              className="liquid-glass w-full min-h-[44px] rounded-full touch-manipulation"
             >
               <Link href={`/mosques/${mosque.slug}/timetable`}>
                 View full month timetable
@@ -554,7 +554,7 @@ export default function PrayerTimesWidget({
             <Button
               asChild
               variant="secondary"
-              className="w-full min-h-[44px] touch-manipulation bg-gradient-to-br from-white/10 to-transparent text-white hover:bg-white/20 shadow-md border border-white/20 backdrop-blur-md"
+              className="liquid-glass w-full min-h-[44px] rounded-full touch-manipulation"
             >
               <Link href={`/mosques/${mosque.slug}/ramadan-timetable`}>
                 View Ramadan timetable
@@ -565,7 +565,7 @@ export default function PrayerTimesWidget({
           <Button
             asChild
             variant="secondary"
-            className="w-full min-h-[44px] touch-manipulation bg-gradient-to-br from-white/10 to-transparent text-white hover:bg-white/20 shadow-md border border-white/20 backdrop-blur-md"
+            className="liquid-glass w-full min-h-[44px] rounded-full touch-manipulation"
           >
             <Link href={`/mosques/${mosque.slug}/timetable`}>
               View full month timetable

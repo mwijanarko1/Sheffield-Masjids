@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import AppLayout from "@/components/AppLayout";
-import MasjidlyContentShell from "@/components/masjidly-ui/MasjidlyContentShell";
+import { ContentPage } from "@/components/marketing/PageShells";
 import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,8 +11,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <AppLayout>
-      <MasjidlyContentShell title={`About ${SITE_NAME}`}>
+    <ContentPage title={`About ${SITE_NAME}`}>
         <p>
           {SITE_NAME} is a community prayer-time directory for Sheffield, other UK cities and locations beyond the UK. It helps residents and visitors find daily adhan times, mosque-specific iqamah times, Jumu&apos;ah information, monthly timetables, Ramadan schedules, and mosque locations in one place. The service is designed to make published mosque information easier to find without suggesting that every mosque follows the same congregation schedule.
         </p>
@@ -33,9 +31,8 @@ export default function AboutPage() {
           <Link href="/contact">Contact</Link>
           <Link href="/privacy">Privacy policy</Link>
           <Link href="/terms">Terms</Link>
-          <Link href="/masjidly">Masjidly app</Link>
+          <Link href="/">Masjidly app</Link>
         </nav>
-      </MasjidlyContentShell>
-    </AppLayout>
+      </ContentPage>
   );
 }

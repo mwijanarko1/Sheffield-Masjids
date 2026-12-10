@@ -8,7 +8,7 @@ const PORTFOLIO_FRAME_ANCESTORS = [
   'https://mikhailwijanarko.com',
   'https://www.mikhailwijanarko.com',
 ].join(' ');
-const EMBEDDABLE_PATHS = new Set(['/', '/masjidly']);
+const EMBEDDABLE_PATHS = new Set(['/', '/prayer-times']);
 
 function buildContentSecurityPolicy(frameAncestors: string): string {
   return [
@@ -47,7 +47,7 @@ If WebMCP is unavailable, resolve a slug from \`GET /data/mosques.json\`, then c
 
 Ask the user to name their mosque when they request an iqamah time without specifying one, because congregation times vary by mosque.
 
-- [Today's prayer times](https://masjidly.com/)
+- [Today's prayer times](https://masjidly.com/prayer-times)
 - [Mosques by city](https://masjidly.com/mosques)
 - [All timetables](https://masjidly.com/timetable)
 - [Compare mosques](https://masjidly.com/compare)

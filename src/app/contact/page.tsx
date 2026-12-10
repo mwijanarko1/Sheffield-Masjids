@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import AppLayout from "@/components/AppLayout";
-import MasjidlyContentShell from "@/components/masjidly-ui/MasjidlyContentShell";
+import { ContentPage } from "@/components/marketing/PageShells";
 import { SITE_NAME } from "@/lib/site";
 
 const CONTACT_EMAIL = "mikhailspeaks@gmail.com";
@@ -14,8 +13,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <AppLayout>
-      <MasjidlyContentShell title={`Contact ${SITE_NAME}`}>
+    <ContentPage title={`Contact ${SITE_NAME}`}>
         <p>
           Contact {SITE_NAME} to report an incorrect prayer time, iqamah time, Jumu&apos;ah time, mosque address, website link, or timetable source. You can also report a technical problem, ask a privacy question, or request a correction to information shown on the site. This contact address is for the directory itself and is not a substitute for contacting an individual mosque about bookings, classes, donations, funerals, or building access.
         </p>
@@ -38,7 +36,6 @@ export default function ContactPage() {
           <Link href="/privacy">Privacy policy</Link>
           <Link href="/terms">Terms</Link>
         </nav>
-      </MasjidlyContentShell>
-    </AppLayout>
+      </ContentPage>
   );
 }

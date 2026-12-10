@@ -139,8 +139,7 @@ export default function MonthlyCalendarExportModal({
   };
 
   const providerBtnClass =
-    "flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-semibold " +
-    "transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60";
+    "liquid-glass flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-xs font-semibold";
 
   const nativeSelectClass =
     "h-10 rounded-xl border-0 px-3 text-sm font-medium shadow-sm focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60";
@@ -183,12 +182,11 @@ export default function MonthlyCalendarExportModal({
       <DialogTrigger asChild>
         <Button
           variant="outline"
-          className={triggerClassName}
-          style={{ ...surface, color: fg }}
+          className={cn(triggerClassName, "liquid-glass rounded-full")}
           aria-label="Subscribe to prayer times"
         >
-          <CalendarDays style={{ color: fg }} />
-          <span style={{ color: fg }}>Add to Calendar</span>
+          <CalendarDays />
+          <span>Add to Calendar</span>
         </Button>
       </DialogTrigger>
 
@@ -204,10 +202,9 @@ export default function MonthlyCalendarExportModal({
         <div className="relative px-5 pb-5 pt-6 sm:px-6 sm:pb-6 sm:pt-7" style={{ color: fg }}>
           <DialogClose
             aria-label="Close"
-            className="absolute right-2 top-2 flex size-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-            style={{ ...surface, color: fg }}
+            className="liquid-glass absolute right-2 top-2 flex size-11 items-center justify-center rounded-full"
           >
-            <X size={19} strokeWidth={2} aria-hidden style={{ color: fg }} />
+            <X size={19} strokeWidth={2} aria-hidden />
           </DialogClose>
 
           <DialogHeader className="space-y-1 pr-10 text-left">
@@ -304,7 +301,6 @@ export default function MonthlyCalendarExportModal({
               type="button"
               onClick={() => handleSubscribe("google")}
               className={providerBtnClass}
-              style={{ ...surface, color: fg }}
             >
               <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true">
                 <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.2-.9 2.2-1.9 2.9l3 2.3c1.8-1.7 2.8-4.2 2.8-7.1 0-.7-.1-1.4-.2-2H12z" />
@@ -312,27 +308,25 @@ export default function MonthlyCalendarExportModal({
                 <path fill="#4A90E2" d="M5.9 13.7c-.2-.6-.3-1.1-.3-1.7s.1-1.2.3-1.7L2.8 7.9C2.3 9 2 10 2 12s.3 3 .8 4.1l3.1-2.4z" />
                 <path fill="#FBBC05" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8C16.9 2.9 14.7 2 12 2 7.9 2 4.3 4.4 2.8 7.9l3.1 2.4c.9-2.5 3.3-4.4 6.1-4.4z" />
               </svg>
-              <span style={{ color: fg }}>Google</span>
+              <span>Google</span>
             </button>
             <button
               type="button"
               onClick={() => handleSubscribe("apple")}
               className={providerBtnClass}
-              style={{ ...surface, color: fg }}
             >
-              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true" style={{ color: fg }}>
+              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true">
                 <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.897-1.455 2.338-1.273 3.714 1.338.104 2.715-.69 3.56-1.702" />
               </svg>
-              <span style={{ color: fg }}>Apple</span>
+              <span>Apple</span>
             </button>
             <button
               type="button"
               onClick={() => handleSubscribe("ics")}
               className={providerBtnClass}
-              style={{ ...surface, color: fg }}
             >
-              <Link className="h-4 w-4 shrink-0" style={{ color: fg }} />
-              <span style={{ color: fg }}>{copiedFeedUrl ? "Copied!" : "Copy URL"}</span>
+              <Link className="h-4 w-4 shrink-0" />
+              <span>{copiedFeedUrl ? "Copied!" : "Copy URL"}</span>
             </button>
           </div>
 

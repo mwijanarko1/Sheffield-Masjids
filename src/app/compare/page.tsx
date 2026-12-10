@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ComparePrayerTimes from "@/components/ComparePrayerTimes";
-import AppLayout from "@/components/AppLayout";
+import { AppPage } from "@/components/marketing/PageShells";
 import { getMosques } from "@/lib/mosques";
 import { SITE_NAME } from "@/lib/site";
 
@@ -38,10 +38,10 @@ export default async function ComparePage() {
   const mosques = await getMosques();
 
   return (
-    <AppLayout>
+    <AppPage>
       <div className="mx-auto w-full max-w-6xl px-4 py-4 sm:px-6 sm:py-10 lg:px-8 xl:max-w-7xl">
         <ComparePrayerTimes standalone mosques={mosques} />
       </div>
-    </AppLayout>
+    </AppPage>
   );
 }

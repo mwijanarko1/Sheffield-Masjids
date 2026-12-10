@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import AppLayout from "@/components/AppLayout";
-import MasjidlyContentShell from "@/components/masjidly-ui/MasjidlyContentShell";
+import { ContentPage } from "@/components/marketing/PageShells";
 import { REPORTABLE_PATHS } from "@/lib/feedback/report-schema";
 import { SITE_NAME } from "@/lib/site";
 
@@ -13,12 +12,11 @@ export const metadata: Metadata = {
 };
 
 const FIELD =
-  "mt-1 w-full rounded-md border border-current/30 bg-transparent px-3 py-2 text-base";
+  "mt-1 w-full rounded-md border border-neutral-400 bg-white px-3 py-2 text-base";
 
 export default function ReportApiIssuePage() {
   return (
-    <AppLayout>
-      <MasjidlyContentShell title="Report an API problem">
+    <ContentPage title="Report an API problem">
         <p>
           Use this form when the {SITE_NAME} prayer-times or calendar API returned something confusing or wrong, or the
           documentation did not explain what to do. It submits to the same endpoint as <code>POST /api/feedback</code>.
@@ -101,7 +99,7 @@ export default function ReportApiIssuePage() {
             Agent or client version (optional)
             <input name="agentVersion" maxLength={32} className={FIELD} />
           </label>
-          <button type="submit" className="rounded-md border border-current px-4 py-2 font-medium">
+          <button type="submit" className="liquid-glass min-h-11 rounded-full px-5 font-medium">
             Send report
           </button>
         </form>
@@ -109,7 +107,6 @@ export default function ReportApiIssuePage() {
           <Link href="/privacy">Privacy policy</Link>
           <Link href="/contact">Contact</Link>
         </nav>
-      </MasjidlyContentShell>
-    </AppLayout>
+      </ContentPage>
   );
 }

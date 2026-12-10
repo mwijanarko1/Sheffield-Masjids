@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import AppLayout from "@/components/AppLayout";
-import MasjidlyContentShell from "@/components/masjidly-ui/MasjidlyContentShell";
+import { ContentPage } from "@/components/marketing/PageShells";
 import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,8 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <AppLayout>
-      <MasjidlyContentShell
+    <ContentPage
         title="Privacy Policy"
         backHref="/settings"
         backLabel="Back to settings"
@@ -76,7 +74,6 @@ export default function PrivacyPage() {
         <p className="pt-4 text-[10px] font-bold uppercase tracking-[0.2em] opacity-55">
           Last updated: March 2026
         </p>
-      </MasjidlyContentShell>
-    </AppLayout>
+      </ContentPage>
   );
 }

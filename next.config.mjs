@@ -11,6 +11,9 @@ const nextConfig = {
   turbopack: { root: projectRoot },
   // Dev browsers hitting 127.0.0.1 instead of localhost need this for HMR/hydration.
   allowedDevOrigins: ["127.0.0.1", "localhost"],
+  async redirects() {
+    return [{ source: "/masjidly", destination: "/", permanent: true }];
+  },
   async rewrites() {
     return [
       { source: "/mcp", destination: "/api/mcp" },

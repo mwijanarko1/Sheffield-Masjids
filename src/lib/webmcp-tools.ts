@@ -297,11 +297,11 @@ export const webMcpToolDefinitions: WebMcpToolDefinition[] = [
         window.localStorage.setItem(SELECTED_MOSQUE_STORAGE_KEY, mosque.id);
         window.localStorage.setItem(SELECTED_CITY_STORAGE_KEY, mosque.citySlug);
       } catch {
-        // localStorage may be blocked; still navigate home.
+        // localStorage may be blocked; still navigate.
       }
 
-      window.location.assign("/");
-      return `Selected ${mosque.name} and opening the home page.`;
+      window.location.assign("/prayer-times");
+      return `Selected ${mosque.name} and opening the prayer times page.`;
     },
   },
 ];

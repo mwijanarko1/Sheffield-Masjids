@@ -32,6 +32,8 @@ export interface GlassSelectProps {
   searchMinOptions?: number;
   /** Focus the search field when the panel opens. Default true. */
   autoFocusSearch?: boolean;
+  /** Liquid glass trigger and a white panel, for pages that sit on their own sky. */
+  liquid?: boolean;
 }
 
 function filterOptions(options: GlassSelectOption[], query: string): GlassSelectOption[] {
@@ -58,12 +60,19 @@ export function GlassSelect({
   searchPlaceholder = "Search…",
   searchMinOptions = 5,
   autoFocusSearch = true,
+  liquid = false,
 }: GlassSelectProps) {
   const { theme } = useMasjidlyTheme();
-  const lightFg = MASJIDLY_MODERN_SKIES[theme].lightForeground;
-  const fg = textColorForTheme(theme);
-  const fgMuted = mutedTextForTheme(theme);
-  const surface = glassPanelStyle(lightFg);
+  const lightFg = !liquid && MASJIDLY_MODERN_SKIES[theme].lightForeground;
+  const fg = liquid ? "#111111" : textColorForTheme(theme);
+  const fgMuted = liquid ? "#565c69" : mutedTextForTheme(theme);
+  const surface: React.CSSProperties = liquid
+    ? {
+        background: "#fff",
+        boxShadow: "0 16px 40px rgba(29, 36, 51, 0.28)",
+        fontFamily: "var(--font-sans-local)",
+      }
+    : glassPanelStyle(lightFg);
 
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
@@ -86,7 +95,7 @@ export function GlassSelect({
     const btn = buttonRef.current;
     if (!btn) return;
     const rect = btn.getBoundingClientRect();
-    const width = Math.max(rect.width, 12 * 16);
+    const width = Math.min(Math.max(rect.width, (liquid ? 22 : 12) * 16), window.innerWidth - 16);
     let left = rect.left;
     if (contentAlign === "center") {
       left = rect.left + rect.width / 2 - width / 2;
@@ -101,7 +110,7 @@ export function GlassSelect({
         ? Math.max(8, rect.top - maxH - 6)
         : below;
     setPanelPos({ top, left, width });
-  }, [contentAlign]);
+  }, [contentAlign, liquid]);
 
   React.useLayoutEffect(() => {
     if (!open) return;
@@ -251,16 +260,17 @@ export function GlassSelect({
           "flex h-10 w-full min-w-0 items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm font-medium shadow-sm",
           "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
           "disabled:cursor-not-allowed disabled:opacity-50",
+          liquid && "liquid-glass",
           triggerClassName,
         )}
-        style={{ ...surface, color: fg }}
+        style={liquid ? undefined : { ...surface, color: fg }}
       >
-        <span className="min-w-0 flex-1 truncate text-left" style={{ color: fg }}>
+        <span className="min-w-0 flex-1 truncate text-left">
           {selected?.name ?? placeholder}
         </span>
         <ChevronDown
           className={cn("h-4 w-4 shrink-0 transition-transform", open && "rotate-180")}
-          style={{ color: fg, opacity: 0.75 }}
+          style={{ opacity: 0.75 }}
           aria-hidden
         />
       </button>

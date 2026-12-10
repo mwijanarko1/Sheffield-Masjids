@@ -38,13 +38,6 @@ interface MasjidlyHomeHeroProps {
   formatTime: (hhmm: string) => string;
 }
 
-function circleBtnClass(fg: string) {
-  return {
-    color: fg,
-    background: "rgba(255,255,255,0.18)",
-  } as const;
-}
-
 export default function MasjidlyHomeHero({
   fg,
   fgMuted,
@@ -76,7 +69,7 @@ export default function MasjidlyHomeHero({
 
   return (
     <div
-      className="relative flex min-h-[100dvh] w-full flex-col font-sans"
+      className="relative flex min-h-[calc(100dvh-var(--nav-space,0px))] w-full flex-col font-sans"
       style={{ color: fg }}
     >
       {/* Top chrome: calendar | date | settings (Masjidly HomeTopChrome) */}
@@ -84,8 +77,7 @@ export default function MasjidlyHomeHero({
         <Link
           href="/timetable"
           aria-label="Open timetable"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-          style={circleBtnClass(fg)}
+          className="liquid-glass inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
         >
           <CalendarRange size={20} strokeWidth={1.8} aria-hidden />
         </Link>
@@ -95,8 +87,7 @@ export default function MasjidlyHomeHero({
             type="button"
             onClick={onPrevDay}
             aria-label="Previous day"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full opacity-55 transition hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-            style={{ color: fg }}
+            className="liquid-glass inline-flex h-9 w-9 items-center justify-center rounded-full"
           >
             <ChevronLeft size={18} strokeWidth={1.8} aria-hidden />
           </button>
@@ -125,8 +116,7 @@ export default function MasjidlyHomeHero({
             type="button"
             onClick={onNextDay}
             aria-label="Next day"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full opacity-55 transition hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-            style={{ color: fg }}
+            className="liquid-glass inline-flex h-9 w-9 items-center justify-center rounded-full"
           >
             <ChevronRight size={18} strokeWidth={1.8} aria-hidden />
           </button>
@@ -135,8 +125,7 @@ export default function MasjidlyHomeHero({
         <Link
           href="/settings"
           aria-label="Open settings"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-          style={circleBtnClass(fg)}
+          className="liquid-glass inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
         >
           <Settings size={20} strokeWidth={1.8} aria-hidden />
         </Link>
@@ -168,14 +157,14 @@ export default function MasjidlyHomeHero({
         }}
       >
         {!isToday && (
-          <button type="button" onClick={onToday} className="absolute top-1 rounded-full bg-white/18 px-4 py-1 text-xs focus-visible:ring-2 focus-visible:ring-[#47A6FF]">
+          <button type="button" onClick={onToday} className="liquid-glass absolute top-1 rounded-full px-4 py-1 text-xs">
             Back to today
           </button>
         )}
         <button
           type="button"
           onClick={onToggleCountdown}
-          className="relative mb-10 flex h-[7.5rem] w-[7.5rem] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
+          className="liquid-glass relative mb-10 flex h-[7.5rem] w-[7.5rem] items-center justify-center rounded-full"
           aria-label={
             showCountdown
               ? "Hide countdown"
@@ -188,22 +177,22 @@ export default function MasjidlyHomeHero({
           <span
             className="absolute inset-1 rounded-full"
             style={{
-              border: `1px solid ${fg}${showCountdown ? "6B" : "3D"}`,
-              boxShadow: `inset 0 0 0 3px transparent, inset 0 0 0 4px ${fg}14`,
+              border: `1px solid rgba(255,255,255,${showCountdown ? 0.42 : 0.24})`,
+              boxShadow: "inset 0 0 0 4px rgba(255,255,255,0.08)",
             }}
             aria-hidden
           />
           {showCountdown && countdownClock ? (
             <span className="flex flex-col items-center gap-1 px-2 text-center">
               {countdownLabel ? (
-                <span className="text-[10px] font-semibold uppercase tracking-[0.14em]" style={{ color: fgMuted }}>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] opacity-80">
                   {countdownLabel}
                 </span>
               ) : null}
               <span className="text-xl font-light tabular-nums tracking-tight">{countdownClock}</span>
             </span>
           ) : (
-            <PrayerSunPhaseIcon theme={skyTheme} color={fg} className={skyTheme === "sunrise" || skyTheme === "maghrib" || skyTheme === "tahajjud" ? "-translate-y-1.5" : undefined} />
+            <PrayerSunPhaseIcon theme={skyTheme} color="#ffffff" className={skyTheme === "sunrise" || skyTheme === "maghrib" || skyTheme === "tahajjud" ? "-translate-y-1.5" : undefined} />
           )}
         </button>
 

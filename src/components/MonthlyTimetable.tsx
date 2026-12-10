@@ -136,7 +136,7 @@ export default function MonthlyTimetable({
             type="button"
             onClick={goToPreviousMonth}
             aria-label="Previous month"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/25 bg-white/18 text-[var(--theme-fg,#fff)] shadow-sm transition-all duration-300 hover:scale-105 hover:bg-white/28 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-ring-focus)] touch-manipulation"
+            className="liquid-glass inline-flex min-h-11 min-w-11 items-center justify-center rounded-full touch-manipulation"
           >
             <svg className="h-5 w-5 md:h-6 md:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -159,7 +159,7 @@ export default function MonthlyTimetable({
             type="button"
             onClick={goToNextMonth}
             aria-label="Next month"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/25 bg-white/18 text-[var(--theme-fg,#fff)] shadow-sm transition-all duration-300 hover:scale-105 hover:bg-white/28 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-ring-focus)] touch-manipulation"
+            className="liquid-glass inline-flex min-h-11 min-w-11 items-center justify-center rounded-full touch-manipulation"
           >
             <svg className="h-5 w-5 md:h-6 md:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

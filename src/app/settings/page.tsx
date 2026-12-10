@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import MasjidSelectSettings from "@/components/MasjidSelectSettings";
-import AppLayout from "@/components/AppLayout";
+import { AppPage } from "@/components/marketing/PageShells";
 import { getMosques } from "@/lib/mosques";
 const description = "Choose your preferred mosque for prayer times.";
 
@@ -18,8 +18,8 @@ export default async function SettingsPage() {
   const mosques = await getMosques();
 
   return (
-    <AppLayout>
+    <AppPage>
       <MasjidSelectSettings mosques={mosques} />
-    </AppLayout>
+    </AppPage>
   );
 }

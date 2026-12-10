@@ -1,0 +1,897 @@
+/*
+ * Marketing surfaces. Layout from docs/nimbo-reference/DESIGN.md, colour and type
+ * from the Masjidly app's Modern theme. The page runs through the prayer day:
+ * Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha. --sky-* come from MarketingShell.
+ */
+.site {
+  /* Keeps the home page's fixed sky (z-index -1) above this background. */
+  isolation: isolate;
+  --ink: #111111;
+  --ink-soft: rgba(17, 17, 17, 0.76);
+  --brand: #1d2433;
+  --on-dark: rgba(255, 255, 255, 0.86);
+  --sheet: 32px;
+  background: #000328;
+  color: #fff;
+  font-family: var(--font-sans-local);
+  line-height: 1.45;
+  color-scheme: light;
+}
+
+/* Match the browser chrome to the page behind it. */
+:global(body):has(.site) {
+  background: #103783;
+}
+
+.site ::selection {
+  background: #bae6fd;
+  color: var(--ink);
+}
+
+.site :focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.site .hero :focus-visible,
+.site .footer :focus-visible,
+.site .pageHead :focus-visible,
+.site .finder :focus-visible {
+  outline-color: #fff;
+}
+
+.site h1,
+.site h2,
+.site h3 {
+  font-family: var(--font-heading-local);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+/* App screens and widgets set their own heading sizes. */
+.site h2:not(:where(.appPage *, .nightBody *)) {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.site h3:not(:where(.appPage *, .nightBody *)) {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/*
+ * Header, after paretoeducation's: bare and wide at the top of the page, then it
+ * draws in to one liquid glass capsule once the page scrolls (NavBar.tsx).
+ */
+.navBar {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  right: 0;
+  left: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% - 32px);
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 6px 0;
+  border-radius: 999px;
+  color: #fff;
+  transition:
+    max-width 0.5s cubic-bezier(0.32, 0.72, 0, 1),
+    padding 0.5s cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 0.4s ease,
+    box-shadow 0.4s ease,
+    color 0.3s ease;
+}
+
+/* App screens sit on the live prayer sky, which is pale by day. */
+.site > header .navBar:not([data-scrolled]) {
+  color: var(--theme-fg, #fff);
+}
+
+.navBar[data-scrolled] {
+  padding: 6px 6px 6px 14px;
+  background-color: rgba(16, 24, 56, 0.42);
+  box-shadow:
+    inset 1px 1px 1px rgba(255, 255, 255, 0.65),
+    inset -1px -1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 0 12px rgba(255, 255, 255, 0.22),
+    0 8px 24px rgba(0, 3, 40, 0.22);
+  /* --lens bends the rim in Chromium (liquid-lens.ts). */
+  backdrop-filter: var(--lens,) blur(6px) saturate(180%) brightness(0.68);
+}
+
+/* The home page knows its sky, so the glass can stay clear and match it. */
+[data-tone="night"] .navBar[data-scrolled] {
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: var(--lens,) blur(6px) saturate(180%) brightness(0.9);
+}
+
+[data-tone="day"] .navBar[data-scrolled] {
+  background-color: rgba(255, 255, 255, 0.5);
+  color: #111;
+  box-shadow:
+    inset 1px 1px 1px #fff,
+    inset -1px -1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 0 10px rgba(255, 255, 255, 0.35),
+    0 0 0 1px rgba(29, 36, 51, 0.08),
+    0 8px 24px rgba(29, 36, 51, 0.2);
+  backdrop-filter: var(--lens,) blur(6px) saturate(180%) brightness(1.08);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .navBar[data-scrolled] {
+    background-color: var(--brand);
+    color: #fff;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  font-family: var(--font-heading-local);
+  font-size: 1.625rem;
+  font-weight: 700;
+}
+
+.brand img {
+  border-radius: 8px;
+}
+
+.navBar .brand {
+  justify-self: start;
+}
+
+.navLinks {
+  display: none;
+  gap: 32px;
+}
+
+.navLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.navLinks a:hover {
+  opacity: 0.7;
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 8px;
+}
+
+.getButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* A popover sits in the top layer, so it is placed against the viewport. */
+.getMenu {
+  position: fixed;
+  inset: calc(72px + env(safe-area-inset-top, 0px)) 68px auto auto;
+  width: 220px;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 16px 40px rgba(29, 36, 51, 0.28);
+}
+
+.navBar[data-scrolled] .getMenu {
+  right: 74px;
+}
+
+.getMenu:popover-open {
+  display: grid;
+}
+
+.getMenu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.getMenu small {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.getMenu a:hover {
+  background: rgba(29, 36, 51, 0.08);
+}
+
+.menu summary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  list-style: none;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Spans the whole bar, which is its containing block. */
+.menu nav {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  display: grid;
+  padding: 12px;
+  border-radius: 28px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 16px 40px rgba(29, 36, 51, 0.28);
+}
+
+.menu nav a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.menu nav a:hover {
+  background: rgba(29, 36, 51, 0.08);
+}
+
+@media (max-width: 379px) {
+  .navBar .brand {
+    font-size: 1.375rem;
+  }
+
+  .getButton {
+    padding: 0 12px;
+    font-size: 0.9375rem;
+  }
+
+  .getButton svg {
+    display: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .navBar {
+    grid-template-columns: 1fr auto 1fr;
+    width: calc(100% - 88px);
+  }
+
+  .navBar[data-scrolled] {
+    max-width: 1040px;
+  }
+
+  .navLinks {
+    display: flex;
+  }
+
+  .getButton {
+    height: 48px;
+    padding: 0 20px;
+    font-size: 1.0625rem;
+  }
+
+  /* Lines the dropdown up under the button in both bar widths. */
+  .getMenu {
+    right: max(44px, calc(50vw - 720px));
+  }
+
+  .navBar[data-scrolled] .getMenu {
+    right: max(50px, calc(50vw - 514px));
+  }
+
+  .menu {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navBar,
+  .navLinks a {
+    transition: none;
+  }
+}
+
+/* Hero: Fajr */
+.hero {
+  color: #fff;
+}
+
+/* Liquid glass root */
+.glassRoot {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 8px;
+  row-gap: 8px;
+  width: 100%;
+  padding: calc(104px + env(safe-area-inset-top, 0px)) 16px 28px;
+}
+
+/* Overshoots the root so the shader never samples past the sky near an edge. */
+.glassSky {
+  position: absolute;
+  top: -24px;
+  left: -24px;
+  z-index: 0;
+  width: calc(100% + 48px);
+  max-width: none;
+  height: calc(100% + 24px);
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.heroSplit {
+  align-content: start;
+  text-align: center;
+}
+
+.heroFind {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* Carries the bottom of the sky image into the page sky, so the hero has no edge. */
+.heroFade {
+  height: 160px;
+  margin-bottom: -120px;
+  background: linear-gradient(180deg, #4b4493 0%, rgba(75, 68, 147, 0) 100%);
+  pointer-events: none;
+}
+
+.hero h1 {
+  max-width: 10em;
+  font-size: clamp(2.25rem, 8vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+@media (min-width: 640px) {
+  .hero h1 {
+    max-width: 11em;
+  }
+}
+
+.lead {
+  max-width: 600px;
+  margin-top: 18px;
+  color: var(--on-dark);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  text-wrap: pretty;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 520px);
+  margin-top: 4px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 16px 40px rgba(0, 3, 40, 0.28);
+  backdrop-filter: blur(14px) saturate(180%);
+}
+
+.search:focus-within {
+  outline: 3px solid #60efff;
+  outline-offset: 2px;
+}
+
+.search svg {
+  flex-shrink: 0;
+}
+
+.search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 1.0625rem;
+  outline: 0;
+}
+
+.site .search input:focus-visible {
+  outline: 0;
+}
+
+.search input::placeholder {
+  color: var(--on-dark);
+}
+
+.search button {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.store {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 156px;
+  min-height: 52px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: left;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.store:hover {
+  transform: translateY(-2px);
+}
+
+.store small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+/* CSS glass first. LiquidHero adds data-liquid once the WebGL version is drawing. */
+.storeGlass {
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+}
+
+.storeGlass[data-liquid] {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.storeGlass[data-liquid]:hover {
+  transform: none;
+}
+
+.webLink {
+  margin-top: 16px;
+  font-size: 1rem;
+}
+
+.webLink a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.heroPhone {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 40px;
+}
+
+.phone {
+  width: min(76vw, 320px);
+  height: max-content;
+  padding: 9px;
+  border-radius: 56px;
+  background: var(--ink);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 40px 80px rgba(0, 3, 40, 0.4);
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 47px;
+}
+
+@media (min-width: 960px) {
+  /*
+   * The glass links must stay direct children of the root, so there is no column
+   * wrapper: right padding holds the space and the phone is placed into it.
+   */
+  .heroSplit {
+    /* As wide as it can be while the whole phone fits the screen. */
+    --phone-width: min(340px, calc((100svh - 128px) / 2.14));
+    --gutter: max(32px, calc((100% - 1120px) / 2));
+    align-content: center;
+    justify-content: flex-start;
+    min-height: max(660px, 100svh);
+    padding-inline: var(--gutter) calc(var(--gutter) + var(--phone-width) + 48px);
+    text-align: left;
+  }
+
+  .heroSplit .heroCopy,
+  .heroSplit .heroFind {
+    align-items: flex-start;
+  }
+
+  .heroSplit h1 {
+    max-width: 8em;
+    font-size: clamp(3.5rem, 7.5vw, 6.5rem);
+  }
+
+  .heroSplit .heroPhone {
+    position: absolute;
+    top: 80px;
+    right: var(--gutter);
+    bottom: 24px;
+    align-items: center;
+    width: var(--phone-width);
+    margin: 0;
+  }
+
+  .heroSplit .phone {
+    width: 100%;
+  }
+}
+
+.footer,
+.pageBody,
+.nightBody {
+  position: relative;
+  margin-top: calc(var(--sheet) * -1);
+  border-radius: var(--sheet) var(--sheet) 0 0;
+}
+
+@media (min-width: 900px) {
+  .site {
+    --sheet: 48px;
+  }
+}
+
+/* Footer: Isha */
+.footer {
+  background: var(--sky-isha);
+  padding: 72px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.footerInner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.footerTop {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+
+.footerBrand {
+  grid-column: 1 / -1;
+}
+
+.footerBrand p {
+  max-width: 14em;
+  margin-top: 12px;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.site .footer h2 {
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.footer li a,
+.footerBase a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  line-height: 1.3;
+  text-underline-offset: 4px;
+}
+
+.footer li a:hover,
+.footerBase a:hover {
+  text-decoration: underline;
+}
+
+.wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 56px 0 24px;
+  fill: currentColor;
+  /* In viewBox units. */
+  font-family: var(--font-heading-local);
+  font-size: 315px;
+  font-weight: 700;
+  user-select: none;
+}
+
+.footerBase {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--on-dark);
+  font-size: 0.9375rem;
+}
+
+.footerBase nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+}
+
+.footerBase p a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* On the home page the footer sits on the same sky as the last chapter. */
+.site:has([data-stage]) .footer {
+  margin-top: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+@media (min-width: 900px) {
+  .footer {
+    padding-inline: 44px;
+  }
+
+  .footerTop {
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+  }
+
+  .footerBrand {
+    grid-column: auto;
+  }
+}
+
+/* Content pages: Fajr header, Dhuhr body */
+.pageHead {
+  display: block;
+  padding: calc(104px + env(safe-area-inset-top, 0px)) 16px calc(var(--sheet) + 40px);
+  background: var(--sky-fajr);
+}
+
+/* Above the sky image inside the glass root. */
+.pageHeadInner {
+  position: relative;
+  z-index: 1;
+  width: min(100%, var(--page-width, 760px));
+  margin-inline: auto;
+}
+
+.pageHead h1 {
+  margin-top: 4px;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.wide {
+  --page-width: 1024px;
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.pageBody {
+  min-height: 50dvh;
+  padding: 48px 16px 104px;
+  background: var(--sky-dhuhr);
+  color: var(--ink);
+}
+
+.pageBody > * {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.pageBody > :not(:first-child) {
+  margin-top: 28px;
+}
+
+.pageBody nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.pageBody nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Mosque pages: the widgets are drawn in white, so they sit on the Isha sky. */
+.nightBody {
+  --theme-fg: #fff;
+  --theme-fg-muted: rgba(255, 255, 255, 0.72);
+  --theme-text-muted: rgba(255, 255, 255, 0.72);
+  --theme-border-subtle: rgba(255, 255, 255, 0.22);
+  padding: 40px 16px calc(var(--sheet) + 56px);
+  background: var(--sky-isha);
+  color: #fff;
+  color-scheme: dark;
+}
+
+.nightBody > * {
+  max-width: var(--page-width, 760px);
+  margin-inline: auto;
+}
+
+/* App screens keep the live prayer sky that sits behind the whole document. */
+.site:has(.appPage) {
+  background: transparent;
+}
+
+.appPage {
+  --nav-space: calc(72px + env(safe-area-inset-top, 0px));
+  padding-top: var(--nav-space);
+  padding-bottom: var(--sheet);
+  min-height: 100dvh;
+  color: var(--theme-fg, #fff);
+  color-scheme: normal;
+}
+
+.site .appPage :focus-visible,
+.site .nightBody :focus-visible {
+  outline-color: #47a6ff;
+}
+
+.pageBody a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site .pageBody h2 {
+  font-size: clamp(1.625rem, 3vw, 2rem);
+}
+
+.site .pageBody li h2 {
+  font-size: 1.25rem;
+}
+
+.pageBody p {
+  margin-top: 10px;
+  color: var(--ink-soft);
+}
+
+.pageBody h2 + ul {
+  margin-top: 16px;
+}
+
+.pageBody ul + a {
+  display: inline-block;
+  margin-top: 24px;
+}
+
+.linkList {
+  margin-top: 16px;
+}
+
+.linkList li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.16);
+}
+
+.finder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 20px;
+  border-radius: 28px;
+  background: var(--sky-fajr);
+  color: #fff;
+  text-align: center;
+}
+
+.pageBody .finder p {
+  margin: 0;
+  color: #fff;
+}
+
+.finder button {
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store {
+    transition: none;
+  }
+
+  .store:hover {
+    transform: none;
+  }
+}

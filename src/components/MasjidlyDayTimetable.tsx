@@ -4,17 +4,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { useMasjidlyTheme } from "@/contexts/MasjidlyThemeContext";
+import { displayIqamah } from "@/lib/display-iqamah";
 import {
   getDateInSheffield,
   formatTo12Hour,
   loadMonthlyPrayerTimes,
 } from "@/lib/prayer-times";
 import {
-  MASJIDLY_MODERN_SKIES,
   mutedTextForTheme,
   textColorForTheme,
 } from "@/lib/masjidly-theme";
-import { cn } from "@/lib/utils";
 import type { Mosque } from "@/types/prayer-times";
 import { buildMonthlyTimetableRowsAsync } from "@/features/calendar-export/lib/build-monthly-calendar-events";
 import type { MonthlyTimetableRow } from "@/features/calendar-export/types";
@@ -53,7 +52,6 @@ export default function MasjidlyDayTimetable({
   const formatTime = (value: string) => uses24HourTime ? value : formatTo12Hour(value);
   const fg = textColorForTheme(theme);
   const fgMuted = mutedTextForTheme(theme);
-  const lightFg = MASJIDLY_MODERN_SKIES[theme].lightForeground;
 
   const [internalMonth, setInternalMonth] = useState(
     () => getDateInSheffield(new Date()).month,
@@ -129,12 +127,28 @@ export default function MasjidlyDayTimetable({
   const prayerStack = useMemo(() => {
     if (!selectedRow) return [];
     const isFri = new Date(Date.UTC(currentYear, activeMonth - 1, selectedRow.day, 12)).getUTCDay() === 5;
+    const iqamah = displayIqamah(
+      {
+        fajr: selectedRow.fajrIqamah,
+        dhuhr: selectedRow.dhuhrIqamah,
+        asr: selectedRow.asrIqamah,
+        maghrib: selectedRow.maghribIqamah,
+        isha: selectedRow.ishaIqamah,
+        jummah: selectedRow.jummahIqamah,
+      },
+      {
+        fajr: selectedRow.fajrAdhan,
+        asr: selectedRow.asrAdhan,
+        maghrib: selectedRow.maghribAdhan,
+        isha: selectedRow.ishaAdhan,
+      },
+    );
     return [
       {
         id: "fajr",
         name: "Fajr",
         adhan: selectedRow.fajrAdhan,
-        iqamah: selectedRow.fajrIqamah,
+        iqamah: iqamah.fajr,
       },
       {
         id: "sunrise",
@@ -147,26 +161,26 @@ export default function MasjidlyDayTimetable({
         name: isFri ? "Jummah" : "Dhuhr",
         adhan: selectedRow.dhuhrAdhan,
         iqamah: isFri
-          ? selectedRow.jummahIqamah || selectedRow.dhuhrIqamah
-          : selectedRow.dhuhrIqamah,
+          ? selectedRow.jummahIqamah || iqamah.dhuhr
+          : iqamah.dhuhr,
       },
       {
         id: "asr",
         name: "Asr",
         adhan: selectedRow.asrAdhan,
-        iqamah: selectedRow.asrIqamah,
+        iqamah: iqamah.asr,
       },
       {
         id: "maghrib",
         name: "Maghrib",
         adhan: selectedRow.maghribAdhan,
-        iqamah: selectedRow.maghribIqamah,
+        iqamah: iqamah.maghrib,
       },
       {
         id: "isha",
         name: "Isha",
         adhan: selectedRow.ishaAdhan,
-        iqamah: selectedRow.ishaIqamah,
+        iqamah: iqamah.isha,
       },
     ];
   }, [selectedRow, currentYear, activeMonth]);
@@ -198,7 +212,7 @@ export default function MasjidlyDayTimetable({
             {mosque.name}
           </p>
         </div>
-        <Link href="/" aria-label="Close timetable" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-current/10 focus-visible:ring-2 focus-visible:ring-[#47A6FF]">
+        <Link href="/prayer-times" aria-label="Close timetable" className="liquid-glass flex h-9 w-9 shrink-0 items-center justify-center rounded-full">
           <X size={16} aria-hidden />
         </Link>
       </header>
@@ -208,8 +222,7 @@ export default function MasjidlyDayTimetable({
           type="button"
           aria-label="Previous month"
           onClick={() => setActiveMonth(activeMonth === 1 ? 12 : activeMonth - 1)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-          style={{ color: fg }}
+          className="liquid-glass inline-flex h-11 w-11 items-center justify-center rounded-full"
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -222,8 +235,7 @@ export default function MasjidlyDayTimetable({
           type="button"
           aria-label="Next month"
           onClick={() => setActiveMonth(activeMonth === 12 ? 1 : activeMonth + 1)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-          style={{ color: fg }}
+          className="liquid-glass inline-flex h-11 w-11 items-center justify-center rounded-full"
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -243,7 +255,7 @@ export default function MasjidlyDayTimetable({
         <>
           <div
             ref={stripRef}
-            className="mb-8 flex gap-2 overflow-x-auto px-1 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="mb-8 flex gap-2 overflow-x-auto px-1 py-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {rows.map((row) => {
               const selected = row.day === selectedDay;
@@ -261,31 +273,19 @@ export default function MasjidlyDayTimetable({
                   type="button"
                   data-day={row.day}
                   onClick={() => setSelectedDay(row.day)}
-                  className={cn(
-                    "flex h-[70px] w-12 shrink-0 flex-col items-center justify-center gap-1 rounded-[14px] transition",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60",
-                  )}
-                  style={{
-                    background: selected
-                      ? lightFg
-                        ? "rgba(255,255,255,0.12)"
-                        : "rgba(29,36,51,0.12)"
-                      : "transparent",
-                    color: fg,
-                  }}
+                  className="liquid-glass flex h-[70px] w-12 shrink-0 flex-col items-center justify-center gap-1 rounded-[14px]"
                   aria-pressed={selected}
                 >
                   <span
                     className="text-[10px] font-semibold"
-                    style={{ opacity: selected ? 1 : 0.4 }}
+                    style={{ opacity: selected ? 1 : 0.8 }}
                   >
                     {weekday}
                   </span>
                   <span
                     className="text-xl"
                     style={{
-                      fontWeight: selected ? 500 : 400,
-                      opacity: selected ? 1 : 0.5,
+                      fontWeight: selected ? 600 : 400,
                     }}
                   >
                     {row.day}
@@ -293,7 +293,7 @@ export default function MasjidlyDayTimetable({
                   <span
                     className="h-1 w-1 rounded-full"
                     style={{
-                      background: isTodayRow ? fg : "transparent",
+                      background: isTodayRow ? "currentColor" : "transparent",
                     }}
                     aria-hidden
                   />

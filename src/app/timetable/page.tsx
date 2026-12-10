@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AppLayout from "@/components/AppLayout";
+import { AppPage } from "@/components/marketing/PageShells";
 import TimetableTabContent from "@/components/TimetableTabContent";
 import { getMosques } from "@/lib/mosques";
 import { SITE_NAME } from "@/lib/site";
@@ -39,8 +39,8 @@ export default async function TimetablePage() {
   const mosques = await getMosques();
 
   return (
-    <AppLayout>
+    <AppPage>
       <TimetableTabContent mosques={mosques} />
-    </AppLayout>
+    </AppPage>
   );
 }
