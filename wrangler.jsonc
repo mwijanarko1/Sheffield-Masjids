@@ -14,7 +14,16 @@
     { "pattern": "sheffieldmasjids.com", "custom_domain": true },
     { "pattern": "www.sheffieldmasjids.com", "custom_domain": true },
     { "pattern": "masjidly.com", "custom_domain": true },
-    { "pattern": "www.masjidly.com", "custom_domain": true }
+    { "pattern": "www.masjidly.com", "custom_domain": true },
+    { "pattern": "web.masjidly.com", "custom_domain": true }
+  ],
+  // Contact form (src/app/api/contact/route.ts).
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "mikhailbuilds@gmail.com",
+      "allowed_sender_addresses": ["contact@masjidly.com"]
+    }
   ],
   "observability": {
     "enabled": true

@@ -3,6 +3,12 @@ export const SITE_NAME = "Sheffield Masjids";
 /** Masjidly store links (website CTAs; keep in sync with public/masjidly/latest.json). */
 export const MASJIDLY_APP_STORE_URL =
   "https://apps.apple.com/gb/app/masjidly-masjid-prayer-times/id6767841833";
+const isDev = process.env.NODE_ENV === "development";
+/** Dev uses localhost and web.localhost, so links stay local. */
+export const MASJIDLY_SITE_LINK = isDev ? `http://localhost:${process.env.PORT || 3000}` : "https://masjidly.com";
+export const MASJIDLY_WEB_APP_URL = isDev
+  ? `http://web.localhost:${process.env.PORT || 3000}`
+  : "https://web.masjidly.com";
 export const MASJIDLY_PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly&hl=en";
 /** Default document title: lead with the main search phrase people use. */

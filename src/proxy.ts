@@ -9,6 +9,20 @@ const PORTFOLIO_FRAME_ANCESTORS = [
   'https://www.mikhailwijanarko.com',
 ].join(' ');
 const EMBEDDABLE_PATHS = new Set(['/', '/prayer-times']);
+const WEB_APP_HOST = 'web.masjidly.com';
+const MAIN_SITE_HOSTS = new Set([
+  'masjidly.com',
+  'www.masjidly.com',
+  'sheffieldmasjids.com',
+  'www.sheffieldmasjids.com',
+]);
+// The app screens share localStorage, so they must all live on one origin.
+const WEB_APP_PATHS = new Map([
+  ['/prayer-times', '/'],
+  ['/timetable', '/timetable'],
+  ['/settings', '/settings'],
+  ['/compare', '/compare'],
+]);
 
 function buildContentSecurityPolicy(frameAncestors: string): string {
   return [
@@ -21,7 +35,7 @@ function buildContentSecurityPolicy(frameAncestors: string): string {
     "style-src 'self' 'unsafe-inline' https:",
     "connect-src 'self' https: wss:",
     "font-src 'self' data: https:",
-    "frame-src 'self' https://www.google.com https://www.openstreetmap.org",
+    "frame-src 'self' https://www.google.com https://www.openstreetmap.org https://challenges.cloudflare.com",
   ].join('; ');
 }
 
@@ -98,6 +112,43 @@ function applySecurityHeaders(
   return response;
 }
 
+function routeByHost(request: NextRequest, host: string): NextResponse | null {
+  const { pathname, search } = request.nextUrl;
+  const isDev = process.env.NODE_ENV === 'development';
+  const local = isDev && (host === 'localhost' || host === 'web.localhost');
+  const isWebApp = host === WEB_APP_HOST || (local && host === 'web.localhost');
+
+  if (!isWebApp && !local && !MAIN_SITE_HOSTS.has(host)) return null;
+
+  const port = request.headers.get('host')?.split(':')[1] ?? '3000';
+  const webOrigin = local ? `http://web.localhost:${port}` : `https://${WEB_APP_HOST}`;
+  const siteOrigin = local ? `http://localhost:${port}` : 'https://masjidly.com';
+  // Browsers cache a 308 for good, which would outlive this project on a shared localhost port.
+  const redirect = (url: string) => NextResponse.redirect(url, local ? 307 : 308);
+
+  if (!isWebApp) {
+    const appPath = WEB_APP_PATHS.get(pathname);
+    return appPath ? redirect(`${webOrigin}${appPath}${search}`) : null;
+  }
+
+  if (pathname === '/') {
+    const url = request.nextUrl.clone();
+    url.pathname = '/prayer-times';
+    return NextResponse.rewrite(url);
+  }
+
+  if (pathname === '/prayer-times') return redirect(`${webOrigin}/${search}`);
+
+  if (WEB_APP_PATHS.has(pathname) || pathname.startsWith('/_next') || STATIC_ASSET_PATH_RE.test(pathname)) {
+    return null;
+  }
+
+  const sitePage = `${siteOrigin}${pathname}${search}`;
+  // Next makes a Location pointing at its own dev host relative, which would loop on web.localhost.
+  if (local) return new NextResponse(null, { headers: { Refresh: `0;url=${sitePage}` } });
+  return redirect(sitePage);
+}
+
 export function proxy(request: NextRequest) {
   const hostname = normalizeDomain(request.nextUrl.hostname);
   const legacyDomain = normalizeDomain(
@@ -118,6 +169,12 @@ export function proxy(request: NextRequest) {
   }
 
   const allowPortfolioEmbed = EMBEDDABLE_PATHS.has(request.nextUrl.pathname);
+  const host = normalizeDomain(request.headers.get('host') ?? hostname);
+  const hostResponse = routeByHost(request, host);
+
+  if (hostResponse) {
+    return applySecurityHeaders(hostResponse, request, allowPortfolioEmbed);
+  }
 
   if (
     request.nextUrl.pathname === '/' &&

@@ -10,9 +10,13 @@ const nextConfig = {
   outputFileTracingRoot: projectRoot,
   turbopack: { root: projectRoot },
   // Dev browsers hitting 127.0.0.1 instead of localhost need this for HMR/hydration.
-  allowedDevOrigins: ["127.0.0.1", "localhost"],
+  allowedDevOrigins: ["127.0.0.1", "localhost", "web.localhost"],
   async redirects() {
-    return [{ source: "/masjidly", destination: "/", permanent: true }];
+    return [
+      { source: "/masjidly", destination: "/", permanent: true },
+      // The monthly timetable lives on the mosque page.
+      { source: "/mosques/:slug/timetable", destination: "/mosques/:slug#timetable", permanent: true },
+    ];
   },
   async rewrites() {
     return [
