@@ -11,10 +11,14 @@ export const MASJIDLY_WEB_APP_URL = isDev
   : "https://web.masjidly.com";
 export const MASJIDLY_PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly&hl=en";
+/** Public Turnstile site key for forms that post to /api/contact. */
+export const TURNSTILE_SITE_KEY =
+  process.env.NODE_ENV === "production" ? "0x4AAAAAAGqDOR-XG43Cf7oh" : "1x00000000000000000000AA";
+
 /** Default document title: lead with the main search phrase people use. */
 export const SITE_TITLE = `UK Mosque Prayer Times | Adhan & Iqamah | ${SITE_NAME}`;
 export const SITE_DESCRIPTION =
-  "Prayer times and iqamah for mosques in Sheffield, across the UK and beyond. Find mosque-specific daily adhan times, monthly timetables, Ramadan schedules and addresses.";
+  "Adhan and iqamah times for mosques in Sheffield, across the UK and beyond. Find mosque-specific daily adhan times, monthly timetables, Ramadan schedules and addresses.";
 
 /** Mosque names for SEO keywords: people search "[mosque name] prayer times Sheffield" */
 export const MOSQUE_NAMES = [
