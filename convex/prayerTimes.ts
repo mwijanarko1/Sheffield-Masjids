@@ -183,7 +183,7 @@ export const getDataRevision = query({
 
 /**
  * UK DST calendar for prayer-time logic (same shape as public/docs/dst-start-end.json).
- * Returns null if not seeded yet — callers fall back to static JSON.
+ * Returns null if not seeded yet, callers fall back to static JSON.
  */
 export const getDataVersions = query({
   args: {

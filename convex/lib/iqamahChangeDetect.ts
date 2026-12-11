@@ -6,7 +6,7 @@
  * - top-level `jummahIqamah`
  *
  * Explicitly ignored:
- * - adhan/prayer_times fields (including asr_mithl2 — adhan second Mithl, not iqamah)
+ * - adhan/prayer_times fields (including asr_mithl2, adhan second Mithl, not iqamah)
  * - identical reimports
  * - ranges that only affect dates strictly before "today"
  */
@@ -23,7 +23,7 @@ export type IqamahTimeRange = {
 
 export type MonthlyIqamahSnapshot = {
   year: number;
-  /** 1–12 */
+  /** 1-12 */
   monthNumber: number;
   iqamahTimes: IqamahTimeRange[];
   jummahIqamah: string;
@@ -108,7 +108,7 @@ function rangeIntersectsTodayOrFutureMonthly(
 ): boolean {
   const parsed = parseDateRange(range.date_range);
   if (!parsed) {
-    // Unknown format — treat as potentially relevant.
+    // Unknown format, treat as potentially relevant.
     return true;
   }
   // Any day in [start, end] on this calendar month/year >= today?
@@ -182,7 +182,7 @@ function changedRanges(
 
 /**
  * Returns true when future (or today) iqamah values changed between snapshots.
- * First insert (prev null) does not notify — avoids bulk seed spam.
+ * First insert (prev null) does not notify, avoids bulk seed spam.
  */
 export function hasMeaningfulMonthlyIqamahChange(
   prev: MonthlyIqamahSnapshot | null,
@@ -227,7 +227,7 @@ export function hasMeaningfulMonthlyIqamahChange(
     if (ymdUTC(next.year, next.monthNumber, lastDay) >= today) return true;
   }
 
-  // Range list identical keys but values changed only in past — already handled.
+  // Range list identical keys but values changed only in past, already handled.
   // Structural full replace without overlapping date_range keys:
   if (relevantRanges.length === 0 && before !== after) {
     // Sorted canonicalize differed only via jummah handled above; otherwise full dump compare miss.

@@ -333,7 +333,7 @@ export const seedUkDstCalendar = mutation({
     const { adminSecret, ...data } = args;
     requireAdmin(adminSecret);
 
-    // Input-size guard: enough for the bundled 2025–2100 DST file.
+    // Input-size guard: enough for the bundled 2025-2100 DST file.
     if (data.ukDstDates.length > 100) {
       throw new Error("ukDstDates exceeds maximum of 100 entries");
     }

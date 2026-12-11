@@ -44,6 +44,9 @@ function mosqueResponse(m) {
     timezone,
     website: m.website,
     isHidden,
+    // Omit when unset: manufacturing "mosque" would let a stale Convex row
+    // override the static registry's "city" tag on the client.
+    ...(m.kind === "city" || m.kind === "mosque" ? { kind: m.kind } : {}),
     // Expo currently accepts snake_case from Convex; keep both during the transition.
     is_hidden: isHidden,
   };
@@ -194,6 +197,7 @@ export const upsert = mutation({
     timezone: v.optional(v.string()),
     website: v.optional(v.string()),
     isHidden: v.optional(v.boolean()),
+    kind: v.optional(v.union(v.literal("mosque"), v.literal("city"))),
     adminSecret: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
@@ -219,6 +223,8 @@ export const upsert = mutation({
       timezone: data.timezone ?? DEFAULT_CITY.timezone,
       website: data.website,
       isHidden: data.isHidden ?? false,
+      // An omitted kind must not demote a stored "city" calendar to a mosque.
+      kind: data.kind ?? (existing?.kind === "city" ? "city" : "mosque"),
       updatedAt: Date.now(),
     };
 
@@ -237,6 +243,7 @@ export const upsert = mutation({
         "timezone",
         "website",
         "isHidden",
+        "kind",
       ];
       const unchanged = keys.every(
         (key) => JSON.stringify(existing[key] ?? null) === JSON.stringify(doc[key] ?? null),
