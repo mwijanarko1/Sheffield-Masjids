@@ -15,10 +15,10 @@ export const MASJIDLY_PLAY_STORE_URL =
 export const TURNSTILE_SITE_KEY =
   process.env.NODE_ENV === "production" ? "0x4AAAAAAGqDOR-XG43Cf7oh" : "1x00000000000000000000AA";
 
-/** Default document title: lead with the main search phrase people use. */
-export const SITE_TITLE = `Mosque Prayer Times: Adhan & Iqamah | ${SITE_NAME}`;
+/** Default document title: brand first. */
+export const SITE_TITLE = `${SITE_NAME} | Prayer Times from Your Local Masjid`;
 export const SITE_DESCRIPTION =
-  "Find published adhan and iqamah times for mosques worldwide. Browse by city and country, or get the free Masjidly app for iPhone and Android.";
+  "Prayer times app with adhan and iqamah times from your local masjid. Free for iPhone and Android.";
 
 const DEFAULT_SITE_URL = "https://masjidly.com";
 

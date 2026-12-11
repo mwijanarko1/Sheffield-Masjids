@@ -121,7 +121,7 @@ check(any(tag == 'meta' and attrs.get('name') == 'robots' and 'noindex' in attrs
       'web settings declares noindex')
 
 for host, path, expected_title, scope_words in [
-    (apex, '/', 'Mosque Prayer Times: Adhan & Iqamah | Masjidly', 'mosques worldwide'),
+    (apex, '/', 'Masjidly | Prayer Times from Your Local Masjid', 'your local masjid'),
     (web, '/', 'Mosque Prayer Times Today | Masjidly', 'around the world'),
     (web, '/timetable', 'Mosque Prayer Timetables | Masjidly', 'your mosque'),
     (web, '/compare', 'Compare Mosque Prayer Times | Masjidly', 'mosques'),
