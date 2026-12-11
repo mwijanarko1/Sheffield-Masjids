@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { ViewTransition } from "react";
 import DynamicBackground from "@/components/DynamicBackground";
 import { MasjidlyPromoOverlayProvider } from "@/contexts/MasjidlyPromoOverlayContext";
 import { MasjidlyThemeProvider } from "@/contexts/MasjidlyThemeContext";
@@ -90,15 +89,13 @@ export default function RootLayout({
             >
               Skip to main content
             </a>
-            <ViewTransition>
-              <div
-                id="main-content"
-                tabIndex={-1}
-                className="relative z-10 h-[100dvh] min-h-0 overflow-y-auto overflow-x-hidden"
-              >
-                {children}
-              </div>
-            </ViewTransition>
+            <div
+              id="main-content"
+              tabIndex={-1}
+              className="relative z-10 h-[100dvh] min-h-0 overflow-y-auto overflow-x-hidden"
+            >
+              {children}
+            </div>
           </MasjidlyPromoOverlayProvider>
         </MasjidlyThemeProvider>
         {cloudflareBeaconToken ? (
