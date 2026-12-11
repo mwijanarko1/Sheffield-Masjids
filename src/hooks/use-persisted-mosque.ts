@@ -58,6 +58,12 @@ function writeStoredCitySlug(citySlug: string): void {
   }
 }
 
+/** Make a mosque the Home mosque from another screen, before navigating there. */
+export function rememberSelectedMosque(mosque: Mosque): void {
+  writeStoredMosqueId(mosque.id);
+  writeStoredCitySlug(mosque.citySlug);
+}
+
 function mosquesInCity(mosques: Mosque[], citySlug: string): Mosque[] {
   return mosques.filter((m) => m.citySlug === citySlug);
 }

@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import ComparePrayerTimes from "@/components/ComparePrayerTimes";
+import CompareScreen from "@/components/compare/CompareScreen";
 import { AppPage } from "@/components/marketing/PageShells";
 import { getMosques } from "@/lib/mosques";
-import { SITE_NAME } from "@/lib/site";
+import { MASJIDLY_WEB_APP_URL, SITE_NAME } from "@/lib/site";
 
 const title = `Compare Sheffield Mosque Prayer Times | ${SITE_NAME}`;
 const description =
-  "Compare prayer times and iqamah times across all Sheffield mosques. Madina Masjid, Sheffield Grand Mosque, Al-Huda Academy, and more.";
+  "Compare adhan and iqamah times across all Sheffield mosques. Madina Masjid, Sheffield Grand Mosque, Al-Huda Academy, and more.";
 
 export const metadata: Metadata = {
   title: "Compare Sheffield Mosque Prayer Times",
   description,
   alternates: {
-    canonical: "/compare",
+    canonical: `${MASJIDLY_WEB_APP_URL}/compare`,
   },
   openGraph: {
     title,
     description,
-    url: "/compare",
+    url: `${MASJIDLY_WEB_APP_URL}/compare`,
     type: "website",
   },
   twitter: {
@@ -39,9 +39,7 @@ export default async function ComparePage() {
 
   return (
     <AppPage>
-      <div className="mx-auto w-full max-w-6xl px-4 py-4 sm:px-6 sm:py-10 lg:px-8 xl:max-w-7xl">
-        <ComparePrayerTimes standalone mosques={mosques} />
-      </div>
+      <CompareScreen mosques={mosques} />
     </AppPage>
   );
 }
