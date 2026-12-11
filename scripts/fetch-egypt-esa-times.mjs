@@ -49,6 +49,25 @@ const EGYPT_CITIES = [
   { citySlug: "ismailia", esaCity: "الإسماعيلية", cityName: "Ismailia", lat: 30.5965, lng: 32.2715 },
   { citySlug: "port-said", esaCity: "بورسعيـد", cityName: "Port Said", lat: 31.2653, lng: 32.3019 },
   { citySlug: "suez", esaCity: "السـويس", cityName: "Suez", lat: 29.9668, lng: 32.5498 },
+  // Added Dec 2026: remaining governorate capitals ESA publishes, plus Sharm El Sheikh.
+  // ESA has no Giza / Banha / Shibin El Kom points (Cairo covers greater Cairo);
+  // esaCity strings must match the ESA dropdown options exactly.
+  { citySlug: "zagazig", esaCity: "الزقـازيق", cityName: "Zagazig", lat: 30.5877, lng: 31.502 },
+  { citySlug: "assiut", esaCity: "أسيــوط", cityName: "Assiut", lat: 27.1809, lng: 31.1837 },
+  { citySlug: "sohag", esaCity: "سـوهاج", cityName: "Sohag", lat: 26.5571, lng: 31.6937 },
+  { citySlug: "beni-suef", esaCity: "بنى سويف", cityName: "Beni Suef", lat: 29.0661, lng: 31.0994 },
+  { citySlug: "minya", esaCity: "المنـيـا", cityName: "Minya", lat: 28.1099, lng: 30.7503 },
+  { citySlug: "qena", esaCity: "قـــنا", cityName: "Qena", lat: 26.1642, lng: 32.7267 },
+  { citySlug: "faiyum", esaCity: "الفـيــوم", cityName: "Faiyum", lat: 29.3084, lng: 30.8428 },
+  { citySlug: "damanhur", esaCity: "دمنـهـور", cityName: "Damanhur", lat: 31.0341, lng: 30.4678 },
+  { citySlug: "kafr-el-sheikh", esaCity: "كفر الشيخ", cityName: "Kafr El Sheikh", lat: 31.1107, lng: 30.9388 },
+  { citySlug: "damietta", esaCity: "دميـاط", cityName: "Damietta", lat: 31.4175, lng: 31.8144 },
+  { citySlug: "hurghada", esaCity: "الغردقـة", cityName: "Hurghada", lat: 27.2579, lng: 33.8116 },
+  { citySlug: "marsa-matrouh", esaCity: "مطـروح", cityName: "Marsa Matrouh", lat: 31.3543, lng: 27.2373 },
+  { citySlug: "arish", esaCity: "العريـش", cityName: "Arish", lat: 31.1321, lng: 33.7984 },
+  { citySlug: "kharga", esaCity: "الخارجـة", cityName: "Kharga", lat: 25.4441, lng: 30.5413 },
+  { citySlug: "el-tor", esaCity: "الطور", cityName: "El Tor", lat: 28.24, lng: 33.62 },
+  { citySlug: "sharm-el-sheikh", esaCity: "شرم الشيخ", cityName: "Sharm El Sheikh", lat: 27.9158, lng: 34.33 },
 ].map((c) => ({ ...c, mosqueSlug: `${c.citySlug}-mosques` }));
 
 // ---- tiny cookie jar ----
