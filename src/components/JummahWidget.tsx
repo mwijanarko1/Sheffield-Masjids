@@ -11,7 +11,7 @@ interface JummahWidgetProps {
 }
 
 export default function JummahWidget({ jummahTime, isActive, compact, className }: JummahWidgetProps) {
-  const displayTime = jummahTime && jummahTime !== "-" && jummahTime !== "—" ? jummahTime : "—";
+  const displayTime = jummahTime && jummahTime !== "-" ? jummahTime : "-";
 
   return (
     <div

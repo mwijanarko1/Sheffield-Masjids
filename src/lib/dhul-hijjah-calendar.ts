@@ -28,7 +28,7 @@ function formatMayOrdinalDay(mayDay: number): string {
 }
 
 /**
- * Islamic day `day` (1–10): closing Gregorian evening (maghrib that ends the Islamic day), e.g. `"18th May"`.
+ * Islamic day `day` (1-10): closing Gregorian evening (maghrib that ends the Islamic day), e.g. `"18th May"`.
  */
 export function formatDhulIslamicDayMaghribSpan(day: number): string {
   if (!Number.isInteger(day) || day < 1 || day > 10) return "";

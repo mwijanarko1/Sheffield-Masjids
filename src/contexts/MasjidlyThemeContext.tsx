@@ -14,6 +14,7 @@ import {
   textColorForTheme,
   type MasjidlyTimeTheme,
 } from "@/lib/masjidly-theme";
+import type { AsrPreference } from "@/lib/prayer-extras";
 
 export type MasjidlyThemeMode = "dynamic" | "fixed";
 
@@ -21,6 +22,9 @@ const THEME_MODE_KEY = "masjidly-theme-mode";
 const FIXED_THEME_KEY = "masjidly-fixed-theme";
 const USES_24H_KEY = "masjidly-uses-24h";
 const SHOW_IQAMAH_KEY = "masjidly-show-iqamah";
+const SHOW_DUHA_KEY = "masjidly-show-duha";
+const SHOW_QIBLA_KEY = "masjidly-show-qibla";
+const ASR_PREFERENCE_KEY = "masjidly-asr-preference";
 
 interface MasjidlyThemeContextValue {
   /** Resolved sky currently painted behind the app. */
@@ -35,6 +39,12 @@ interface MasjidlyThemeContextValue {
   setUses24HourTime: (value: boolean) => void;
   showIqamahTime: boolean;
   setShowIqamahTime: (value: boolean) => void;
+  showDuhaTime: boolean;
+  setShowDuhaTime: (value: boolean) => void;
+  showQibla: boolean;
+  setShowQibla: (value: boolean) => void;
+  asrPreference: AsrPreference;
+  setAsrPreference: (value: AsrPreference) => void;
 }
 
 const MasjidlyThemeContext = createContext<MasjidlyThemeContextValue | null>(
@@ -89,6 +99,14 @@ function readBoolean(key: string, fallback: boolean): boolean {
   }
 }
 
+function write(key: string, value: string) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // ignore
+  }
+}
+
 export function MasjidlyThemeProvider({
   children,
   initialTheme = "isha",
@@ -104,6 +122,9 @@ export function MasjidlyThemeProvider({
     useState<MasjidlyTimeTheme>("maghrib");
   const [uses24HourTime, setUses24HourTimeState] = useState(false);
   const [showIqamahTime, setShowIqamahTimeState] = useState(true);
+  const [showDuhaTime, setShowDuhaTimeState] = useState(true);
+  const [showQibla, setShowQiblaState] = useState(true);
+  const [asrPreference, setAsrPreferenceState] = useState<AsrPreference>("first");
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -111,6 +132,9 @@ export function MasjidlyThemeProvider({
     setFixedThemeState(readFixedTheme());
     setUses24HourTimeState(readBoolean(USES_24H_KEY, false));
     setShowIqamahTimeState(readBoolean(SHOW_IQAMAH_KEY, true));
+    setShowDuhaTimeState(readBoolean(SHOW_DUHA_KEY, true));
+    setShowQiblaState(readBoolean(SHOW_QIBLA_KEY, true));
+    setAsrPreferenceState(readBoolean(ASR_PREFERENCE_KEY, false) ? "second" : "first");
     setHydrated(true);
   }, []);
 
@@ -158,6 +182,21 @@ export function MasjidlyThemeProvider({
     } catch {}
   }, []);
 
+  const setShowDuhaTime = useCallback((value: boolean) => {
+    setShowDuhaTimeState(value);
+    write(SHOW_DUHA_KEY, value ? "1" : "0");
+  }, []);
+
+  const setShowQibla = useCallback((value: boolean) => {
+    setShowQiblaState(value);
+    write(SHOW_QIBLA_KEY, value ? "1" : "0");
+  }, []);
+
+  const setAsrPreference = useCallback((value: AsrPreference) => {
+    setAsrPreferenceState(value);
+    write(ASR_PREFERENCE_KEY, value === "second" ? "1" : "0");
+  }, []);
+
   const value = useMemo(
     () => ({
       theme,
@@ -170,6 +209,12 @@ export function MasjidlyThemeProvider({
       setUses24HourTime,
       showIqamahTime: hydrated ? showIqamahTime : true,
       setShowIqamahTime,
+      showDuhaTime,
+      setShowDuhaTime,
+      showQibla,
+      setShowQibla,
+      asrPreference,
+      setAsrPreference,
     }),
     [
       theme,
@@ -182,6 +227,12 @@ export function MasjidlyThemeProvider({
       setUses24HourTime,
       showIqamahTime,
       setShowIqamahTime,
+      showDuhaTime,
+      setShowDuhaTime,
+      showQibla,
+      setShowQibla,
+      asrPreference,
+      setAsrPreference,
       hydrated,
     ],
   );
@@ -207,6 +258,12 @@ export function useMasjidlyTheme(): MasjidlyThemeContextValue {
       setUses24HourTime: (_value: boolean) => {},
       showIqamahTime: true,
       setShowIqamahTime: (_value: boolean) => {},
+      showDuhaTime: true,
+      setShowDuhaTime: (_value: boolean) => {},
+      showQibla: true,
+      setShowQibla: (_value: boolean) => {},
+      asrPreference: "first",
+      setAsrPreference: (_value: AsrPreference) => {},
     };
   }
   return ctx;

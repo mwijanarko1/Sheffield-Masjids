@@ -1,24 +1,30 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Plus } from "lucide-react";
 import { FocusPhone, LockPhone, WidgetsPhone } from "@/components/marketing/AppMockups";
-import { FAQS } from "@/components/marketing/faqs";
+import CompareSection from "@/components/marketing/CompareSection";
+import CountUp from "@/components/marketing/CountUp";
+import { FaqList } from "@/components/marketing/faqs";
+import HeroPhone from "@/components/marketing/HeroPhone";
+import HomeScreen from "@/components/marketing/HomeScreen";
 import HomeTimetable from "@/components/marketing/HomeTimetable";
 import LiquidHero from "@/components/marketing/LiquidHero";
 import MarketingShell, { SiteNav } from "@/components/marketing/MarketingShell";
+import MosqueTabs from "@/components/marketing/MosqueTabs";
 import MosqueSearch from "@/components/marketing/MosqueSearch";
 import Phone from "@/components/marketing/Phone";
 import PrayerDemo, { type DemoMosque } from "@/components/marketing/PrayerDemo";
+import RequestMosqueButton from "@/components/marketing/RequestMosqueButton";
+import { SkyLayers } from "@/components/marketing/skies";
 import SkyStage from "@/components/marketing/SkyStage";
 import StoreLinks from "@/components/marketing/StoreLinks";
-import type { ScreenCalendar } from "@/components/marketing/TimetableScreen";
+import TimetableScreen, { type ScreenCalendar } from "@/components/marketing/TimetableScreen";
 import styles from "@/components/marketing/marketing.module.css";
 import story from "@/components/marketing/story.module.css";
 import WebsiteJsonLd from "@/components/WebsiteJsonLd";
 import { displayIqamah } from "@/lib/display-iqamah";
 import { getInitialHomePrayerWidgetData } from "@/lib/home-prayer-widget-data";
-import { getMosqueCities } from "@/lib/mosque-cities";
+import { describeEntries, getMosqueCities, splitByKind } from "@/lib/mosque-cities";
 import { getMosques } from "@/lib/mosques";
 import {
   formatDateForDisplay,
@@ -54,6 +60,14 @@ function listed(time: string | undefined) {
   return time && time !== "-" ? formatTo12Hour(time) : null;
 }
 
+/** Jumu'ah sittings as published ("12:30 / 14:00"), split as the app splits them. */
+function jummahSlots(raw: string | undefined): string[] {
+  return (raw ?? "")
+    .split(/\s*[,/&|]\s*|\s+(?=\d{1,2}:\d{2})/)
+    .map((slot) => slot.trim())
+    .filter(Boolean);
+}
+
 async function getDemoMosque(mosque: Mosque, date: Date): Promise<DemoMosque | null> {
   try {
     const [adhan, published] = await Promise.all([
@@ -65,9 +79,16 @@ async function getDemoMosque(mosque: Mosque, date: Date): Promise<DemoMosque | n
       adhan: showTime(start),
       iqamah: listed(jamaat),
     });
+    const jummah = jummahSlots(published.jummah);
+    const parts = getDateInSheffield(date);
     return {
       slug: mosque.slug,
       name: mosque.name.replace(/ Sheffield$/, ""),
+      lat: mosque.lat,
+      lng: mosque.lng,
+      isFriday: new Date(Date.UTC(parts.year, parts.month - 1, parts.day, 12)).getUTCDay() === 5,
+      jummahAdhan: listed(jummah[0]),
+      jummahSecond: listed(jummah[1]),
       times: {
         fajr: row(adhan.fajr, iqamah.fajr),
         sunrise: row(adhan.sunrise),
@@ -110,8 +131,25 @@ function getScreenCalendar(date: Date): ScreenCalendar {
   };
 }
 
+/** Gregorian and Hijri lines for the home phone's date capsule, as the app shows them. */
+function getHomeDateLabels(date: Date): { gregorian: string; hijri: string } {
+  const { year, month, day } = getDateInSheffield(date);
+  const noon = new Date(Date.UTC(year, month - 1, day, 12));
+  const format = (options: Intl.DateTimeFormatOptions, locale = "en-GB") =>
+    new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" }).format(noon);
+  return {
+    gregorian: format({ weekday: "long", day: "numeric", month: "long" }),
+    hijri: format({ day: "numeric", month: "long", year: "numeric" }, "en-GB-u-ca-islamic-umalqura").replace(
+      /\s*AH$/,
+      "",
+    ),
+  };
+}
+
 export default async function HomePage() {
   const mosques = await getMosques();
+  const { mosques: realMosques, cityCalendars } = splitByKind(mosques);
+  const entryCounts = describeEntries(mosques);
   const cities = getMosqueCities(mosques);
   const countries = [...new Set(mosques.map((mosque) => mosque.countryName))];
   const today = await getInitialHomePrayerWidgetData(mosques);
@@ -128,13 +166,26 @@ export default async function HomePage() {
     .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
   const date = today ? new Date(today.selectedDate) : new Date();
   const shortDate = date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
-  const demo = (
-    await Promise.all(
-      DEMO_SLUGS.flatMap((slug) => mosques.filter((mosque) => mosque.slug === slug)).map((mosque) =>
-        getDemoMosque(mosque, date),
-      ),
-    )
-  ).filter((mosque) => mosque !== null);
+  // Yesterday, today and tomorrow for the hero phone's day chevrons.
+  const shiftedDate = (offset: number) => {
+    const { year, month, day } = getDateInSheffield(date);
+    return new Date(Date.UTC(year, month - 1, day + offset, 12));
+  };
+  const demoOffsets = [-1, 0, 1];
+  const demoDays = await Promise.all(
+    demoOffsets.map(async (offset) => {
+      const list = (
+        await Promise.all(
+          DEMO_SLUGS.flatMap((slug) => mosques.filter((mosque) => mosque.slug === slug)).map((mosque) =>
+            getDemoMosque(mosque, shiftedDate(offset)),
+          ),
+        )
+      ).filter((mosque) => mosque !== null);
+      return list.length > 0 ? list : null;
+    }),
+  );
+  const demo = demoDays[1] ?? [];
+  const demoLabels = demoOffsets.map((offset) => getHomeDateLabels(shiftedDate(offset)));
 
   // A spread of real mosque names for the two drifting rows.
   const names = mosques.filter((_, index) => index % Math.ceil(mosques.length / 24) === 0).map((m) => m.name);
@@ -157,29 +208,30 @@ export default async function HomePage() {
           <SiteNav />
           <LiquidHero className={styles.heroSplit}>
             <div className={styles.heroCopy}>
-              <h1>Know when your mosque actually prays.</h1>
-              <p className={styles.lead}>
-                Masjidly shows the adhan and iqamah times your mosque publishes, so you arrive for the jamaat.
-              </p>
+              <h1>Your mosque&apos;s times. Not a calculation.</h1>
+              <p className={styles.lead}>See the adhan and iqamah exactly as your mosque publishes them.</p>
             </div>
-            <StoreLinks variant="glass" />
             <div className={styles.heroFind}>
               <MosqueSearch />
-              <p className={styles.webLink}>
-                No install needed. <Link href="/prayer-times">See today&apos;s prayer times</Link>
-              </p>
             </div>
+            <StoreLinks variant="glass" />
+            {/* Intentionally blank: keeps the space between the buttons and the phone. */}
+            <div className={styles.heroSpacer} aria-hidden />
             <div className={styles.heroPhone}>
-              <div className={styles.phone}>
-                <Image
-                  src="/masjidly/app-home.webp"
-                  alt="Masjidly home screen showing Dhuhr adhan at 11:59 AM and iqamah at 1:10 PM"
-                  width={720}
-                  height={1565}
-                  unoptimized
-                  priority
-                />
-              </div>
+              {demoDays.some((list) => list !== null) ? (
+                <HeroPhone days={demoDays} labels={demoLabels} />
+              ) : (
+                <div className={styles.phone}>
+                  <Image
+                    src="/masjidly/app-home.webp"
+                    alt="Masjidly home screen showing Dhuhr adhan at 11:59 AM and iqamah at 1:10 PM"
+                    width={720}
+                    height={1565}
+                    unoptimized
+                    priority
+                  />
+                </div>
+              )}
             </div>
           </LiquidHero>
           <div className={styles.heroFade} />
@@ -187,18 +239,27 @@ export default async function HomePage() {
 
         <section data-sky="fajr" className={story.proof}>
           <h2>Real timetables from real mosques</h2>
+          <p className={story.reach}>
+            Plus {cityCalendars.length} city calendars where one official timetable covers the whole city.
+          </p>
           <dl className={story.counts}>
             <div>
               <dt>mosques</dt>
-              <dd>{mosques.length}</dd>
+              <dd>
+                <CountUp value={realMosques.length} />
+              </dd>
             </div>
             <div>
               <dt>cities</dt>
-              <dd>{cities.length}</dd>
+              <dd>
+                <CountUp value={cities.length} />
+              </dd>
             </div>
             <div>
               <dt>countries</dt>
-              <dd>{countries.length}</dd>
+              <dd>
+                <CountUp value={countries.length} />
+              </dd>
             </div>
           </dl>
           <div className={story.ticker} aria-hidden>
@@ -210,12 +271,20 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
-          <Link href="/mosques" className={`liquid-glass ${story.button}`}>
-            Find your mosque
-          </Link>
+          <div className={story.proofActions}>
+            <Link href="/mosques" className={`liquid-glass ${story.button}`}>
+              Find your mosque
+            </Link>
+            <RequestMosqueButton className={`liquid-glass ${story.button}`} />
+          </div>
         </section>
 
-        {demo.length > 0 ? <PrayerDemo mosques={demo} date={shortDate} /> : null}
+        {demo.length > 0 ? (
+          <>
+            <PrayerDemo mosques={demo} date={demoLabels[1].gregorian} hijriDate={demoLabels[1].hijri} />
+            <MosqueTabs mosques={demo} date={demoLabels[1].gregorian} hijriDate={demoLabels[1].hijri} />
+          </>
+        ) : null}
 
         <section data-sky="dhuhr" className={`${story.section} ${story.month}`}>
           {today ? (
@@ -255,6 +324,8 @@ export default async function HomePage() {
           )}
         </section>
 
+        {demo.length > 1 ? <CompareSection mosques={demo} date={shortDate} /> : null}
+
         {demo.length > 0 ? (
           <section data-sky="asr" className={`${story.section} ${story.widgets}`}>
             <h2>Widgets show your next prayer without opening the app.</h2>
@@ -290,7 +361,7 @@ export default async function HomePage() {
         <section data-sky="maghrib" className={`${story.section} ${story.find}`}>
           <h2>Mosque prayer times around the world</h2>
           <p className={story.reach}>
-            {mosques.length} mosques in {cities.length} cities across {countries.length} countries.
+            {entryCounts} in {cities.length} cities across {countries.length} countries.
           </p>
           <ol className={story.steps}>
             <li>
@@ -311,7 +382,7 @@ export default async function HomePage() {
               <li key={country.name}>
                 <h3>{country.name}</h3>
                 <p>
-                  {country.total} {country.total === 1 ? "mosque" : "mosques"}
+                  {describeEntries(mosques.filter((mosque) => mosque.countryName === country.name))}
                 </p>
                 <ul>
                   {country.cities.map((city) => (
@@ -327,25 +398,13 @@ export default async function HomePage() {
             ))}
           </ul>
           <Link href="/mosques" className={`liquid-glass ${story.button}`}>
-            Browse all {mosques.length} mosques
+            Browse all {entryCounts}
           </Link>
         </section>
 
         <section data-sky="isha" className={`${story.section} ${story.faq}`}>
           <h2>Frequently asked questions</h2>
-          <div>
-            {FAQS.map(({ question, answer }) => (
-              <details key={question} name="faq">
-                <summary>
-                  <h3>{question}</h3>
-                  <span className="liquid-glass" aria-hidden>
-                    <Plus size={20} />
-                  </span>
-                </summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div>
+          <FaqList />
         </section>
 
         <section id="get-app" data-sky="isha" className={story.closing}>
@@ -358,15 +417,31 @@ export default async function HomePage() {
           <p className={styles.webLink}>
             Or <Link href="/prayer-times">keep using prayer times on the web</Link>
           </p>
-          <div className={`${story.fan} ${story.rise}`} aria-hidden>
-            <Phone>
-              <Image className={story.shot} src="/masjidly/app-timetable.webp" alt="" width={720} height={1565} unoptimized />
-            </Phone>
-            <Phone>
-              <Image className={story.shot} src="/masjidly/app-home.webp" alt="" width={720} height={1565} unoptimized />
-            </Phone>
-            {demo.length > 0 ? <LockPhone mosque={demo[0]} date={shortDate} /> : null}
-          </div>
+          {today && demo.length > 0 ? (
+            <div className={`${story.fan} ${story.rise}`} aria-hidden>
+              <Phone>
+                <TimetableScreen
+                  mosqueName={today.mosque.name}
+                  calendar={getScreenCalendar(date)}
+                  day={today}
+                  iqamah={displayIqamah(today.iqamahTimes, today.prayerTimes)}
+                />
+              </Phone>
+              <Phone>
+                <SkyLayers sky="dhuhr" />
+                <HomeScreen
+                  decorative
+                  mosques={demo}
+                  mosque={demo[0]}
+                  date={demoLabels[1].gregorian}
+                  hijriDate={demoLabels[1].hijri}
+                  prayer="dhuhr"
+                  isToday
+                />
+              </Phone>
+              <LockPhone mosque={demo[0]} date={shortDate} />
+            </div>
+          ) : null}
         </section>
       </SkyStage>
     </MarketingShell>

@@ -34,9 +34,7 @@
 }
 
 .site .hero :focus-visible,
-.site .footer :focus-visible,
-.site .pageHead :focus-visible,
-.site .finder :focus-visible {
+.site .footer :focus-visible {
   outline-color: #fff;
 }
 
@@ -87,6 +85,11 @@
     background-color 0.4s ease,
     box-shadow 0.4s ease,
     color 0.3s ease;
+}
+
+/* Inner pages that open on a pale sky. */
+[data-stage][data-tone="day"] .navBar:not([data-scrolled]) {
+  color: #111;
 }
 
 /* App screens sit on the live prayer sky, which is pale by day. */
@@ -191,14 +194,29 @@
 .getMenu {
   position: fixed;
   inset: calc(72px + env(safe-area-inset-top, 0px)) 68px auto auto;
-  width: 220px;
   margin: 0;
-  padding: 8px;
+  padding: 10px;
   border: 0;
-  border-radius: 20px;
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 0 16px 40px rgba(29, 36, 51, 0.28);
+  border-radius: 24px;
+  background: rgba(16, 24, 56, 0.42);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 -8px 16px rgba(255, 255, 255, 0.08),
+    0 16px 40px rgba(0, 3, 40, 0.28);
+  backdrop-filter: blur(14px) saturate(180%) brightness(0.68);
+  /* Drops out of the button, and goes back into it on close. */
+  transform-origin: top right;
+  opacity: 0;
+  translate: 0 -12px;
+  scale: 0.92;
+  transition:
+    opacity 0.2s ease,
+    translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
 }
 
 .navBar[data-scrolled] .getMenu {
@@ -207,27 +225,18 @@
 
 .getMenu:popover-open {
   display: grid;
+  gap: 8px;
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
 }
 
-.getMenu a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 48px;
-  padding: 0 14px;
-  border-radius: 12px;
-  font-weight: 600;
-}
-
-.getMenu small {
-  color: var(--ink-soft);
-  font-size: 0.875rem;
-  font-weight: 400;
-}
-
-.getMenu a:hover {
-  background: rgba(29, 36, 51, 0.08);
+@starting-style {
+  .getMenu:popover-open {
+    opacity: 0;
+    translate: 0 -12px;
+    scale: 0.92;
+  }
 }
 
 .menu summary {
@@ -250,11 +259,32 @@
   right: 0;
   left: 0;
   display: grid;
+  /* Scrolls on short screens, such as a phone held sideways. */
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
   padding: 12px;
   border-radius: 28px;
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 0 16px 40px rgba(29, 36, 51, 0.28);
+  background: rgba(16, 24, 56, 0.42);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 -8px 16px rgba(255, 255, 255, 0.08),
+    0 16px 40px rgba(0, 3, 40, 0.28);
+  backdrop-filter: blur(14px) saturate(180%) brightness(0.68);
+}
+
+/*
+ * A blurred parent stops a child from blurring the page, so the bar goes solid
+ * while its menu is open.
+ */
+.navBar[data-scrolled]:has(.menu[open]) {
+  background-color: rgba(16, 24, 56, 0.92);
+  backdrop-filter: none;
+}
+
+[data-tone="day"] .navBar[data-scrolled]:has(.menu[open]) {
+  background-color: rgba(255, 255, 255, 0.92);
 }
 
 .menu nav a {
@@ -267,7 +297,21 @@
 }
 
 .menu nav a:hover {
-  background: rgba(29, 36, 51, 0.08);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.menu nav p {
+  margin-top: 8px;
+  padding: 12px 14px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.875rem;
+  opacity: 0.86;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .menu nav {
+    background: #1d2433;
+  }
 }
 
 @media (max-width: 379px) {
@@ -319,9 +363,60 @@
   }
 }
 
+.resourcesButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  white-space: nowrap;
+  anchor-name: --resources;
+  transition: opacity 0.2s ease;
+}
+
+.resourcesButton:hover {
+  opacity: 0.7;
+}
+
+/* Centred on the screen where anchor positioning is not supported. */
+.navBar .getMenu.resourcesMenu {
+  inset: calc(72px + env(safe-area-inset-top, 0px)) 0 auto;
+  width: max-content;
+  min-width: 200px;
+  margin-inline: auto;
+  transform-origin: top center;
+}
+
+@supports (position-area: bottom) {
+  .navBar .getMenu.resourcesMenu {
+    position-anchor: --resources;
+    position-area: bottom;
+    inset: auto;
+    margin: 16px 0 0;
+  }
+}
+
+.resourcesMenu:popover-open {
+  gap: 0;
+}
+
+.resourcesMenu a {
+  display: flex;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+}
+
+.resourcesMenu a:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .navBar,
-  .navLinks a {
+  .navLinks a,
+  .resourcesButton,
+  .getMenu {
     transition: none;
   }
 }
@@ -363,7 +458,7 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  margin-bottom: 20px;
+  margin-bottom: 4px;
 }
 
 .heroSplit {
@@ -378,7 +473,22 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.heroSpacer {
+  width: 100%;
+  height: 40px;
+}
+
+/* The two store links share the width of the search bar above them (.search). */
+.heroSplit > .store {
+  flex: 0 0 calc((min(100%, 520px) - 8px) / 2);
+  justify-content: center;
+  min-width: 0;
+  padding-inline: 8px;
+  font-size: clamp(1rem, 5vw, 1.125rem);
+  white-space: nowrap;
 }
 
 /* Carries the bottom of the sky image into the page sky, so the hero has no edge. */
@@ -538,6 +648,28 @@
   margin-top: 40px;
 }
 
+/* The live hero phone (story Phone inside): sized by the hero column, with the
+   hint under it. The direct child is the story phone frame. */
+.heroPhoneInteractive {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(76vw, 310px);
+}
+
+.heroPhoneInteractive > div {
+  width: 100%;
+}
+
+.heroPhoneHint {
+  margin-top: 14px;
+  color: var(--on-dark);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 1px 12px rgba(0, 3, 40, 0.45);
+}
+
 .phone {
   width: min(76vw, 320px);
   height: max-content;
@@ -563,7 +695,8 @@
    */
   .heroSplit {
     /* As wide as it can be while the whole phone fits the screen. */
-    --phone-width: min(340px, calc((100svh - 128px) / 2.14));
+    /* 162px leaves room for the phone chrome, the hint under it and the top/bottom insets. */
+    --phone-width: min(310px, calc((100svh - 162px) / 2.14));
     --gutter: max(32px, calc((100% - 1120px) / 2));
     align-content: center;
     justify-content: flex-start;
@@ -595,11 +728,13 @@
   .heroSplit .phone {
     width: 100%;
   }
+
+  .heroPhoneInteractive {
+    width: 100%;
+  }
 }
 
-.footer,
-.pageBody,
-.nightBody {
+.footer {
   position: relative;
   margin-top: calc(var(--sheet) * -1);
   border-radius: var(--sheet) var(--sheet) 0 0;
@@ -633,12 +768,11 @@
 }
 
 .footerBrand p {
-  max-width: 14em;
+  max-width: 32ch;
   margin-top: 12px;
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .site .footer h2 {
@@ -688,12 +822,6 @@
   font-size: 0.9375rem;
 }
 
-.footerBase nav {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 24px;
-}
-
 .footerBase p a {
   color: #fff;
   font-weight: 600;
@@ -705,6 +833,20 @@
   margin-top: 0;
   border-radius: 0;
   background: transparent;
+}
+
+/* Inner pages can end on a day sky, where the footer turns to ink like the page. */
+.site:has([data-page] > [data-stage][data-tone="day"]) .footer {
+  --on-dark: var(--ink);
+  color: var(--ink);
+}
+
+.site:has([data-page] > [data-stage][data-tone="day"]) .footer :is(h2, .footerBase p a) {
+  color: inherit;
+}
+
+.site:has([data-page] > [data-stage][data-tone="day"]) .footerBase {
+  border-top-color: rgba(17, 17, 17, 0.2);
 }
 
 @media (min-width: 900px) {
@@ -721,85 +863,17 @@
   }
 }
 
-/* Content pages: Fajr header, Dhuhr body */
-.pageHead {
-  display: block;
-  padding: calc(104px + env(safe-area-inset-top, 0px)) 16px calc(var(--sheet) + 40px);
-  background: var(--sky-fajr);
-}
-
-/* Above the sky image inside the glass root. */
-.pageHeadInner {
-  position: relative;
-  z-index: 1;
-  width: min(100%, var(--page-width, 760px));
-  margin-inline: auto;
-}
-
-.pageHead h1 {
-  margin-top: 4px;
-  font-size: clamp(2.25rem, 5vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.08;
-  overflow-wrap: anywhere;
-}
-
-.wide {
-  --page-width: 1024px;
-}
-
-.back {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  margin-bottom: 8px;
-  font-weight: 600;
-}
-
-.pageBody {
-  min-height: 50dvh;
-  padding: 48px 16px 104px;
-  background: var(--sky-dhuhr);
-  color: var(--ink);
-}
-
-.pageBody > * {
-  max-width: 760px;
-  margin-inline: auto;
-}
-
-.pageBody > :not(:first-child) {
-  margin-top: 28px;
-}
-
-.pageBody nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-}
-
-.pageBody nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-/* Mosque pages: the widgets are drawn in white, so they sit on the Isha sky. */
+/* Mosque pages: the widgets are drawn in white, so they sit on the night sky. */
 .nightBody {
   --theme-fg: #fff;
   --theme-fg-muted: rgba(255, 255, 255, 0.72);
   --theme-text-muted: rgba(255, 255, 255, 0.72);
   --theme-border-subtle: rgba(255, 255, 255, 0.22);
-  padding: 40px 16px calc(var(--sheet) + 56px);
-  background: var(--sky-isha);
+  width: min(100% - 32px, 1120px);
+  margin: 0 auto;
+  padding: 16px 0 48px;
   color: #fff;
   color-scheme: dark;
-}
-
-.nightBody > * {
-  max-width: var(--page-width, 760px);
-  margin-inline: auto;
 }
 
 /* App screens keep the live prayer sky that sits behind the whole document. */
@@ -814,76 +888,25 @@
   min-height: 100dvh;
   color: var(--theme-fg, #fff);
   color-scheme: normal;
+  /* Design MD: Hind body, Khand display. Do not tighten Khand. */
+  font-family: var(--font-sans-local);
+}
+
+.appPage :is(h1, h2, h3) {
+  font-family: var(--font-heading-local);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* The web app has no navigation above or footer below, only the device's safe areas. */
+.appPage.appBare {
+  --nav-space: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .site .appPage :focus-visible,
 .site .nightBody :focus-visible {
   outline-color: #47a6ff;
-}
-
-.pageBody a {
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.site .pageBody h2 {
-  font-size: clamp(1.625rem, 3vw, 2rem);
-}
-
-.site .pageBody li h2 {
-  font-size: 1.25rem;
-}
-
-.pageBody p {
-  margin-top: 10px;
-  color: var(--ink-soft);
-}
-
-.pageBody h2 + ul {
-  margin-top: 16px;
-}
-
-.pageBody ul + a {
-  display: inline-block;
-  margin-top: 24px;
-}
-
-.linkList {
-  margin-top: 16px;
-}
-
-.linkList li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid rgba(17, 17, 17, 0.16);
-}
-
-.finder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 28px 20px;
-  border-radius: 28px;
-  background: var(--sky-fajr);
-  color: #fff;
-  text-align: center;
-}
-
-.pageBody .finder p {
-  margin: 0;
-  color: #fff;
-}
-
-.finder button {
-  min-height: 48px;
-  padding: 0 24px;
-  border-radius: 999px;
-  font-weight: 600;
 }
 
 @media (prefers-reduced-motion: reduce) {

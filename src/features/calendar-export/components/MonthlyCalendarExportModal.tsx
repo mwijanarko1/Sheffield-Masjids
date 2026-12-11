@@ -13,14 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { GlassSelect } from "@/components/ui/glass-select";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
-import { useMasjidlyTheme } from "@/contexts/MasjidlyThemeContext";
 import { cn } from "@/lib/utils";
-import {
-  MASJIDLY_MODERN_SKIES,
-  glassPanelStyle,
-  mutedTextForTheme,
-  textColorForTheme,
-} from "@/lib/masjidly-theme";
 import type { Mosque } from "@/types/prayer-times";
 import type { CalendarExportMode, CalendarProvider } from "@/features/calendar-export/types";
 
@@ -61,13 +54,6 @@ export default function MonthlyCalendarExportModal({
   monthLabel,
   triggerClassName,
 }: MonthlyCalendarExportModalProps) {
-  const { theme } = useMasjidlyTheme();
-  const sky = MASJIDLY_MODERN_SKIES[theme];
-  const lightFg = sky.lightForeground;
-  const fg = textColorForTheme(theme);
-  const fgMuted = mutedTextForTheme(theme);
-  const surface = glassPanelStyle(lightFg);
-
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<CalendarExportMode>("iqamah");
   const [range, setRange] = useState<CalendarExportRange>("month");
@@ -142,8 +128,7 @@ export default function MonthlyCalendarExportModal({
     "liquid-glass flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-xs font-semibold";
 
   const nativeSelectClass =
-    "h-10 rounded-xl border-0 px-3 text-sm font-medium shadow-sm focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60";
-  const nativeSelectStyle = { ...surface, color: fg } as const;
+    "liquid-glass h-10 rounded-xl border-0 px-3 text-sm font-medium";
 
   const rangeOptions = [
     { id: "month", name: `${monthLabel} only` },
@@ -164,7 +149,6 @@ export default function MonthlyCalendarExportModal({
   ) => (
     <NativeSelect
       className={cn(nativeSelectClass, className)}
-      style={nativeSelectStyle}
       value={value}
       aria-label={ariaLabel}
       onChange={(event) => onChange(event.target.value)}
@@ -192,14 +176,9 @@ export default function MonthlyCalendarExportModal({
 
       <DialogContent
         showCloseButton={false}
-        className="w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-[2rem] border p-0 font-sans text-[var(--theme-fg)] shadow-[0_24px_80px_rgba(0,0,0,0.3)] sm:w-full"
-        style={{
-          background: sky.sky,
-          color: fg,
-          borderColor: lightFg ? "rgba(255,255,255,0.28)" : "rgba(29,36,51,0.18)",
-        }}
+        className="w-[calc(100vw-2rem)] max-w-sm overflow-hidden p-0 font-sans sm:w-full"
       >
-        <div className="relative px-5 pb-5 pt-6 sm:px-6 sm:pb-6 sm:pt-7" style={{ color: fg }}>
+        <div className="relative px-5 pb-5 pt-6 sm:px-6 sm:pb-6 sm:pt-7">
           <DialogClose
             aria-label="Close"
             className="liquid-glass absolute right-2 top-2 flex size-11 items-center justify-center rounded-full"
@@ -208,18 +187,15 @@ export default function MonthlyCalendarExportModal({
           </DialogClose>
 
           <DialogHeader className="space-y-1 pr-10 text-left">
-            <DialogTitle
-              className="text-xl font-semibold tracking-tight sm:text-2xl !text-[var(--theme-fg)]"
-              style={{ color: fg }}
-            >
+            <DialogTitle className="text-xl sm:text-2xl">
               Subscribe to prayer times
             </DialogTitle>
-            <p className="text-sm font-medium" style={{ color: fgMuted }}>
+            <p className="text-sm font-medium text-white/70">
               {selectedMosque.name}
             </p>
           </DialogHeader>
 
-          <div className="mt-5 flex flex-col gap-2.5" style={{ color: fg }}>
+          <div className="mt-5 flex flex-col gap-2.5">
             {/* Mobile: OS-native pickers. Desktop: glass combobox. */}
             <div className="sm:hidden flex flex-col gap-2.5">
               {renderNativeSelect(cityOptions, selectedCitySlug, handleCityChange, "Select city")}
@@ -250,6 +226,7 @@ export default function MonthlyCalendarExportModal({
 
             <div className="hidden sm:flex sm:flex-col sm:gap-2.5">
               <GlassSelect
+                liquid
                 options={cityOptions}
                 value={selectedCitySlug}
                 onChange={handleCityChange}
@@ -258,6 +235,7 @@ export default function MonthlyCalendarExportModal({
                 searchPlaceholder="Search cities…"
               />
               <GlassSelect
+                liquid
                 options={mosqueOptions}
                 value={selectedMosqueId}
                 onChange={setSelectedMosqueId}
@@ -267,6 +245,7 @@ export default function MonthlyCalendarExportModal({
               />
               <div className="flex gap-2">
                 <GlassSelect
+                  liquid
                   className="min-w-0 flex-1"
                   options={[...rangeOptions]}
                   value={range}
@@ -276,6 +255,7 @@ export default function MonthlyCalendarExportModal({
                   ariaLabel="Select date range"
                 />
                 <GlassSelect
+                  liquid
                   className="min-w-0 flex-1"
                   options={[...modeOptions]}
                   value={mode}
@@ -290,7 +270,7 @@ export default function MonthlyCalendarExportModal({
             </div>
 
             {error && (
-              <p className="text-xs font-medium" style={{ color: fg }}>
+              <p className="text-xs font-medium">
                 {error}
               </p>
             )}
@@ -330,12 +310,7 @@ export default function MonthlyCalendarExportModal({
             </button>
           </div>
 
-          <p
-            className="mt-3 text-center text-xs font-semibold"
-            style={{
-              color: lightFg ? "rgba(255,255,255,0.92)" : "rgba(17,17,17,0.82)",
-            }}
-          >
+          <p className="mt-3 text-center text-xs font-semibold text-white/80">
             Feed refreshes automatically. No app required.
           </p>
         </div>

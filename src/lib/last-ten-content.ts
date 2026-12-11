@@ -22,7 +22,7 @@ export interface LastTenChecklistItem {
 
 export type LastTenChecklistState = Record<string, Record<string, boolean>>;
 
-/** When the checklist is embedded on the Dhul Hijjah tracker, slots are Islamic days 1–10 (not Ramadan nights). */
+/** When the checklist is embedded on the Dhul Hijjah tracker, slots are Islamic days 1-10 (not Ramadan nights). */
 export interface DhulHijjahDayChecklistContext {
   currentDay: number;
   isBefore: boolean;
@@ -169,7 +169,7 @@ export const LAST_TEN_ITEMS: LastTenChecklistItem[] = [
   },
 ];
 
-/** Ramadan-only rows — hidden on the Dhul Hijjah day checklist. */
+/** Ramadan-only rows, hidden on the Dhul Hijjah day checklist. */
 export const LAST_TEN_ITEM_IDS_HIDDEN_ON_DHUL_HIJJAH: ReadonlySet<string> = new Set([
   "qiyam-imanan-wa-ihtisaban",
 ]);

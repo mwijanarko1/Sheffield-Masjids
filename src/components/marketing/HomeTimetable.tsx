@@ -107,7 +107,7 @@ export default function HomeTimetable({
             </table>
           )}
 
-          <Link href={`/mosques/${slug}/timetable`} prefetch={false}>
+          <Link href={`/mosques/${slug}#timetable`} prefetch={false}>
             See the monthly timetable
           </Link>
         </div>

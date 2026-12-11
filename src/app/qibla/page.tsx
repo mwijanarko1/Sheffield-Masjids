@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import MarketingShell from "@/components/marketing/MarketingShell";
-import { PageHead } from "@/components/marketing/PageShells";
-import styles from "@/components/marketing/marketing.module.css";
+import { SkyPage } from "@/components/marketing/PageShells";
+import styles from "@/components/marketing/pages.module.css";
 import { getMosqueCities } from "@/lib/mosque-cities";
 import { getMosques } from "@/lib/mosques";
 import { compassPoint, qiblaBearing } from "@/lib/qibla";
@@ -31,30 +30,30 @@ export default async function QiblaPage() {
     }));
 
   return (
-    <MarketingShell header={false}>
-      <PageHead title="Qibla finder" />
-      <div className={styles.pageBody}>
-        <QiblaFinder />
-        <section style={{ marginTop: 40 }}>
-          <h2>Qibla direction by city</h2>
-          <p>
-            Bearings are measured clockwise from true north. A phone compass may show magnetic north, so check its
-            setting before you line up.
-          </p>
-          <ul className={styles.linkList}>
-            {cities.map((city) => (
-              <li key={city.href}>
+    <SkyPage>
+      <QiblaFinder />
+      <section data-sky="dhuhr" className={styles.split}>
+        <h2>Qibla direction by city</h2>
+        <p>
+          Bearings are measured clockwise from true north. A phone compass may show magnetic north, so check its
+          setting before you line up.
+        </p>
+        <ul className={styles.rows}>
+          {cities.map((city) => (
+            <li key={city.href}>
+              <p className={styles.rowName}>
                 <Link href={city.href} prefetch={false}>
-                  {city.name} prayer times
+                  {city.name}
+                  <span className="sr-only"> prayer times</span>
                 </Link>
-                <span>
-                  {Math.round(city.bearing)}° ({compassPoint(city.bearing)})
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-    </MarketingShell>
+              </p>
+              <span className={styles.figure}>
+                {Math.round(city.bearing)}° {compassPoint(city.bearing)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </SkyPage>
   );
 }

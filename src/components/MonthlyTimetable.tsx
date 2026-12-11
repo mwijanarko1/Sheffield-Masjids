@@ -121,16 +121,10 @@ export default function MonthlyTimetable({
 
   return (
     <section
-      className="relative mx-auto max-w-5xl overflow-hidden rounded-xl border border-white/25 bg-white/18 text-[var(--theme-fg,#fff)] shadow-2xl backdrop-blur-[20px] saturate-[160%]"
+      className="overflow-hidden rounded-xl border border-white/20 bg-gradient-to-b from-white/10 via-white/5 via-[15%] to-transparent text-[var(--theme-fg,#fff)] shadow-lg backdrop-blur-md sm:rounded-2xl sm:border-2 sm:shadow-xl xl:rounded-3xl"
       aria-label="Monthly prayer timetable"
     >
-      {/* Specular top edge shimmer */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
-      />
-
-      <div className="relative z-10 px-4 pb-6 pt-6 md:px-6 md:pb-8 md:pt-8">
+      <div className="px-4 pb-6 pt-6 md:px-6 md:pb-8 md:pt-8">
         <div className="mb-6 flex items-center justify-between gap-3 md:mb-8">
           <button
             type="button"

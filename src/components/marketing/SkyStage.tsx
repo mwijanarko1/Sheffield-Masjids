@@ -9,12 +9,21 @@ const SetSkyContext = createContext<(sky: SkyName) => void>(() => {});
 export const useSetSky = () => useContext(SetSkyContext);
 
 /**
- * One sky behind the whole page. The section crossing the middle of the screen
- * (`data-sky`) picks it, and the text colour follows, so sections have no edges.
+ * One sky behind the whole page. The section (`data-sky`) crossing a line down
+ * the screen (`line`, percent from the top) picks it, and the text colour follows,
+ * so sections have no edges.
  */
-export default function SkyStage({ children }: { children: ReactNode }) {
+export default function SkyStage({
+  children,
+  initial = "fajr",
+  line = 50,
+}: {
+  children: ReactNode;
+  initial?: SkyName;
+  line?: number;
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const [sky, setSky] = useState<SkyName>("fajr");
+  const [sky, setSky] = useState<SkyName>(initial);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -23,11 +32,11 @@ export default function SkyStage({ children }: { children: ReactNode }) {
           if (entry.isIntersecting) setSky((entry.target as HTMLElement).dataset.sky as SkyName);
         }
       },
-      { rootMargin: "-50% 0px -50% 0px" },
+      { rootMargin: `-${line}% 0px -${100 - line}% 0px` },
     );
     rootRef.current?.querySelectorAll("[data-sky]").forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [line]);
 
   return (
     <SetSkyContext.Provider value={setSky}>

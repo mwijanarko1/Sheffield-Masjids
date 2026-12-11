@@ -15,7 +15,7 @@ export default function NewDomainPage() {
   const host = newDomain.replace("https://", "");
 
   return (
-    <ContentPage title="New Domain" backHref="/" backLabel="Back to Masjidly">
+    <ContentPage title="New Domain">
       <p>Sheffield Masjids has moved to a more permanent home.</p>
       <p>
         <a

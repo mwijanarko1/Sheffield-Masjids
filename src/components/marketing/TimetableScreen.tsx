@@ -1,6 +1,7 @@
-import { BatteryFull, ChevronLeft, ChevronRight, Wifi, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { formatTo12Hour } from "@/lib/prayer-times";
 import type { DailyIqamahTimes, DailyPrayerTimes } from "@/types/prayer-times";
+import StatusBar from "./StatusBar";
 import styles from "./story.module.css";
 
 export type ScreenCalendar = {
@@ -67,13 +68,7 @@ export default function TimetableScreen({
 
   return (
     <div className={styles.sheet}>
-      <div className={styles.statusBar}>
-        <span>5:13</span>
-        <span>
-          <Wifi />
-          <BatteryFull />
-        </span>
-      </div>
+      <StatusBar time="1:12" />
 
       <div className={styles.sheetHead}>
         <p>{calendar.title}</p>
@@ -116,7 +111,7 @@ export default function TimetableScreen({
         ))
       )}
 
-      <i className={styles.homeIndicator} />
+      <span className={styles.homeBar} />
     </div>
   );
 }

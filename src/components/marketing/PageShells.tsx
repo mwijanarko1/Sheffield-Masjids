@@ -1,75 +1,95 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import LiquidHero from "./LiquidHero";
 import MarketingShell, { SiteNav } from "./MarketingShell";
-import styles from "./marketing.module.css";
+import marketing from "./marketing.module.css";
+import styles from "./pages.module.css";
+import SkyStage from "./SkyStage";
+import type { SkyName } from "./skies";
 
 type HeadProps = {
   title: string;
   backHref?: string;
   backLabel?: string;
-  /** Rendered between the back link and the title. */
-  above?: ReactNode;
   /** Rendered under the title. */
   below?: ReactNode;
 };
 
-/** The Fajr header under the navigation. Use inside `<MarketingShell header={false}>`. */
-export function PageHead({ title, backHref, backLabel, above, below }: HeadProps) {
-  return (
-    <>
-      <SiteNav />
-      <LiquidHero className={styles.pageHead}>
-        <div className={styles.pageHeadInner}>
-          {backHref ? (
-            <Link href={backHref} className={styles.back}>
-              <span aria-hidden>←</span> {backLabel}
-            </Link>
-          ) : null}
-          {above}
-          <h1>{title}</h1>
-          {below}
-        </div>
-      </LiquidHero>
-    </>
-  );
-}
-
-/** A reading page: Fajr header over a light sheet. */
-export function ContentPage({
-  title,
-  backHref = "/prayer-times",
-  backLabel = "Back to prayer times",
-  children,
-}: Pick<HeadProps, "title" | "backHref" | "backLabel"> & { children: ReactNode }) {
+/**
+ * One sky behind the whole page. `sky` is the one it opens on; any element with
+ * `data-sky` changes it as it crosses the middle of the screen.
+ */
+export function SkyPage({ sky = "fajr", children }: { sky?: SkyName; children: ReactNode }) {
   return (
     <MarketingShell header={false}>
-      <PageHead title={title} backHref={backHref} backLabel={backLabel} />
-      <div className={styles.pageBody}>{children}</div>
+      <div className={styles.page} data-page>
+        <SkyStage initial={sky} line={25}>
+          <SiteNav />
+          {children}
+        </SkyStage>
+      </div>
     </MarketingShell>
   );
 }
 
-/** A mosque's page: Fajr header over a night sheet, for widgets drawn in white. */
-export function MosqueSheet({ children, ...head }: HeadProps & { children: ReactNode }) {
+/** The opening of a page, straight on the sky. `compact` is for long titles over live data. */
+export function PageHead({
+  title,
+  backHref,
+  backLabel,
+  below,
+  sky = "fajr",
+  compact = false,
+}: HeadProps & { sky?: SkyName; compact?: boolean }) {
   return (
-    <div className={styles.wide}>
-      <MarketingShell header={false}>
-        <PageHead {...head} />
-        <div className={styles.nightBody}>{children}</div>
-      </MarketingShell>
+    <div data-sky={sky} className={`${styles.head} ${compact ? styles.compact : ""}`}>
+      {backHref ? (
+        <Link href={backHref} className={styles.back}>
+          <span aria-hidden>←</span> {backLabel}
+        </Link>
+      ) : null}
+      <h1>{title}</h1>
+      {below}
     </div>
   );
 }
 
-/**
- * An app screen with the site navigation and footer around it. The live prayer sky
- * stays behind it, so the screen's own text colours still match.
- */
-export function AppPage({ children }: { children: ReactNode }) {
+/** A reading page that stays on the night sky from top to bottom. */
+export function ContentPage({
+  title,
+  backHref,
+  backLabel,
+  children,
+}: Pick<HeadProps, "title" | "backHref" | "backLabel"> & { children: ReactNode }) {
   return (
-    <MarketingShell>
-      <div className={styles.appPage}>{children}</div>
+    <SkyPage sky="isha">
+      <PageHead title={title} backHref={backHref} backLabel={backLabel} sky="isha" compact />
+      <div data-sky="isha" className={styles.reading}>
+        {children}
+      </div>
+    </SkyPage>
+  );
+}
+
+/** A mosque's page. Its widgets are drawn in white, so it stays on night skies. */
+export function MosqueSheet({ children, ...head }: HeadProps & { children: ReactNode }) {
+  return (
+    <SkyPage>
+      <PageHead {...head} compact />
+      <div data-sky="isha" className={marketing.nightBody}>
+        {children}
+      </div>
+    </SkyPage>
+  );
+}
+
+/**
+ * An app screen on the live prayer sky, so the screen's own text colours still match.
+ * The web app has no header or footer. Pass `siteChrome` for a screen on the main site.
+ */
+export function AppPage({ children, siteChrome = false }: { children: ReactNode; siteChrome?: boolean }) {
+  return (
+    <MarketingShell header={siteChrome} footer={siteChrome}>
+      <div className={`${marketing.appPage} ${siteChrome ? "" : marketing.appBare}`}>{children}</div>
     </MarketingShell>
   );
 }

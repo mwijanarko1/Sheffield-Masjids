@@ -166,7 +166,7 @@ export default function RamadanTimetable({ mosque }: RamadanTimetableProps) {
         maghribIqamah: iqamahTimes.maghrib,
         ishaAdhan: prayerTimes.isha,
         ishaIqamah: iqamahTimes.isha,
-        jummahIqamah: jummahForRow || "—",
+        jummahIqamah: jummahForRow || "-",
       };
     }).filter((row): row is RamadanRow => row !== null);
   }, [ramadanData, todayKey]);

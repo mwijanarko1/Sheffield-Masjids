@@ -3,44 +3,77 @@ import { ContentPage } from "@/components/marketing/PageShells";
 import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions",
-  description: `Terms of use for ${SITE_NAME}.`,
+  title: "Terms of Use",
+  description: `Terms for using the ${SITE_NAME} website and public API.`,
   alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {
   return (
     <ContentPage
-        title="Terms & Conditions"
+        title="Terms of Use"
         backHref="/settings"
         backLabel="Back to settings"
       >
-        <p>By using {SITE_NAME}, you agree to these terms.</p>
+        <p>
+          Mikhail Wijanarko operates {SITE_NAME}. These terms apply when you use the website or its public API.
+          The mobile app has separate <a href="/masjidly/terms">Masjidly Terms of Use</a>.
+        </p>
 
         <section>
-          <h2>Use of the Service</h2>
+          <h2>Using the Website and API</h2>
           <p>
-            {SITE_NAME} provides prayer times and mosque information for reference. Times are sourced from mosque data and may change. Always confirm with your local mosque for accurate prayer and iqamah times.
+            You can browse the directory and use the public API subject to its published limits. Do not send
+            malicious traffic, bypass rate limits, interfere with the service, or submit unlawful material or other
+            people&apos;s private information through the reporting tools. We may restrict requests to protect the service
+            and may change or discontinue features.
           </p>
         </section>
 
         <section>
-          <h2>Accuracy</h2>
+          <h2>Timetables and Third-Party Services</h2>
           <p>
-            We strive for accuracy but do not guarantee that times are correct. Use at your own discretion.
+            Prayer times, mosque information, and Qibla directions are for reference. Timetables can change at short
+            notice. Confirm adhan, iqamah, and Jumu&apos;ah times directly with the mosque before travelling or planning
+            a visit. A listing does not imply that we represent the mosque. External sites and map services have
+            their own terms and privacy policies.
           </p>
         </section>
 
         <section>
-          <h2>Contact</h2>
+          <h2>Content and Licensing</h2>
           <p>
-            For questions about these terms, contact{" "}
-            <a href="mailto:mikhailspeaks@gmail.com">mikhailspeaks@gmail.com</a>.
+            These terms do not change any open-source licence that applies to our software. Mosques and other
+            contributors may hold rights in their timetables, photos, logos, and other material. Public access to the
+            directory does not grant permission to use a third party&apos;s material or branding beyond what its licence
+            or the law allows.
+          </p>
+        </section>
+
+        <section>
+          <h2>Your Rights</h2>
+          <p>
+            We do not promise that the website or API will be uninterrupted, or that all information will be complete,
+            current, or accurate. Nothing in these terms limits your statutory rights or any liability that cannot be
+            limited by law.
+          </p>
+        </section>
+
+        <section>
+          <h2>Privacy, Changes and Contact</h2>
+          <p>
+            See the <a href="/privacy">Website Privacy Policy</a> for how we handle personal data. If we change
+            these terms, we will post the revised terms here and update the date below. For questions, complaints,
+            or accessibility issues, email <a href="mailto:mikhailspeaks@gmail.com">mikhailspeaks@gmail.com</a>.
           </p>
         </section>
 
         <p className="pt-4 text-[10px] font-bold uppercase tracking-[0.2em] opacity-55">
-          Last updated: March 2026
+          Last updated: 10 December 2026
+        </p>
+        <p>
+          Adapted from a template by <a href="https://github.com/General-Legal/legal-templates">General Legal</a>,
+          which has not reviewed these terms.
         </p>
       </ContentPage>
   );

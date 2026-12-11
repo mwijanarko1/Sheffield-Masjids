@@ -1,8 +1,7 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
+import { ArticleLayout } from "@/components/marketing/Articles";
 import { FAQS } from "@/components/marketing/faqs";
-import MarketingShell from "@/components/marketing/MarketingShell";
-import { PageHead } from "@/components/marketing/PageShells";
-import styles from "@/components/marketing/marketing.module.css";
 
 const title = "Prayer Times and Masjidly App FAQs";
 const description =
@@ -17,16 +16,13 @@ export const metadata: Metadata = {
 
 export default function FaqPage() {
   return (
-    <MarketingShell header={false}>
-      <PageHead title="Frequently asked questions" />
-      <div className={styles.pageBody}>
-        {FAQS.map(({ question, answer }) => (
-          <section key={question}>
-            <h2>{question}</h2>
-            <p>{answer}</p>
-          </section>
-        ))}
-      </div>
-    </MarketingShell>
+    <ArticleLayout title="Frequently asked questions">
+      {FAQS.map(({ question, answer }) => (
+        <Fragment key={question}>
+          <h2>{question}</h2>
+          <p>{answer}</p>
+        </Fragment>
+      ))}
+    </ArticleLayout>
   );
 }

@@ -95,7 +95,7 @@ export default function StaticPrayerTimesWidget({
         </div>
 
         <Link
-          href={`/mosques/${mosque.slug}/timetable`}
+          href={`/mosques/${mosque.slug}#timetable`}
           className="block w-full min-h-[44px] rounded-md border border-white/20 px-4 py-3 text-center font-semibold text-white"
           style={{ background: "rgba(255, 255, 255, 0.1)" }}
         >

@@ -4,11 +4,13 @@ import { notFound } from 'next/navigation';
 import PrayerTimesEnhancer from '@/components/PrayerTimesEnhancer';
 import StaticPrayerTimesWidget from '@/components/StaticPrayerTimesWidget';
 import MosqueMap from '@/components/MosqueMap';
+import MonthlyTimetable from '@/components/MonthlyTimetable';
 import MosqueJsonLd from '@/components/MosqueJsonLd';
 import Link from 'next/link';
 import { MosqueSheet } from '@/components/marketing/PageShells';
-import { Card, CardContent } from '@/components/ui/card';
+import styles from '@/components/marketing/pages.module.css';
 import { getMosqueBySlug } from '@/lib/mosques';
+import { isCityCalendar } from '@/lib/mosque-cities';
 import {
   getDateInSheffield,
   getIqamahTimesForSpecificDate,
@@ -65,19 +67,33 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${mosque.name} Prayer Times in ${mosque.cityName}`;
+  const cityCalendar = isCityCalendar(mosque);
+  // City entries are named "<City> Prayer Times", so appending the city again
+  // would repeat it ("Dubai Prayer Times · Dubai Prayer Times").
+  const title = cityCalendar
+    ? mosque.name === `${mosque.cityName} Prayer Times`
+      ? mosque.name
+      : `${mosque.name} · ${mosque.cityName} Prayer Times`
+    : `${mosque.name} Prayer Times in ${mosque.cityName}`;
   const fullTitle = `${title} | ${SITE_NAME}`;
-  const description = `Prayer times and iqamah for ${mosque.name} in ${mosque.cityName}: today's adhan, monthly timetable, Ramadan times, and address.`;
+  const description = cityCalendar
+    ? `Adhan prayer times for ${mosque.cityName}, ${mosque.countryName}, from the official city timetable, with monthly schedules.`
+    : `Adhan and iqamah times for ${mosque.name} in ${mosque.cityName}: today's adhan, monthly timetable, Ramadan times, and address.`;
 
   return {
     title,
     description,
-    keywords: [
-      `${mosque.name} prayer times`,
-      `${mosque.name} ${mosque.cityName}`,
-      `${mosque.name} iqamah times`,
-      `${mosque.cityName} mosque prayer times`,
-    ],
+    keywords: cityCalendar
+      ? [
+          `${mosque.cityName} prayer times`,
+          `${mosque.name} prayer times`,
+        ]
+      : [
+          `${mosque.name} prayer times`,
+          `${mosque.name} ${mosque.cityName}`,
+          `${mosque.name} iqamah times`,
+          `${mosque.cityName} mosque prayer times`,
+        ],
     alternates: {
       canonical: `/mosques/${mosque.slug}`,
     },
@@ -105,55 +121,48 @@ export default async function MosquePage({ params }: MosquePageProps) {
 
   const initialPrayerWidgetData = await getInitialPrayerWidgetData(mosque);
 
+  const cityCalendar = isCityCalendar(mosque);
   return (
     <MosqueSheet
-      title={`${mosque.name} Prayer Times in ${mosque.cityName}`}
-      backHref="/prayer-times"
-      backLabel="Back"
-      above={
-        <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap gap-2 text-sm underline underline-offset-4">
-          <Link href="/mosques">All mosques</Link>
-          <span aria-hidden>/</span>
-          <Link href={`/cities/${mosque.countryCode.toLowerCase()}/${mosque.citySlug}`}>
-            Mosques in {mosque.cityName}
-          </Link>
-        </nav>
-      }
+      title={cityCalendar ? `${mosque.cityName} Prayer Times` : `${mosque.name} Prayer Times in ${mosque.cityName}`}
+      backHref={`/cities/${mosque.countryCode.toLowerCase()}/${mosque.citySlug}`}
+      backLabel={cityCalendar ? `Prayer times in ${mosque.cityName}` : `Mosques in ${mosque.cityName}`}
       below={
-        <div className="mt-4 space-y-2">
-          <p className="break-words">{mosque.address}</p>
-          {mosque.website && (
-            <a
-              href={mosque.website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
-            >
-              Visit website
-            </a>
+        <>
+          {cityCalendar ? (
+            <p className={`${styles.lead} break-words`}>
+              Official city timetable for {mosque.cityName}, {mosque.countryName}, published per city rather than per mosque.
+            </p>
+          ) : (
+            <p className={`${styles.lead} break-words`}>{mosque.address}</p>
           )}
-        </div>
+          <div className={styles.actions}>
+            <a href="#timetable" className={`liquid-glass ${styles.button}`}>
+              {mosque.name} monthly prayer timetable
+            </a>
+            {mosque.website && (
+              <a
+                href={mosque.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`liquid-glass ${styles.button}`}
+              >
+                Visit website
+              </a>
+            )}
+          </div>
+        </>
       }
     >
       <MosqueJsonLd mosque={mosque} />
-      <div className="space-y-8 sm:space-y-12">
+      <div className={styles.mosque}>
         <section>
-          <h2 className="mb-4 text-lg font-bold text-foreground">Location</h2>
-          <Card className="overflow-hidden">
-            <CardContent className="p-0">
-              <MosqueMap mosque={mosque} />
-            </CardContent>
-          </Card>
-        </section>
-
-        <section>
-          <h2 className="mb-4 text-lg font-bold text-foreground">Prayer times</h2>
-          <p className="mb-4 text-sm text-muted-foreground">
-            Adhan and iqamah times for {mosque.name} in {mosque.cityName}. Check the date shown and confirm any last-minute changes with the mosque.
+          <h2 className="mb-3 text-3xl">Prayer times</h2>
+          <p className="mb-6 max-w-[52ch]">
+            {cityCalendar
+              ? `Adhan times for ${mosque.cityName} from the official city timetable.`
+              : `Adhan and iqamah times for ${mosque.name} in ${mosque.cityName}.`}
           </p>
-          <Link href={`/mosques/${mosque.slug}/timetable`} className="mb-4 inline-flex min-h-11 items-center text-sm text-[var(--theme-highlight)] underline underline-offset-4">
-            {mosque.name} monthly prayer timetable
-          </Link>
           {initialPrayerWidgetData ? (
             <div id={`mosque-prayer-times-static-${mosque.id}`}>
               <StaticPrayerTimesWidget
@@ -174,7 +183,20 @@ export default async function MosquePage({ params }: MosquePageProps) {
             initialSelectedDate={initialPrayerWidgetData?.selectedDate}
           />
         </section>
+
+        {cityCalendar ? null : (
+          <section>
+            <h2 className="mb-4 text-3xl">Location</h2>
+            <div className={styles.map}>
+              <MosqueMap mosque={mosque} />
+            </div>
+          </section>
+        )}
       </div>
+      <section id="timetable" className="mt-14 scroll-mt-24">
+        <h2 className="mb-4 text-3xl">Full monthly timetable</h2>
+        <MonthlyTimetable mosque={mosque} />
+      </section>
     </MosqueSheet>
   );
 }

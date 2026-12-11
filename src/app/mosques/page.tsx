@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ContentPage } from "@/components/marketing/PageShells";
+import MosqueSearch from "@/components/marketing/MosqueSearch";
+import { PageHead, SkyPage } from "@/components/marketing/PageShells";
+import styles from "@/components/marketing/pages.module.css";
 import { getMosques } from "@/lib/mosques";
-import { getMosqueCities } from "@/lib/mosque-cities";
+import { describeEntries, getMosqueCities, isCityCalendar } from "@/lib/mosque-cities";
 
 export const dynamic = "force-dynamic";
 
@@ -43,53 +45,98 @@ export default async function MosqueDirectoryPage({ searchParams }: MosqueDirect
         return words.every((word) => text.includes(word));
       })
     : [];
+  // Biggest country first, as on the home page.
+  const countries = [...new Set(cities.map((city) => city.countryName))]
+    .map((name) => {
+      const inCountry = cities.filter((city) => city.countryName === name);
+      return { name, cities: inCountry, total: inCountry.reduce((sum, city) => sum + city.mosques.length, 0) };
+    })
+    .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+  const count = (name: string) =>
+    describeEntries(mosques.filter((mosque) => mosque.countryName === name));
+
   return (
-    <ContentPage title="Mosques and prayer times by city">
-        <p>
-          Browse {mosques.length} mosques across {cities.length} cities, including Sheffield.
-          Choose a city, then a mosque to see its prayer times, iqamah schedule and address.
-          Congregation times vary between mosques, so check the timetable for the mosque you plan to visit.
-        </p>
-        <form action="/mosques" method="get" role="search" className="flex gap-2">
-          <input
-            type="search"
-            name="q"
-            defaultValue={query}
-            aria-label="Mosque name or city"
-            placeholder="Mosque or city"
-            className="min-h-11 w-full min-w-0 rounded-full bg-white px-4 text-neutral-900"
-          />
-          <button type="submit" className="liquid-glass min-h-11 shrink-0 rounded-full px-5 text-sm font-semibold">
-            Search
-          </button>
-        </form>
+    <SkyPage>
+      <PageHead
+        title="Mosques and prayer times by city"
+        below={
+          <>
+            <p className={styles.lead}>
+              Browse {describeEntries(mosques)} across {cities.length} cities, including Sheffield.
+              Choose a city, then a mosque to see its prayer times, iqamah schedule and address.
+              Some places publish one calendar per city rather than per mosque; those are labelled as city prayer times.
+              Congregation times vary between mosques, so check the timetable for the mosque you plan to visit.
+            </p>
+            <MosqueSearch key={query} defaultValue={query} />
+          </>
+        }
+      />
+      <div data-sky="dhuhr">
         {query ? (
-          <section>
+          <section className={styles.section}>
             <h2>
-              {matches.length} {matches.length === 1 ? "mosque matches" : "mosques match"} &ldquo;{query}&rdquo;
+              {describeEntries(matches)} {matches.length === 1 ? "matches" : "match"} &ldquo;{query}&rdquo;
             </h2>
-            {matches.length === 0 ? <p>Try a shorter name, or the city.</p> : null}
-            <ul className="space-y-4">
+            {matches.length === 0 ? <p className={styles.lead}>Try a shorter name, or the city.</p> : null}
+            <ul className={styles.rows}>
               {matches.slice(0, 50).map((mosque) => (
                 <li key={mosque.slug}>
-                  <Link href={`/mosques/${mosque.slug}`} prefetch={false}>{mosque.name}</Link>
-                  <p className="text-sm">{mosque.address}</p>
+                  <p className={styles.rowName}>
+                    <Link href={`/mosques/${mosque.slug}`} prefetch={false}>{mosque.name}</Link>
+                  </p>
+                  {isCityCalendar(mosque) ? (
+                    <p className={styles.rowDetail}>City prayer times</p>
+                  ) : (
+                    <p className={styles.rowDetail}>{mosque.address}</p>
+                  )}
                 </li>
               ))}
             </ul>
-            {matches.length > 50 ? <p>Showing the first 50. Add a word to narrow the search.</p> : null}
-            <Link href="/mosques">Show all cities</Link>
+            {matches.length > 50 ? <p className={styles.lead}>Showing the first 50. Add a word to narrow the search.</p> : null}
+            <div className={styles.actions}>
+              <Link href="/mosques" className={`liquid-glass ${styles.button}`}>Show all cities</Link>
+            </div>
           </section>
         ) : (
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {cities.map((city) => (
-              <li key={city.href}>
-                <Link href={city.href} prefetch={false}>{city.name} mosques and prayer times</Link>
-                <p className="text-sm">{city.countryName} · {city.mosques.length} {city.mosques.length === 1 ? "mosque" : "mosques"}</p>
-              </li>
-            ))}
-          </ul>
+          countries.map((country) => (
+            <section key={country.name} className={styles.split}>
+              <h2>
+                {country.name}
+                <span className={styles.countryCount}>{count(country.name)}</span>
+              </h2>
+              <ul className={styles.names}>
+                {country.cities.map((city) => (
+                  <li key={city.href}>
+                    <Link href={city.href} prefetch={false}>
+                      <span>
+                        {city.name}
+                        <span className="sr-only">
+                          {city.mosques.every(isCityCalendar)
+                            ? " city prayer times"
+                            : ` mosques and prayer times`}
+                        </span>
+                      </span>
+                      <span>
+                        {city.mosques.every(isCityCalendar) ? (
+                          <>
+                            city times
+                            <span className="sr-only">, city prayer times</span>
+                          </>
+                        ) : (
+                          <>
+                            {city.mosques.length}
+                            <span className="sr-only"> {city.mosques.length === 1 ? "mosque" : "mosques"}</span>
+                          </>
+                        )}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
         )}
-      </ContentPage>
+      </div>
+    </SkyPage>
   );
 }

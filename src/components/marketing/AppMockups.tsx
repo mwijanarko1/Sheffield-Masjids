@@ -5,6 +5,7 @@ import PrayerIcon from "./PrayerIcon";
 import Reels from "./Reels";
 import type { DemoMosque } from "./PrayerDemo";
 import { SKY_NAMES, SKY_ORDER, SkyLayers, type SkyName } from "./skies";
+import StatusBar from "./StatusBar";
 import styles from "./story.module.css";
 
 /*
@@ -134,6 +135,7 @@ export function WidgetsPhone({ mosque, date }: { mosque: DemoMosque; date: strin
   return (
     <Phone label={`Masjidly home screen widgets showing prayer times for ${mosque.name}`}>
       <div className={styles.wallpaper}>
+        <StatusBar time={minutesBefore(mosque.times[NEXT].adhan, 20)} />
         <div className={styles.springboard}>
           <MasjidCard mosque={mosque} date={date} />
           <PrayerRow mosque={mosque} />
@@ -150,6 +152,7 @@ export function WidgetsPhone({ mosque, date }: { mosque: DemoMosque; date: strin
           <i />
           <i />
         </div>
+        <span className={styles.homeBar} />
       </div>
     </Phone>
   );
@@ -180,8 +183,9 @@ export function LockPhone({ mosque, date }: { mosque: DemoMosque; date: string }
   const { adhan } = mosque.times[NEXT];
 
   return (
-    <Phone label={`iPhone lock screen with Masjidly widgets listing today's prayer times for ${mosque.name}`}>
+    <Phone label={`Lock screen with Masjidly widgets listing today's prayer times for ${mosque.name}`}>
       <div className={styles.wallpaper}>
+        <StatusBar />
         <div className={styles.lock}>
           <span className={styles.lockDate}>
             {date} · {SKY_NAMES[NEXT]} {adhan}
@@ -207,11 +211,13 @@ export function FocusPhone() {
     <Phone label="Prayer Focus covering a video feed with a reminder to pray Maghrib">
       <Reels />
       <div className={styles.shield}>
+        <StatusBar time="3:52" />
         <PrayerIcon prayer="maghrib" />
         <strong>Maghrib Prayer Focus</strong>
         <p>Take a few minutes for Maghrib. Tap I&apos;ve prayed when you&apos;re finished.</p>
         <span className={styles.shieldOk}>OK</span>
         <span>I&apos;ve prayed</span>
+        <span className={styles.homeBar} />
       </div>
     </Phone>
   );

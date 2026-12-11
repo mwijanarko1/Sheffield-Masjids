@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import RamadanTimetable from "@/components/RamadanTimetable";
 import { MosqueSheet } from "@/components/marketing/PageShells";
 import { getMosqueBySlug } from "@/lib/mosques";
+import { isCityCalendar } from "@/lib/mosque-cities";
 import { SITE_NAME } from "@/lib/site";
 
 interface RamadanTimetablePageProps {
@@ -19,13 +20,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const mosque = await getMosqueBySlug(slug);
 
-  if (!mosque) {
-    return { title: "Not Found" };
+  // City calendars publish no Ramadan timetable: keep direct visits out of the index.
+  if (!mosque || isCityCalendar(mosque)) {
+    return { title: "Not Found", robots: { index: false, follow: false } };
   }
 
   const title = `${mosque.name} Ramadan Timetable in ${mosque.cityName}`;
   const fullTitle = `${title} | ${SITE_NAME}`;
-  const description = `Ramadan prayer times and iqamah times for ${mosque.name} in ${mosque.cityName}.`;
+  const description = `Ramadan adhan and iqamah times for ${mosque.name} in ${mosque.cityName}.`;
 
   return {
     title,
@@ -46,7 +48,7 @@ export async function generateMetadata({
 export default async function RamadanTimetablePage({ params }: RamadanTimetablePageProps) {
   const { slug } = await params;
   const mosque = await getMosqueBySlug(slug);
-  if (!mosque) {
+  if (!mosque || isCityCalendar(mosque)) {
     notFound();
   }
 

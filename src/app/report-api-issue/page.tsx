@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const FIELD =
-  "mt-1 w-full rounded-md border border-neutral-400 bg-white px-3 py-2 text-base";
+  "mt-1 w-full rounded-[10px] border border-neutral-400 bg-white px-3 py-2 text-base text-neutral-900";
 
 export default function ReportApiIssuePage() {
   return (

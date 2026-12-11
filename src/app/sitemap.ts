@@ -99,23 +99,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const mosqueRoutes: MetadataRoute.Sitemap = mosques.flatMap((mosque) => [
-    {
-      url: `${baseUrl}/mosques/${mosque.slug}`,
-      changeFrequency: "daily" as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/mosques/${mosque.slug}/timetable`,
-      changeFrequency: "weekly" as const,
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/mosques/${mosque.slug}/ramadan-timetable`,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    },
-  ]);
+  const mosqueRoutes: MetadataRoute.Sitemap = mosques.flatMap((mosque) => {
+    const routes: MetadataRoute.Sitemap = [
+      {
+        url: `${baseUrl}/mosques/${mosque.slug}`,
+        changeFrequency: "daily" as const,
+        priority: 0.9,
+      },
+    ];
+    // City calendars publish no separate Ramadan timetable.
+    if (!isCityCalendar(mosque)) {
+      routes.push({
+        url: `${baseUrl}/mosques/${mosque.slug}/ramadan-timetable`,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      });
+    }
+    return routes;
+  });
 
   const cityRoutes: MetadataRoute.Sitemap = getMosqueCities(mosques).map((city) => ({
     url: `${baseUrl}${city.href}`,

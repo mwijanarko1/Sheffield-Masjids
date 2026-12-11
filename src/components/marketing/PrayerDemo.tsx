@@ -2,27 +2,46 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import HomeScreen, { slotFor } from "./HomeScreen";
 import Phone from "./Phone";
-import PrayerIcon from "./PrayerIcon";
 import { useSetSky } from "./SkyStage";
-import { SKY_NAMES, SKY_ORDER, SkyLayers, skyTone, type SkyName } from "./skies";
+import { SKY_ORDER, SkyLayers, type SkyName } from "./skies";
 import styles from "./story.module.css";
 
 export type DemoMosque = {
   slug: string;
   name: string;
   times: Record<SkyName, { adhan: string; iqamah: string | null }>;
+  /** For the app's north-up Qibla pointer on the hero orb. */
+  lat?: number;
+  lng?: number;
+  /** Sheffield weekday of the displayed date is a Friday. */
+  isFriday?: boolean;
+  /** First Jumu'ah sitting (display string), when published. */
+  jummahAdhan?: string | null;
+  /** Second Jumu'ah sitting shown under the time in the app, when published. */
+  jummahSecond?: string | null;
 };
 
-/** The app's home screen, live: a letter changes the sky, a tab changes the mosque. */
-export default function PrayerDemo({ mosques, date }: { mosques: DemoMosque[]; date: string }) {
+/** The app's home screen, live: a letter changes the sky. */
+export default function PrayerDemo({
+  mosques,
+  date,
+  hijriDate,
+}: {
+  mosques: DemoMosque[];
+  /** Gregorian date line for the phone's capsule, e.g. "Thursday, 10 December". */
+  date: string;
+  hijriDate?: string;
+}) {
   const [prayer, setPrayer] = useState<SkyName>("sunrise");
-  const [slug, setSlug] = useState(mosques[0].slug);
+  const [picked, setPicked] = useState(false);
   const setSky = useSetSky();
-  const mosque = mosques.find((item) => item.slug === slug) ?? mosques[0];
-  const { adhan, iqamah } = mosque.times[prayer];
+  const mosque = mosques[0];
+  const { name: prayerName, adhan, iqamah } = slotFor(mosque, prayer);
 
   const choose = (next: SkyName) => {
+    setPicked(true);
     setPrayer(next);
     setSky(next);
   };
@@ -38,10 +57,10 @@ export default function PrayerDemo({ mosques, date }: { mosques: DemoMosque[]; d
         {SKY_ORDER.map((name) => (
           <button key={name} type="button" aria-pressed={name === prayer} onClick={() => choose(name)}>
             <span className={`liquid-glass ${styles.letter}`} aria-hidden>
-              {SKY_NAMES[name][0]}
+              {slotFor(mosque, name).name[0]}
             </span>
-            <span className={styles.name}>{SKY_NAMES[name]}</span>
-            <small>{mosque.times[name].adhan}</small>
+            <span className={styles.name}>{slotFor(mosque, name).name}</span>
+            <small>{slotFor(mosque, name).adhan}</small>
           </button>
         ))}
       </div>
@@ -50,70 +69,29 @@ export default function PrayerDemo({ mosques, date }: { mosques: DemoMosque[]; d
         <Phone>
           <SkyLayers sky={prayer} />
           {/* A picture of the controls above, so it stays out of the tab order. */}
-          <div className={styles.home} data-tone={skyTone(prayer)} aria-hidden>
-            <span className={styles.homeDate}>{date}</span>
-            <div key={prayer} className={styles.orb}>
-              <PrayerIcon prayer={prayer} />
-            </div>
-            <div key={`${prayer}-${slug}`} className={styles.homeTimes}>
-              <strong>{adhan}</strong>
-              <span>{iqamah ? `Iqamah: ${iqamah}` : ""}</span>
-              <b>{SKY_NAMES[prayer]}</b>
-            </div>
-            <div className={styles.picker}>
-              {SKY_ORDER.map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  tabIndex={-1}
-                  data-on={name === prayer ? "" : undefined}
-                  onClick={() => choose(name)}
-                >
-                  {SKY_NAMES[name][0]}
-                </button>
-              ))}
-            </div>
-            <div className={styles.homeTabs}>
-              {mosques.map((item) => (
-                <button
-                  key={item.slug}
-                  type="button"
-                  tabIndex={-1}
-                  data-on={item.slug === slug ? "" : undefined}
-                  onClick={() => setSlug(item.slug)}
-                >
-                  {item.name}
-                </button>
-              ))}
-            </div>
+          <div aria-hidden>
+            <HomeScreen
+              decorative
+              mosques={[mosque]}
+              mosque={mosque}
+              date={date}
+              hijriDate={hijriDate}
+              prayer={prayer}
+              onPrayerChange={choose}
+              isToday
+              onAutoSelect={picked ? undefined : setPrayer}
+            />
           </div>
         </Phone>
       </div>
 
-      <div className={styles.mosquePick}>
-        <h3>Every masjid you go to, one tap apart.</h3>
-        <p>Keep a tab for each mosque and compare their jamaat times.</p>
-        <div className={styles.mosqueTabs} role="group" aria-label="Choose a mosque">
-          {mosques.map((item) => (
-            <button
-              key={item.slug}
-              type="button"
-              className="liquid-glass no-hover"
-              aria-pressed={item.slug === slug}
-              onClick={() => setSlug(item.slug)}
-            >
-              {item.name}
-            </button>
-          ))}
-        </div>
-        <p aria-live="polite">
-          {SKY_NAMES[prayer]} at {mosque.name}: {adhan}
-          {iqamah ? `, iqamah ${iqamah}` : ""}.{" "}
-          <Link href={`/mosques/${mosque.slug}`} prefetch={false}>
-            See this mosque
-          </Link>
-        </p>
-      </div>
+      <p className={styles.demoSummary} aria-live="polite">
+        {prayerName} at {mosque.name}: {adhan}
+        {iqamah ? `, iqamah ${iqamah}` : ""}.{" "}
+        <Link href={`/mosques/${mosque.slug}`} prefetch={false}>
+          See this mosque
+        </Link>
+      </p>
     </section>
   );
 }

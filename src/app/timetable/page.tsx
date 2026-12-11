@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AppPage } from "@/components/marketing/PageShells";
 import TimetableTabContent from "@/components/TimetableTabContent";
 import { getMosques } from "@/lib/mosques";
-import { SITE_NAME } from "@/lib/site";
+import { MASJIDLY_WEB_APP_URL, SITE_NAME } from "@/lib/site";
 
 const title = `Sheffield Prayer Timetables | Monthly & Ramadan | ${SITE_NAME}`;
 const description =
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    url: "/timetable",
+    url: `${MASJIDLY_WEB_APP_URL}/timetable`,
     type: "website",
   },
   twitter: {
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     description,
   },
   alternates: {
-    canonical: "/timetable",
+    canonical: `${MASJIDLY_WEB_APP_URL}/timetable`,
   },
 };
 

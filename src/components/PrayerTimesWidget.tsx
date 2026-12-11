@@ -415,33 +415,35 @@ export default function PrayerTimesWidget({
                   <>Adhan of <span className="text-[#FFB380]">{nextPrayer.name.toUpperCase()}</span> in</>
                 )}
               </h2>
-              <div className="flex items-center justify-center gap-1 sm:gap-2 md:gap-4 xl:gap-5">
-                <button onClick={goToPreviousDay} className="liquid-glass rounded-full p-2 -m-2 min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" aria-label="Previous day">
-                  <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M15 19l-7-7 7-7" /></svg>
-                </button>
-                <div className="flex items-center justify-center gap-1 sm:gap-2 md:gap-4">
-                  <div className="flex flex-col items-center">
-                    <div className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tabular-nums tracking-tighter">{countdown.hours.toString().padStart(2, '0')}</div>
-                    <div className="text-[9px] sm:text-[10px] uppercase tracking-widest text-[#FFB380]/70">hr</div>
+              <div className="@container">
+                <div className="flex items-center justify-center gap-[clamp(0.75rem,5cqi,2rem)]">
+                  <button onClick={goToPreviousDay} className="liquid-glass shrink-0 rounded-full p-2 min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" aria-label="Previous day">
+                    <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M15 19l-7-7 7-7" /></svg>
+                  </button>
+                  <div className="flex items-center justify-center gap-[0.15em] text-[length:clamp(1.75rem,12cqi,4.5rem)]">
+                    <div className="flex flex-col items-center">
+                      <div className="leading-[1.1] font-bold tabular-nums tracking-tighter">{countdown.hours.toString().padStart(2, '0')}</div>
+                      <div className="text-[9px] sm:text-[10px] uppercase tracking-widest text-[#FFB380]/70">hr</div>
+                    </div>
+                    <div className="flex flex-col items-center">
+                      <div className="text-[0.7em] font-bold mb-4">:</div>
+                    </div>
+                    <div className="flex flex-col items-center">
+                      <div className="leading-[1.1] font-bold tabular-nums tracking-tighter">{countdown.minutes.toString().padStart(2, '0')}</div>
+                      <div className="text-[9px] sm:text-[10px] uppercase tracking-widest text-[#FFB380]/70">min</div>
+                    </div>
+                    <div className="flex flex-col items-center">
+                      <div className="text-[0.7em] font-bold mb-4">:</div>
+                    </div>
+                    <div className="flex flex-col items-center">
+                      <div className="leading-[1.1] font-bold tabular-nums tracking-tighter">{countdown.seconds.toString().padStart(2, '0')}</div>
+                      <div className="text-[9px] sm:text-[10px] uppercase tracking-widest text-[#FFB380]/70">sec</div>
+                    </div>
                   </div>
-                  <div className="flex flex-col items-center">
-                    <div className="text-2xl sm:text-4xl md:text-5xl font-bold mb-4">:</div>
-                  </div>
-                  <div className="flex flex-col items-center">
-                    <div className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tabular-nums tracking-tighter">{countdown.minutes.toString().padStart(2, '0')}</div>
-                    <div className="text-[9px] sm:text-[10px] uppercase tracking-widest text-[#FFB380]/70">min</div>
-                  </div>
-                  <div className="flex flex-col items-center">
-                    <div className="text-2xl sm:text-4xl md:text-5xl font-bold mb-4">:</div>
-                  </div>
-                  <div className="flex flex-col items-center">
-                    <div className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tabular-nums tracking-tighter">{countdown.seconds.toString().padStart(2, '0')}</div>
-                    <div className="text-[9px] sm:text-[10px] uppercase tracking-widest text-[#FFB380]/70">sec</div>
-                  </div>
+                  <button onClick={goToNextDay} className="liquid-glass shrink-0 rounded-full p-2 min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" aria-label="Next day">
+                    <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 5l7 7-7 7" /></svg>
+                  </button>
                 </div>
-                <button onClick={goToNextDay} className="liquid-glass rounded-full p-2 -m-2 min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" aria-label="Next day">
-                  <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 5l7 7-7 7" /></svg>
-                </button>
               </div>
             </>
           ) : (
@@ -547,7 +549,7 @@ export default function PrayerTimesWidget({
               variant="secondary"
               className="liquid-glass w-full min-h-[44px] rounded-full touch-manipulation"
             >
-              <Link href={`/mosques/${mosque.slug}/timetable`}>
+              <Link href={`/mosques/${mosque.slug}#timetable`}>
                 View full month timetable
               </Link>
             </Button>
@@ -567,7 +569,7 @@ export default function PrayerTimesWidget({
             variant="secondary"
             className="liquid-glass w-full min-h-[44px] rounded-full touch-manipulation"
           >
-            <Link href={`/mosques/${mosque.slug}/timetable`}>
+            <Link href={`/mosques/${mosque.slug}#timetable`}>
               View full month timetable
             </Link>
           </Button>

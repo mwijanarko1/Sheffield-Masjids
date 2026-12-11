@@ -11,15 +11,15 @@ interface LastTenNightStripProps {
     onSelectNight: (night: number) => void;
     getCompletedCount: (night: number) => number;
     totalItems: number;
-    /** Ramadan mode: current night 1–30 for “today” tab hint. Ignored when `stripSlots` is set. */
+    /** Ramadan mode: current night 1-30 for “today” tab hint. Ignored when `stripSlots` is set. */
     currentNight: number | null;
     accent?: LastTenNightStripAccent;
-    /** When set (e.g. Dhul Hijjah days 1–10), these tab values are shown instead of last Ramadan nights. */
+    /** When set (e.g. Dhul Hijjah days 1-10), these tab values are shown instead of last Ramadan nights. */
     stripSlots?: readonly number[];
     /** Slot to mark as current (e.g. today’s Dhul Hijjah day). Used when `stripSlots` is set. */
     activeSlot?: number | null;
     tablistAriaLabel?: string;
-    /** When set (e.g. Dhul Hijjah), second line under the slot number — usually Gregorian maghrib span. */
+    /** When set (e.g. Dhul Hijjah), second line under the slot number, usually Gregorian maghrib span. */
     slotShortLabel?: (slot: number) => string;
 }
 
@@ -139,7 +139,7 @@ export default function LastTenNightStrip({
                                 />
                             )}
 
-                            {/* "Today" hint — visible when not the active tab */}
+                            {/* "Today" hint, visible when not the active tab */}
                             {isToday && !isActive && (
                                 <span
                                     aria-hidden

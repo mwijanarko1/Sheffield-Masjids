@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
-import { CalendarRange, ChevronLeft, ChevronRight, Settings } from "lucide-react";
+import { useRef, type ReactNode } from "react";
+import { CalendarRange, Check, ChevronLeft, ChevronRight, Clock, Navigation2, Settings } from "lucide-react";
 import PrayerSunPhaseIcon from "@/components/PrayerSunPhaseIcon";
 import type { MasjidlyTimeTheme } from "@/lib/masjidly-theme";
 
@@ -12,6 +12,8 @@ export type HeroPrayerItem = {
   letter: string;
   adhan: string;
   iqamah: string | null;
+  /** Replaces the iqamah line: the Duha window, or a second Jummah. */
+  note?: string | null;
   theme: MasjidlyTimeTheme;
 };
 
@@ -36,6 +38,14 @@ interface MasjidlyHomeHeroProps {
   onToday: () => void;
   showIqamahTime: boolean;
   formatTime: (hhmm: string) => string;
+  /** Degrees to turn the Qibla pointer from the top of the screen. */
+  qiblaRotation?: number | null;
+  /** Present when the device needs a tap before it shares its compass. */
+  onEnableQibla?: () => void;
+  /** Shown instead of a time when there is nothing published for the day. */
+  notice?: ReactNode;
+  /** Saved mosque tabs, pinned to the bottom. */
+  tabs?: ReactNode;
 }
 
 export default function MasjidlyHomeHero({
@@ -59,6 +69,10 @@ export default function MasjidlyHomeHero({
   onToday,
   showIqamahTime,
   formatTime,
+  qiblaRotation = null,
+  onEnableQibla,
+  notice,
+  tabs,
 }: MasjidlyHomeHeroProps) {
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const selected = prayers[selectedIndex] ?? prayers[0];
@@ -66,6 +80,7 @@ export default function MasjidlyHomeHero({
     showIqamahTime && selected && selected.id !== "sunrise" && selected.iqamah && selected.iqamah !== "-"
       ? `Iqamah: ${formatTime(selected.iqamah)}`
       : null;
+  const detailLine = selected?.note ?? iqamahLine;
 
   return (
     <div
@@ -73,14 +88,27 @@ export default function MasjidlyHomeHero({
       style={{ color: fg }}
     >
       {/* Top chrome: calendar | date | settings (Masjidly HomeTopChrome) */}
-      <div className="relative z-20 flex items-center justify-between gap-2 px-4 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)] sm:px-6">
-        <Link
-          href="/timetable"
-          aria-label="Open timetable"
-          className="liquid-glass inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
-        >
-          <CalendarRange size={20} strokeWidth={1.8} aria-hidden />
-        </Link>
+      <div className="relative z-20 flex items-start justify-between gap-2 px-4 pt-3 sm:px-6">
+        <div className="flex shrink-0 flex-col gap-2">
+          <Link
+            href="/timetable"
+            aria-label="Open timetable"
+            className="liquid-glass inline-flex h-11 w-11 items-center justify-center rounded-full"
+          >
+            <CalendarRange size={20} strokeWidth={1.8} aria-hidden />
+          </Link>
+          <Link
+            href="/compare"
+            aria-label="Compare masjids"
+            className="liquid-glass inline-flex h-11 w-11 items-center justify-center rounded-full"
+          >
+            {/* Matches the app's `clock.badge.checkmark`. */}
+            <span className="relative inline-flex">
+              <Clock size={20} strokeWidth={1.8} aria-hidden />
+              <Check size={10} strokeWidth={3.5} className="absolute -bottom-1 -right-1" aria-hidden />
+            </span>
+          </Link>
+        </div>
 
         <div className="flex min-w-0 flex-1 items-center justify-center gap-2 sm:gap-3">
           <button
@@ -91,17 +119,11 @@ export default function MasjidlyHomeHero({
           >
             <ChevronLeft size={18} strokeWidth={1.8} aria-hidden />
           </button>
-          <label className="relative min-w-0 rounded-full border border-current/10 bg-white/18 px-3 py-2 text-center focus-within:ring-2 focus-within:ring-[#47A6FF]/60">
-            <div
-              className="truncate text-[13px] font-semibold tracking-[0.08em]"
-              style={{ color: fgMuted }}
-            >
+          <label className="liquid-glass relative min-w-0 rounded-full px-4 py-2 text-center">
+            <div className="truncate text-[13px] font-semibold tracking-[0.08em]">
               {gregorianDate}
             </div>
-            <div
-              className="truncate text-[10px] font-medium tracking-[0.08em]"
-              style={{ color: fg, opacity: 0.4 }}
-            >
+            <div className="truncate text-[10px] font-medium tracking-[0.08em] opacity-70">
               {hijriDate}
             </div>
             <input
@@ -130,15 +152,10 @@ export default function MasjidlyHomeHero({
           <Settings size={20} strokeWidth={1.8} aria-hidden />
         </Link>
       </div>
-      <nav aria-label="Mosque directory" className="relative z-20 px-4 pt-3 text-center text-sm">
-        <Link href="/mosques" className="inline-flex min-h-11 items-center underline underline-offset-4" style={{ color: fg }}>
-          Browse mosques by city
-        </Link>
-      </nav>
 
       {/* Hero (Masjidly MinimalistPrayerPage) */}
       <div
-        className="relative z-10 flex flex-1 touch-pan-y flex-col items-center px-5 pb-32 pt-10 sm:pt-14"
+        className="relative z-10 flex flex-1 touch-pan-y flex-col items-center px-5 pb-6 pt-10 sm:pt-14"
         onTouchStart={(event) => {
           const touch = event.touches[0];
           touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
@@ -182,6 +199,12 @@ export default function MasjidlyHomeHero({
             }}
             aria-hidden
           />
+          {qiblaRotation !== null ? (
+            <span className="absolute inset-0" style={{ transform: `rotate(${qiblaRotation}deg)` }}>
+              <Navigation2 size={18} fill="currentColor" className="absolute -top-2.5 left-1/2 -translate-x-1/2" aria-hidden />
+              <span className="sr-only">Qibla direction</span>
+            </span>
+          ) : null}
           {showCountdown && countdownClock ? (
             <span className="flex flex-col items-center gap-1 px-2 text-center">
               {countdownLabel ? (
@@ -196,25 +219,32 @@ export default function MasjidlyHomeHero({
           )}
         </button>
 
+        {onEnableQibla ? (
+          <button type="button" onClick={onEnableQibla} className="liquid-glass -mt-6 mb-6 rounded-full px-4 py-1.5 text-xs">
+            Show Qibla
+          </button>
+        ) : null}
+
         <div className="flex w-full max-w-lg flex-col items-center gap-1.5 text-center">
           <div
-            className="w-full text-[clamp(3.25rem,14vw,5.5rem)] font-light leading-none tracking-[-0.02em]"
+            className="w-full text-[clamp(3.25rem,14vw,5.5rem)] font-sans font-light leading-none tabular-nums"
             style={{ textShadow: `0 5px 10px ${fg}1A` }}
           >
             {selected?.adhan ? formatTime(selected.adhan) : "-"}
           </div>
-          {iqamahLine ? (
+          {detailLine ? (
             <div
-              className="max-w-[20rem] text-[clamp(1rem,4vw,1.625rem)] font-normal tracking-[0.02em]"
+              className="max-w-[20rem] font-sans text-[clamp(1rem,4vw,1.625rem)] font-normal"
               style={{ color: fg, opacity: 0.78 }}
             >
-              {iqamahLine}
+              {detailLine}
             </div>
           ) : null}
+          {notice}
         </div>
 
         <div className="mt-auto flex w-full flex-col items-center gap-6 pb-2 pt-16">
-          <div className="text-[clamp(1.75rem,6vw,2.25rem)] font-normal tracking-[-0.01em]">
+          <div className="font-heading text-[clamp(1.75rem,6vw,2.25rem)] font-bold">
             {selected?.label ?? ""}
           </div>
 
@@ -246,6 +276,11 @@ export default function MasjidlyHomeHero({
               );
             })}
           </div>
+          {tabs ? (
+            <div className="flex w-full justify-center sm:justify-start" onTouchStart={(event) => event.stopPropagation()} onTouchEnd={(event) => event.stopPropagation()}>
+              {tabs}
+            </div>
+          ) : null}
         </div>
       </div>
     </div>

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { Plus } from "lucide-react";
 
 /** Shown on the home page and on /faq. */
 export const FAQS: { question: string; answer: ReactNode }[] = [
@@ -7,6 +8,11 @@ export const FAQS: { question: string; answer: ReactNode }[] = [
     question: "Where do the prayer times come from?",
     answer:
       "From timetables that each mosque publishes. They are not calculated from your location. When a mosque has not published a time, we do not guess one.",
+  },
+  {
+    question: "Why do some cities show one calendar instead of many mosques?",
+    answer:
+      "Some countries publish a single official timetable per city rather than per mosque. Those entries are labelled as city prayer times and list adhan times only, since no per-mosque congregation times are published.",
   },
   {
     question: "What is the difference between adhan and iqamah?",
@@ -58,3 +64,22 @@ export const FAQS: { question: string; answer: ReactNode }[] = [
     ),
   },
 ];
+
+/** The open accordion. Style it with story.module.css `.faq` on an ancestor. */
+export function FaqList() {
+  return (
+    <div>
+      {FAQS.map(({ question, answer }) => (
+        <details key={question} name="faq">
+          <summary>
+            <h3>{question}</h3>
+            <span className="liquid-glass" aria-hidden>
+              <Plus size={20} />
+            </span>
+          </summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
