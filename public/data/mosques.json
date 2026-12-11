@@ -4345,6 +4345,20 @@
       "website": "https://www.taybahmasjid.co.uk"
     },
     {
+      "id": "masjid-umar-nottingham",
+      "name": "Masjid Umar",
+      "address": "398 Alfreton Road, Radford, Nottingham NG7 5NG, United Kingdom",
+      "lat": 52.964247,
+      "lng": -1.178107,
+      "slug": "masjid-umar-nottingham",
+      "citySlug": "nottingham",
+      "cityName": "Nottingham",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "isHidden": false,
+      "website": "https://masjidumar.org.uk"
+    },
+    {
       "id": "european-islamic-centre",
       "name": "European Islamic Centre (EIC)",
       "address": "79 Manchester Road, Oldham OL8 4LN, United Kingdom",
