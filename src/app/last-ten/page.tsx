@@ -1,35 +1,7 @@
-import type { Metadata } from "next";
-import { AppPage } from "@/components/marketing/PageShells";
-import LastTenNightsPage from "@/components/LastTenNightsPage";
-import { SITE_NAME } from "@/lib/site";
+import { notFound } from "next/navigation";
 
-const title = `Ramadan Checklist | ${SITE_NAME}`;
-const description =
-  "Track a nightly Ramadan checklist with adhkar, duas, and progress saved in your browser.";
-
-export const metadata: Metadata = {
-  title: "Ramadan Checklist",
-  description,
-  alternates: {
-    canonical: "/last-ten",
-  },
-  openGraph: {
-    title,
-    description,
-    url: "/last-ten",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-  },
-};
-
+// The last ten nights checklist is not published. This route stays as a 404 so
+// old external links dead-end cleanly instead of 500ing on missing data.
 export default function LastTenPage() {
-  return (
-    <AppPage>
-      <LastTenNightsPage />
-    </AppPage>
-  );
+  notFound();
 }

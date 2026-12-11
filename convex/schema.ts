@@ -120,7 +120,7 @@ export default defineSchema({
 
   /**
    * Device push subscriptions for iqamah-change alerts.
-   * Public registration (no auth) — validate tightly and rate-limit.
+   * Public registration (no auth), validate tightly and rate-limit.
    * Tokens are sensitive; never log full values.
    */
   pushSubscriptions: defineTable({

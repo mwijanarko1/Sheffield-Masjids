@@ -1,12 +1,13 @@
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Menu } from "lucide-react";
+import { ChevronDown, Globe, Menu } from "lucide-react";
 import { MASJIDLY_MODERN_SKIES } from "@/lib/masjidly-theme";
-import { MASJIDLY_APP_STORE_URL, MASJIDLY_PLAY_STORE_URL } from "@/lib/site";
-import { FOOTER_NAV, LEGAL_NAV, PRIMARY_NAV } from "@/lib/site-nav";
+import { MASJIDLY_WEB_APP_URL } from "@/lib/site";
+import { FOOTER_NAV, PRIMARY_NAV, RESOURCES_NAV } from "@/lib/site-nav";
 import styles from "./marketing.module.css";
 import NavBar from "./NavBar";
+import StoreLinks from "./StoreLinks";
 
 const skyVariables = Object.fromEntries(
   Object.entries(MASJIDLY_MODERN_SKIES).map(([prayer, { sky }]) => [`--sky-${prayer}`, sky]),
@@ -23,11 +24,13 @@ function Brand() {
 
 /** The floating navigation, shared by every page. */
 export function SiteNav() {
-  const links = PRIMARY_NAV.map((item) => (
+  const toLink = (item: { href: string; label: string }) => (
     <Link key={item.href} href={item.href} prefetch={false}>
       {item.label}
     </Link>
-  ));
+  );
+  const links = PRIMARY_NAV.map(toLink);
+  const resourceLinks = RESOURCES_NAV.map(toLink);
 
   return (
     <NavBar>
@@ -35,6 +38,13 @@ export function SiteNav() {
 
       <nav className={styles.navLinks} aria-label="Main navigation">
         {links}
+        <button type="button" className={styles.resourcesButton} popoverTarget="resources-menu">
+          Resources
+          <ChevronDown size={16} aria-hidden />
+        </button>
+        <div id="resources-menu" popover="auto" className={`${styles.getMenu} ${styles.resourcesMenu}`}>
+          {resourceLinks}
+        </div>
       </nav>
 
       <div className={styles.navActions}>
@@ -43,11 +53,13 @@ export function SiteNav() {
           <ChevronDown size={16} aria-hidden />
         </button>
         <div id="get-app-menu" popover="auto" className={styles.getMenu}>
-          <a href={MASJIDLY_APP_STORE_URL} target="_blank" rel="noopener noreferrer">
-            iOS <small>App Store</small>
-          </a>
-          <a href={MASJIDLY_PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
-            Android <small>Google Play</small>
+          <StoreLinks variant="glass" />
+          <a href={MASJIDLY_WEB_APP_URL} className={`${styles.store} ${styles.storeGlass}`}>
+            <Globe size={22} aria-hidden />
+            <span>
+              <small>Open the</small>
+              Web app
+            </span>
           </a>
         </div>
 
@@ -55,7 +67,11 @@ export function SiteNav() {
           <summary className="liquid-glass" aria-label="Menu">
             <Menu size={22} aria-hidden />
           </summary>
-          <nav aria-label="Main navigation">{links}</nav>
+          <nav aria-label="Main navigation">
+            {links}
+            <p>Resources</p>
+            {resourceLinks}
+          </nav>
         </details>
       </div>
     </NavBar>
@@ -69,7 +85,7 @@ function SiteFooter() {
         <div className={styles.footerTop}>
           <div className={styles.footerBrand}>
             <Brand />
-            <p>Prayer and iqamah times as your mosque publishes them.</p>
+            <p>Adhan and iqamah times as your mosque publishes them.</p>
           </div>
           {FOOTER_NAV.map((group) => (
             <nav key={group.title} aria-label={group.title}>
@@ -95,13 +111,7 @@ function SiteFooter() {
         </svg>
 
         <div className={styles.footerBase}>
-          <nav aria-label="Legal">
-            {LEGAL_NAV.map((link) => (
-              <Link key={link.href} href={link.href} prefetch={false}>
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+          <p>© {new Date().getFullYear()} Masjidly. All rights reserved.</p>
           <p>
             Made by{" "}
             <a href="https://mikhailwijanarko.com" target="_blank" rel="noopener noreferrer">
@@ -114,13 +124,15 @@ function SiteFooter() {
   );
 }
 
-/** Pass `header={false}` when the page renders `<SiteNav />` itself. */
+/** Pass `header={false}` when the page renders `<SiteNav />` itself, or has none. */
 export default function MarketingShell({
   children,
   header = true,
+  footer = true,
 }: {
   children: ReactNode;
   header?: boolean;
+  footer?: boolean;
 }) {
   return (
     <div className={styles.site} style={skyVariables}>
@@ -130,7 +142,7 @@ export default function MarketingShell({
         </header>
       ) : null}
       <main>{children}</main>
-      <SiteFooter />
+      {footer ? <SiteFooter /> : null}
     </div>
   );
 }
