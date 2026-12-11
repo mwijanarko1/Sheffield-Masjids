@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ChevronDown, Globe, Menu } from "lucide-react";
 import { MASJIDLY_MODERN_SKIES } from "@/lib/masjidly-theme";
 import { MASJIDLY_WEB_APP_URL } from "@/lib/site";
-import { FOOTER_NAV, PRIMARY_NAV, RESOURCES_NAV } from "@/lib/site-nav";
+import { FOOTER_NAV, PRIMARY_NAV, RESOURCES_NAV, TRAILING_NAV } from "@/lib/site-nav";
 import styles from "./marketing.module.css";
 import NavBar from "./NavBar";
 import StoreLinks from "./StoreLinks";
@@ -31,6 +31,7 @@ export function SiteNav() {
   );
   const links = PRIMARY_NAV.map(toLink);
   const resourceLinks = RESOURCES_NAV.map(toLink);
+  const trailingLinks = TRAILING_NAV.map(toLink);
 
   return (
     <NavBar>
@@ -45,6 +46,7 @@ export function SiteNav() {
         <div id="resources-menu" popover="auto" className={`${styles.getMenu} ${styles.resourcesMenu}`}>
           {resourceLinks}
         </div>
+        {trailingLinks}
       </nav>
 
       <div className={styles.navActions}>
@@ -71,6 +73,8 @@ export function SiteNav() {
             {links}
             <p>Resources</p>
             {resourceLinks}
+            <p>More</p>
+            {trailingLinks}
           </nav>
         </details>
       </div>

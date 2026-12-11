@@ -770,7 +770,6 @@
 .footerBrand p {
   max-width: 32ch;
   margin-top: 12px;
-  font-size: 0.9375rem;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.72);
 }
@@ -855,7 +854,14 @@
   }
 
   .footerTop {
-    grid-template-columns: 1.6fr repeat(3, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Room for the brand beside four link columns without wrapping "Ramadan timetables". */
+@media (min-width: 1100px) {
+  .footerTop {
+    grid-template-columns: 1.6fr repeat(4, 1fr);
   }
 
   .footerBrand {
