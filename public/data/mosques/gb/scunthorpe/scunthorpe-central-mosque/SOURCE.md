@@ -60,7 +60,7 @@ Mapping to the repo monthly format:
 
 - **`jummahTime` is the Friday Dhuhr adhan, not the iqamah.** Do not write it to
   `jummah_iqamah`; use that day's `dhuhrIqamah` (currently `13:00`).
-- `?month=` is 1–12 and `?year=` is required; a bare `?month=11` also works but
+- `?month=` is 1-12 and `?year=` is required; a bare `?month=11` also works but
   defaults to the current year.
 - The endpoint returns HTTP 200 with `times: []` for years/ months the mosque has
   not published yet (2027+ was empty when checked), so treat an empty array as
@@ -82,9 +82,9 @@ timetable in bulk, so the extraction script uses it instead.
 python3 scripts/extract-salaah-times-apps.py --year 2026 --months 11 --skip-batley --skip-dewsbury
 ```
 
-`scripts/extract-salaah-times-apps.py` writes `january.json`–`december.json` here.
+`scripts/extract-salaah-times-apps.py` writes `january.json`-`december.json` here.
 Verified against the app's own App Group cache for 2026-10-11 and against the
-committed November file (days 1–7 identical; the endpoint also supplies the
+committed November file (days 1-7 identical; the endpoint also supplies the
 later days the app only caches a week ahead).
 
 ## Monthly JSON in this repo

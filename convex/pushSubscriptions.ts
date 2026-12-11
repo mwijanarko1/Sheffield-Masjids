@@ -84,7 +84,7 @@ async function consumeRateLimit(
 
 /**
  * Register or refresh a device push token for iqamah-change alerts.
- * Upserts by token. Public (unauthenticated) — rate-limited + validated.
+ * Upserts by token. Public (unauthenticated), rate-limited + validated.
  */
 export const register = mutation({
   args: {
@@ -120,7 +120,7 @@ export const register = mutation({
 
     // Soft cap storage growth from unauthenticated inserts.
     // Approximate: scan is expensive; use a cheap sample via lastSeen index size check
-    // by refusing new inserts when a sentinel is set is not available — count via limited collect.
+    // by refusing new inserts when a sentinel is set is not available, count via limited collect.
     const sample = await ctx.db.query("pushSubscriptions").take(MAX_SUBSCRIPTIONS);
     if (sample.length >= MAX_SUBSCRIPTIONS) {
       throw new Error("Subscription capacity reached");

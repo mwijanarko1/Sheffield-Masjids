@@ -85,13 +85,7 @@ export default function LastTenChecklist({
                 aria-label={isOpen ? "Collapse details" : "Expand details"}
                 aria-expanded={isOpen}
                 onClick={() => setOpenId(isOpen ? null : item.id)}
-                className={cn(
-                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-all duration-200",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-ring-focus)]",
-                  isOpen
-                    ? "bg-[var(--theme-accent-countdown)]/15 text-[var(--theme-accent-countdown)]"
-                    : "text-[var(--theme-fg,#fff)]/40 hover:bg-white/8 hover:text-[var(--theme-fg,#fff)]/60",
-                )}
+                className="liquid-glass flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
               >
                 <ChevronDown
                   className={cn(

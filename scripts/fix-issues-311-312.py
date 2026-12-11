@@ -90,7 +90,7 @@ def ensure_daily_iqamah(month: dict, day: int) -> dict:
             key=lambda r: int(str(r["date_range"]).split("-", 1)[0]),
         )
         return target
-    # No covering row — create a new single-day entry.
+    # No covering row: create a new single-day entry.
     target = {
         "date_range": str(day),
         "fajr": "",

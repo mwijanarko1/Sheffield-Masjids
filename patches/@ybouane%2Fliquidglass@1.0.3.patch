@@ -1,0 +1,17 @@
+diff --git a/dist/index.js b/dist/index.js
+index 10897f2a4b0027c888468c892c8168c26dcf2076..fc194a7cd2eddaf9a9d39982a4e01ce4eff3609b 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -941,7 +941,11 @@ async function buildFontBlocks() {
+       await sheet.replace(cssText);
+       for (const rule of sheet.cssRules) {
+         if (rule.type === CSSRule.FONT_FACE_RULE) {
+-          fontFaceRules.push(rule.cssText);
++          // Font URLs are relative to the stylesheet, not to the page.
++          fontFaceRules.push(rule.cssText.replace(
++            /url\(\s*(['"]?)(?!data:)([^'")\s]+)\1\s*\)/g,
++            (_, quote, url) => `url("${new URL(url, link.href).href}")`
++          ));
+         }
+       }
+     } catch {

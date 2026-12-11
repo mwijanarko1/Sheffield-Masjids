@@ -15,7 +15,7 @@ export default function LastTenWelcomeModal() {
                 setIsOpen(true);
             }
         } catch {
-            // localStorage unavailable — skip modal
+            // localStorage unavailable, skip modal
         }
     }, []);
 
@@ -39,7 +39,7 @@ export default function LastTenWelcomeModal() {
         >
             {/* Backdrop */}
             <div
-                className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+                className="absolute inset-0 bg-black/35"
                 onClick={dismiss}
                 aria-hidden
             />
@@ -47,8 +47,7 @@ export default function LastTenWelcomeModal() {
             {/* Modal content */}
             <div
                 className={cn(
-                    "relative z-10 mx-4 mb-4 w-full max-w-md rounded-3xl border border-white/12 p-6 shadow-2xl sm:mb-0",
-                    "bg-gradient-to-br from-[#0F1D35] via-[#0A1128] to-[#162544]",
+                    "liquid-glass-panel relative z-10 mx-4 mb-4 w-full max-w-md rounded-3xl p-6 sm:mb-0",
                     "animate-in slide-in-from-bottom-4 fade-in duration-300",
                 )}
             >
@@ -57,7 +56,7 @@ export default function LastTenWelcomeModal() {
                     type="button"
                     onClick={dismiss}
                     aria-label="Close"
-                    className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg text-white/40 transition-colors hover:bg-white/8 hover:text-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-ring-focus)]"
+                    className="liquid-glass absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full"
                 >
                     <X className="h-4 w-4" />
                 </button>
@@ -80,7 +79,7 @@ export default function LastTenWelcomeModal() {
                     the last days of Ramadan.
                 </p>
                 <p className="mb-5 text-sm leading-relaxed text-white/70">
-                    Each night has the same set of recommended acts of worship — tick them
+                    Each night has the same set of recommended acts of worship, tick them
                     off as you go. Your progress is saved on this device so you can track
                     your consistency across every night.
                 </p>
@@ -89,7 +88,7 @@ export default function LastTenWelcomeModal() {
                 <button
                     type="button"
                     onClick={dismiss}
-                    className="w-full min-h-[48px] rounded-2xl bg-[var(--theme-accent-countdown)] px-6 py-3 text-sm font-semibold text-[var(--theme-bg)] shadow-lg transition-all hover:bg-[var(--theme-highlight-cream)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-ring-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--theme-bg)] active:scale-[0.98]"
+                    className="liquid-glass w-full min-h-[48px] rounded-full px-6 py-3 text-sm font-semibold"
                 >
                     Get Started
                 </button>

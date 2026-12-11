@@ -5,6 +5,8 @@ import { ExternalLink, X } from "lucide-react";
 import { Mosque } from "@/types/prayer-times";
 import { usePersistedMosque } from "@/hooks/use-persisted-mosque";
 import { GlassSelect } from "@/components/ui/glass-select";
+import ClosestMosque from "@/components/ClosestMosque";
+import { MASJIDLY_SITE_LINK } from "@/lib/site";
 import {
   useMasjidlyTheme,
   type MasjidlyThemeMode,
@@ -214,6 +216,12 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
     setUses24HourTime,
     showIqamahTime,
     setShowIqamahTime,
+    showDuhaTime,
+    setShowDuhaTime,
+    showQibla,
+    setShowQibla,
+    asrPreference,
+    setAsrPreference,
   } = useMasjidlyTheme();
 
   const fg = textColorForTheme(theme);
@@ -222,15 +230,15 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
 
   return (
     <div
-      className="mx-auto w-full max-w-xl px-5 pb-10 pt-2 sm:px-6 sm:pb-14"
+      className="mx-auto w-full max-w-xl px-5 pb-10 pt-4 sm:px-6 sm:pb-14"
       style={{ color: fg }}
     >
       <div className="mb-6 flex items-center gap-4">
-        <h1 className="min-w-0 flex-1 text-[34px] font-bold leading-tight tracking-tight">
+        <h1 className="min-w-0 flex-1 font-heading text-[34px] font-bold leading-tight">
           Settings
         </h1>
         <Link
-          href="/"
+          href="/prayer-times"
           aria-label="Close settings"
           className="inline-flex h-9 w-9 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
           style={{ background: `${fg}1A`, color: fg }}
@@ -295,6 +303,7 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
                   searchMinOptions={Number.POSITIVE_INFINITY}
                 />
               </div>
+              <ClosestMosque mosques={mosques} selected={selectedMosque} onUse={setSelectedMosque} />
             </div>
           </SettingsCard>
         </section>
@@ -317,6 +326,37 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
               fg={fg}
               fgMuted={fgMuted}
             />
+            <Divider fg={fg} />
+            <SettingsToggle
+              title="Show Duha time"
+              checked={showDuhaTime}
+              onChange={setShowDuhaTime}
+              fg={fg}
+              fgMuted={fgMuted}
+            />
+            <Divider fg={fg} />
+            <SettingsToggle
+              title="Qibla compass"
+              checked={showQibla}
+              onChange={setShowQibla}
+              fg={fg}
+              fgMuted={fgMuted}
+            />
+            <Divider fg={fg} />
+            <div className="px-4 py-3">
+              <p className="mb-2 text-[17px] font-medium" style={{ color: fg }}>
+                Asr iqamah
+              </p>
+              <GlassSelect
+                options={[
+                  { id: "first", name: "First Asr (Mithl 1)" },
+                  { id: "second", name: "Second Asr (Mithl 2)" },
+                ]}
+                value={asrPreference}
+                onChange={(id) => setAsrPreference(id === "second" ? "second" : "first")}
+                ariaLabel="Select Asr iqamah"
+              />
+            </div>
           </SettingsCard>
         </section>
 
@@ -327,7 +367,7 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
               <p className="mb-2 text-[17px] font-medium" style={{ color: fg }}>
                 Sky theme
               </p>
-              <div className="inline-flex rounded-full p-1" style={{ background: `${fg}14` }}>
+              <div className="inline-flex gap-2">
                 {(["dynamic", "fixed"] satisfies MasjidlyThemeMode[]).map((mode) => {
                   const active = themeMode === mode;
                   return (
@@ -335,11 +375,8 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
                       key={mode}
                       type="button"
                       onClick={() => setThemeMode(mode)}
-                      className="rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-                      style={{
-                        background: active ? "#47A6FF" : "transparent",
-                        color: active ? "#fff" : fg,
-                      }}
+                      aria-pressed={active}
+                      className="liquid-glass rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider"
                     >
                       {mode}
                     </button>
@@ -406,9 +443,10 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
               <RowLink href="/contact" label="Contact page" fg={fg} />
               <Divider fg={fg} />
               <RowLink
-                href="/masjidly"
+                href={`${MASJIDLY_SITE_LINK}/#get-app`}
                 label="Masjidly app"
                 fg={fg}
+                external
               />
             </nav>
           </SettingsCard>

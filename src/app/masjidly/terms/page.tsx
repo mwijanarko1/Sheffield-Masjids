@@ -1,97 +1,74 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import MasjidlyLayout from "@/components/masjidly/MasjidlyLayout";
+import { ContentPage } from "@/components/marketing/PageShells";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions",
+  title: "Terms of Use",
   description: "Terms of use for the Masjidly app.",
   alternates: { canonical: "/masjidly/terms" },
 };
 
 export default function MasjidlyTermsPage() {
   return (
-    <MasjidlyLayout>
-      <div className="mx-auto max-w-3xl px-6 py-24 sm:px-8 sm:py-32">
-        <Link
-          href="/masjidly"
-          className="mb-10 inline-flex min-h-[44px] items-center gap-2 rounded-lg text-sm font-semibold uppercase tracking-widest text-white/50 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
-        >
-          <span aria-hidden className="text-lg">←</span> Back to Masjidly
-        </Link>
+    <ContentPage title="Terms of Use">
+      <p>
+        Mikhail Wijanarko provides Masjidly. These terms apply to your use of the app on Apple and Android
+        devices. The website and its public API have separate <a href="/terms">Website Terms of Use</a>.
+      </p>
 
-        <article className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-xl sm:p-12">
-          {/* Specular top edge */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute top-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
-          />
+      <section>
+        <h2>Using the App</h2>
+        <p>
+          You may use the app for personal reference. Do not use it to send malicious traffic, bypass service
+          limits, or interfere with other users&apos; access.
+          These terms do not restrict anything that applicable law or an open-source licence allows.
+        </p>
+      </section>
 
-          <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl mb-8">
-            Terms & Conditions
-          </h1>
+      <section>
+        <h2>Timetables, Reminders and Prayer Focus</h2>
+        <p>
+          Timetables and Qibla directions are for reference. A cached timetable may not show a recent
+          change. Confirm adhan, iqamah, and Jumu&apos;ah times directly with the mosque before travelling or planning
+          a visit. A listing does not imply that we represent the mosque.
+        </p>
+        <p>
+          Reminders and Prayer Focus depend on device permissions and operating system behaviour. Notifications
+          may arrive late or not at all. Prayer Focus is optional and can be turned off in Settings.
+        </p>
+      </section>
 
-          <div className="space-y-8 text-base leading-relaxed text-white/75">
-            <p className="text-lg text-white font-medium leading-normal">
-              By using Masjidly, you agree to these terms.
-            </p>
+      <section>
+        <h2>Content and Third-Party Services</h2>
+        <p>
+          Masjidly and third parties retain their respective rights in the app, branding, and timetable materials.
+          App stores, map services, and linked sites have their own terms and privacy policies. Any applicable store
+          terms also govern your use of that store.
+        </p>
+      </section>
 
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-white tracking-tight">Use of the Service</h2>
-              <p>
-                Masjidly provides official mosque prayer times and related features for personal, non-commercial reference. The app displays adhan and iqamah times sourced directly from participating mosques. You may not reverse-engineer, redistribute, or commercially exploit the app or its data without written permission.
-              </p>
-            </section>
+      <section>
+        <h2>Availability and Your Rights</h2>
+        <p>
+          Features may change as we update the app or as platforms change. We do not promise that the app will be
+          uninterrupted or that its information will always be current or accurate. Nothing in these terms limits your
+          statutory rights or any liability that cannot be limited by law.
+        </p>
+      </section>
 
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-white tracking-tight">Accuracy</h2>
-              <p>
-                We strive for accuracy but do not guarantee that prayer times are correct at all times. Mosque timetables may change without notice. Always confirm with your local mosque for the most accurate prayer and iqamah times.
-              </p>
-            </section>
+      <section>
+        <h2>Privacy, Changes and Contact</h2>
+        <p>
+          See the <a href="/masjidly/privacy">Masjidly Privacy Policy</a> for how we handle personal data. If we
+          change these terms, we will post the revised terms here and update the date below. For questions,
+          complaints, or accessibility issues, email <a href="mailto:mikhailspeaks@gmail.com">mikhailspeaks@gmail.com</a>.
+        </p>
+      </section>
 
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-white tracking-tight">Intellectual Property</h2>
-              <p>
-                All content, design, code, and branding within Masjidly are proprietary and protected by copyright and other intellectual property laws. The Masjidly name, logo, and visual identity may not be used without permission.
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-white tracking-tight">Limitation of Liability</h2>
-              <p>
-                Masjidly is provided "as is" without warranties of any kind. We are not liable for any direct, indirect, incidental, or consequential damages arising from your use of the app or reliance on its prayer time data.
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-white tracking-tight">Changes to Terms</h2>
-              <p>
-                We may update these terms from time to time. Continued use of the app after changes constitutes acceptance of the revised terms.
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-white tracking-tight">Contact</h2>
-              <p>
-                For questions about these terms, contact{" "}
-                <a
-                  href="mailto:mikhailspeaks@gmail.com"
-                  className="font-semibold text-[#47A6FF] underline underline-offset-4 hover:text-[#2E8DFF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 rounded"
-                >
-                  mikhailspeaks@gmail.com
-                </a>
-                .
-              </p>
-            </section>
-
-            <footer className="pt-8 border-t border-white/10">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
-                Last updated: May 2026
-              </p>
-            </footer>
-          </div>
-        </article>
-      </div>
-    </MasjidlyLayout>
+      <p>Last updated: 10 December 2026</p>
+      <p>
+        Adapted from a template by <a href="https://github.com/General-Legal/legal-templates">General Legal</a>,
+        which has not reviewed these terms.
+      </p>
+    </ContentPage>
   );
 }

@@ -51,7 +51,8 @@ Do not present one mosque's iqamah time as a city-wide time. Ask which mosque th
 
 ## Preferred entry points
 
-- Home and today's times: https://masjidly.com/
+- Home and app downloads: https://masjidly.com/
+- Today's prayer times: https://masjidly.com/prayer-times
 - Mosques by city and country: https://masjidly.com/mosques
 - All timetables: https://masjidly.com/timetable
 - Compare mosques: https://masjidly.com/compare

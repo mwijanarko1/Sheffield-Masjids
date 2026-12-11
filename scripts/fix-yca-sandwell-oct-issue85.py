@@ -2,7 +2,7 @@
 """Fix YCA Sandwell October 2026 iqamah bands from PDF vision (issue #85).
 
 Source PDF: YCC_Masjid_Prayer_Timetable_October_2026.pdf
-Khutbah times are NOT jummah_iqamah — keep dhuhr jamaat (13:30).
+Khutbah times are NOT jummah_iqamah, keep dhuhr jamaat (13:30).
 Maghrib jamaat equals Maghrib start (no delay).
 """
 from __future__ import annotations

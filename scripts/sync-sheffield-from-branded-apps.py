@@ -156,7 +156,7 @@ def cell_problem(row: dict, field: str) -> str | None:
     if field == "isha":
         # The app sometimes publishes the Isha adhan in the morning (e.g.
         # December 2026 days 1-17 read 06:08 instead of 17:08), which is always
-        # an AM/PM conversion defect — Isha adhan never falls before Dhuhr.
+        # an AM/PM conversion defect: Isha adhan never falls before Dhuhr.
         a, d = to_min(val), to_min(row.get("dhuhur"))
         if a is not None and d is not None and a < d:
             return f"isha adhan {val} precedes dhuhr {row.get('dhuhur')}"
@@ -305,7 +305,7 @@ def main() -> None:
                     ri[repo_key] = new
 
             if not adhan_ok:
-                print(f"  SKIP {month} adhan — {why}")
+                print(f"  SKIP {month} adhan, {why}")
 
             # Jumu'ah: every branded app reports one flat value for the whole
             # year (e.g. 12:30 in June, before dhuhr). Stale placeholder, never synced.
@@ -313,7 +313,7 @@ def main() -> None:
             if len(jum) == 1 and next(iter(jum)) != doc.get("jummah_iqamah"):
                 print(
                     f"  KEEP {month} jummah_iqamah: repo {doc.get('jummah_iqamah')}, "
-                    f"app {next(iter(jum))} (flat placeholder — not synced)"
+                    f"app {next(iter(jum))} (flat placeholder, not synced)"
                 )
                 kept += 1
 

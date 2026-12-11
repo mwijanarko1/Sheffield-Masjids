@@ -1,0 +1,569 @@
+/*
+ * Inner pages. Everything sits straight on the page's sky (docs/DESIGN.md), so
+ * text and hairlines take the inherited colour.
+ */
+.page {
+  --hairline: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.page a {
+  text-underline-offset: 4px;
+}
+
+.head,
+.section,
+.split,
+.reading > section,
+.finder,
+.article {
+  width: min(100% - 32px, 1120px);
+  margin-inline: auto;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: calc(112px + env(safe-area-inset-top, 0px)) 0 24px;
+}
+
+.page .head h1 {
+  max-width: 11em;
+  font-size: clamp(3rem, 7.5vw, 6.5rem);
+  line-height: 0.95;
+  overflow-wrap: break-word;
+}
+
+/* Mosque names run long. */
+.page .compact h1 {
+  max-width: 14em;
+  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+  line-height: 1;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.lead {
+  max-width: 32em;
+  margin-top: 20px;
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  text-wrap: pretty;
+}
+
+.head > form {
+  margin-top: 28px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.section {
+  padding-block: 32px 48px;
+}
+
+.page .section > h2 {
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  line-height: 1.05;
+}
+
+/*
+ * Split: headline on the left, content on the right, a hairline above. Every
+ * section of a reading page is one.
+ */
+.split,
+.reading > section {
+  display: grid;
+  align-content: start;
+  padding-block: 40px;
+  border-top: 1px solid var(--hairline);
+}
+
+.page .split > h2,
+.page .reading > section > h2 {
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.split > * + *,
+.reading > section > * + * {
+  margin-top: 20px;
+}
+
+.split p,
+.split li,
+.split label,
+.reading > section p,
+.reading > section li {
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.split p,
+.reading > section p {
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+.split p:not(.rowName) a,
+.reading > section p a,
+.links a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (min-width: 900px) {
+  .split,
+  .reading > section {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 80px;
+  }
+
+  /* The headline holds still while a long list passes it. */
+  .split > h2,
+  .reading > section > h2 {
+    position: sticky;
+    top: 104px;
+    grid-column: 1;
+    grid-row: 1 / span 40;
+    align-self: start;
+  }
+
+  .split > :not(h2),
+  .reading > section > :not(h2) {
+    grid-column: 2;
+  }
+
+  .split > h2 + *,
+  .reading > section > h2 + * {
+    margin-top: 0;
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Reading pages: an opening paragraph, then splits. */
+.reading {
+  padding-bottom: 48px;
+}
+
+.reading > :not(section) {
+  width: min(100% - 32px, 1120px);
+  margin-inline: auto;
+}
+
+.reading > :not(section) + :not(section) {
+  margin-top: 20px;
+}
+
+.reading > p {
+  font-size: 1.125rem;
+}
+
+.reading > p a,
+.reading form a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.reading > :not(section) + section {
+  margin-top: 32px;
+}
+
+.reading > section + :not(section) {
+  padding-top: 32px;
+  border-top: 1px solid var(--hairline);
+}
+
+.reading > form {
+  max-width: 1120px;
+  padding-block: 40px;
+  border-top: 1px solid var(--hairline);
+}
+
+.reading > form > * {
+  max-width: 640px;
+}
+
+/* Row list: a large name, a quiet detail, a hairline. */
+.rows > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.section > h2 + .rows {
+  margin-top: 16px;
+}
+
+.page .rowName {
+  font-family: var(--font-heading-local);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.rowName a {
+  display: inline-block;
+  padding-block: 4px;
+}
+
+.rowName a:hover {
+  text-decoration: underline;
+}
+
+.rowName small {
+  /* On its own line, and inline-block so the link's hover underline skips it. */
+  display: inline-block;
+  width: 100%;
+  margin-top: 4px;
+  font-family: var(--font-sans-local);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.rowDetail {
+  font-size: 1.0625rem;
+}
+
+.rows .rowAction {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.figure {
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-variant-numeric: tabular-nums;
+}
+
+/* City filter: one glass field over the list it narrows, with a request action beside it. */
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.filterRow .filter {
+  flex: 1 1 280px;
+}
+
+.requestButton {
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 520px);
+  padding: 6px 18px;
+  border-radius: 999px;
+}
+
+.page label.filter {
+  cursor: text;
+  transform: none;
+}
+
+.filter svg {
+  flex-shrink: 0;
+}
+
+.filter input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.0625rem;
+}
+
+.filter input::placeholder {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.noMatch:not(:empty) {
+  margin-top: 24px;
+  font-size: 1.125rem;
+}
+
+.section > search ~ .rows {
+  margin-top: 16px;
+}
+
+/* Name index: a country over its cities, set in columns. */
+.countryCount {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-sans-local);
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+
+.names {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr));
+  column-gap: 32px;
+}
+
+.split .names {
+  margin-top: 0;
+}
+
+.names a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.names a:hover > :first-child {
+  text-decoration: underline;
+}
+
+.names a > :last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ramadan: the countdown is the page's biggest figure. */
+.countdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  margin-top: 28px;
+}
+
+.page .countdown p {
+  font-size: 1.125rem;
+}
+
+.countdown strong {
+  display: block;
+  min-width: 2ch;
+  font-family: var(--font-heading-local);
+  font-size: clamp(3.5rem, 11vw, 8rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+}
+
+/* Article: blog posts, how-to guides and FAQs. One column of text under the title. */
+.article {
+  padding-block: 8px 72px;
+}
+
+.article > *,
+.body > * {
+  max-width: 65ch;
+}
+
+.article > .body {
+  max-width: none;
+}
+
+.article > * + *,
+.body > * + * {
+  margin-top: 20px;
+}
+
+.page .article > h2,
+.page .body > h2 {
+  margin-top: 48px;
+  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.page .article > h3,
+.page .body > h3 {
+  margin-top: 32px;
+}
+
+.article p,
+.article li {
+  font-size: 1.1875rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.article :is(ul, ol) {
+  padding-left: 1.25em;
+}
+
+.article ul {
+  list-style: disc;
+}
+
+.article ol {
+  list-style: decimal;
+}
+
+.article li + li {
+  margin-top: 8px;
+}
+
+.article a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.article blockquote {
+  padding-block: 20px;
+  border-block: 1px solid var(--hairline);
+}
+
+.article blockquote > * + * {
+  margin-top: 12px;
+}
+
+.article p:lang(ar) {
+  font-size: 1.875rem;
+  line-height: 1.9;
+}
+
+/* Cover photo, with its credit underneath. */
+.article > .cover,
+.cover {
+  max-width: 760px;
+}
+
+.cover img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.cover figcaption,
+.cover figcaption a {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.cover figcaption a {
+  text-decoration: underline;
+}
+
+.rows > li.withThumb {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 20px;
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: clamp(88px, 18vw, 160px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Qibla: the compass straight on the sky, as large as the screen allows. */
+.finder {
+  display: grid;
+  align-content: center;
+  align-items: center;
+  gap: 40px;
+  min-height: max(640px, 92svh);
+  padding-block: calc(104px + env(safe-area-inset-top, 0px)) 48px;
+}
+
+.finder h1 {
+  margin-bottom: 0;
+}
+
+.page .finder h1 {
+  font-size: clamp(3rem, 7.5vw, 6.5rem);
+  line-height: 0.95;
+}
+
+.finder button {
+  margin-top: 28px;
+}
+
+.finder svg {
+  justify-self: center;
+  width: min(76vw, 440px);
+  height: auto;
+}
+
+@media (min-width: 900px) {
+  .finder {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 64px;
+  }
+}
+
+/* Mosque page: today's times beside the map. */
+.mosque {
+  display: grid;
+  gap: 56px;
+}
+
+.mosque > * {
+  min-width: 0;
+}
+
+.map {
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+@media (min-width: 960px) {
+  .mosque {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    column-gap: 48px;
+  }
+
+  .mosque > :last-child {
+    position: sticky;
+    top: 96px;
+  }
+}

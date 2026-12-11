@@ -211,7 +211,7 @@ def build_month(payload: dict, previous: dict | None = None) -> dict | None:
         return None
     month_num = int(next(iter(schedule)).split("-")[1])
     # Prefer an explicit Friday jamaat. If the source leaves Friday Dhuhr jamaat
-    # null (e.g. Al-Ihsan), do not invent from begin time — caller may preserve
+    # null (e.g. Al-Ihsan), do not invent from begin time: caller may preserve
     # an existing jummah_iqamah.
     jummah = friday_jummah[0] if friday_jummah else ""
     return {
@@ -262,7 +262,7 @@ def rebuild_dewsbury_map(mosques: list[dict]) -> dict[int, tuple[str, str]]:
         "masjid heera": "masjid-e-heera",
         "salahuddin masjid": "salahuddin-masjid",
         # Madressah Mahmoodia / Masjid Rahman are Batley-feed natives (Dewsbury
-        # lists them as is_external) — mapped in rebuild_batley_map only.
+        # lists them as is_external): mapped in rebuild_batley_map only.
         # Skip Dale Street / other campuses unless registry has a distinct slug.
     }
     by_slug = {m["id"]: m for m in dewsbury}
@@ -289,7 +289,7 @@ def rebuild_batley_map(mosques: list[dict]) -> dict[int, tuple[str, str]]:
     The Batley feed also lists Dewsbury mosques. Prefer the Dewsbury feed when
     both publish the same place. Exceptions written from Batley: Madressah Al
     Hira, Madressah Mahmoodia, Masjid Rahman, Markazul Ilmi, and Batley's own
-    Masjid Quba (Healey Lane — distinct from Thornhill Quba).
+    Masjid Quba (Healey Lane, distinct from Thornhill Quba).
     """
     reg = json.loads((ROOT / "public/data/mosques.json").read_text())["mosques"]
     batley_slugs = {m["id"] for m in reg if m.get("citySlug") == "batley"}
@@ -393,7 +393,7 @@ def extract_city(base: str, mapping: dict[int, tuple[str, str]], year: int, mont
             if not built["jummah_iqamah"] and previous:
                 built["jummah_iqamah"] = previous.get("jummah_iqamah", "")
             # Leave jummah empty when the source has no Friday Dhuhr jamaat
-            # (e.g. Al-Ihsan) — do not invent from weekday begin/iqamah.
+            # (e.g. Al-Ihsan): do not invent from weekday begin/iqamah.
             path.write_text(json.dumps(built, indent=2) + "\n")
             print(f"Wrote {path} ({len(built['prayer_times'])} days, jummah {built['jummah_iqamah']})")
             written.append(slug)

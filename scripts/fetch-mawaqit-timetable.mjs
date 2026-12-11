@@ -2,11 +2,11 @@
 /**
  * Fetch full-year prayer times from a Mawaqit mosque page (embedded confData JSON).
  *
- * Source: https://mawaqit.net/en/{slug} — the HTML contains `let confData = {...}` with:
+ * Source: https://mawaqit.net/en/{slug}, the HTML contains `let confData = {...}` with:
  *   - `calendar`      : 12 month arrays; each day = [fajr, sunrise, dhuhr, asr, maghrib, isha] (adhan)
  *   - `iqamaCalendar` : 12 month arrays; each day = [fajr, dhuhr, asr, maghrib, isha] (iqamah)
  *   - `jumua`         : Jumu'ah iqamah time
- * Iqamah values may be relative offsets like "+25" (minutes after adhan) — resolved.
+ * Iqamah values may be relative offsets like "+25" (minutes after adhan), resolved.
  *
  * Usage:
  *   node scripts/fetch-mawaqit-timetable.mjs <mawaqitUrl> <citySlug> <slug> [--country gb]

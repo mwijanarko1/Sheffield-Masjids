@@ -167,7 +167,7 @@ def main() -> None:
                 print(" ", day, iq)
 
     if 11 not in seen_months:
-        print("November not published — no november.json written")
+        print("November not published, no november.json written")
 
 
 if __name__ == "__main__":

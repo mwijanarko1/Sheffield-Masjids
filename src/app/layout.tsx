@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { ViewTransition } from "react";
 import DynamicBackground from "@/components/DynamicBackground";
 import { MasjidlyPromoOverlayProvider } from "@/contexts/MasjidlyPromoOverlayContext";
 import { MasjidlyThemeProvider } from "@/contexts/MasjidlyThemeContext";
+import { hind, khand } from "@/lib/fonts";
 import {
   getBaseUrl,
   MOSQUE_NAMES,
@@ -85,14 +87,19 @@ export const viewport: Viewport = {
   userScalable: true,
 };
 
+// Runs before first paint, so Android visitors never see the phone mockups as iPhones.
+// Detecting in the browser keeps pages cacheable.
+const platformScript = `if (/Android/i.test(navigator.userAgent)) document.documentElement.dataset.platform = "android";`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${hind.variable} ${khand.variable}`} suppressHydrationWarning>
       <body className="antialiased text-foreground">
+        <script dangerouslySetInnerHTML={{ __html: platformScript }} />
         <MasjidlyThemeProvider>
           <MasjidlyPromoOverlayProvider>
             <DynamicBackground />
@@ -103,13 +110,15 @@ export default function RootLayout({
             >
               Skip to main content
             </a>
-            <div
-              id="main-content"
-              tabIndex={-1}
-              className="relative z-10 h-[100dvh] min-h-0 overflow-y-auto overflow-x-hidden"
-            >
-              {children}
-            </div>
+            <ViewTransition>
+              <div
+                id="main-content"
+                tabIndex={-1}
+                className="relative z-10 h-[100dvh] min-h-0 overflow-y-auto overflow-x-hidden"
+              >
+                {children}
+              </div>
+            </ViewTransition>
           </MasjidlyPromoOverlayProvider>
         </MasjidlyThemeProvider>
         {cloudflareBeaconToken ? (

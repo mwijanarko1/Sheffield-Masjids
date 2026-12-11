@@ -44,7 +44,7 @@ function parseArgs(argv) {
  */
 function parse12hNoSuffix(s, pm) {
   const t = String(s || '').trim().toLowerCase();
-  // Some entries carry two jamaat times "12:30/1:15" — take the first.
+  // Some entries carry two jamaat times "12:30/1:15", take the first.
   const first = t.split('/')[0].trim();
   const m12 = first.match(/(\d{1,2}):(\d{2})\s*(am|pm)/);
   if (m12) {

@@ -1,41 +1,69 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import AppLayout from "@/components/AppLayout";
-import MasjidlyContentShell from "@/components/masjidly-ui/MasjidlyContentShell";
-import { SITE_NAME } from "@/lib/site";
+import { PageHead, SkyPage } from "@/components/marketing/PageShells";
+import styles from "@/components/marketing/pages.module.css";
+
+const title = "About Masjidly";
+const description =
+  "Masjidly shows the adhan and iqamah times your mosque publishes, on the web and in a free app for iPhone and Android.";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: `How ${SITE_NAME} collects and presents mosque prayer and iqamah times for Sheffield and other UK cities.`,
+  title: { absolute: title },
+  description,
   alternates: { canonical: "/about" },
+  openGraph: { title, description, url: "/about", siteName: "Masjidly", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function AboutPage() {
   return (
-    <AppLayout>
-      <MasjidlyContentShell title={`About ${SITE_NAME}`}>
+    <SkyPage>
+      <PageHead
+        title={title}
+        below={<p className={styles.lead}>Adhan and iqamah times as your mosque publishes them.</p>}
+      />
+      <section data-sky="sunrise" className={styles.split}>
+        <h2>Your mosque&apos;s times, not a calculation</h2>
         <p>
-          {SITE_NAME} is a community prayer-time directory for Sheffield, other UK cities and locations beyond the UK. It helps residents and visitors find daily adhan times, mosque-specific iqamah times, Jumu&apos;ah information, monthly timetables, Ramadan schedules, and mosque locations in one place. The service is designed to make published mosque information easier to find without suggesting that every mosque follows the same congregation schedule.
+          Masjidly takes its times from the timetable each mosque publishes. They are not calculated from your location.
+          When a mosque has not published a time, we do not guess one.
         </p>
-        <section>
-          <h2>How the timetable works</h2>
-          <p>
-            Prayer and congregation times are taken from mosque-published sources where available and stored as structured timetable data. The site displays times in the Europe/London timezone and preserves mosque-level differences. Iqamah times can change independently of adhan times, so users should choose the mosque they attend and check the date shown with each result.
-          </p>
-        </section>
-        <section>
-          <h2>Accuracy and corrections</h2>
-          <p>
-            The aim is to present faithful copies of published schedules, not to replace a mosque&apos;s own announcements. Committees may make short-notice changes for Ramadan, Eid, weather, building access, or local circumstances. For an important journey or congregation, confirm the time with the mosque. If a timetable, address, or website link is incorrect, send the source and correction through the contact page so it can be checked.
-          </p>
-        </section>
-        <nav aria-label="Related information">
-          <Link href="/contact">Contact</Link>
-          <Link href="/privacy">Privacy policy</Link>
-          <Link href="/terms">Terms</Link>
-          <Link href="/masjidly">Masjidly app</Link>
-        </nav>
-      </MasjidlyContentShell>
-    </AppLayout>
+        <p>
+          Each mosque sets its own iqamah times, so two mosques on the same street can differ. Choose the mosque you
+          attend and check the date shown.
+        </p>
+      </section>
+      <section data-sky="dhuhr" className={styles.split}>
+        <h2>On the web and on your phone</h2>
+        <p>
+          You can read <Link href="/prayer-times">today&apos;s prayer times</Link> without installing anything or signing
+          in. The free app for iPhone and Android adds reminders, widgets and offline access, with no ads and no account.
+        </p>
+      </section>
+      <section data-sky="asr" className={styles.split}>
+        <h2>Where it started</h2>
+        <p>
+          Masjidly began as Sheffield Masjids, a prayer time directory for the city&apos;s mosques. It now covers mosques
+          across the UK and beyond. <Link href="/mosques">Find yours in the directory</Link>.
+        </p>
+      </section>
+      <section data-sky="maghrib" className={styles.split}>
+        <h2>Accuracy and corrections</h2>
+        <p>
+          A mosque&apos;s own announcements come first. Times can change at short notice for Ramadan, Eid, weather or
+          building access, so confirm with the mosque before an important journey.
+        </p>
+        <p>
+          If a time, address or link looks wrong, <Link href="/contact">send us the published source</Link> and we will
+          check it.
+        </p>
+      </section>
+      <nav data-sky="isha" className={`${styles.section} ${styles.links}`} aria-label="Related information">
+        <Link href="/contact">Contact</Link>
+        <Link href="/privacy">Privacy policy</Link>
+        <Link href="/terms">Terms</Link>
+        <Link href="/#get-app">Get the app</Link>
+      </nav>
+    </SkyPage>
   );
 }

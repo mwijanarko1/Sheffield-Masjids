@@ -65,7 +65,7 @@ async function cleanup(convexUrl: string, label: string, adminSecret: string) {
       await client.mutation(removeMosqueMutation, { slug: m.slug, adminSecret });
       console.log(`  ✗ Deleted: ${m.slug} (${m.name})`);
     } catch (err) {
-      console.error(`  ✗ Failed: ${m.slug} —`, err instanceof Error ? err.message : err);
+      console.error(`  ✗ Failed: ${m.slug} , `, err instanceof Error ? err.message : err);
     }
     // Small delay to avoid rate limiting
     await new Promise((r) => setTimeout(r, 200));

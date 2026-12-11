@@ -11,15 +11,15 @@ interface LastTenNightStripProps {
     onSelectNight: (night: number) => void;
     getCompletedCount: (night: number) => number;
     totalItems: number;
-    /** Ramadan mode: current night 1–30 for “today” tab hint. Ignored when `stripSlots` is set. */
+    /** Ramadan mode: current night 1-30 for “today” tab hint. Ignored when `stripSlots` is set. */
     currentNight: number | null;
     accent?: LastTenNightStripAccent;
-    /** When set (e.g. Dhul Hijjah days 1–10), these tab values are shown instead of last Ramadan nights. */
+    /** When set (e.g. Dhul Hijjah days 1-10), these tab values are shown instead of last Ramadan nights. */
     stripSlots?: readonly number[];
     /** Slot to mark as current (e.g. today’s Dhul Hijjah day). Used when `stripSlots` is set. */
     activeSlot?: number | null;
     tablistAriaLabel?: string;
-    /** When set (e.g. Dhul Hijjah), second line under the slot number — usually Gregorian maghrib span. */
+    /** When set (e.g. Dhul Hijjah), second line under the slot number, usually Gregorian maghrib span. */
     slotShortLabel?: (slot: number) => string;
 }
 
@@ -120,19 +120,10 @@ export default function LastTenNightStrip({
                             title={shortLabel ?? undefined}
                             onClick={() => onSelectNight(slot)}
                             className={cn(
-                                "relative flex shrink-0 flex-col items-center justify-center rounded-xl px-2 py-2 sm:px-2.5",
+                                "liquid-glass relative flex shrink-0 flex-col items-center justify-center rounded-xl px-2 py-2 sm:px-2.5",
                                 shortLabel
                                     ? "min-h-[58px] min-w-[3.25rem] sm:min-h-[62px] sm:min-w-[3.5rem]"
                                     : "min-h-[52px] min-w-[52px] sm:min-h-[56px] sm:min-w-[58px]",
-                                "transition-all duration-300 ease-out",
-                                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-ring-focus)]",
-                                isActive
-                                    ? dhul
-                                        ? "bg-[color-mix(in_srgb,var(--theme-accent-countdown)_24%,rgba(10,17,40,0.65))] text-white ring-1 ring-[rgba(255,179,128,0.42)]"
-                                        : "bg-[var(--theme-accent-countdown)]/20 text-white shadow-[0_0_20px_-5px_rgba(255,179,128,0.3)] ring-1 ring-[var(--theme-accent-countdown)]/40"
-                                    : isToday
-                                        ? "bg-white/5 text-white/90 ring-1 ring-white/20"
-                                        : "text-white/40 hover:bg-white/8 active:bg-white/12",
                             )}
                         >
                             {/* Active indicator bar at top */}
@@ -148,7 +139,7 @@ export default function LastTenNightStrip({
                                 />
                             )}
 
-                            {/* "Today" hint — visible when not the active tab */}
+                            {/* "Today" hint, visible when not the active tab */}
                             {isToday && !isActive && (
                                 <span
                                     aria-hidden
@@ -159,44 +150,19 @@ export default function LastTenNightStrip({
                             {shortLabel ? (
                                 <span className="flex flex-col items-center gap-0.5 text-center">
                                     <span
-                                        className={cn(
-                                            "text-[9px] font-bold tabular-nums leading-tight sm:text-[10px]",
-                                            isActive
-                                                ? "text-white/95"
-                                                : isToday
-                                                  ? "text-white/85"
-                                                  : "text-white/45",
-                                        )}
+                                        className="text-[9px] font-bold tabular-nums leading-tight sm:text-[10px]"
                                     >
                                         {shortLabel}
                                     </span>
                                     <span
-                                        className={cn(
-                                            "text-[10px] font-black tracking-tight sm:text-[11px]",
-                                            isActive
-                                                ? dhul
-                                                    ? "text-[var(--theme-highlight-cream)]"
-                                                    : "text-[var(--theme-accent-countdown)]"
-                                                : isToday
-                                                  ? "text-white/90"
-                                                  : "text-white/30",
-                                        )}
+                                        className="text-[10px] font-black tracking-tight sm:text-[11px]"
                                     >
                                         {slot}
                                     </span>
                                 </span>
                             ) : (
                                 <span
-                                    className={cn(
-                                        "text-[11px] font-black tracking-tight sm:text-xs",
-                                        isActive
-                                            ? dhul
-                                                ? "text-[var(--theme-highlight-cream)]"
-                                                : "text-[var(--theme-accent-countdown)]"
-                                            : isToday
-                                              ? "text-white/90"
-                                              : "text-white/30",
-                                    )}
+                                    className="text-[11px] font-black tracking-tight sm:text-xs"
                                 >
                                     {slot}
                                 </span>
@@ -205,19 +171,16 @@ export default function LastTenNightStrip({
                             {/* Progress indicator */}
                             {isComplete ? (
                                 <span
-                                    className={cn(
-                                        "mt-0.5 text-[10px] font-bold text-[var(--theme-accent-countdown)]",
-                                        !dhul && "drop-shadow-[0_0_8px_rgba(255,179,128,0.35)]",
-                                    )}
+                                    className="mt-0.5 text-[10px] font-bold"
                                 >
                                     ✓
                                 </span>
                             ) : hasProgress ? (
-                                <span className="mt-0.5 text-[10px] font-black text-[var(--theme-accent-countdown)]">
+                                <span className="mt-0.5 text-[10px] font-black">
                                     {completed}
                                 </span>
                             ) : (
-                                <div className="mt-1 h-0.5 w-3 rounded-full bg-white/10" />
+                                <div className="mt-1 h-0.5 w-3 rounded-full bg-current opacity-20" />
                             )}
                         </button>
                     );

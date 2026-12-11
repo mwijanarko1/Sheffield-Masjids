@@ -9,7 +9,7 @@
 
 ## Coverage
 
-- **october.json** — full October 2026 (31 days). Header: Outubro 2026 | Rabi al-Thani / Jumada al-Ula 1448.
+- **october.json**: full October 2026 (31 days). Header: Outubro 2026 | Rabi al-Thani / Jumada al-Ula 1448.
 
 ## Column mapping
 
@@ -21,4 +21,4 @@
 ## Jumu'ah
 
 - Footer: Bayan 13:20; **1º Azán 13:50** (then Sunnats / Khutbah). Stored as `jummah_iqamah`: `13:50`.
-- Friday Zuhr jamaat cells show `*`; Oct 30 winter-time cell also prints `1º Azán 13:00` / Khutbah 13:50 — daily Friday iqamah uses `13:50` (Khutbah).
+- Friday Zuhr jamaat cells show `*`; Oct 30 winter-time cell also prints `1º Azán 13:00` / Khutbah 13:50, daily Friday iqamah uses `13:50` (Khutbah).

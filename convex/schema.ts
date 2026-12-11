@@ -1,5 +1,6 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
+import { articleFields } from "./lib/articleFields";
 
 // Validators for prayer time structures (matches existing JSON shape)
 const prayerTimeValidator = v.object({
@@ -35,6 +36,9 @@ const ramadanPrayerTimeValidator = v.object({
 });
 
 export default defineSchema({
+  /** Blog posts and how-to guides, published by scripts/seed-articles.ts. */
+  articles: defineTable(articleFields).index("by_section_slug", ["section", "slug"]),
+
   cities: defineTable({
     slug: v.string(),
     name: v.string(),
@@ -62,6 +66,7 @@ export default defineSchema({
     timezone: v.optional(v.string()),
     website: v.optional(v.string()),
     isHidden: v.optional(v.boolean()),
+    kind: v.optional(v.union(v.literal("mosque"), v.literal("city"))),
     updatedAt: v.optional(v.number()),
   })
     .index("by_slug", ["slug"])
@@ -115,7 +120,7 @@ export default defineSchema({
 
   /**
    * Device push subscriptions for iqamah-change alerts.
-   * Public registration (no auth) — validate tightly and rate-limit.
+   * Public registration (no auth), validate tightly and rate-limit.
    * Tokens are sensitive; never log full values.
    */
   pushSubscriptions: defineTable({

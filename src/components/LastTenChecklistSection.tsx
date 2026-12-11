@@ -158,23 +158,10 @@ export default function LastTenChecklistSection({
                 aria-selected={isActive}
                 aria-label={`${difficulty} difficulty, ${count} items`}
                 onClick={() => setSelectedDifficulty(difficulty)}
-                className={cn(
-                  "relative rounded-lg px-4 py-2 text-xs font-black uppercase tracking-widest transition-all duration-300",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-ring-focus)]",
-                  isActive
-                    ? dhulAccent
-                      ? "bg-gradient-to-r from-[var(--theme-accent-countdown)] to-[var(--theme-accent-countdown-deep)] text-[var(--theme-bg)] shadow-lg shadow-[rgba(255,133,56,0.22)]"
-                      : "bg-[var(--theme-accent-countdown)] text-[var(--theme-bg)] shadow-lg"
-                    : "text-[var(--theme-fg,#fff)]/40 hover:bg-white/5 hover:text-[var(--theme-fg,#fff)]/70",
-                )}
+                className="liquid-glass relative rounded-full px-4 py-2 text-xs font-black uppercase tracking-widest"
               >
                 {difficulty}
-                <span
-                  className={cn(
-                    "ml-1.5 text-[10px] opacity-60",
-                    isActive && "text-[var(--theme-bg)]",
-                  )}
-                >
+                <span className="ml-1.5 text-[10px] opacity-60">
                   {count}
                 </span>
               </button>
@@ -296,11 +283,7 @@ export default function LastTenChecklistSection({
             onClick={() => setDisclaimerOpen((o) => !o)}
             aria-expanded={disclaimerOpen}
             aria-controls="dhul-checklist-disclaimer"
-            className={cn(
-              "flex w-full items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-center text-[11px] font-bold uppercase tracking-[0.18em] transition-colors",
-              "border-[rgba(255,179,128,0.28)] bg-[rgba(10,17,40,0.4)] text-[var(--theme-accent-countdown)]/95",
-              "hover:bg-[rgba(10,17,40,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-ring-focus)]",
-            )}
+            className="liquid-glass flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-center text-[11px] font-bold uppercase tracking-[0.18em]"
           >
             Disclaimer
             <ChevronDown

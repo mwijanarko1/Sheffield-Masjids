@@ -295,7 +295,7 @@ def main() -> None:
             elif month_file == "december.json":
                 payload = load_december_from_madina()
             else:
-                # April–November: madina data matches G D Copy photos (verified samples)
+                # April-November: madina data matches G D Copy photos (verified samples)
                 payload = load_month_from_madina(month_file)
 
             out_path = out_dir / month_file

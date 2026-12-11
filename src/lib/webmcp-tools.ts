@@ -18,6 +18,7 @@ type MosqueRecord = {
   timezone?: string;
   website?: string;
   isHidden?: boolean;
+  kind?: "mosque" | "city";
 };
 
 type MosquesPayload = {
@@ -98,22 +99,38 @@ function findMosque(
   return partial.length === 1 ? partial[0] : null;
 }
 
-function summarizeMosque(mosque: MosqueRecord) {
-  return {
+interface MosqueSummary {
+  slug: string;
+  name: string;
+  kind: "city" | "mosque";
+  label: string;
+  city: string;
+  country: string;
+  url: string;
+  address?: string;
+}
+
+function summarizeMosque(mosque: MosqueRecord): MosqueSummary {
+  const isCity = mosque.kind === "city";
+  const summary: MosqueSummary = {
     slug: mosque.slug,
     name: mosque.name,
+    kind: isCity ? "city" : "mosque",
+    label: isCity ? "city prayer times" : "mosque",
     city: mosque.cityName,
     country: mosque.countryName,
-    address: mosque.address,
     url: `/mosques/${mosque.slug}`,
   };
+  // City calendars have no street address, only the city centre point.
+  if (!isCity) summary.address = mosque.address;
+  return summary;
 }
 
 export const webMcpToolDefinitions: WebMcpToolDefinition[] = [
   {
     name: "search_mosques",
     description:
-      "Search the Sheffield Masjids directory by mosque name, city, or country. Returns matching mosques with slug, address, and page URL.",
+      "Search the Sheffield Masjids directory by mosque name, city, or country. Returns matching mosques and city prayer times (kind: city, no street address) with slug and page URL.",
     inputSchema: {
       type: "object",
       properties: {
@@ -297,11 +314,11 @@ export const webMcpToolDefinitions: WebMcpToolDefinition[] = [
         window.localStorage.setItem(SELECTED_MOSQUE_STORAGE_KEY, mosque.id);
         window.localStorage.setItem(SELECTED_CITY_STORAGE_KEY, mosque.citySlug);
       } catch {
-        // localStorage may be blocked; still navigate home.
+        // localStorage may be blocked; still navigate.
       }
 
-      window.location.assign("/");
-      return `Selected ${mosque.name} and opening the home page.`;
+      window.location.assign("/prayer-times");
+      return `Selected ${mosque.name} and opening the prayer times page.`;
     },
   },
 ];

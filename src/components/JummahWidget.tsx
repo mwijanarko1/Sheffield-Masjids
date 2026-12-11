@@ -11,7 +11,7 @@ interface JummahWidgetProps {
 }
 
 export default function JummahWidget({ jummahTime, isActive, compact, className }: JummahWidgetProps) {
-  const displayTime = jummahTime && jummahTime !== "-" && jummahTime !== "—" ? jummahTime : "—";
+  const displayTime = jummahTime && jummahTime !== "-" ? jummahTime : "-";
 
   return (
     <div
@@ -42,7 +42,7 @@ export default function JummahWidget({ jummahTime, isActive, compact, className 
 
       <div className="relative z-10 text-center [text-shadow:0_1px_3px_rgba(0,0,0,0.6),0_0_8px_rgba(0,0,0,0.35)]">
         <div
-          className={`font-serif italic font-bold capitalize mb-1 ${
+          className={`font-heading font-bold capitalize mb-1 ${
             compact ? "text-xs sm:text-sm md:text-base" : "text-base sm:text-lg"
           } ${isActive ? "text-white" : "text-white/95"}`}
         >

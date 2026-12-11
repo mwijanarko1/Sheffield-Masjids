@@ -82,7 +82,7 @@ function scoreIqamahRow(r) {
   return n;
 }
 
-/** Some tenants return a blank first row (e.g. 1 Jan) — seed schema requires non-empty HH:MM. */
+/** Some tenants return a blank first row (e.g. 1 Jan), seed schema requires non-empty HH:MM. */
 function isAdhanRowEmpty(pt) {
   const keys = ["fajr", "shurooq", "dhuhr", "asr", "maghrib", "isha"];
   return keys.every((k) => !normalizeHHMM(pt[k] ?? ""));
@@ -141,7 +141,7 @@ function pickJummahIqamah(adhanRows) {
 /**
  * @param {object[]} adhanRows API `prayers-ajax-list` rows
  * @param {object[]} iqamahRows API `mosques-ajax-list` rows
- * @param {number} monthNum 1–12
+ * @param {number} monthNum 1-12
  * @param {number} year e.g. 2026
  */
 export function buildMonthlyMosqueJson(adhanRows, iqamahRows, monthNum, year) {

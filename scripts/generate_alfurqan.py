@@ -50,7 +50,7 @@ def parse_maghrib_iqamah(ws, ws_formula, row_idx, maghrib_adhan):
     cached_val = ws.cell(row_idx, 12).value
 
     if isinstance(formula_val, str) and formula_val.startswith("="):
-        # It's a formula — extract the minutes offset
+        # It's a formula: extract the minutes offset
         m = re.search(r'TIME\(0,(\d+),0\)', formula_val)
         if m:
             offset = int(m.group(1))
@@ -58,7 +58,7 @@ def parse_maghrib_iqamah(ws, ws_formula, row_idx, maghrib_adhan):
         # Fallback: +5min
         return add_minutes(maghrib_adhan, 5)
     else:
-        # Hardcoded time value — use it directly
+        # Hardcoded time value: use it directly
         if isinstance(formula_val, time):
             return formula_val
         if isinstance(cached_val, time):

@@ -10,7 +10,7 @@
  *
  * The response contains the whole month that `date` falls in (`monthOfYear` is
  * 0-indexed), so one request per month backfills the year. Values are the mosque's
- * own published times — nothing here is calculated.
+ * own published times, nothing here is calculated.
  *
  * Column mapping (BD5 publishes a "Start" column only for Fajr, Sunrise and usually
  * Zuhr; the remaining prayers carry a single jamā`ah time):
@@ -71,7 +71,7 @@ function lastSunday(year, month) {
   return new Date(Date.UTC(year, month - 1, lastDay.getUTCDate() - offset));
 }
 
-/** UK DST window for a year: [start, end) — both 01:00/02:00 local, treated as whole days here. */
+/** UK DST window for a year: [start, end), both 01:00/02:00 local, treated as whole days here. */
 function ukDstWindow(year) {
   return { start: lastSunday(year, 3), end: lastSunday(year, 10) };
 }
@@ -85,7 +85,7 @@ function ukDstWindow(year) {
  */
 function dstCorrection(dateIso, { start, end }) {
   const date = new Date(`${dateIso}T00:00:00Z`);
-  const publisherUsesBst = date.getUTCMonth() >= 3 && date.getUTCMonth() <= 9; // Apr–Oct
+  const publisherUsesBst = date.getUTCMonth() >= 3 && date.getUTCMonth() <= 9; // Apr-Oct
   const actuallyBst = date >= start && date < end;
   return (actuallyBst ? 60 : 0) - (publisherUsesBst ? 60 : 0);
 }

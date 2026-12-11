@@ -8,7 +8,7 @@ Porto Mosque (Centro Cultural Islâmico do Porto / Mesquita Hazrat Bilal) 2026 m
 
 ## Extraction
 
-Vision transcription of the published table only (no OCR tools, no astronomical calculation). Columns: DATA, FAJR, N.SOL, ZHOR, ASSR, MAGHRIB, ISHA. The calendar shows a single set of times (fixed jamat blocks for Fajr/Dhuhr/Asr/Isha; Maghrib and sunrise vary daily) — values are written to both `prayer_times` and `iqamah_times`.
+Vision transcription of the published table only (no OCR tools, no astronomical calculation). Columns: DATA, FAJR, N.SOL, ZHOR, ASSR, MAGHRIB, ISHA. The calendar shows a single set of times (fixed jamat blocks for Fajr/Dhuhr/Asr/Isha; Maghrib and sunrise vary daily), values are written to both `prayer_times` and `iqamah_times`.
 
 `jummah_iqamah` is the 1º Salat **Khutbah** time from the footer (first congregational prayer start). Footer also lists Baiane and Adhan for 1º Salat, plus a 2º Salat Khutbah.
 

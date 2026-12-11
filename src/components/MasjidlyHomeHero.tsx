@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
-import { CalendarRange, ChevronLeft, ChevronRight, Settings } from "lucide-react";
+import { useRef, type ReactNode } from "react";
+import { CalendarRange, Check, ChevronLeft, ChevronRight, Clock, Navigation2, Settings } from "lucide-react";
 import PrayerSunPhaseIcon from "@/components/PrayerSunPhaseIcon";
 import type { MasjidlyTimeTheme } from "@/lib/masjidly-theme";
 
@@ -12,6 +12,8 @@ export type HeroPrayerItem = {
   letter: string;
   adhan: string;
   iqamah: string | null;
+  /** Replaces the iqamah line: the Duha window, or a second Jummah. */
+  note?: string | null;
   theme: MasjidlyTimeTheme;
 };
 
@@ -36,13 +38,14 @@ interface MasjidlyHomeHeroProps {
   onToday: () => void;
   showIqamahTime: boolean;
   formatTime: (hhmm: string) => string;
-}
-
-function circleBtnClass(fg: string) {
-  return {
-    color: fg,
-    background: "rgba(255,255,255,0.18)",
-  } as const;
+  /** Degrees to turn the Qibla pointer from the top of the screen. */
+  qiblaRotation?: number | null;
+  /** Present when the device needs a tap before it shares its compass. */
+  onEnableQibla?: () => void;
+  /** Shown instead of a time when there is nothing published for the day. */
+  notice?: ReactNode;
+  /** Saved mosque tabs, pinned to the bottom. */
+  tabs?: ReactNode;
 }
 
 export default function MasjidlyHomeHero({
@@ -66,6 +69,10 @@ export default function MasjidlyHomeHero({
   onToday,
   showIqamahTime,
   formatTime,
+  qiblaRotation = null,
+  onEnableQibla,
+  notice,
+  tabs,
 }: MasjidlyHomeHeroProps) {
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const selected = prayers[selectedIndex] ?? prayers[0];
@@ -73,44 +80,50 @@ export default function MasjidlyHomeHero({
     showIqamahTime && selected && selected.id !== "sunrise" && selected.iqamah && selected.iqamah !== "-"
       ? `Iqamah: ${formatTime(selected.iqamah)}`
       : null;
+  const detailLine = selected?.note ?? iqamahLine;
 
   return (
     <div
-      className="relative flex min-h-[100dvh] w-full flex-col font-sans"
+      className="relative flex min-h-[calc(100dvh-var(--nav-space,0px))] w-full flex-col font-sans"
       style={{ color: fg }}
     >
       {/* Top chrome: calendar | date | settings (Masjidly HomeTopChrome) */}
-      <div className="relative z-20 flex items-center justify-between gap-2 px-4 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)] sm:px-6">
-        <Link
-          href="/timetable"
-          aria-label="Open timetable"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-          style={circleBtnClass(fg)}
-        >
-          <CalendarRange size={20} strokeWidth={1.8} aria-hidden />
-        </Link>
+      <div className="relative z-20 flex items-start justify-between gap-2 px-4 pt-3 sm:px-6">
+        <div className="flex shrink-0 flex-col gap-2">
+          <Link
+            href="/timetable"
+            aria-label="Open timetable"
+            className="liquid-glass inline-flex h-11 w-11 items-center justify-center rounded-full"
+          >
+            <CalendarRange size={20} strokeWidth={1.8} aria-hidden />
+          </Link>
+          <Link
+            href="/compare"
+            aria-label="Compare masjids"
+            className="liquid-glass inline-flex h-11 w-11 items-center justify-center rounded-full"
+          >
+            {/* Matches the app's `clock.badge.checkmark`. */}
+            <span className="relative inline-flex">
+              <Clock size={20} strokeWidth={1.8} aria-hidden />
+              <Check size={10} strokeWidth={3.5} className="absolute -bottom-1 -right-1" aria-hidden />
+            </span>
+          </Link>
+        </div>
 
         <div className="flex min-w-0 flex-1 items-center justify-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={onPrevDay}
             aria-label="Previous day"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full opacity-55 transition hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-            style={{ color: fg }}
+            className="liquid-glass inline-flex h-9 w-9 items-center justify-center rounded-full"
           >
             <ChevronLeft size={18} strokeWidth={1.8} aria-hidden />
           </button>
-          <label className="relative min-w-0 rounded-full border border-current/10 bg-white/18 px-3 py-2 text-center focus-within:ring-2 focus-within:ring-[#47A6FF]/60">
-            <div
-              className="truncate text-[13px] font-semibold tracking-[0.08em]"
-              style={{ color: fgMuted }}
-            >
+          <label className="liquid-glass relative min-w-0 rounded-full px-4 py-2 text-center">
+            <div className="truncate text-[13px] font-semibold tracking-[0.08em]">
               {gregorianDate}
             </div>
-            <div
-              className="truncate text-[10px] font-medium tracking-[0.08em]"
-              style={{ color: fg, opacity: 0.4 }}
-            >
+            <div className="truncate text-[10px] font-medium tracking-[0.08em] opacity-70">
               {hijriDate}
             </div>
             <input
@@ -125,8 +138,7 @@ export default function MasjidlyHomeHero({
             type="button"
             onClick={onNextDay}
             aria-label="Next day"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full opacity-55 transition hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-            style={{ color: fg }}
+            className="liquid-glass inline-flex h-9 w-9 items-center justify-center rounded-full"
           >
             <ChevronRight size={18} strokeWidth={1.8} aria-hidden />
           </button>
@@ -135,21 +147,15 @@ export default function MasjidlyHomeHero({
         <Link
           href="/settings"
           aria-label="Open settings"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-          style={circleBtnClass(fg)}
+          className="liquid-glass inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
         >
           <Settings size={20} strokeWidth={1.8} aria-hidden />
         </Link>
       </div>
-      <nav aria-label="Mosque directory" className="relative z-20 px-4 pt-3 text-center text-sm">
-        <Link href="/mosques" className="inline-flex min-h-11 items-center underline underline-offset-4" style={{ color: fg }}>
-          Browse mosques by city
-        </Link>
-      </nav>
 
       {/* Hero (Masjidly MinimalistPrayerPage) */}
       <div
-        className="relative z-10 flex flex-1 touch-pan-y flex-col items-center px-5 pb-32 pt-10 sm:pt-14"
+        className="relative z-10 flex flex-1 touch-pan-y flex-col items-center px-5 pb-6 pt-10 sm:pt-14"
         onTouchStart={(event) => {
           const touch = event.touches[0];
           touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
@@ -168,14 +174,14 @@ export default function MasjidlyHomeHero({
         }}
       >
         {!isToday && (
-          <button type="button" onClick={onToday} className="absolute top-1 rounded-full bg-white/18 px-4 py-1 text-xs focus-visible:ring-2 focus-visible:ring-[#47A6FF]">
+          <button type="button" onClick={onToday} className="liquid-glass absolute top-1 rounded-full px-4 py-1 text-xs">
             Back to today
           </button>
         )}
         <button
           type="button"
           onClick={onToggleCountdown}
-          className="relative mb-10 flex h-[7.5rem] w-[7.5rem] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
+          className="liquid-glass relative mb-10 flex h-[7.5rem] w-[7.5rem] items-center justify-center rounded-full"
           aria-label={
             showCountdown
               ? "Hide countdown"
@@ -188,44 +194,57 @@ export default function MasjidlyHomeHero({
           <span
             className="absolute inset-1 rounded-full"
             style={{
-              border: `1px solid ${fg}${showCountdown ? "6B" : "3D"}`,
-              boxShadow: `inset 0 0 0 3px transparent, inset 0 0 0 4px ${fg}14`,
+              border: `1px solid rgba(255,255,255,${showCountdown ? 0.42 : 0.24})`,
+              boxShadow: "inset 0 0 0 4px rgba(255,255,255,0.08)",
             }}
             aria-hidden
           />
+          {qiblaRotation !== null ? (
+            <span className="absolute inset-0" style={{ transform: `rotate(${qiblaRotation}deg)` }}>
+              <Navigation2 size={18} fill="currentColor" className="absolute -top-2.5 left-1/2 -translate-x-1/2" aria-hidden />
+              <span className="sr-only">Qibla direction</span>
+            </span>
+          ) : null}
           {showCountdown && countdownClock ? (
             <span className="flex flex-col items-center gap-1 px-2 text-center">
               {countdownLabel ? (
-                <span className="text-[10px] font-semibold uppercase tracking-[0.14em]" style={{ color: fgMuted }}>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] opacity-80">
                   {countdownLabel}
                 </span>
               ) : null}
               <span className="text-xl font-light tabular-nums tracking-tight">{countdownClock}</span>
             </span>
           ) : (
-            <PrayerSunPhaseIcon theme={skyTheme} color={fg} className={skyTheme === "sunrise" || skyTheme === "maghrib" || skyTheme === "tahajjud" ? "-translate-y-1.5" : undefined} />
+            <PrayerSunPhaseIcon theme={skyTheme} color="#ffffff" className={skyTheme === "sunrise" || skyTheme === "maghrib" || skyTheme === "tahajjud" ? "-translate-y-1.5" : undefined} />
           )}
         </button>
 
+        {onEnableQibla ? (
+          <button type="button" onClick={onEnableQibla} className="liquid-glass -mt-6 mb-6 rounded-full px-4 py-1.5 text-xs">
+            Show Qibla
+          </button>
+        ) : null}
+
         <div className="flex w-full max-w-lg flex-col items-center gap-1.5 text-center">
           <div
-            className="w-full text-[clamp(3.25rem,14vw,5.5rem)] font-light leading-none tracking-[-0.02em]"
+            className="w-full text-[clamp(3.25rem,14vw,5.5rem)] font-sans font-light leading-none tabular-nums"
             style={{ textShadow: `0 5px 10px ${fg}1A` }}
           >
             {selected?.adhan ? formatTime(selected.adhan) : "-"}
           </div>
-          {iqamahLine ? (
+          {detailLine ? (
             <div
-              className="max-w-[20rem] text-[clamp(1rem,4vw,1.625rem)] font-normal tracking-[0.02em]"
+              className="max-w-[20rem] font-sans text-[clamp(1rem,4vw,1.625rem)] font-normal"
               style={{ color: fg, opacity: 0.78 }}
             >
-              {iqamahLine}
+              {detailLine}
             </div>
           ) : null}
+          {notice}
         </div>
 
         <div className="mt-auto flex w-full flex-col items-center gap-6 pb-2 pt-16">
-          <div className="text-[clamp(1.75rem,6vw,2.25rem)] font-normal tracking-[-0.01em]">
+          <div className="font-heading text-[clamp(1.75rem,6vw,2.25rem)] font-bold">
             {selected?.label ?? ""}
           </div>
 
@@ -257,6 +276,11 @@ export default function MasjidlyHomeHero({
               );
             })}
           </div>
+          {tabs ? (
+            <div className="flex w-full justify-center sm:justify-start" onTouchStart={(event) => event.stopPropagation()} onTouchEnd={(event) => event.stopPropagation()}>
+              {tabs}
+            </div>
+          ) : null}
         </div>
       </div>
     </div>

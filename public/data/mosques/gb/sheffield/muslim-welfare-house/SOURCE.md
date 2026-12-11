@@ -10,7 +10,7 @@ Website: https://www.mwhs.org.uk
 
 | Tab | gid | Notes |
 |-----|-----|-------|
-| TimeTable | `0` | Daily rows for 2024–2026 with entry + iqamah + jummah. UK DST is encoded on the correct Sundays (e.g. 2026-10-25). Some summer Isha iqamah cells are the literal text `Entry Time` (= use Isha entry). |
+| TimeTable | `0` | Daily rows for 2024-2026 with entry + iqamah + jummah. UK DST is encoded on the correct Sundays (e.g. 2026-10-25). Some summer Isha iqamah cells are the literal text `Entry Time` (= use Isha entry). |
 
 ```
 https://docs.google.com/spreadsheets/d/1Bb4x6ilumnvlmZSvpg6s1i3AQ1rNkWyrib3BQ2n3-M4/export?format=csv&gid=0
@@ -37,4 +37,4 @@ Maghrib iqamah matches Maghrib entry when there is no delay.
 
 ## Monthly JSON in this repo
 
-Full-year `january.json`–`december.json` (and `ramadan.json`) remain the seeded source for Masjidly / Convex. Rebuild months from TimeTable (`gid=0`) when possible; use the live daily tabs to cross-check “today”. Do not invent or astronomically calculate times.
+Full-year `january.json`-`december.json` (and `ramadan.json`) remain the seeded source for Masjidly / Convex. Rebuild months from TimeTable (`gid=0`) when possible; use the live daily tabs to cross-check “today”. Do not invent or astronomically calculate times.

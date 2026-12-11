@@ -22,7 +22,7 @@ def add_minutes(t: str, mins: int) -> str:
 
 
 def parse_content(html: str) -> tuple[list[dict], list[dict], str]:
-    # Jamaah band rows: Jama'ah (A–B October) then fajr, zuhr, asr, +5, isha
+    # Jamaah band rows: Jama'ah (A-B October) then fajr, zuhr, asr, +5, isha
     band_re = re.compile(
         r"Jama&#8217;ah \((\d+)&#8211;(\d+) October\).*?"
         r"<b><i>(\d{2}:\d{2})</i></b>\s*"

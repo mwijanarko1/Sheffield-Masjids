@@ -15,10 +15,15 @@ import {
 } from "@/lib/prayer-times";
 import { DailyPrayerTimes, DailyIqamahTimes } from "@/types/prayer-times";
 import MasjidlyHomeHero, { type HeroPrayerItem } from "@/components/MasjidlyHomeHero";
-import MasjidlyHomePopup from "@/components/MasjidlyHomePopup";
+import MosqueTabs from "@/components/MosqueTabs";
+import { useCompassHeading } from "@/hooks/use-compass-heading";
+import { duhaWindow, selectAsrIqamah, splitIqamahTimes } from "@/lib/prayer-extras";
+import { qiblaBearing } from "@/lib/qibla";
 import { useMasjidlyTheme } from "@/contexts/MasjidlyThemeContext";
+import { displayIqamah } from "@/lib/display-iqamah";
 import type { InitialHomePrayerWidgetData } from "@/lib/home-prayer-widget-data";
 import {
+    MASJIDLY_MODERN_SKIES,
     mutedTextForTheme,
     textColorForTheme,
     themeFromPrayerName,
@@ -32,10 +37,14 @@ interface AppHomePageProps {
 export default function AppHomePage({ mosques, initialPrayerWidgetData = null }: AppHomePageProps) {
     const {
         selectedMosque,
+        setSelectedMosque,
         isHydrated,
     } = usePersistedMosque(mosques, initialPrayerWidgetData?.mosque);
-    const { theme, setTheme, uses24HourTime, showIqamahTime } = useMasjidlyTheme();
+    const { theme, setTheme, uses24HourTime, showIqamahTime, showDuhaTime, showQibla, asrPreference } = useMasjidlyTheme();
     const mosque = selectedMosque;
+    const compass = useCompassHeading(showQibla);
+    const [isUnavailable, setIsUnavailable] = useState(false);
+    const formatTime = (hhmm: string) => (uses24HourTime ? hhmm : formatTo12Hour(hhmm));
     const latestFetchRequestRef = useRef(0);
 
     const [prayerTimes, setPrayerTimes] = useState<DailyPrayerTimes | null>(
@@ -132,6 +141,7 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
                     getIqamahTimesForSpecificDate(activeMosque.slug, selectedDate),
                 ]);
                 if (!isActive || latestFetchRequestRef.current !== requestId) return;
+                setIsUnavailable(false);
                 setPrayerTimes(times);
                 setIqamahTimes(iqamah);
                 setCurrentPrayer(getCurrentPrayer(times));
@@ -139,6 +149,11 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
             } catch (e) {
                 if (!isActive || latestFetchRequestRef.current !== requestId) return;
                 console.error("Failed to fetch times:", e);
+                setPrayerTimes(null);
+                setIqamahTimes(null);
+                setCountdown(null);
+                setNextPrayer(null);
+                setIsUnavailable(true);
             }
         }
         fetchTimes();
@@ -160,7 +175,8 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
         const updateCountdown = () => {
             setCurrentTime(new Date());
             setCurrentPrayer(getCurrentPrayer(prayerTimes));
-            const result = getNextPrayerAndCountdown(prayerTimes, iqamahTimes, {
+            const preferred = { ...iqamahTimes, asr: selectAsrIqamah(iqamahTimes.asr, prayerTimes.asr, asrPreference) };
+            const result = getNextPrayerAndCountdown(prayerTimes, preferred, {
                 selectedDate,
             });
             setNextPrayer(result.nextPrayer);
@@ -172,7 +188,7 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
         updateCountdown();
         const interval = setInterval(updateCountdown, 1000);
         return () => clearInterval(interval);
-    }, [prayerTimes, iqamahTimes, isToday, selectedDate, mosque]);
+    }, [prayerTimes, iqamahTimes, isToday, selectedDate, mosque, asrPreference]);
 
     // Clock tick when not viewing today (countdown effect handles when isToday)
     useEffect(() => {
@@ -183,7 +199,7 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
 
     const heroPrayers = useMemo<HeroPrayerItem[]>(() => {
         if (!prayerTimes || !mosque) return [];
-        const iq = iqamahTimes;
+        const iq = iqamahTimes ? displayIqamah(iqamahTimes, prayerTimes) : null;
         const getIq = (key: string): string => {
             if (!iq) return "-";
             switch (key) {
@@ -192,7 +208,7 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
                 case "Dhuhr":
                     return iq.dhuhr;
                 case "Asr":
-                    return iq.asr;
+                    return selectAsrIqamah(iq.asr, prayerTimes.asr, asrPreference);
                 case "Maghrib":
                     return iq.maghrib;
                 case "Isha":
@@ -203,22 +219,23 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
         };
 
         const dhuhrLabel = isFridaySelected ? "Jummah" : "Dhuhr";
-        const dhuhrAdhan = isFridaySelected
-            ? (jummahSummaryTime ?? prayerTimes.dhuhr)
-            : prayerTimes.dhuhr;
-        const dhuhrIqamah = isFridaySelected
-            ? (jummahSummaryTime ?? getIq("Dhuhr"))
-            : getIq("Dhuhr");
+        const jummahSlots = splitIqamahTimes(jummahSummaryTime ?? undefined);
+        const dhuhrAdhan = isFridaySelected ? (jummahSlots[0] ?? prayerTimes.dhuhr) : prayerTimes.dhuhr;
+        const dhuhrIqamah = isFridaySelected ? null : getIq("Dhuhr");
+        const secondJummah =
+            isFridaySelected && showIqamahTime && jummahSlots[1] ? `Jummah 2: ${formatTime(jummahSlots[1])}` : null;
+        const duha = showDuhaTime ? duhaWindow(prayerTimes.sunrise, prayerTimes.dhuhr) : null;
+        const duhaLine = duha ? `Duha: ${formatTime(duha.start)} to ${formatTime(duha.end)}` : null;
 
         return [
             { id: "fajr", label: "Fajr", letter: "F", adhan: prayerTimes.fajr, iqamah: getIq("Fajr"), theme: "fajr" },
-            { id: "sunrise", label: "Sunrise", letter: "S", adhan: prayerTimes.sunrise || "-", iqamah: null, theme: "sunrise" },
-            { id: "dhuhr", label: dhuhrLabel, letter: isFridaySelected ? "J" : "D", adhan: dhuhrAdhan, iqamah: dhuhrIqamah, theme: "dhuhr" },
+            { id: "sunrise", label: "Sunrise", letter: "S", adhan: prayerTimes.sunrise || "-", iqamah: null, note: duhaLine, theme: "sunrise" },
+            { id: "dhuhr", label: dhuhrLabel, letter: isFridaySelected ? "J" : "D", adhan: dhuhrAdhan, iqamah: dhuhrIqamah, note: secondJummah, theme: "dhuhr" },
             { id: "asr", label: "Asr", letter: "A", adhan: prayerTimes.asr, iqamah: getIq("Asr"), theme: "asr" },
             { id: "maghrib", label: "Maghrib", letter: "M", adhan: prayerTimes.maghrib, iqamah: getIq("Maghrib"), theme: "maghrib" },
             { id: "isha", label: "Isha", letter: "I", adhan: prayerTimes.isha, iqamah: getIq("Isha"), theme: "isha" },
         ];
-    }, [prayerTimes, iqamahTimes, mosque, selectedDate, isFridaySelected, jummahSummaryTime]);
+    }, [prayerTimes, iqamahTimes, mosque, selectedDate, isFridaySelected, jummahSummaryTime, asrPreference, showDuhaTime, showIqamahTime, uses24HourTime]);
 
     // Keep selected index in range when prayer list changes
     useEffect(() => {
@@ -274,7 +291,7 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
 
     if (!mosque) {
         return (
-            <div className="relative isolate flex h-full w-full min-h-[100dvh] flex-col font-sans" style={{ color: fg }}>
+            <div className="relative isolate flex h-full w-full min-h-[calc(100dvh-var(--nav-space,0px))] flex-col font-sans" style={{ color: fg }}>
                 <div className="flex flex-1 items-center justify-center px-4 text-center" style={{ color: fgMuted }}>
                     Loading mosque prayer times...
                 </div>
@@ -297,8 +314,7 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
     };
 
     return (
-        <div className="relative isolate min-h-[100dvh] w-full">
-            <MasjidlyHomePopup />
+        <div className="relative isolate min-h-[calc(100dvh-var(--nav-space,0px))] w-full">
             <h1 className="sr-only">
                 UK mosque prayer times - adhan and iqamah in Sheffield and other cities
             </h1>
@@ -337,8 +353,36 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
                     setSelectedDate(new Date(Date.UTC(year, month - 1, day, 12)));
                 }}
                 showIqamahTime={showIqamahTime}
-                formatTime={(hhmm) =>
-                    uses24HourTime ? hhmm : formatTo12Hour(hhmm)
+                formatTime={formatTime}
+                qiblaRotation={
+                    showQibla && compass.heading !== null
+                        ? qiblaBearing(mosque.lat, mosque.lng) - compass.heading
+                        : null
+                }
+                onEnableQibla={compass.needsPermission ? compass.requestPermission : undefined}
+                notice={
+                    isUnavailable ? (
+                        <p className="text-sm">
+                            No times published for this day.{" "}
+                            <a
+                                className="underline"
+                                href={`mailto:mikhailspeaks@gmail.com?subject=${encodeURIComponent(`Missing prayer times: ${mosque.name}`)}`}
+                            >
+                                Request them
+                            </a>
+                        </p>
+                    ) : null
+                }
+                tabs={
+                    isHydrated ? (
+                        <MosqueTabs
+                            mosques={mosques}
+                            selected={mosque}
+                            onSelect={setSelectedMosque}
+                            color={fg}
+                            inverse={MASJIDLY_MODERN_SKIES[theme].lightForeground ? "#111111" : "#FFFFFF"}
+                        />
+                    ) : null
                 }
             />
         </div>

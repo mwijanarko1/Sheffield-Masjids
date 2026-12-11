@@ -4,17 +4,17 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { useMasjidlyTheme } from "@/contexts/MasjidlyThemeContext";
+import { displayIqamah } from "@/lib/display-iqamah";
+import { nightTimes, selectAsrIqamah } from "@/lib/prayer-extras";
 import {
   getDateInSheffield,
   formatTo12Hour,
   loadMonthlyPrayerTimes,
 } from "@/lib/prayer-times";
 import {
-  MASJIDLY_MODERN_SKIES,
   mutedTextForTheme,
   textColorForTheme,
 } from "@/lib/masjidly-theme";
-import { cn } from "@/lib/utils";
 import type { Mosque } from "@/types/prayer-times";
 import { buildMonthlyTimetableRowsAsync } from "@/features/calendar-export/lib/build-monthly-calendar-events";
 import type { MonthlyTimetableRow } from "@/features/calendar-export/types";
@@ -49,11 +49,10 @@ export default function MasjidlyDayTimetable({
   selectedMonth,
   onSelectedMonthChange,
 }: MasjidlyDayTimetableProps) {
-  const { theme, uses24HourTime } = useMasjidlyTheme();
+  const { theme, uses24HourTime, asrPreference } = useMasjidlyTheme();
   const formatTime = (value: string) => uses24HourTime ? value : formatTo12Hour(value);
   const fg = textColorForTheme(theme);
   const fgMuted = mutedTextForTheme(theme);
-  const lightFg = MASJIDLY_MODERN_SKIES[theme].lightForeground;
 
   const [internalMonth, setInternalMonth] = useState(
     () => getDateInSheffield(new Date()).month,
@@ -129,12 +128,28 @@ export default function MasjidlyDayTimetable({
   const prayerStack = useMemo(() => {
     if (!selectedRow) return [];
     const isFri = new Date(Date.UTC(currentYear, activeMonth - 1, selectedRow.day, 12)).getUTCDay() === 5;
+    const iqamah = displayIqamah(
+      {
+        fajr: selectedRow.fajrIqamah,
+        dhuhr: selectedRow.dhuhrIqamah,
+        asr: selectedRow.asrIqamah,
+        maghrib: selectedRow.maghribIqamah,
+        isha: selectedRow.ishaIqamah,
+        jummah: selectedRow.jummahIqamah,
+      },
+      {
+        fajr: selectedRow.fajrAdhan,
+        asr: selectedRow.asrAdhan,
+        maghrib: selectedRow.maghribAdhan,
+        isha: selectedRow.ishaAdhan,
+      },
+    );
     return [
       {
         id: "fajr",
         name: "Fajr",
         adhan: selectedRow.fajrAdhan,
-        iqamah: selectedRow.fajrIqamah,
+        iqamah: iqamah.fajr,
       },
       {
         id: "sunrise",
@@ -147,29 +162,33 @@ export default function MasjidlyDayTimetable({
         name: isFri ? "Jummah" : "Dhuhr",
         adhan: selectedRow.dhuhrAdhan,
         iqamah: isFri
-          ? selectedRow.jummahIqamah || selectedRow.dhuhrIqamah
-          : selectedRow.dhuhrIqamah,
+          ? selectedRow.jummahIqamah || iqamah.dhuhr
+          : iqamah.dhuhr,
       },
       {
         id: "asr",
         name: "Asr",
         adhan: selectedRow.asrAdhan,
-        iqamah: selectedRow.asrIqamah,
+        iqamah: selectAsrIqamah(iqamah.asr, selectedRow.asrAdhan, asrPreference),
       },
       {
         id: "maghrib",
         name: "Maghrib",
         adhan: selectedRow.maghribAdhan,
-        iqamah: selectedRow.maghribIqamah,
+        iqamah: iqamah.maghrib,
       },
       {
         id: "isha",
         name: "Isha",
         adhan: selectedRow.ishaAdhan,
-        iqamah: selectedRow.ishaIqamah,
+        iqamah: iqamah.isha,
       },
     ];
-  }, [selectedRow, currentYear, activeMonth]);
+  }, [selectedRow, currentYear, activeMonth, asrPreference]);
+
+  // Needs the next day's Fajr, so the last day of a month has no night rows.
+  const nextFajr = rows.find((row) => row.day === selectedDay + 1)?.fajrAdhan;
+  const night = selectedRow && nextFajr ? nightTimes(selectedRow.maghribAdhan, nextFajr) : null;
 
   const currentDate = getDateInSheffield(now);
   const viewingToday = currentYear === currentDate.year && activeMonth === currentDate.month && selectedDay === currentDate.day;
@@ -188,28 +207,27 @@ export default function MasjidlyDayTimetable({
   }).format(date);
 
   return (
-    <section className="mx-auto w-full max-w-xl px-4 pb-8" style={{ color: fg }}>
-      <header className="mb-6 flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h2 className="truncate text-lg font-light tracking-tight sm:text-xl">
+    <section className="flex min-h-0 w-full flex-1 flex-col" style={{ color: fg }}>
+      <header className="mb-3 flex shrink-0 items-start justify-between gap-3 sm:mb-4">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-lg font-light sm:text-xl">
             {selectedDateTitle} · {hijriDate}
-          </h2>
-          <p className="mt-1 truncate text-sm" style={{ color: fgMuted }}>
-            {mosque.name}
           </p>
+          <h2 className="mt-0.5 truncate text-sm font-normal sm:text-base" style={{ color: fgMuted }}>
+            {mosque.name}
+          </h2>
         </div>
-        <Link href="/" aria-label="Close timetable" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-current/10 focus-visible:ring-2 focus-visible:ring-[#47A6FF]">
+        <Link href="/prayer-times" aria-label="Close timetable" className="liquid-glass flex h-9 w-9 shrink-0 items-center justify-center rounded-full sm:h-10 sm:w-10">
           <X size={16} aria-hidden />
         </Link>
       </header>
 
-      <div className="mb-6 flex items-center justify-between gap-3">
+      <div className="mb-3 flex shrink-0 items-center justify-between gap-3 sm:mb-4">
         <button
           type="button"
           aria-label="Previous month"
           onClick={() => setActiveMonth(activeMonth === 1 ? 12 : activeMonth - 1)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-          style={{ color: fg }}
+          className="liquid-glass inline-flex h-10 w-10 items-center justify-center rounded-full"
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -222,8 +240,7 @@ export default function MasjidlyDayTimetable({
           type="button"
           aria-label="Next month"
           onClick={() => setActiveMonth(activeMonth === 12 ? 1 : activeMonth + 1)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-          style={{ color: fg }}
+          className="liquid-glass inline-flex h-10 w-10 items-center justify-center rounded-full"
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -232,18 +249,18 @@ export default function MasjidlyDayTimetable({
       </div>
 
       {isLoading ? (
-        <p className="py-16 text-center text-sm" style={{ color: fgMuted }}>
+        <p className="py-16 text-center text-base" style={{ color: fgMuted }}>
           Loading timetable...
         </p>
       ) : error ? (
-        <p className="py-16 text-center text-sm" style={{ color: fgMuted }}>
+        <p className="py-16 text-center text-base" style={{ color: fgMuted }}>
           {error}
         </p>
       ) : (
         <>
           <div
             ref={stripRef}
-            className="mb-8 flex gap-2 overflow-x-auto px-1 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="mb-3 flex shrink-0 gap-2 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] sm:mb-4 sm:gap-2.5 [&::-webkit-scrollbar]:hidden"
           >
             {rows.map((row) => {
               const selected = row.day === selectedDay;
@@ -261,18 +278,8 @@ export default function MasjidlyDayTimetable({
                   type="button"
                   data-day={row.day}
                   onClick={() => setSelectedDay(row.day)}
-                  className={cn(
-                    "flex h-[70px] w-12 shrink-0 flex-col items-center justify-center gap-1 rounded-[14px] transition",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60",
-                  )}
-                  style={{
-                    background: selected
-                      ? lightFg
-                        ? "rgba(255,255,255,0.12)"
-                        : "rgba(29,36,51,0.12)"
-                      : "transparent",
-                    color: fg,
-                  }}
+                  className="flex h-16 w-12 shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl sm:h-[4.5rem] sm:w-14"
+                  style={{ background: selected ? `${fg}1f` : "transparent" }}
                   aria-pressed={selected}
                 >
                   <span
@@ -282,7 +289,7 @@ export default function MasjidlyDayTimetable({
                     {weekday}
                   </span>
                   <span
-                    className="text-xl"
+                    className="text-lg sm:text-xl"
                     style={{
                       fontWeight: selected ? 500 : 400,
                       opacity: selected ? 1 : 0.5,
@@ -293,7 +300,7 @@ export default function MasjidlyDayTimetable({
                   <span
                     className="h-1 w-1 rounded-full"
                     style={{
-                      background: isTodayRow ? fg : "transparent",
+                      background: isTodayRow ? "currentColor" : "transparent",
                     }}
                     aria-hidden
                   />
@@ -302,34 +309,55 @@ export default function MasjidlyDayTimetable({
             })}
           </div>
 
-          <div className="flex flex-col gap-3">
+          {/* Rows share leftover height so the day fits one screen. */}
+          <div className="flex min-h-0 flex-1 flex-col">
             <div
-              className="grid grid-cols-[1fr_auto_auto] gap-3 px-4 text-[13px] font-medium"
+              className="grid shrink-0 grid-cols-[1fr_minmax(5rem,6.5rem)_minmax(5rem,6.5rem)] gap-2 px-3 pb-1 text-xs font-medium sm:grid-cols-[1fr_minmax(6rem,7.5rem)_minmax(6rem,7.5rem)] sm:px-4 sm:text-sm"
               style={{ color: fgMuted }}
             >
               <span>Prayer</span>
-              <span className="w-20 text-right sm:w-24">Adhan</span>
-              <span className="w-20 text-right sm:w-24">Iqamah</span>
+              <span className="text-right">Adhan</span>
+              <span className="text-right">Iqamah</span>
             </div>
-            {prayerStack.map((row) => (
-              <div
-                key={row.id}
-                className="grid grid-cols-[1fr_auto_auto] items-start gap-3 rounded-2xl px-4 py-4 text-[18px]"
-                style={{
-                  background: row.id === nextPrayerId ? `${fg}14` : "transparent",
-                  opacity: viewingToday && /^\d{2}:\d{2}$/.test(row.adhan) && row.adhan <= clock ? 0.35 : 1,
-                }}
-                aria-current={row.id === nextPrayerId ? "true" : undefined}
-              >
-                <span className="min-w-0 font-normal">{row.name}</span>
-                <span className="w-20 text-right font-normal tabular-nums opacity-75 sm:w-24">
-                  {formatTime(row.adhan || "-")}
-                </span>
-                <span className="w-20 text-right font-medium tabular-nums sm:w-24">
-                  {formatTime(row.iqamah || "-")}
-                </span>
-              </div>
-            ))}
+            {prayerStack.map((row) => {
+              const isNext = row.id === nextPrayerId;
+              return (
+                <div
+                  key={row.id}
+                  className="grid min-h-0 flex-1 grid-cols-[1fr_minmax(5rem,6.5rem)_minmax(5rem,6.5rem)] items-center gap-2 rounded-2xl px-3 text-base sm:grid-cols-[1fr_minmax(6rem,7.5rem)_minmax(6rem,7.5rem)] sm:px-4 sm:text-lg"
+                  style={{
+                    background: isNext ? `${fg}14` : "transparent",
+                    opacity: viewingToday && /^\d{2}:\d{2}$/.test(row.adhan) && row.adhan <= clock ? 0.35 : 1,
+                    fontWeight: isNext ? 600 : 400,
+                  }}
+                  aria-current={isNext ? "true" : undefined}
+                >
+                  <span className="min-w-0 truncate">{row.name}</span>
+                  <span className="text-right tabular-nums opacity-75">
+                    {formatTime(row.adhan || "-")}
+                  </span>
+                  <span className={`text-right tabular-nums ${isNext ? "font-bold" : "font-medium"}`}>
+                    {formatTime(row.iqamah || "-")}
+                  </span>
+                </div>
+              );
+            })}
+            {night ? (
+              [
+                { name: "Midnight", time: night.midnight },
+                { name: "Last third", time: night.lastThird },
+              ].map((row) => (
+                <div
+                  key={row.name}
+                  className="grid min-h-0 flex-[0.7] grid-cols-[1fr_minmax(5rem,6.5rem)_minmax(5rem,6.5rem)] items-center gap-2 px-3 text-sm sm:grid-cols-[1fr_minmax(6rem,7.5rem)_minmax(6rem,7.5rem)] sm:px-4 sm:text-base"
+                  style={{ color: fgMuted }}
+                >
+                  <span className="truncate">{row.name}</span>
+                  <span className="text-right tabular-nums">{formatTime(row.time)}</span>
+                  <span />
+                </div>
+              ))
+            ) : null}
           </div>
         </>
       )}

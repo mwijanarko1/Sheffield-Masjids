@@ -363,13 +363,13 @@ export async function isDateInRamadanPeriod(slug: string, date: Date): Promise<b
 }
 
 /**
- * Format Ramadan date range for display (e.g. "19 Feb – 19 Mar 2025")
+ * Format Ramadan date range for display (e.g. "19 Feb - 19 Mar 2025")
  */
 function formatRamadanDateRange(gregorianStart: string, gregorianEnd: string): string {
   const start = new Date(gregorianStart);
   const end = new Date(gregorianEnd);
   const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-  return `${fmt(start)} – ${fmt(end)}`;
+  return `${fmt(start)} - ${fmt(end)}`;
 }
 
 /**

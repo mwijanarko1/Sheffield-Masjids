@@ -236,7 +236,7 @@ def patch_madinat() -> list[str]:
 
 
 def patch_mahmoodia() -> list[str]:
-    """#255: Batley monthly API Isha jamat for Dec 5–6."""
+    """#255: Batley monthly API Isha jamat for Dec 5-6."""
     url = "https://batleysalaahtimes.com/api/monthly-timetable.php?mosque_id=26&month=2026-12"
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=45) as resp:

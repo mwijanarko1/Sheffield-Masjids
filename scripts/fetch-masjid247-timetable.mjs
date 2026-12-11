@@ -51,7 +51,7 @@ function toHHMM(s) {
 
 /**
  * Convert a month JSON (days[]) to the project monthly format.
- * Note: maghrib adhan is often empty ("") in masjid247 data — the
+ * Note: maghrib adhan is often empty ("") in masjid247 data, the
  * jamMaghrib value then carries the actual maghrib time; we fall back to it.
  */
 function convertMonth(monthJson, monthName) {
@@ -66,7 +66,7 @@ function convertMonth(monthJson, monthName) {
 
     const maghrib = toHHMM(d.begMaghrib) || toHHMM(d.jamMaghrib);
     // jummah1 may hold a real time (e.g. "12:40") or text ("Jamea") meaning
-    // "Jumu'ah held at the main masjid" — only treat real times as the jummah value.
+    // "Jumu'ah held at the main masjid", only treat real times as the jummah value.
     const jummahTime = toHHMM(d.jummah1) || toHHMM(d.jummah2);
     if (!jummah && jummahTime) jummah = jummahTime;
     const jamDhuhr = /^\d{1,2}:\d{2}/.test(String(d.jamDhuhr || '')) ? toHHMM(d.jamDhuhr) : (jummahTime || '');

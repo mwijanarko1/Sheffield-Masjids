@@ -400,7 +400,7 @@ def main() -> None:
     print("Updated:")
     for p in written:
         print(f"  {p}")
-    print("\n[VISION-DEFERRED] (PDF/image only — no HTTP monthly source):")
+    print("\n[VISION-DEFERRED] (PDF/image only, no HTTP monthly source):")
     for name in (
         "central-mosque-blackpool",
         "lozells-central-mosque",

@@ -24,7 +24,8 @@
     "test:convex-read-lock": "tsx --test convex/lib/readAccess.test.ts convex/lib/rateLimitBuckets.test.ts",
     "test:seed-guard": "tsx --test scripts/lib/monthly-times-guard.test.ts",
     "seed:dev": "tsx scripts/seed-convex.ts",
-    "seed:prod": "tsx scripts/seed-convex.ts --prod"
+    "seed:prod": "tsx scripts/seed-convex.ts --prod",
+    "seed:articles": "tsx scripts/seed-articles.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.3.1",
@@ -33,6 +34,7 @@
     "@radix-ui/react-select": "^2.4.1",
     "@radix-ui/react-slot": "^1.5.0",
     "@tailwindcss/postcss": "^4.3.5",
+    "@ybouane/liquidglass": "1.0.3",
     "baseline-browser-mapping": "^2.11.41",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -64,5 +66,8 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "wrangler": "4.170.0"
+  },
+  "patchedDependencies": {
+    "@ybouane/liquidglass@1.0.3": "patches/@ybouane%2Fliquidglass@1.0.3.patch"
   }
 }

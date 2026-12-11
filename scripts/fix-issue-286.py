@@ -3,7 +3,7 @@
 
 MasjidBox rolling window: apply only explicitly published Dec 8 rows
 (do not extrapolate to Dec 9). Madina Sheffield: Mawaqit iqamaCalendar
-Isha 19:00 for Dec 2–9. Makki Heckmondwike: Batley monthly API Isha jamat.
+Isha 19:00 for Dec 2-9. Makki Heckmondwike: Batley monthly API Isha jamat.
 """
 from __future__ import annotations
 
@@ -335,7 +335,7 @@ def patch_makki() -> list[str]:
         )
         assert isha == want, (day, isha, want)
         iq = ensure_daily_iqamah(month, day)
-        # Issue lists 2,3,4,7,8,9; still correct 5–6 if they drift.
+        # Issue lists 2,3,4,7,8,9; still correct 5-6 if they drift.
         changed |= set_field(
             iq,
             "isha",

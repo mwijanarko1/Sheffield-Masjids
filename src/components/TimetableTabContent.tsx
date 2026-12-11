@@ -51,11 +51,8 @@ export default function TimetableTabContent({ mosques }: TimetableTabContentProp
 
   if (!isHydrated || !mosque) {
     return (
-      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
-        <p
-          className="rounded-2xl border border-white/25 bg-white/18 p-4 text-sm backdrop-blur-md"
-          style={{ color: fgMuted }}
-        >
+      <div className="mx-auto flex h-[calc(100dvh-var(--nav-space,0px)-env(safe-area-inset-bottom,0px))] w-full max-w-5xl flex-col px-4 pt-3 sm:px-6" style={{ color: fg }}>
+        <p className="py-16 text-center text-base" style={{ color: fgMuted }}>
           Loading your saved mosque...
         </p>
       </div>
@@ -63,15 +60,17 @@ export default function TimetableTabContent({ mosques }: TimetableTabContentProp
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col px-2 pt-4 sm:px-6 sm:pt-8" style={{ color: fg }}>
+    <div className="mx-auto flex h-[calc(100dvh-var(--nav-space,0px)-env(safe-area-inset-bottom,0px))] w-full max-w-5xl flex-col overflow-hidden px-4 pb-2 pt-2 sm:px-6" style={{ color: fg }}>
       <h1 className="sr-only">Timetable</h1>
-      <MasjidlyDayTimetable
-        mosque={mosque}
-        selectedMonth={selectedMonth}
-        onSelectedMonthChange={setSelectedMonth}
-      />
+      <div className="flex min-h-0 flex-1 flex-col">
+        <MasjidlyDayTimetable
+          mosque={mosque}
+          selectedMonth={selectedMonth}
+          onSelectedMonthChange={setSelectedMonth}
+        />
+      </div>
 
-      <div className="mt-4 flex justify-center px-4">
+      <div className="mt-2 flex shrink-0 justify-center">
         <MonthlyCalendarExportModal
           key={mosque.id}
           mosque={mosque}
@@ -79,12 +78,12 @@ export default function TimetableTabContent({ mosques }: TimetableTabContentProp
           month={selectedMonth}
           year={currentYear}
           monthLabel={MONTH_LABELS[selectedMonth - 1] ?? "Month"}
-          triggerClassName="h-10 rounded-full border-0 bg-transparent px-4 text-sm font-medium shadow-none hover:opacity-90"
+          triggerClassName="h-9 rounded-full border-0 bg-transparent px-4 text-sm font-medium shadow-none hover:opacity-90 sm:h-10 sm:text-base"
         />
       </div>
 
       {isRamadanPeriod && (
-        <p className="mt-4 text-center text-sm">
+        <p className="mt-1 shrink-0 text-center text-sm sm:text-base">
           <Link
             href={`/mosques/${mosque.slug}/ramadan-timetable`}
             className="underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded"

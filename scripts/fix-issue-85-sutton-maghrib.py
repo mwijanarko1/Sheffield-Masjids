@@ -3,7 +3,7 @@
 
 Source: https://suttoncoldfieldmasjid.org/api/timetable/pdf?month=2026-10
 Official maghrib Start/Jama'ah for days 18-31 are each +1 minute vs prior static.
-November PDF is not published (404) — do not invent november.json.
+November PDF is not published (404), do not invent november.json.
 """
 from __future__ import annotations
 

@@ -29,8 +29,8 @@ Mapping to the repo monthly format:
 
 - **Rolling window only.** Months outside the current and next month come back as
   `"monthly_schedule": {}` with `"status": "success"`. Historical months cannot be
-  backfilled from this feed — July–September were already empty when checked on
-  2026-11-01 — which is why this city carries a partial year.
+  backfilled from this feed, July-September were already empty when checked on
+  2026-11-01, which is why this city carries a partial year.
 - **Cross-listed Dewsbury mosques.** The feed also lists *Masjid Quba* (`id=40`,
   Thornhill) and *Madressah Al Hira* (`id=32`), both of which are Dewsbury mosques.
   Masjid Quba is published by both feeds with slightly different jamat times, so the
@@ -48,7 +48,7 @@ python3 scripts/extract-salaah-times-apps.py --year 2026 --months 11,12 \
 python3 scripts/verify-salaah-times-apps.py --months 11,12
 ```
 
-`scripts/extract-salaah-times-apps.py` writes `january.json`–`december.json` here;
+`scripts/extract-salaah-times-apps.py` writes `january.json`-`december.json` here;
 `scripts/verify-salaah-times-apps.py` compares every written month against the live
 feed and exits non-zero on a mismatch.
 

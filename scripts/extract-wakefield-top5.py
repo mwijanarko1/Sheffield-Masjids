@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Extract top Wakefield mosques into monthly JSON.
 
-1. masjid-zakariya — DPT get_monthly_timetable (full year)
-2. jamia-masjid-swafia — MasjidBox landing/athany API (full year)
-3. wakefield-central-mosque — Firestore prayerCalendar (adhan) + live prayerTimes/today (jamaat)
-4. markazi / ghausia — handled separately (PDF/vision or no HTTP source)
+1. masjid-zakariya, DPT get_monthly_timetable (full year)
+2. jamia-masjid-swafia, MasjidBox landing/athany API (full year)
+3. wakefield-central-mosque, Firestore prayerCalendar (adhan) + live prayerTimes/today (jamaat)
+4. markazi / ghausia, handled separately (PDF/vision or no HTTP source)
 
 Usage:
   MASJIDBOX_APIKEY=... python3 scripts/extract-wakefield-top5.py
@@ -353,7 +353,7 @@ def extract_central() -> None:
         f"(extracted values Fajr={jamaat.get('Fajr')}, Zuhr={jamaat.get('Zuhr')}, "
         f"Asr={jamaat.get('Asr')}, Isha={jamaat.get('Isha')}, Jummah={jummah_str})\n"
         "- Maghrib jamaat = Maghrib start (site `prayerTimetable.mjs`)\n\n"
-        "Only days where live jamaat ≥ adhan are stored (Nov 19–30 + December 2026 "
+        "Only days where live jamaat ≥ adhan are stored (Nov 19-30 + December 2026 "
         "at extraction time). Refresh when `prayerTimes/today` changes.\n"
     )
 

@@ -7,7 +7,7 @@ Rules:
 - Adhan maghrib = maghrib jamaat (PDF has no separate maghrib beginning column)
 - All iqamah times are real HH:MM (no Adhan+0)
 - 1st Jummah = Friday Zuhr jamaat from the table
-- 2nd Jummah = "2ND JUMMA TIMES 2026" schedule (Apr 3–Oct 23 = 15:30 every Friday)
+- 2nd Jummah = "2ND JUMMA TIMES 2026" schedule (Apr 3-Oct 23 = 15:30 every Friday)
 - Friday iqamah rows get jummah: "HH:MM / HH:MM"
 """
 from __future__ import annotations
@@ -101,7 +101,7 @@ def parse_second_jummah(text: str) -> dict[date, str]:
         mon = dm.group(2).upper()
         out[date(YEAR, MONTH_NUM[mon], day)] = t
 
-    # Apr 3 – Oct 23 every Friday → 15:30 (2nd jummah)
+    # Apr 3 - Oct 23 every Friday → 15:30 (2nd jummah)
     d = date(YEAR, 4, 3)
     end = date(YEAR, 10, 23)
     while d <= end:

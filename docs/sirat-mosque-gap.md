@@ -12,10 +12,10 @@ Our registry at time of pull: 212 GB mosques. Matched against Sirat: 74.
 | Status | Count |
 |--------|------:|
 | Unprocessed (has website) | ~132 |
-| `[VISION-DEFERRED]` — PDF/image only | ~35 |
-| Removed — no website | 270 |
-| Removed — already in registry / done | ~52 |
-| Removed — invalid website field | 3 |
+| `[VISION-DEFERRED]`: PDF/image only | ~35 |
+| Removed, no website | 270 |
+| Removed, already in registry / done | ~52 |
+| Removed, invalid website field | 3 |
 | HTTP blocked / no extractable source | +4 (this session) |
 
 ## Progress report (2026-09-07)
@@ -25,7 +25,7 @@ Our registry at time of pull: 212 GB mosques. Matched against Sirat: 74.
 | Mosque | Slug | City | Source | Coverage |
 |--------|------|------|--------|----------|
 | TCA & Kotku Mosque | `kotku-mosque` | Newcastle upon Tyne | my-masjid.com API | Full year, visible |
-| Masjid Al-Aqsa | `masjid-al-aqsa-walsall` | Walsall | go2masjid API | Sep–Dec only, hidden |
+| Masjid Al-Aqsa | `masjid-al-aqsa-walsall` | Walsall | go2masjid API | Sep-Dec only, hidden |
 | Five Bells (Newmarket) | `five-bells-newmarket-mosque` | Cambridge | DPT AJAX | Full year, visible |
 | Scarborough Islamic Centre | `scarborough-islamic-centre` | Scarborough (GB) | masjidal.com API | Full year, visible |
 | Muslim Welfare Chesterfield | `muslim-welfare-chesterfield` | Chesterfield | DPT AJAX | Full year, visible |
@@ -34,25 +34,25 @@ New fetch scripts: `scripts/fetch-go2masjid-timetable.mjs`, `scripts/fetch-masji
 
 ### GB city coverage goal (≥5 mosques per city)
 
-**49 of 65 GB cities** still have fewer than 5 mosques. Sirat gap HTTP work **cannot** close most of these — remaining gap rows for under-5 cities are no-website, duplicate-registry, vision-deferred, or blocked.
+**49 of 65 GB cities** still have fewer than 5 mosques. Sirat gap HTTP work **cannot** close most of these, remaining gap rows for under-5 cities are no-website, duplicate-registry, vision-deferred, or blocked.
 
-**At 4/5 (need 1 each) — HTTP exhausted for gap list:**
+**At 4/5 (need 1 each), HTTP exhausted for gap list:**
 
 | City | Count | Gap-list options |
 |------|------:|------------------|
 | Bristol | 4/5 | Only `[VISION-DEFERRED]` Easton Jamia; rest no website |
-| Edinburgh | 4/5 | Bathgate, Polwarth — no website |
-| Nottingham | 4/5 | Karimia ×2, Shah Poran — all `[VISION-DEFERRED]` |
-| Rochdale | 4/5 | Central, Al Furqan, Neeli — no website |
+| Edinburgh | 4/5 | Bathgate, Polwarth, no website |
+| Nottingham | 4/5 | Karimia ×2, Shah Poran, all `[VISION-DEFERRED]` |
+| Rochdale | 4/5 | Central, Al Furqan, Neeli, no website |
 
-**At 3/5 (need 2 each) — notable gap-list status:**
+**At 3/5 (need 2 each), notable gap-list status:**
 
 | City | Count | Notes |
 |------|------:|-------|
 | Walsall | 3/5 | Al-Aqsa added (partial); no further HTTP rows |
-| West Bromwich | 3/5 | NIT Masjid — site returns 403 |
-| Slough | 3/5 | Al-Hira, Montem Lane — `[VISION-DEFERRED]` only |
-| Derby | 3/5 | Derby Jamia — `[VISION-DEFERRED]` (sheet/PDF) |
+| West Bromwich | 3/5 | NIT Masjid, site returns 403 |
+| Slough | 3/5 | Al-Hira, Montem Lane, `[VISION-DEFERRED]` only |
+| Derby | 3/5 | Derby Jamia, `[VISION-DEFERRED]` (sheet/PDF) |
 
 **New GB cities from gap work (1/5 each):** Chesterfield, Scarborough (GB).
 
@@ -67,7 +67,7 @@ Do not retry without a new source or manual data:
 | NIT Masjid (West Bromwich) | `nit.org.uk` returns 403 |
 | Masjid-Ul-Aqsa / Bilal Jamia (Oldham) | DPT 429 / 404 (Oldham already at 5/5) |
 | Wycombe Mosque / MECAWT | No extractable API on site; MECAWT salahtimes 406 |
-| Aylesbury Vale Islamic Centre | Sky Prayer plugin uses MWL calculation — banned |
+| Aylesbury Vale Islamic Centre | Sky Prayer plugin uses MWL calculation, banned |
 | Shahjalal Ipswich | Drupal daily nodes only (not full year) |
 | Madina Jame Masjid Docklands | DPT returns placeholder 12:00 am times (stale 2023 data) |
 | Gap duplicate rows (Luton/Cardiff/York) | `website` field is a mosque name, not a URL |
@@ -79,10 +79,10 @@ Do not retry without a new source or manual data:
 
 ### Recommended next steps
 
-1. **Vision-deferred batch** — prioritise 4/5 cities: Easton Jamia (Bristol), Karimia (Nottingham), etc.
-2. **Manual lookup** — Rochdale, Edinburgh (no-website rows were removed from this file; find sources separately).
-3. **HTTP extraction** — 150 unprocessed rows with websites remain (London E/CR and Birmingham B largest clusters).
-4. **London / Birmingham** — largest remaining gap volume.
+1. **Vision-deferred batch**: prioritise 4/5 cities: Easton Jamia (Bristol), Karimia (Nottingham), etc.
+2. **Manual lookup**: Rochdale, Edinburgh (no-website rows were removed from this file; find sources separately).
+3. **HTTP extraction**: 150 unprocessed rows with websites remain (London E/CR and Birmingham B largest clusters).
+4. **London / Birmingham**: largest remaining gap volume.
 
 ---
 

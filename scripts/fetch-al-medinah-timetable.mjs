@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Fetch full-year prayer times from Al-Medinah Mosque Brighton (Laravel tenant).
- * Zuhr *begin* can be before noon (e.g. 11:55) — generic fetch-laravel +12 breaks December.
+ * Zuhr *begin* can be before noon (e.g. 11:55), generic fetch-laravel +12 breaks December.
  *
  * Usage: node scripts/fetch-al-medinah-timetable.mjs
  */
@@ -21,7 +21,7 @@ const MONTH_FILES = [
   'july', 'august', 'september', 'october', 'november', 'december'
 ];
 
-/** 12h without suffix: AM prayers keep morning hours; afternoon prayers add 12 when hour 1–7. */
+/** 12h without suffix: AM prayers keep morning hours; afternoon prayers add 12 when hour 1-7. */
 function parseTime(s, kind) {
   const first = String(s || '').trim().split('/')[0].trim();
   const m12 = first.match(/(\d{1,2}):(\d{2})\s*(am|pm)/i);

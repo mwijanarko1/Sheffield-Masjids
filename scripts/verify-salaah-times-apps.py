@@ -51,7 +51,7 @@ def compare_city_feed(city: str, slug: str, month: int, schedule: dict, problems
         day = int(date_key.split("-")[2])
         by_name = {row["prayer_name"].strip().lower(): row for row in schedule[date_key]}
         if not REQUIRED.issubset(by_name):
-            # Friday-only Dhuhr/Jummah row — still compare the published Dhuhr.
+            # Friday-only Dhuhr/Jummah row: still compare the published Dhuhr.
             partial.append(day)
             row_adhan, row_iqamah = adhan.get(day), iqamah.get(str(day))
             if "dhuhr" not in by_name:

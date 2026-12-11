@@ -1,37 +1,47 @@
 import type { Metadata } from "next";
-import AppLayout from "@/components/AppLayout";
-import MasjidlyContentShell from "@/components/masjidly-ui/MasjidlyContentShell";
+import { ContentPage } from "@/components/marketing/PageShells";
 import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `Privacy policy for ${SITE_NAME}. How we collect, use, and protect your data.`,
+  description: `How ${SITE_NAME} handles website and API data, browser storage, and privacy requests.`,
   alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
   return (
-    <AppLayout>
-      <MasjidlyContentShell
+    <ContentPage
         title="Privacy Policy"
         backHref="/settings"
         backLabel="Back to settings"
       >
         <p>
-          {SITE_NAME} provides prayer times and mosque information for Sheffield. This policy explains what data we collect and how we use it.
+          Mikhail Wijanarko operates {SITE_NAME} and is the data controller for the personal data described here.
+          This policy covers the website and its public API. For the mobile app, see the{" "}
+          <a href="/masjidly/privacy">Masjidly Privacy Policy</a>.
         </p>
 
         <section>
           <h2>Data We Collect</h2>
           <ul className="list-disc space-y-3 pl-6">
             <li>
-              <strong>Mosque preference</strong>  -  Stored locally in your browser (localStorage) when you select a mosque. We do not send this to any server.
+              <strong>Preferences.</strong> Your browser stores the mosque or city you choose, display settings,
+              and Ramadan checklist progress. If you open a mosque page or request a timetable, the route or query
+              identifies the mosque or date you requested.
             </li>
             <li>
-              <strong>Display preferences</strong>  -  Theme mode and 24-hour clock preference may also be stored locally in your browser.
+              <strong>Location.</strong> If you give permission, the site uses your coordinates in your browser to
+              find a nearby mosque or calculate the Qibla direction. These features do not send your coordinates
+              to our servers. You can revoke permission in your browser settings.
             </li>
             <li>
-              <strong>Location</strong>  -  Only if you enable it, to show the nearest mosque. Location is processed in your browser and not stored or transmitted to our servers.
+              <strong>Website and API requests.</strong> Requests include technical information such as an IP address,
+              browser or client information, and the requested page or API route. We use this information to serve requests,
+              diagnose problems, and enforce API rate limits.
+            </li>
+            <li>
+              <strong>Messages.</strong> If you email us, we receive your email address and whatever you send.
+              We use it to respond, investigate problems, and check timetable or listing corrections.
             </li>
           </ul>
         </section>
@@ -39,44 +49,83 @@ export default function PrivacyPage() {
         <section>
           <h2>API Problem Reports</h2>
           <p>
-            If you or an assistant submits an API problem report through <code>/api/feedback</code> or the{" "}
-            <a href="/report-api-issue">reporting form</a>, we store the report text, a salted hash of the network address used to apply rate limits, and a timestamp. Likely credentials and personal data are redacted before storage. Reports are private, reviewed by a maintainer, and deleted after 90 days. We do not store raw IP addresses with reports.
+            If you or an assistant submits an API problem report through the API or the{" "}
+            <a href="/report-api-issue">reporting form</a>, we store the report and its timestamp along with a
+            hashed network identifier used for rate limits. We do not store raw IP addresses with reports.
+            We redact suspected credentials and personal data before storage, but please do not submit sensitive
+            information or full transcripts. Reports are private and a maintainer can review them. They expire after
+            90 days by default. Report intake clears expired reports when new submissions arrive.
+          </p>
+        </section>
+
+        <section id="cookies-and-browser-storage">
+          <h2>Cookies and Browser Storage</h2>
+          <p>
+            Cookies are small files that a website can save in your browser. We use browser storage separate from
+            cookies to remember your choices and checklist progress. You can clear or block site data
+            in your browser settings. Clearing it resets saved choices and progress on this browser.
+          </p>
+          <p>
+            Where enabled, website analytics measure visits and page performance, including pages viewed, referrers,
+            and load times. The analytics do not use cookies or browser storage or track you across websites.
+            We do not use advertising cookies.
           </p>
         </section>
 
         <section>
-          <h2>Analytics</h2>
+          <h2>Why We Use Personal Data</h2>
           <p>
-            We use Cloudflare Web Analytics to understand how visitors use the site (e.g. page views, referrers). This is privacy-friendly: no cookies are used, and no personal information or tracking identifiers are collected. Data is aggregated and processed by Cloudflare.
+            Where UK GDPR applies, we rely on our legitimate interests to run and secure the service, prevent abuse,
+            understand site performance, and respond to enquiries and reports. Optional access to your location
+            depends on your permission. We process or disclose information when required by law.
           </p>
         </section>
 
         <section>
-          <h2>Data We Do Not Collect</h2>
+          <h2>Service Providers and Retention</h2>
           <p>
-            We do not collect personal information, account data, or advertising trackers.
+            We use service providers to host and protect the website, measure site performance where analytics
+            are enabled, store API problem reports, and handle email. We do not sell personal data or share it
+            for targeted advertising.
+          </p>
+          <p>
+            Providers may process information outside the UK. Where a transfer is subject to UK data protection law,
+            it must be covered by an adequacy decision or another safeguard recognised under that law. You can ask
+            us about safeguards using the contact address below.
+          </p>
+          <p>
+            Browser preferences and checklist progress stay until you clear or reset them. We retain correspondence
+            and technical records for as long as needed to respond, investigate an issue, protect the service, or
+            meet legal obligations. The API report retention period is described above.
           </p>
         </section>
 
         <section>
           <h2>Your Rights</h2>
           <p>
-            You can clear your mosque preference by clearing site data in your browser. For GDPR, CCPA, or other privacy requests, contact us at{" "}
-            <a href="mailto:mikhailspeaks@gmail.com">mikhailspeaks@gmail.com</a>.
+            Depending on applicable law, you may ask us to access, correct, delete, restrict, or transfer personal
+            data we hold about you. You may also object to certain uses or withdraw consent where we rely on it.
+            To make a request or ask a privacy question, email{" "}
+            <a href="mailto:mikhailspeaks@gmail.com">mikhailspeaks@gmail.com</a>. In the UK, you can complain to the{" "}
+            <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner&apos;s Office</a>.
           </p>
         </section>
 
         <section>
           <h2>Updates</h2>
           <p>
-            We may update this policy. The last update date will be shown at the bottom of this page.
+            We will post updates on this page and change the date below. We will give additional notice of material
+            changes where required.
           </p>
         </section>
 
         <p className="pt-4 text-[10px] font-bold uppercase tracking-[0.2em] opacity-55">
-          Last updated: March 2026
+          Last updated: 10 December 2026
         </p>
-      </MasjidlyContentShell>
-    </AppLayout>
+        <p>
+          Adapted from templates by <a href="https://github.com/General-Legal/legal-templates">General Legal</a>,
+          which has not reviewed this policy.
+        </p>
+      </ContentPage>
   );
 }

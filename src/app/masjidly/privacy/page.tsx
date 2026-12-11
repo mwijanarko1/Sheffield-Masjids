@@ -1,111 +1,115 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import MasjidlyLayout from "@/components/masjidly/MasjidlyLayout";
+import { ContentPage } from "@/components/marketing/PageShells";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Privacy policy for the Masjidly app. How we collect, use, and protect your data.",
+  description: "How the Masjidly app handles location, Prayer Focus, reminders, and support requests.",
   alternates: { canonical: "/masjidly/privacy" },
 };
 
 export default function MasjidlyPrivacyPage() {
   return (
-    <MasjidlyLayout>
-      <div className="mx-auto max-w-3xl px-6 py-24 sm:px-8 sm:py-32">
-        <Link
-          href="/masjidly"
-          className="mb-10 inline-flex min-h-[44px] items-center gap-2 rounded-lg text-sm font-semibold uppercase tracking-widest text-white/50 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
-        >
-          <span aria-hidden className="text-lg">←</span> Back to Masjidly
-        </Link>
+    <ContentPage title="Privacy Policy">
+      <p>
+        Mikhail Wijanarko operates Masjidly and is the data controller for the personal data described here.
+        This policy covers the Masjidly app on Apple and Android devices. For the website and public API, see the{" "}
+        <a href="/privacy">Website Privacy Policy</a>.
+      </p>
 
-        <article className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-xl sm:p-12">
-          {/* Specular top edge */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute top-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
-          />
+      <section>
+        <h2>Data on Your Device</h2>
+        <ul className="list-disc space-y-3 pl-6">
+          <li>
+            <strong>Preferences and cached timetables.</strong> Your device stores your selected mosque, display
+            and reminder settings, and downloaded timetable data. Apple or Android device backups may include app
+            data, depending on your settings.
+          </li>
+          <li>
+            <strong>Location.</strong> With your permission, the app uses your device&apos;s location to suggest nearby
+            mosques and calculate Qibla direction. These features calculate on your device and do not send your
+            coordinates to our servers. You can choose a mosque manually instead.
+          </li>
+          <li>
+            <strong>Notifications.</strong> The app schedules prayer reminders and supported iqamah change alerts
+            on your device. Your operating system delivers them. You can turn off notifications in device settings.
+          </li>
+          <li>
+            <strong>Prayer Focus.</strong> This optional feature uses Apple Screen Time permissions or Android usage
+            access and overlay permissions to limit selected apps around prayer times. On Android, it checks which app is
+            in the foreground during a focus window. Masjidly does not upload app selections or usage activity.
+          </li>
+        </ul>
+      </section>
 
-          <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl mb-8">
-            Privacy Policy
-          </h1>
+      <section>
+        <h2>Network Requests and Support</h2>
+        <p>
+          The app downloads mosque and timetable data. A timetable request can identify the mosque
+          and the date or month requested. The app also checks the Sheffield Masjids website for updates. These
+          connections expose ordinary technical request information such as your IP address to the service handling
+          the request. You do not need an account to use Masjidly. The app does not include third-party analytics
+          or advertising trackers.
+        </p>
+        <p>
+          When you choose to contact support, the app can prepare a message in your email app. The draft may
+          include your selected mosque, app version, and device or operating system details. You can edit the
+          draft before sending. If you send it, we receive your email address and the details you include.
+        </p>
+      </section>
 
-          <div className="space-y-8 text-base leading-relaxed text-white/75">
-            <p className="text-lg text-white font-medium leading-normal">
-              Masjidly is built with privacy in mind. This policy explains what data the app collects and how it is used.
-            </p>
+      <section>
+        <h2>Why We Use Personal Data</h2>
+        <p>
+          Where UK GDPR applies, we rely on our legitimate interests to deliver timetables and updates, secure
+          the service, and respond to support requests. Optional access to your location depends on your permission.
+          We process or disclose information when required by law.
+        </p>
+      </section>
 
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-white tracking-tight">Data We Collect</h2>
-              <ul className="list-disc space-y-3 pl-6 marker:text-[#47A6FF]">
-                <li>
-                  <strong className="text-white">Mosque preference</strong> — Stored locally on your device when you select a mosque. This data never leaves your device.
-                </li>
-                <li>
-                  <strong className="text-white">Location</strong> — Only if you enable it, to show the nearest mosque and calculate Qibla direction. Location is processed entirely on your device and is not stored or transmitted to our servers.
-                </li>
-                <li>
-                  <strong className="text-white">Notification preferences</strong> — Stored locally on your device to schedule prayer reminders. Notifications are handled by the operating system; no notification data is sent to our servers.
-                </li>
-              </ul>
-            </section>
+      <section>
+        <h2>Service Providers and Retention</h2>
+        <p>
+          We use service providers to deliver timetable data and app update information, and to handle support
+          email. If you open a map, mosque website, or app store, that service handles your
+          request under its own privacy policy. We do not sell personal data or share it for targeted advertising.
+        </p>
+        <p>
+          Providers may process information outside the UK. Where a transfer is subject to UK data protection law,
+          it must be covered by an adequacy decision or another safeguard recognised under that law. You can ask
+          us about safeguards using the contact address below.
+        </p>
+        <p>
+          You can remove local data by deleting the app or clearing its data on Android. Manage any backups
+          separately through your device or platform account. We retain support correspondence and technical records
+          for as long as needed to respond, investigate an issue, protect the service, or meet legal obligations.
+        </p>
+      </section>
 
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-white tracking-tight">Analytics</h2>
-              <p>
-                The Masjidly landing page (this website) uses Cloudflare Web Analytics to understand how visitors use the page (e.g. page views, referrers). This is privacy-friendly: no cookies are used, and no personal information or tracking identifiers are collected. Data is aggregated and processed by Cloudflare.
-              </p>
-              <p>
-                The Masjidly mobile app itself does not include any analytics or tracking.
-              </p>
-            </section>
+      <section>
+        <h2>Your Rights</h2>
+        <p>
+          You can change location, notification, and Prayer Focus permissions in device settings. Depending on
+          applicable law, you may ask us to access, correct, delete, restrict, or transfer personal data we hold
+          about you. You may also object to certain uses or withdraw consent where we rely on it. Email{" "}
+          <a href="mailto:mikhailspeaks@gmail.com">mikhailspeaks@gmail.com</a> to make a request or ask a privacy
+          question. In the UK, you can complain to the{" "}
+          <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner&apos;s Office</a>.
+        </p>
+      </section>
 
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-white tracking-tight">Data We Do Not Collect</h2>
-              <ul className="list-disc space-y-3 pl-6 marker:text-[#47A6FF]">
-                <li>We do not collect personal information such as your name, email, or phone number.</li>
-                <li>We do not create user accounts or profiles.</li>
-                <li>We do not use advertising trackers or third-party ad networks.</li>
-                <li>We do not sell or share any data with third parties.</li>
-              </ul>
-            </section>
+      <section>
+        <h2>Updates</h2>
+        <p>
+          We will post updates on this page and change the date below. We will give additional notice of material
+          changes where required.
+        </p>
+      </section>
 
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-white tracking-tight">Third-Party Services</h2>
-              <p>
-                Masjidly uses Convex as its backend for fetching mosque prayer time data. Convex may process anonymous API requests but does not collect personally identifiable information about you.
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-white tracking-tight">Your Rights</h2>
-              <p>
-                You can clear all locally stored preferences by uninstalling the app or clearing the app's data in your device settings. For GDPR, CCPA, or other privacy requests, contact us at{" "}
-                <a
-                  href="mailto:mikhailspeaks@gmail.com"
-                  className="font-semibold text-[#47A6FF] underline underline-offset-4 hover:text-[#2E8DFF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 rounded"
-                >
-                  mikhailspeaks@gmail.com
-                </a>
-                .
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-white tracking-tight">Updates</h2>
-              <p>
-                We may update this privacy policy. The last update date will be shown at the bottom of this page.
-              </p>
-            </section>
-
-            <footer className="pt-8 border-t border-white/10">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
-                Last updated: May 2026
-              </p>
-            </footer>
-          </div>
-        </article>
-      </div>
-    </MasjidlyLayout>
+      <p>Last updated: 10 December 2026</p>
+      <p>
+        Adapted from a template by <a href="https://github.com/General-Legal/legal-templates">General Legal</a>,
+        which has not reviewed this policy.
+      </p>
+    </ContentPage>
   );
 }

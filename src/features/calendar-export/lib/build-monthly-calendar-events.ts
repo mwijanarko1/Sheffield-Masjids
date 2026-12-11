@@ -124,7 +124,7 @@ export async function buildMonthlyTimetableRowsAsync({
       maghribIqamah: iqamahTimes.maghrib,
       ishaAdhan: day.isha,
       ishaIqamah: iqamahTimes.isha,
-      jummahIqamah: jummahForRow || "—",
+      jummahIqamah: jummahForRow || "-",
     });
   }
 

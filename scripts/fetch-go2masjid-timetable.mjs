@@ -127,7 +127,7 @@ async function main() {
   for (let i = 0; i < 12; i++) {
     const n = months[i].prayer_times.length;
     if (!n) {
-      console.log(`  Skip ${MONTH_FILES[i]}.json (0 days — go2masjid rolling window)`);
+      console.log(`  Skip ${MONTH_FILES[i]}.json (0 days, go2masjid rolling window)`);
       continue;
     }
     const outPath = `${outDir}/${MONTH_FILES[i]}.json`;

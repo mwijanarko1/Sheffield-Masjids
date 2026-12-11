@@ -1,0 +1,110 @@
+{
+  "ramadan": {
+    "src": "/images/articles/ramadan.jpg",
+    "alt": "Ramadan lanterns and star decorations strung across a stone alley at night.",
+    "creator": "Guillaume Paumier",
+    "license": "CC BY 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ARamadan%20decorations.%20Jerusalem%20by%20night%20060%20-%20Aug%202011.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "how-to-prepare-for-ramadan": {
+    "src": "/images/articles/how-to-prepare-for-ramadan.jpg",
+    "alt": "Folded red prayer rugs stacked inside a blue tiled mosque prayer hall.",
+    "creator": "A.Davey",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://www.flickr.com/photos/40595948@N00/4948685266",
+    "width": 1024,
+    "height": 576
+  },
+  "why-muslims-fast": {
+    "src": "/images/articles/why-muslims-fast.jpg",
+    "alt": "An open illuminated Quran manuscript showing two pages of Arabic calligraphy with gold verse markers.",
+    "creator": "Mustafa-trit20",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMamluk%20era%20Quran%2C%20circa%201380%2C%20open%20to%20sura%2016.jpg",
+    "width": 1173,
+    "height": 660
+  },
+  "suhoor-and-iftar": {
+    "src": "/images/articles/suhoor-and-iftar.jpg",
+    "alt": "Clear bags of dates stacked on a market table during Ramadan.",
+    "creator": "Mukandas Zainab",
+    "license": "CC0 1.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APackaged%20Dates%20displayed%20for%20sale%20during%20Ramadan.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "who-does-not-have-to-fast": {
+    "src": "/images/articles/who-does-not-have-to-fast.jpg",
+    "alt": "An empty mosque prayer hall with red carpets and arched windows.",
+    "creator": "shankar s.",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACavernous%20interior%20of%20the%20Juma%20Mosque%20in%20Shemakha%20%2836638157403%29.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "what-is-tarawih": {
+    "src": "/images/articles/what-is-tarawih.jpg",
+    "alt": "The illuminated courtyard and minaret of the Umayyad Mosque in Damascus at dusk, with people gathered below.",
+    "creator": "Arian Zwegers",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://www.flickr.com/photos/67769030@N07/6368698875",
+    "width": 1024,
+    "height": 576
+  },
+  "laylat-al-qadr": {
+    "src": "/images/articles/laylat-al-qadr.jpg",
+    "alt": "The Blue Mosque in Istanbul lit at twilight under a crescent moon.",
+    "creator": "David Spender",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://www.flickr.com/photos/8313664@N03/3855627586",
+    "width": 1024,
+    "height": 576
+  },
+  "zakat-al-fitr": {
+    "src": "/images/articles/zakat-al-fitr.jpg",
+    "alt": "Sacks of rice and staple food stacked on a tarpaulin ready for distribution.",
+    "creator": "Owngchu1",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A210%20bags%20rices.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "find-your-mosques-iqamah-times": {
+    "src": "/images/articles/find-your-mosques-iqamah-times.jpg",
+    "alt": "A flower shaped mosque prayer time clock showing prayer times in orange digits.",
+    "creator": "Jay Tamboli",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://www.flickr.com/photos/47084925@N00/3040721305",
+    "width": 1024,
+    "height": 576
+  },
+  "add-prayer-times-to-your-calendar": {
+    "src": "/images/articles/add-prayer-times-to-your-calendar.jpg",
+    "alt": "A small white desk clock, pen, notebook and phone on a white desk.",
+    "creator": "freestocks.org",
+    "license": "CC0 1.0",
+    "sourceUrl": "https://www.flickr.com/photos/135396164@N05/33572876081",
+    "width": 1024,
+    "height": 576
+  },
+  "find-the-qibla": {
+    "src": "/images/articles/find-the-qibla.jpg",
+    "alt": "A brass pocket compass open on a white background.",
+    "creator": "Jacek Halicki",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2016%20Busola.JPG",
+    "width": 1280,
+    "height": 720
+  },
+  "report-a-wrong-prayer-time": {
+    "src": "/images/articles/report-a-wrong-prayer-time.jpg",
+    "alt": "The Blue Mosque in Istanbul illuminated against the night sky.",
+    "creator": "Arian Zwegers",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://www.flickr.com/photos/67769030@N07/6488850547",
+    "width": 1024,
+    "height": 576
+  }
+}
