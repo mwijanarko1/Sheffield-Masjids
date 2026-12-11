@@ -9,8 +9,11 @@
  */
 
 import type * as admin from "../admin.js";
+import type * as articles from "../articles.js";
 import type * as crons from "../crons.js";
 import type * as feedback from "../feedback.js";
+import type * as lib_articleChecks from "../lib/articleChecks.js";
+import type * as lib_articleFields from "../lib/articleFields.js";
 import type * as lib_feedbackIntake from "../lib/feedbackIntake.js";
 import type * as lib_feedbackLimits from "../lib/feedbackLimits.js";
 import type * as lib_iqamahChangeDetect from "../lib/iqamahChangeDetect.js";
@@ -34,8 +37,11 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   admin: typeof admin;
+  articles: typeof articles;
   crons: typeof crons;
   feedback: typeof feedback;
+  "lib/articleChecks": typeof lib_articleChecks;
+  "lib/articleFields": typeof lib_articleFields;
   "lib/feedbackIntake": typeof lib_feedbackIntake;
   "lib/feedbackLimits": typeof lib_feedbackLimits;
   "lib/iqamahChangeDetect": typeof lib_iqamahChangeDetect;
