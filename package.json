@@ -24,7 +24,8 @@
     "test:convex-read-lock": "tsx --test convex/lib/readAccess.test.ts convex/lib/rateLimitBuckets.test.ts",
     "test:seed-guard": "tsx --test scripts/lib/monthly-times-guard.test.ts",
     "seed:dev": "tsx scripts/seed-convex.ts",
-    "seed:prod": "tsx scripts/seed-convex.ts --prod"
+    "seed:prod": "tsx scripts/seed-convex.ts --prod",
+    "seed:articles": "tsx scripts/seed-articles.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.3.1",

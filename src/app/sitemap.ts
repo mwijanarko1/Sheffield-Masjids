@@ -1,13 +1,21 @@
 import type { MetadataRoute } from "next";
 import { getMosques } from "@/lib/mosques";
-import { getBaseUrl } from "@/lib/site";
-import { getMosqueCities } from "@/lib/mosque-cities";
+import { getBaseUrl, MASJIDLY_WEB_APP_URL } from "@/lib/site";
+import { getMosqueCities, isCityCalendar } from "@/lib/mosque-cities";
+import { SECTIONS } from "@/content/articles";
+import { getArticles } from "@/lib/articles";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getBaseUrl();
   const mosques = await getMosques();
+  const sections = await Promise.all(
+    (["blog", "how-to"] as const).map(async (name) => ({
+      path: SECTIONS[name].path,
+      articles: await getArticles(name),
+    })),
+  );
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -16,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     {
-      url: `${baseUrl}/prayer-times`,
+      url: `${MASJIDLY_WEB_APP_URL}/`,
       changeFrequency: "daily",
       priority: 0.95,
     },
@@ -31,17 +39,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     {
+      url: `${baseUrl}/ramadan/timetables`,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
+    ...sections.flatMap(({ path, articles }) => [
+      { url: `${baseUrl}${path}`, changeFrequency: "weekly" as const, priority: 0.6 },
+      ...articles.map((article) => ({
+        url: `${baseUrl}${path}/${article.slug}`,
+        lastModified: article.published,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      })),
+    ]),
+    {
       url: `${baseUrl}/faq`,
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
-      url: `${baseUrl}/compare`,
+      url: `${MASJIDLY_WEB_APP_URL}/compare`,
       changeFrequency: "daily",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/timetable`,
+      url: `${MASJIDLY_WEB_APP_URL}/timetable`,
       changeFrequency: "daily",
       priority: 0.85,
     },
