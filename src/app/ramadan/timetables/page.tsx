@@ -5,6 +5,7 @@ import { PageHead, SkyPage } from "@/components/marketing/PageShells";
 import styles from "@/components/marketing/pages.module.css";
 import { getMosqueRamadanJsonUrl } from "@/lib/mosque-data-path";
 import { getMosques } from "@/lib/mosques";
+import { RAMADAN_MOSQUE_SLUGS } from "@/lib/ramadan-keys";
 import { readRepoFile } from "@/lib/read-repo-file";
 
 const title = "Ramadan Timetables from Local Mosques";
@@ -21,15 +22,18 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 async function getPublishedRamadanTimetables() {
+  const published = new Set(RAMADAN_MOSQUE_SLUGS);
+  const candidates = (await getMosques()).filter((mosque) => published.has(mosque.slug));
   const results = await Promise.all(
-    (await getMosques()).map(async (mosque) => {
+    candidates.map(async (mosque) => {
       try {
         const path = join(process.cwd(), "public", getMosqueRamadanJsonUrl(mosque, mosque.slug));
         const { gregorian_start } = JSON.parse(await readRepoFile(path)) as { gregorian_start: string };
         return { mosque, year: gregorian_start.slice(0, 4) };
       } catch (error) {
         if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
-        throw error;
+        console.warn("Ramadan timetable unavailable for", mosque.slug, error);
+        return null;
       }
     }),
   );
