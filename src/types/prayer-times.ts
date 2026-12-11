@@ -59,4 +59,9 @@ export interface Mosque {
   timezone: string;
   website?: string;
   isHidden?: boolean;
+  /**
+   * "city" = the entry holds a city-wide published calendar (e.g. Indonesia, Egypt,
+   * Saudi Arabia, UAE), not a single mosque. Absent/"mosque" = a specific mosque.
+   */
+  kind?: "mosque" | "city";
 }

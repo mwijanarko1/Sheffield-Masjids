@@ -32,9 +32,11 @@ function createTimedEntry<T>(value: T): TimedCacheEntry<T> {
   };
 }
 
-type MosqueSource = Partial<Omit<Mosque, "lat" | "lng">> & {
+type MosqueSource = Partial<Omit<Mosque, "lat" | "lng" | "kind">> & {
   lat?: number | string;
   lng?: number | string;
+  // Static JSON import widens literals to string; normalizeMosque narrows it.
+  kind?: string;
 };
 
 function toNumber(value: number | string | undefined): number | null {
@@ -70,6 +72,7 @@ function normalizeMosque(record: MosqueSource): Mosque | null {
   };
   if (record.website?.trim()) mosque.website = record.website.trim();
   if (record.isHidden !== undefined) mosque.isHidden = record.isHidden;
+  if (record.kind === "city" || record.kind === "mosque") mosque.kind = record.kind;
 
   return mosque;
 }
@@ -108,7 +111,18 @@ async function loadMosquesFromConvex(): Promise<Mosque[]> {
 
 async function loadAllMosques(): Promise<Mosque[]> {
   const convexMosques = await loadMosquesFromConvex();
-  return dedupeMosques([...STATIC_MOSQUES, ...convexMosques]);
+  const merged = dedupeMosques([...STATIC_MOSQUES, ...convexMosques]);
+  // Convex must not undo the static registry's kind: rows seeded before `kind`
+  // existed carry no value, and newer rows may default to "mosque". A static
+  // "city" tag always wins over a remote absence or "mosque"; a remote "city"
+  // (from a Convex-only entry) is kept. A static "mosque" never overrides a
+  // remote "city".
+  const staticKindBySlug = new Map(STATIC_MOSQUES.map((mosque) => [mosque.slug, mosque.kind]));
+  return merged.map((mosque) => {
+    const staticKind = staticKindBySlug.get(mosque.slug);
+    if (staticKind === "city" && mosque.kind !== "city") return { ...mosque, kind: "city" as const };
+    return mosque;
+  });
 }
 
 async function getAllMosquesCached(): Promise<Mosque[]> {

@@ -166,6 +166,7 @@ function registryEntry(city) {
     countryName: "United Arab Emirates",
     timezone: "Asia/Dubai",
     isHidden: false,
+    kind: "city",
     website: WEBSITE,
   };
 }
@@ -175,7 +176,9 @@ function updateRegistry(entries) {
   const registry = JSON.parse(readFileSync(path, "utf-8"));
   for (const entry of entries) {
     const idx = registry.mosques.findIndex((m) => m.id === entry.id);
-    if (idx >= 0) registry.mosques[idx] = entry;
+    // Preserve a prior kind if the incoming entry somehow lacks one.
+    const merged = idx >= 0 && !entry.kind && registry.mosques[idx].kind ? { ...entry, kind: registry.mosques[idx].kind } : entry;
+    if (idx >= 0) registry.mosques[idx] = merged;
     else registry.mosques.push(entry);
   }
   writeFileSync(path, `${JSON.stringify(registry, null, 2).replace(/[\u0080-\uffff]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`)}\n`);

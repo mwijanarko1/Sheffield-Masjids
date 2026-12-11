@@ -167,7 +167,8 @@ function diffRegistrySlugs(cwd: string): Set<string> {
           oldEntry.countryCode !== m.countryCode ||
           oldEntry.countryName !== m.countryName ||
           oldEntry.timezone !== m.timezone ||
-          oldEntry.website !== m.website
+          oldEntry.website !== m.website ||
+          oldEntry.kind !== m.kind
         ) {
           changed.add(m.slug); // modified
         }
@@ -323,6 +324,7 @@ const MosqueSeedSchema = z
     timezone: z.string().min(1).optional(),
     website: z.string().optional(),
     isHidden: z.boolean().optional(),
+    kind: z.enum(["mosque", "city"]).optional(),
   })
   .strict()
   .superRefine((m, ctx) => {
@@ -418,6 +420,7 @@ async function seedMosques(client: ConvexHttpClient, forceUnhide = false, slugsO
     : parsed.mosques;
 
   console.log("Seeding mosque registry...");
+  const failures: string[] = [];
   for (const raw of mosques) {
     // Dev: unhide all mosques for testing
     const mosque = forceUnhide ? { ...raw, isHidden: false } : raw;
@@ -425,9 +428,18 @@ async function seedMosques(client: ConvexHttpClient, forceUnhide = false, slugsO
       await client.mutation(upsertMosqueMutation, { ...mosque, adminSecret });
       console.log(`  ✓ ${mosque.slug}`);
     } catch (err) {
+      failures.push(mosque.slug);
       console.error(`  ✗ ${mosque.slug}:`, err instanceof Error ? err.message : err);
     }
     await delay(100);
+  }
+
+  if (failures.length > 0) {
+    console.error(
+      `\nRegistry seeding failed for ${failures.length} mosque(s): ${failures.join(", ")}. ` +
+        "Deploy the matching Convex schema/functions first, then re-run.",
+    );
+    process.exit(1);
   }
 
   console.log("");

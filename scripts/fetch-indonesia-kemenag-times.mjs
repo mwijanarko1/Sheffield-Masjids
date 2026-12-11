@@ -253,6 +253,7 @@ function registryEntry(city) {
     countryName: "Indonesia",
     timezone: city.timezone,
     isHidden: false,
+    kind: "city",
     website: "https://bimasislam.kemenag.go.id/jadwalshalat",
   };
 }
@@ -262,7 +263,9 @@ function updateRegistry(entries) {
   const registry = JSON.parse(readFileSync(path, "utf8"));
   for (const entry of entries) {
     const index = registry.mosques.findIndex((mosque) => mosque.id === entry.id);
-    if (index >= 0) registry.mosques[index] = entry;
+    // Preserve a prior kind if the incoming entry somehow lacks one.
+    const merged = index >= 0 && !entry.kind && registry.mosques[index].kind ? { ...entry, kind: registry.mosques[index].kind } : entry;
+    if (index >= 0) registry.mosques[index] = merged;
     else registry.mosques.push(entry);
   }
   const json = JSON.stringify(registry, null, 2).replace(
