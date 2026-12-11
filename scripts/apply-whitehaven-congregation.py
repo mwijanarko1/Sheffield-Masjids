@@ -186,7 +186,7 @@ Current sticky values applied forward from that date through published months:
 | Jummah | `{jummah}` |
 
 When `updatedAt` moves, re-run `scripts/apply-whitehaven-congregation.py` and
-seed — do not patch only “today”.
+seed, do not patch only “today”.
 """
     path.write_text(text)
 

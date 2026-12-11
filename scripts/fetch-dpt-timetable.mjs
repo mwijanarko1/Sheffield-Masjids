@@ -58,7 +58,7 @@ function parseTime(s) {
  * Parse the DPT monthly table. Columns:
  * Date, Day, Fajr Begins, Fajr Iqamah, Sunrise, Zuhr Begins, Zuhr Iqamah,
  * Asr Begins, Asr Iqamah, Maghrib Begins, Maghrib Iqamah, Isha Begins, Isha Iqamah
- * -> 13 cells. Some tables lack maghrib iqamah (12 cells) — handled.
+ * -> 13 cells. Some tables lack maghrib iqamah (12 cells), handled.
  *
  * Variant (14 cells, e.g. alhudabolton): the Asr group has 3 columns
  * (Standard, Hanafi, Iqamah) with a placeholder Asr Begins:

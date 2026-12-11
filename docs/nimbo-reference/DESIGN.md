@@ -94,8 +94,11 @@ This is a Masjidly preference and overrides Nimbo's separately colored page sect
 This is a Masjidly preference and overrides Nimbo's feature card grid. Do not put every section in a card. Give each section its own kind of composition so the page stays modern as it scrolls:
 
 - Counts: oversized numbers, with mosque names drifting past as the visitor scrolls.
-- Prayer picker: the phone in the middle, the prayers on one side, and the mosques on the other.
+- Every phone mockup shares one status bar and home bar. App screens sit on the app's prayer sky, with the prayer picker phone as the reference. Home screen and lock screen phones use the iPhone-style wallpaper (`public/masjidly/wallpaper.svg`), never a plain sky. No app screenshots.
+- Prayer picker: the prayers beside the phone.
+- Mosque tabs: a phone with the live app home screen beside the copy. The hero, prayer picker, and mosque tabs phones are the same size (310px) and look identical. Visitors switch, close, and add mosque tabs on the phone. It starts with two tabs so **+** has a mosque to open.
 - Monthly timetable: an open typographic table beside a tilted phone showing the app's timetable screen. The mosque name above the table is a searchable liquid glass dropdown that changes both the table and the phone.
+- Compare: two upright phones side by side, each under a short heading, showing the app's Compare screen in its **Masjids** and **By time** modes.
 - Widgets: two phones leaning apart.
 - Prayer Focus: a very large headline beside the phone. The phone scrolls a feed that looks like Instagram Reels (pictures, like and comment rail, captions, tab bar), never blank colour blocks, before the prayer shield drops over it. Accounts are made up. The shield takes the prayer's sky, icon, and name, matching the section around it (Maghrib), never a fixed dark blue.
 - Around the world: the headline and the totals for mosques, cities, and countries, three steps on a line, then every country with its mosque count and busiest cities. The site is worldwide, so never show a list that is only UK cities.

@@ -13,8 +13,8 @@ Caveat, deliberately surfaced rather than enforced
 --------------------------------------------------
 The app reports one flat value for all 12 months. In summer, Dhuhr adhan moves
 to ~13:05-13:15 (BST), so a flat 12:15-13:00 Jumu'ah lands *before* Dhuhr on
-49 mosque-months across the six. That is physically impossible — Jumu'ah is
-prayed at or after Dhuhr — but it is what the app publishes.
+49 mosque-months across the six. That is physically impossible, Jumu'ah is
+prayed at or after Dhuhr, but it is what the app publishes.
 
 This script applies the app value as instructed and prints every affected
 month so the monthly review has a concrete checklist. It does not silently

@@ -18,11 +18,11 @@ Columns: Day, Date, Fajr Begin/Jamat, Sunrise, Zuhr Begin/Jamat, Asr Begin/Jamat
 
 - Maghrib jamat = Maghrib adhan (single column).
 - Jamat values are printed on blue rows (Sunday 1 and subsequent Fridays) and carried forward until the next printed change.
-- Fajr jamat steps: 06:00 (1–5) → 06:15 (6–12) → 06:30 (13–19) → 06:45 (20–30).
-- Asr jamat steps: 14:30 (1–12) → 14:15 (13–26) → 14:00 (27–30).
+- Fajr jamat steps: 06:00 (1-5) → 06:15 (6-12) → 06:30 (13-19) → 06:45 (20-30).
+- Asr jamat steps: 14:30 (1-12) → 14:15 (13-26) → 14:00 (27-30).
 - Zuhr/Jummah jamat: 12:30 throughout; `jummah_iqamah` = `12:30`.
 - Isha jamat: 19:00 throughout.
-- Afternoon times on the sheet are 12-hour style without AM/PM (`01:xx`–`04:xx` Asr/Maghrib, `05:xx`–`06:xx` Isha begin); converted to 24-hour for JSON.
+- Afternoon times on the sheet are 12-hour style without AM/PM (`01:xx`-`04:xx` Asr/Maghrib, `05:xx`-`06:xx` Isha begin); converted to 24-hour for JSON.
 
 ## Coverage
 

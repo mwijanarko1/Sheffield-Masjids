@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Apply confirmed cell fixes from GitHub issue #199.
 
-Quba Nov 13–19 Isha iqamah already fixed in PR #198. This script patches the
+Quba Nov 13-19 Isha iqamah already fixed in PR #198. This script patches the
 remaining verified cells only. Vali Nov 20 is applied after vision confirmation
 of the official PDF.
 """
@@ -54,14 +54,14 @@ def patch_prayer(data: dict, day: int, fields: dict[str, str]) -> list[str]:
 def main() -> None:
     changed: list[Path] = []
 
-    # 1. Aisha — Nov 18 adhan isha 17:13 -> 17:33
+    # 1. Aisha: Nov 18 adhan isha 17:13 -> 17:33
     path = ROOT / "walsall/aisha-mosque-and-islamic-centre/november.json"
     data = load(path)
     print(path.relative_to(ROOT.parent.parent.parent), *patch_prayer(data, 18, {"isha": "17:33"}), sep="\n  ")
     save(path, data)
     changed.append(path)
 
-    # 2. Al-Ihsan Trust — Nov 14–20 iqamah asr 15:00 -> 14:45
+    # 2. Al-Ihsan Trust: Nov 14-20 iqamah asr 15:00 -> 14:45
     path = ROOT / "batley/al-ihsan-trust/november.json"
     data = load(path)
     notes = []
@@ -71,7 +71,7 @@ def main() -> None:
     save(path, data)
     changed.append(path)
 
-    # 3. Bathgate — Nov 18–19 iqamah isha 19:00 -> 18:45
+    # 3. Bathgate: Nov 18-19 iqamah isha 19:00 -> 18:45
     path = ROOT / "bathgate/bathgate-mosque/november.json"
     data = load(path)
     notes = []
@@ -81,14 +81,14 @@ def main() -> None:
     save(path, data)
     changed.append(path)
 
-    # 4. Hanfia — Nov 19 iqamah isha only (preserve adhan holds)
+    # 4. Hanfia: Nov 19 iqamah isha only (preserve adhan holds)
     path = ROOT / "sheffield/hanfia-masjid-and-islamic-cultural-centre/november.json"
     data = load(path)
     print(path.name, *patch_iqamah(data, "19", {"isha": "18:30"}), sep="\n  ")
     save(path, data)
     changed.append(path)
 
-    # 5. Ilford — Nov 14–19 fajr iqamah 06:45; Nov 19 dhuhr 13:15 (not Nov 20)
+    # 5. Ilford: Nov 14-19 fajr iqamah 06:45; Nov 19 dhuhr 13:15 (not Nov 20)
     path = ROOT / "ilford/ilford-islamic-centre/november.json"
     data = load(path)
     notes = []
@@ -99,14 +99,14 @@ def main() -> None:
     save(path, data)
     changed.append(path)
 
-    # 6. Masjid Al-Hikmah — Nov 20 iqamah isha 20:00 -> 20:15
+    # 6. Masjid Al-Hikmah: Nov 20 iqamah isha 20:00 -> 20:15
     path = ROOT / "aberdeen/masjid-al-hikmah/november.json"
     data = load(path)
     print(path.name, *patch_iqamah(data, "20", {"isha": "20:15"}), sep="\n  ")
     save(path, data)
     changed.append(path)
 
-    # 7. Masjid E Vali — Nov 20 (vision-confirmed from official PDF)
+    # 7. Masjid E Vali: Nov 20 (vision-confirmed from official PDF)
     path = ROOT / "blackburn/masjid-e-vali/november.json"
     data = load(path)
     notes = []
@@ -116,21 +116,21 @@ def main() -> None:
     save(path, data)
     changed.append(path)
 
-    # 8. Masjid Mahmoodia — Nov 20 fajr iqamah 07:15 -> 07:10
+    # 8. Masjid Mahmoodia: Nov 20 fajr iqamah 07:15 -> 07:10
     path = ROOT / "batley/masjid-mahmoodia/november.json"
     data = load(path)
     print(path.name, *patch_iqamah(data, "20", {"fajr": "07:10"}), sep="\n  ")
     save(path, data)
     changed.append(path)
 
-    # 9. MWHT London — Nov 20 asr iqamah 14:00 -> 14:15
+    # 9. MWHT London: Nov 20 asr iqamah 14:00 -> 14:15
     path = ROOT / "london/muslim-welfare-house-london/november.json"
     data = load(path)
     print(path.name, *patch_iqamah(data, "20", {"asr": "14:15"}), sep="\n  ")
     save(path, data)
     changed.append(path)
 
-    # 10. Neeli — Nov 18–19 asr iqamah 14:40 -> 14:45
+    # 10. Neeli: Nov 18-19 asr iqamah 14:40 -> 14:45
     path = ROOT / "rochdale/neeli-mosque-rochdale/november.json"
     data = load(path)
     notes = []
@@ -140,7 +140,7 @@ def main() -> None:
     save(path, data)
     changed.append(path)
 
-    # 11. Sultan Bahu — Nov 19 only (do not extend to Nov 20)
+    # 11. Sultan Bahu: Nov 19 only (do not extend to Nov 20)
     path = ROOT / "bradford/sultan-bahu-bradford/november.json"
     data = load(path)
     print(

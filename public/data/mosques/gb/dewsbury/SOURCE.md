@@ -15,14 +15,14 @@ GET https://dewsburysalaahtimes.com/management/api/v1/prayers/monthly-timetable.
 The response shape matches Batley: `monthly_schedule` keyed `YYYY-MM-DD`, each value a
 list of `{prayer_name, start_time, jamaat_time}` rows. Times are 24-hour `HH:MM:SS`.
 
-This feed carries more history than Batley — July–November 2026 were all populated
+This feed carries more history than Batley, July-November 2026 were all populated
 when checked on 2026-11-01.
 
 ## Traps
 
 - **12-hour Dhuhr bug.** Madrasah Al-Amanah publishes Dhuhr `23:55` (an `11:55` that
   had 12 hours added). `normalize_dhuhr` rewrites hours ≥ 20 back to `hours - 12`, and
-  `assert_plausible` refuses any month whose Dhuhr falls outside 10:00–15:00. The seed
+  `assert_plausible` refuses any month whose Dhuhr falls outside 10:00-15:00. The seed
   guard rejects `23:55` as well, so this must be fixed before writing.
 - **Fridays without a Dhuhr row.** Madrasah Islamiyah omits Dhuhr entirely on Fridays
   (five rows instead of six). The repo convention is to carry the previous day's Dhuhr
@@ -46,7 +46,7 @@ python3 scripts/extract-salaah-times-apps.py --year 2026 --months 10,11 \
 python3 scripts/verify-salaah-times-apps.py --months 10,11
 ```
 
-`scripts/extract-salaah-times-apps.py` writes `january.json`–`december.json` here;
+`scripts/extract-salaah-times-apps.py` writes `january.json`-`december.json` here;
 `scripts/verify-salaah-times-apps.py` compares every written month against the live
 feed and exits non-zero on a mismatch.
 

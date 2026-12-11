@@ -5,7 +5,7 @@
  *
  * Source: https://masjideumar.co.uk/timetables.json
  * Each row: { date: "26/12/2025", fajr, sunrise, duhr, asr, maghrib, isha,
- *   duhr_b, asr_b, isha_b, juma, ... } — all times are Unix seconds (UTC),
+ *   duhr_b, asr_b, isha_b, juma, ... }, all times are Unix seconds (UTC),
  *   converted to Europe/London local HH:MM. *_b = jamaat (iqamah).
  *
  * Usage:
@@ -74,7 +74,7 @@ function convertYear(rows) {
       date: day,
       // *_b fields are the adhan (begins); plain fields are the jamaat (iqamah),
       // except maghrib which is one time. subah_sadiq is the fajr adhan but the
-      // source uses a 00:24 placeholder May-Aug — fall back to the fajr jamaat
+      // source uses a 00:24 placeholder May-Aug, fall back to the fajr jamaat
       // (which is the real fajr time those months) as the adhan.
       fajr: epochToHHMM(pickFajrAdhan(r)),
       shurooq: epochToHHMM(r.sunrise),

@@ -4,7 +4,7 @@
  * timetable (the REST `filter=month` endpoint returns April for every month).
  *
  * Source: https://masjidsunnahsheffield.co.uk/wp-admin/admin-ajax.php?action=get_monthly_timetable&month=N
- * (HTML table: Fajr / Zuhr / Asr / Maghrib / Isha — begins + iqamah per prayer.)
+ * (HTML table: Fajr / Zuhr / Asr / Maghrib / Isha, begins + iqamah per prayer.)
  */
 
 import { writeFileSync, mkdirSync } from 'fs';

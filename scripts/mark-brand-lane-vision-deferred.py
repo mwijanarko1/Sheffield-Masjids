@@ -39,7 +39,7 @@ def main() -> None:
         )
         print(f"wrote {MARKER}")
     else:
-        print("Unexpected: monthly source may exist — investigate before deferring")
+        print("Unexpected: monthly source may exist, investigate before deferring")
 
 
 if __name__ == "__main__":

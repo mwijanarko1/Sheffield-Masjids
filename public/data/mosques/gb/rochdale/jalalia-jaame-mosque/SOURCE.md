@@ -44,7 +44,7 @@ node scripts/fetch-jalalia-timetable.mjs rochdale jalalia-jaame-mosque
 ```
 
 The API returns every time as a UTC clock time pinned to `1970-01-01`, so the script
-re-anchors each value onto that row's calendar date in `Europe/London` — winter rows
+re-anchors each value onto that row's calendar date in `Europe/London`: winter rows
 stay GMT, summer rows shift by the BST offset.
 
 ## Jumu'ah
@@ -52,7 +52,7 @@ stay GMT, summer rows shift by the BST offset.
 The mosque has **two sittings**, 45 minutes apart, and the first one follows the
 clocks: `13:30 / 14:15` while BST is in force, `12:45 / 13:30` on GMT.
 
-The `jummah-times` setting only ever reports whatever is live *today* — it read
+The `jummah-times` setting only ever reports whatever is live *today*, it read
 `13:30 / 14:15` while the winter timetable had already moved to `12:45`. Stamping that
 one value across all twelve months put the summer times on every winter Friday.
 

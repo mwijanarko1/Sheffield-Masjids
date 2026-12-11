@@ -1,10 +1,10 @@
-"""2025 H2 timetable rows from Croydon ICT images — remapped to 2026 by calendar day/month."""
+"""2025 H2 timetable rows from Croydon ICT images, remapped to 2026 by calendar day/month."""
 from __future__ import annotations
 
 # Each row: (month, day, fajr, fajr_j, sunrise, dhuhr, dhuhr_j, asr, asr_j, maghrib, isha, isha_j)
 # Times already in 24h
 
-# Dhul Hijjah poster (2025-06-June-2025.jpeg) — Gregorian June 16–26
+# Dhul Hijjah poster (2025-06-June-2025.jpeg): Gregorian June 16-26
 JUNE_2025_DHUL_HIJJAH = [
     (6, 16, "02:39", "03:00", "04:40", "13:06", "13:30", "17:24", "17:45", "21:23", "22:44", "23:00"),
     (6, 17, "02:39", "03:00", "04:40", "13:07", "13:30", "17:25", "17:45", "21:24", "22:45", "23:00"),
@@ -216,7 +216,7 @@ JUMADAL_AKHIRAH = [
     (12, 20, "06:20", "06:45", "08:00", "12:03", "13:15", "13:38", "14:00", "15:56", "17:33", "19:15"),
 ]
 
-# Rajab poster tail — Dec 21–31 (from 2026-01 image)
+# Rajab poster tail: Dec 21-31 (from 2026-01 image)
 DECEMBER_TAIL = [
     (12, 21, "06:21", "06:45", "08:01", "12:04", "12:45", "13:38", "14:00", "15:57", "17:34", "19:15"),
     (12, 22, "06:21", "06:45", "08:01", "12:04", "12:45", "13:39", "14:00", "15:57", "17:34", "19:15"),

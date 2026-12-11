@@ -3,7 +3,7 @@
  * Fetch full-year prayer times from a my-masjid.com timingscreen API.
  *
  * Source: https://time.my-masjid.com/api/TimingsInfoScreen/GetMasjidMultipleTimings?GuidId={guid}
- * JSON: model.salahTimings[] — each entry has a date, and per-prayer salahTime + iqamahTime.
+ * JSON: model.salahTimings[], each entry has a date, and per-prayer salahTime + iqamahTime.
  *
  * Usage:
  *   node scripts/fetch-my-masjid-timetable.mjs <guid> <citySlug> <slug> [--country gb]

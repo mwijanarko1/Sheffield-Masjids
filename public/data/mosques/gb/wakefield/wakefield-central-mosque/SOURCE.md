@@ -8,5 +8,5 @@ Source: public Firestore on `wakefield-central-mosque` (https://wakefieldcentral
 - Maghrib jamaat = Maghrib start (site `prayerTimetable.mjs`)
 
 Only months where the live jamaat schedule is consistent with adhan times
-(jamaat ≥ adhan for every prayer) are stored: November 19–30 and December 2026.
+(jamaat ≥ adhan for every prayer) are stored: November 19-30 and December 2026.
 Refresh when the mosque updates `prayerTimes/today`.

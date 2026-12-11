@@ -1,4 +1,4 @@
-# Al Huda Mosque (Moschea Al Huda – Roma)
+# Al Huda Mosque (Moschea Al Huda - Roma)
 
 ## Source
 
@@ -8,10 +8,10 @@
 
 ## Coverage
 
-- Sheet header: **ORARIO PREGHIERA SHAWWAL - 1447 H - 2026**, MAR–APR 2026.
+- Sheet header: **ORARIO PREGHIERA SHAWWAL - 1447 H - 2026**, MAR-APR 2026.
 - Hijri Shawwal 1 = **Friday 20 Mar 2026**; Shawwal 29 = **Friday 17 Apr 2026**.
-- **march.json** — 20–31 Mar (12 days), including DST jump on **Sun 29 Mar**.
-- **april.json** — 1–17 Apr (17 days).
+- **march.json**: 20-31 Mar (12 days), including DST jump on **Sun 29 Mar**.
+- **april.json**: 1-17 Apr (17 days).
 
 ## Columns
 

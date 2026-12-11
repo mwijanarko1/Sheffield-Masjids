@@ -8,7 +8,7 @@
  * data exists.
  *
  * Important: As of 2026-04, the API returned **zero rows for every month** (probed mosque-id
- * 1–120 × April). The live [prayer-times page](https://cact.mosqueprayertimes.org/prayer-times)
+ * 1-120 × April). The live [prayer-times page](https://cact.mosqueprayertimes.org/prayer-times)
  * shows the shell but no timetable until the centre publishes times in the mosque admin. This
  * script exits with code 1 if **no month** returns any rows so you do not commit empty exports.
  *

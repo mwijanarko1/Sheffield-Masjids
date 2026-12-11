@@ -250,7 +250,7 @@ def main() -> None:
                 )
                 print(
                     f"  KEEP {month} jummah_iqamah: repo {old_jum}, app {app_jum} "
-                    f"({why} — not synced)"
+                    f"({why}, not synced)"
                 )
                 total_kept += 1
 

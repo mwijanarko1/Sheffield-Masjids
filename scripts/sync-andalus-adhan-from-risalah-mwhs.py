@@ -3,7 +3,7 @@
 
 Andalus shares Sheffield entry (adhan) times with Masjid Risalah and Muslim
 Welfare House. Its public daily API (https://www.andalus.org.uk/api/data) is
-undated and, after Fajr, already shows the *next* day's adhan — so it must not
+undated and, after Fajr, already shows the *next* day's adhan, so it must not
 be written onto today's dated row.
 
 This script copies prayer_times fields from masjid-risalah (identical to MWHS)

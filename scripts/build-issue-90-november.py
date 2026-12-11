@@ -49,7 +49,7 @@ def validate(label, data):
 
 
 # ---------------------------------------------------------------------------
-# Birmingham Muslim Foundation — official November 2026 HTML table
+# Birmingham Muslim Foundation: official November 2026 HTML table
 # ---------------------------------------------------------------------------
 def build_bmf():
     html = subprocess.run(
@@ -113,7 +113,7 @@ def build_bmf():
 
 
 # ---------------------------------------------------------------------------
-# Al Azhar Mosque — official JSON API (held, see module docstring)
+# Al Azhar Mosque: official JSON API (held, see module docstring)
 # ---------------------------------------------------------------------------
 API = "https://alazharsouthshields.com/api/prayer-time"
 

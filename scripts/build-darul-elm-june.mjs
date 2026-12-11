@@ -3,7 +3,7 @@
 import { writeFileSync, mkdirSync } from 'fs';
 import { mosqueDataFsDir } from './lib/mosque-data-path.mjs';
 
-// [fajr, shurooq, dhuhr, asr, maghrib, isha] — adhan times from PDF
+// [fajr, shurooq, dhuhr, asr, maghrib, isha], adhan times from PDF
 const DAYS = [
   ['02:42', '04:48', '13:09', '17:28', '21:23', '22:28'],
   ['02:41', '04:50', '13:09', '17:28', '21:24', '22:30'],

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Sheffield Ummah Center — mosqueprayertimes.org (adhan + iqamah AJAX).
+ * Sheffield Ummah Center, mosqueprayertimes.org (adhan + iqamah AJAX).
  * CDN / API use `mosques/948`; send `mosque-id: 948`.
  *
  * Run: node scripts/fetch-ummah-center-prayer-times.mjs

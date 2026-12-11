@@ -233,7 +233,7 @@ RAMADAN_2026: dict[str, tuple[str, ...]] = {
     "2026-03-19": ("04:26", "05:00", "06:03", "12:13", "13:00", "15:25", "15:45", "18:15", "19:35", "20:00"),
 }
 
-# January 2026 (Rajab sheet) — verified from timetable image
+# January 2026 (Rajab sheet): verified from timetable image
 JANUARY_2026: dict[str, tuple[str, ...]] = {
     f"2026-01-{pad2(d)}": row
     for d, row in {

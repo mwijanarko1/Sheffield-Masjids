@@ -5,7 +5,7 @@
  * Uses POST + Laravel CSRF + session cookie.
  *
  * The live HTML embeds `mosque-id: '11'` in AJAX snippets, but API rows return
- * `mosque_id: 53` — the host `masjidquba.mosqueprayertimes.org` scopes the tenant; we send
+ * `mosque_id: 53`: the host `masjidquba.mosqueprayertimes.org` scopes the tenant; we send
  * `mosque-id: 53` to match the API.
  *
  * Flow:

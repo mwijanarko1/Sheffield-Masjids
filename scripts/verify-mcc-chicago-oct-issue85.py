@@ -11,7 +11,7 @@ from pathlib import Path
 OUT = Path("public/data/mosques/us/chicago/muslim-community-center-chicago/october.json")
 
 # Jamaat bands from PDF sidebar (MCC column)
-# Oct 1-15 / Oct 16-30 (day 31 continues second band — only published jamaat bands)
+# Oct 1-15 / Oct 16-30 (day 31 continues second band: only published jamaat bands)
 BANDS = [
     (1, 15, {"fajr": "06:00", "dhuhr": "13:30", "asr": "17:00", "isha": "20:00"}),
     (16, 31, {"fajr": "06:15", "dhuhr": "13:30", "asr": "16:45", "isha": "19:30"}),
@@ -31,7 +31,7 @@ def main() -> None:
     mismatches = []
     for iq in data["iqamah_times"]:
         day = int(iq["date_range"].split("-")[0]) if "-" in iq["date_range"] else int(iq["date_range"])
-        # expand check per date_range end if needed — file is daily
+        # expand check per date_range end if needed: file is daily
         expected = band_for(int(str(iq["date_range"]).split("-")[0]))
         # maghrib = sunset/adhan
         pt = next(p for p in data["prayer_times"] if p["date"] == int(str(iq["date_range"]).split("-")[0]))
@@ -66,7 +66,7 @@ def main() -> None:
         print("jummah mismatch", data.get("jummah_iqamah"), "vs", JUMMAH)
 
     if not mismatches and not adhan_miss and data.get("jummah_iqamah") == JUMMAH:
-        print("MCC Chicago October matches PDF — no write needed")
+        print("MCC Chicago October matches PDF, no write needed")
         return
 
     # Rebuild iqamah from bands if needed; keep adhan as-is unless spot checks fail badly

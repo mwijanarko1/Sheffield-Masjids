@@ -28,7 +28,7 @@ MONTH_FILES = [
 def to_hhmm(iso: str | None) -> str:
     if not iso:
         return ""
-    # 2026-01-01T05:30:00.000Z or with offset — MasjidBox returns local wall in ISO-ish
+    # 2026-01-01T05:30:00.000Z or with offset: MasjidBox returns local wall in ISO-ish
     # Prefer the clock fields already localized in API when present as HH:MM
     if len(iso) >= 16 and iso[10] == "T":
         return iso[11:16]

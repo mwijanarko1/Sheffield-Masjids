@@ -27,7 +27,7 @@ care about which calendar day the feed represents.
 
 ## December 2026 iqamah
 
-Official ACC December 2026 poster (Jumada II–Rajab 1448):
-Fajr iqamah 06:45 (1–10), 07:00 (11–20), 07:15 (21–31);
-Asr iqamah 13:45 (1–20), 14:00 (21–31); Dhuhr 12:30; Isha 19:00;
+Official ACC December 2026 poster (Jumada II-Rajab 1448):
+Fajr iqamah 06:45 (1-10), 07:00 (11-20), 07:15 (21-31);
+Asr iqamah 13:45 (1-20), 14:00 (21-31); Dhuhr 12:30; Isha 19:00;
 Maghrib Adhan+5; Jumu'ah 12:30.

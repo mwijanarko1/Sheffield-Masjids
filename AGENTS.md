@@ -1,4 +1,4 @@
-# Sheffield Masjids — Agent Standards
+# Sheffield Masjids: Agent Standards
 
 ## Overview
 
@@ -15,8 +15,8 @@ public/data/mosques/gb/{citySlug}/{mosque-id}/
 ```
 
 Where:
-- `{citySlug}` — lowercase, hyphenated city name (e.g. `manchester`, `london`, `blackpool`)
-- `{mosque-id}` — lowercase, hyphenated mosque identifier (e.g. `didsbury-mosque`, `east-london-mosque`)
+- `{citySlug}`: lowercase, hyphenated city name (e.g. `manchester`, `london`, `blackpool`)
+- `{mosque-id}`: lowercase, hyphenated mosque identifier (e.g. `didsbury-mosque`, `east-london-mosque`)
 
 Example files:
 ```
@@ -61,19 +61,19 @@ Each month file (e.g. `january.json`) has this exact structure:
 ```
 
 ### Prayer times rules:
-- `date` — integer day of month (1–31)
+- `date`: integer day of month (1-31)
 - All times in **24-hour format** (`HH:MM`)
 - Fields: `fajr`, `shurooq` (sunrise), `dhuhr`, `asr`, `maghrib`, `isha`
 
 ### Iqamah times rules:
-- `date_range` — either `"1"` (single day) or `"1-7"` (range of days with same iqamah)
+- `date_range`: either `"1"` (single day) or `"1-7"` (range of days with same iqamah)
 - **Most mosques use one entry per day** (`"date_range": "1"`), but weekly ranges are also supported
 - If maghrib iqamah = maghrib adhan (no delay), use the same time value
 - If isha iqamah = isha adhan (table per day, not weekly), use the same time value per day
 - If iqamah is given as weekly blocks (e.g. Fajr changes weekly), **expand into individual daily entries**
 
 ### Jumu'ah:
-- `jummah_iqamah` — the Friday dhuhr iqamah time in 24h format (e.g. `"13:30"`, `"12:20"`)
+- `jummah_iqamah`: the Friday dhuhr iqamah time in 24h format (e.g. `"13:30"`, `"12:20"`)
 
 ---
 
@@ -98,10 +98,10 @@ Each mosque must have an entry in `/public/data/mosques.json`:
 }
 ```
 
-- `id` — must match the directory name (`{mosque-id}`)
-- `slug` — same as `id`
-- `citySlug` — must match parent directory name
-- `isHidden` — set to `true` only for **placeholder or unverifiable** data. **Partial years are fine** — missing months do not require `isHidden: true` if the published months are verified from the source.
+- `id`: must match the directory name (`{mosque-id}`)
+- `slug`: same as `id`
+- `citySlug`: must match parent directory name
+- `isHidden`: set to `true` only for **placeholder or unverifiable** data. **Partial years are fine**: missing months do not require `isHidden: true` if the published months are verified from the source.
 
 ---
 
@@ -117,26 +117,26 @@ Each mosque must have an entry in `/public/data/mosques.json`:
 - `curl` / `fetch` to download structured data
 - Python to parse JSON, CSV, or HTML tables
 - Direct text parsing from user-provided raw data
-- **PDF and image timetables** — use the `extract-mosque-pdf-vision` skill only (vision model). **Do not use `pdftotext`, tesseract, or other text/OCR extraction on PDFs or images.**
+- **PDF and image timetables**: use the `extract-mosque-pdf-vision` skill only (vision model). **Do not use `pdftotext`, tesseract, or other text/OCR extraction on PDFs or images.**
 
 Load `extract-mosque-prayer-times` before HTTP extraction. Known traps: Newham/Humera Sheets (`2PACX` + `gid`, separate jamat vs `salahBeginning`, 12h +12), Witton DPT (HTTP not HTTPS, GET not POST, thead-only means no month data), Brand Lane (single-day embed, stop and request PDF), HTML tables with `Sep 1, 2026` date cells and nested iqamah spans. Write Python files instead of quoted one-liners. `scripts/seed-convex.ts` maps month names with `Array.from(MONTH_FILES.entries())`.
 
 When the **only** source is a PDF or image and vision has not been run, mark the mosque **`[VISION-DEFERRED]`** and move on to HTTP-extractable rows.
 
 ### ❌ Banned:
-- **Astronomical calculations** — never compute/calculate prayer times using libraries, formulas, or algorithms
-- **`pdftotext` / OCR on mosque PDFs or images** — vision skill only for those formats
+- **Astronomical calculations**: never compute/calculate prayer times using libraries, formulas, or algorithms
+- **`pdftotext` / OCR on mosque PDFs or images**: vision skill only for those formats
 - **Placeholder/extrapolated data** without marking `isHidden: true`
 
 ---
 
 ## 5. Verification Rules
 
-1. **Always cross-verify** — The default "Daily Prayer Time for Mosques" WordPress plugin AJAX endpoint (`get_monthly_timetable`) may return auto-calculated data that differs from the mosque's actual published timetable.
-2. **Check for custom endpoints** — Some mosques have custom AJAX actions or download parameters (e.g. `mcm_get_month_file`, `?ptp_download=2026-{MM}`).
-3. **MasjidBox widget** — Only exposes 7 days of data via `window.REDUX_STATE`. Not sufficient for full year.
-4. **DST clock changes** — UK clocks spring forward (late March) and fall back (late October). Times shift accordingly. Verify the transition days are correct.
-5. **Summer solstice** — Some mosques use `00:00` for Fajr iqamah during shortest nights (Jun 22–25). Preserve as-is from source.
+1. **Always cross-verify**: The default "Daily Prayer Time for Mosques" WordPress plugin AJAX endpoint (`get_monthly_timetable`) may return auto-calculated data that differs from the mosque's actual published timetable.
+2. **Check for custom endpoints**: Some mosques have custom AJAX actions or download parameters (e.g. `mcm_get_month_file`, `?ptp_download=2026-{MM}`).
+3. **MasjidBox widget**: Only exposes 7 days of data via `window.REDUX_STATE`. Not sufficient for full year.
+4. **DST clock changes**: UK clocks spring forward (late March) and fall back (late October). Times shift accordingly. Verify the transition days are correct.
+5. **Summer solstice**: Some mosques use `00:00` for Fajr iqamah during shortest nights (Jun 22-25). Preserve as-is from source.
 
 ---
 
@@ -173,7 +173,7 @@ npx tsx scripts/seed-convex.ts --slug al-huda-preston,al-ansaar-preston
 
 Default: do **not** run `npm` / `npx` (tell the user to run it), except when the user asks to seed.
 
-**Allowed** (exact family only — no other npm/npx):
+**Allowed** (exact family only, no other npm/npx):
 
 | Command | Notes |
 |---------|--------|
@@ -189,11 +189,11 @@ Default: do **not** run `npm` / `npx` (tell the user to run it), except when the
 ## 7. Common Patterns (Reference)
 
 ### Mosque lookup / data extraction checklist:
-1. Visit the mosque website — look for "Prayer Times" page
+1. Visit the mosque website, look for "Prayer Times" page
 2. Check for API/JSON endpoints (look in Network tab, page source, or JS files)
 3. Check for Google Sheets published CSV (Newham Mosques pattern)
 4. Check for PDF download links or custom WordPress plugin endpoints
-5. Check for MasjidBox widget (7 days only — insufficient)
+5. Check for MasjidBox widget (7 days only, insufficient)
 6. If Cloudflare blocks access, ask user to provide data manually
 
 ### Known endpoints by mosque:
@@ -202,12 +202,12 @@ Default: do **not** run `npm` / `npx` (tell the user to run it), except when the
 | East London Mosque | `https://www.eastlondonmosque.org.uk/prayer-times` | HTML scrape |
 | Didsbury Mosque | `?ptp_download=2026-{MM}` | PDF |
 | Manchester Central | `admin-ajax.php?action=mcm_get_month_file&month={MM}&year=2026` | JSON |
-| Cheadle Masjid | Cloudflare blocked — manual data from user | Table text |
-| Al Furqan | Framer site — image timetable (OCR if permitted) | Image |
+| Cheadle Masjid | Cloudflare blocked, manual data from user | Table text |
+| Al Furqan | Framer site, image timetable (OCR if permitted) | Image |
 | Newham Mosques | Google Sheets published CSV | CSV |
 | Muslim Welfare House Sheffield | `https://docs.google.com/spreadsheets/d/1Bb4x6ilumnvlmZSvpg6s1i3AQ1rNkWyrib3BQ2n3-M4` (`gid=1913640521` Entry & Iqamah; see `sheffield/muslim-welfare-house/SOURCE.md`) | Google Sheets CSV (live day) |
 | Croydon ICT | REST API JSON | JSON |
-| Masjid Faizul Islam (Birmingham) | Facebook posts (timetable images/PDFs) — website `faizulislam.co.uk` is down/unusable | Facebook / manual from user |
+| Masjid Faizul Islam (Birmingham) | Facebook posts (timetable images/PDFs), website `faizulislam.co.uk` is down/unusable | Facebook / manual from user |
 | Batley mosques (12) | `https://batleysalaahtimes.com/api/monthly-timetable.php?mosque_id={id}&month={YYYY-MM}` (list: `/api/mosques.php`) | JSON |
 | Dewsbury mosques (15) | `https://dewsburysalaahtimes.com/management/api/v1/prayers/monthly-timetable.php?mosque_id={id}&month={YYYY-MM}` (list: `…/mosques.php`) | JSON |
 | Scunthorpe Central Mosque | `https://time.scunthorpemosque.co.uk/api/display/SCM/monthly?month={M}&year={Y}` (PrayDisplay screen) | JSON |
@@ -215,7 +215,7 @@ Default: do **not** run `npm` / `npx` (tell the user to run it), except when the
 Batley/Dewsbury/Scunthorpe are the three iOS "Salaah Times" apps (Dewsbury and Batley are native, Scunthorpe is Flutter). Source them from the HTTP feeds above via `scripts/extract-salaah-times-apps.py`, then check the result against the live feed with `python3 scripts/verify-salaah-times-apps.py --months <M,M>` (defaults to the current and next month). Per-city notes live in `public/data/mosques/gb/{batley,dewsbury}/SOURCE.md` and `.../scunthorpe/scunthorpe-central-mosque/SOURCE.md`. Traps:
 
 - **Rolling window.** The Batley feed only publishes the current month and the next; older months return `monthly_schedule: {}`, so it cannot backfill. Run the extractor monthly.
-- **Dewsbury 12h Dhuhr.** Madrasah Al-Amanah publishes Dhuhr `23:55`; `normalize_dhuhr` rewrites it to `11:55` and `assert_plausible` refuses any month whose Dhuhr lands outside 10:00–15:00. The seed guard rejects `23:55` too.
+- **Dewsbury 12h Dhuhr.** Madrasah Al-Amanah publishes Dhuhr `23:55`; `normalize_dhuhr` rewrites it to `11:55` and `assert_plausible` refuses any month whose Dhuhr lands outside 10:00-15:00. The seed guard rejects `23:55` too.
 - **Fridays without Dhuhr.** Dewsbury Madrasah Islamiyah omits the Dhuhr row on Fridays; the extractor carries the previous day's Dhuhr across and sets `jummah` from it.
 - **Cross-listed mosques.** The Batley feed also lists Masjid Quba (Thornhill) and Madressah Al Hira. Masjid Quba is published by both feeds with different jamat times, so the Dewsbury feed wins and the Batley copy is skipped; Madressah Al Hira exists only in the Batley feed and is written to `dewsbury/madressah-al-hira`.
 - **Curated cells survive.** Blank jamat cells (Al-Ihsan Trust's Friday Dhuhr `"-"`) and extra Jumu'ah sittings (Zakaria Masjid `12:15 / 14:00`) are absent from the feeds; the extractor keeps the existing repo value instead of overwriting it.
@@ -225,11 +225,11 @@ Batley/Dewsbury/Scunthorpe are the three iOS "Salaah Times" apps (Dewsbury and B
 
 ## 8. Full Workflow (New Mosque)
 
-1. **Find data source** — locate prayer times on mosque website
-2. **Extract** — download/parse using allowed methods
-3. **Create directory** — `public/data/mosques/gb/{citySlug}/{mosque-id}/`
-4. **Create 12 JSON files** — `january.json` through `december.json`
-5. **Add to mosques.json** — with correct lat/lng, address, `isHidden` flag
+1. **Find data source**: locate prayer times on mosque website
+2. **Extract**: download/parse using allowed methods
+3. **Create directory**: `public/data/mosques/gb/{citySlug}/{mosque-id}/`
+4. **Create 12 JSON files**: `january.json` through `december.json`
+5. **Add to mosques.json**: with correct lat/lng, address, `isHidden` flag
 6. **Seed prod when requested**: `npx tsx scripts/seed-convex.ts --changed --prod`. Skip dev unless explicitly requested.
 7. **Verify production coverage**: `npx tsx scripts/verify-mosque-convex.ts --slug <id> --prod`.
 
@@ -242,7 +242,7 @@ Batley/Dewsbury/Scunthorpe are the three iOS "Salaah Times" apps (Dewsbury and B
 - City slugs use `gb/` prefix (country code ISO 3166-1 alpha-2)
 - When seeding is requested, seed **production only** by default. Dev seeding requires an explicit request; never automatically seed both.
 - Use `--changed` for incremental seeding when possible
-- **Clean up branches after merge.** Once a PR is merged, delete its remote branch (`git push origin --delete <branch>`). Keep `origin` limited to `main` plus branches that are still unmerged and actively in progress. Squash merges leave the remote head behind unless you delete it — do not assume GitHub auto-delete or `git branch --merged` will catch them.
+- **Clean up branches after merge.** Once a PR is merged, delete its remote branch (`git push origin --delete <branch>`). Keep `origin` limited to `main` plus branches that are still unmerged and actively in progress. Squash merges leave the remote head behind unless you delete it, do not assume GitHub auto-delete or `git branch --merged` will catch them.
 
 ---
 
