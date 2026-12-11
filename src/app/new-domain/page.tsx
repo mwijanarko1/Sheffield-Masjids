@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { ContentPage } from "@/components/marketing/PageShells";
 
 export const metadata: Metadata = {
-  title: "New Domain | Sheffield Masjids",
-  description: "Sheffield Masjids has moved to a new domain.",
+  title: "New Domain",
+  description: "Sheffield Masjids is now Masjidly. Find us at masjidly.com.",
   robots: {
     index: false,
     follow: false,
@@ -16,7 +16,7 @@ export default function NewDomainPage() {
 
   return (
     <ContentPage title="New Domain">
-      <p>Sheffield Masjids has moved to a more permanent home.</p>
+      <p>Sheffield Masjids is now Masjidly.</p>
       <p>
         <a
           href={newDomain}

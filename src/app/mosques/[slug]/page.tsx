@@ -78,22 +78,11 @@ export async function generateMetadata({
   const fullTitle = `${title} | ${SITE_NAME}`;
   const description = cityCalendar
     ? `Adhan prayer times for ${mosque.cityName}, ${mosque.countryName}, from the official city timetable, with monthly schedules.`
-    : `Adhan and iqamah times for ${mosque.name} in ${mosque.cityName}: today's adhan, monthly timetable, Ramadan times, and address.`;
+    : `Adhan and iqamah times for ${mosque.name} in ${mosque.cityName}: today's adhan, monthly timetable, and address.`;
 
   return {
     title,
     description,
-    keywords: cityCalendar
-      ? [
-          `${mosque.cityName} prayer times`,
-          `${mosque.name} prayer times`,
-        ]
-      : [
-          `${mosque.name} prayer times`,
-          `${mosque.name} ${mosque.cityName}`,
-          `${mosque.name} iqamah times`,
-          `${mosque.cityName} mosque prayer times`,
-        ],
     alternates: {
       canonical: `/mosques/${mosque.slug}`,
     },
@@ -102,6 +91,7 @@ export async function generateMetadata({
       description,
       url: `/mosques/${mosque.slug}`,
       type: "website",
+      siteName: SITE_NAME,
     },
     twitter: {
       card: "summary_large_image",

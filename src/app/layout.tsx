@@ -6,7 +6,6 @@ import { MasjidlyThemeProvider } from "@/contexts/MasjidlyThemeContext";
 import { hind, khand } from "@/lib/fonts";
 import {
   getBaseUrl,
-  MOSQUE_NAMES,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
@@ -33,25 +32,6 @@ export const metadata: Metadata = {
     icon: "/masjidly/app-icon.png",
     apple: "/masjidly/app-icon.png",
   },
-  keywords: [
-    "Sheffield prayer times",
-    "prayer times in Sheffield",
-    "Sheffield mosque prayer times",
-    "Sheffield masjid prayer times",
-    "prayer times Sheffield",
-    "Sheffield salah times",
-    "Sheffield jummah times",
-    "iqamah times Sheffield",
-    "Sheffield",
-    "Masjid",
-    "Mosque",
-    "Prayer Times",
-    "Iqamah Times",
-    "Salah",
-    "Islam",
-    ...MOSQUE_NAMES,
-    ...MOSQUE_NAMES.map((n) => `${n} prayer times`),
-  ],
   authors: [{ name: SITE_NAME }],
   openGraph: {
     type: "website",

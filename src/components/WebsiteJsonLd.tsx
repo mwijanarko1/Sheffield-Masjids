@@ -1,9 +1,5 @@
 import { getBaseUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 
-/**
- * JSON-LD WebSite schema for the homepage.
- * Reinforces entity + topic (Sheffield, prayer times) for discovery.
- */
 export default function WebsiteJsonLd({ countries }: { countries: string[] }) {
   const baseUrl = getBaseUrl();
   const coverage = countries.map((name) => ({ "@type": "Country", name }));
@@ -16,11 +12,7 @@ export default function WebsiteJsonLd({ countries }: { countries: string[] }) {
         "@type": "WebSite",
         "@id": `${baseUrl}/#website`,
         name: SITE_NAME,
-        alternateName: [
-          "Sheffield Prayer Times",
-          "Sheffield mosque prayer times",
-          "Sheffield masjid timetables",
-        ],
+        alternateName: "Sheffield Masjids",
         url: baseUrl,
         inLanguage: "en-GB",
         description: SITE_DESCRIPTION,

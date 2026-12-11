@@ -2,30 +2,26 @@ import type { Metadata } from "next";
 import { AppPage } from "@/components/marketing/PageShells";
 import TimetableTabContent from "@/components/TimetableTabContent";
 import { getMosques } from "@/lib/mosques";
-import { MASJIDLY_WEB_APP_URL, SITE_NAME } from "@/lib/site";
+import { MASJIDLY_SITE_LINK, MASJIDLY_WEB_APP_URL, SITE_NAME } from "@/lib/site";
 
-const title = `Sheffield Prayer Timetables | Monthly & Ramadan | ${SITE_NAME}`;
+const title = "Mosque Prayer Timetables";
+const shareTitle = `${title} | ${SITE_NAME}`;
 const description =
-  "Full-month and Ramadan prayer timetables for Sheffield mosques and masjids. Download or view iqamah and salah schedules in UK time.";
+  "View or download your mosque's published monthly adhan and iqamah timetable. Ramadan schedules are available for mosques that publish them.";
 
 export const metadata: Metadata = {
-  title: "Sheffield Prayer Timetables",
+  title,
   description,
-  keywords: [
-    "Sheffield prayer timetable",
-    "Sheffield mosque timetable",
-    "Ramadan timetable Sheffield",
-    "Sheffield masjid calendar",
-  ],
   openGraph: {
-    title,
+    title: shareTitle,
     description,
     url: `${MASJIDLY_WEB_APP_URL}/timetable`,
     type: "website",
+    siteName: SITE_NAME,
   },
   twitter: {
     card: "summary_large_image",
-    title,
+    title: shareTitle,
     description,
   },
   alternates: {
@@ -40,7 +36,7 @@ export default async function TimetablePage() {
 
   return (
     <AppPage>
-      <TimetableTabContent mosques={mosques} />
+      <TimetableTabContent mosques={mosques} directoryHref={`${MASJIDLY_SITE_LINK}/mosques`} />
     </AppPage>
   );
 }

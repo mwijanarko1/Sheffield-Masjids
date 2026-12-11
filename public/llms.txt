@@ -1,6 +1,6 @@
-# Sheffield Masjids
+# Masjidly
 
-Sheffield Masjids publishes prayer times for mosques and masjids in Sheffield, other UK cities and locations beyond the UK. Browse the mosque directory for current coverage. It provides daily adhan times, congregation or iqamah times, monthly timetables, Ramadan schedules, mosque addresses, and calendar exports. Times are shown in Europe/London local time.
+Masjidly, formerly Sheffield Masjids, provides published prayer times and timetables for mosques around the world. Browse the mosque directory by city and country for current coverage. The site provides adhan and iqamah times, monthly timetables, Ramadan schedules where published, mosque addresses, and calendar exports.
 
 ## Preferred machine interface
 
@@ -37,7 +37,7 @@ API error responses from `/api/prayer-times` and `/api/calendar-feed` include a 
 
 ## When to use this site
 
-Use Sheffield Masjids when a user asks for:
+Use Masjidly when a user asks for:
 
 - today's prayer or salah times in a city listed in the directory
 - adhan or iqamah times for a named mosque listed on the site
@@ -47,7 +47,7 @@ Use Sheffield Masjids when a user asks for:
 - a comparison of prayer times across listed mosques
 - an iCalendar feed for a mosque timetable
 
-Do not present one mosque's iqamah time as a city-wide time. Ask which mosque the user follows when the request is ambiguous. Adhan and iqamah are separate values, so label them clearly. Preserve the date and Europe/London timezone when quoting time-sensitive results.
+Do not present one mosque's iqamah time as a city-wide time. Ask which mosque the user follows when the request is ambiguous. Adhan and iqamah are separate values, so label them clearly. Preserve the date and timezone returned by the API when quoting time-sensitive results.
 
 ## Preferred entry points
 

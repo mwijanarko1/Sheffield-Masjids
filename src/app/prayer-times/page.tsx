@@ -3,38 +3,31 @@ import AppHomePage from "@/components/AppHomePage";
 import { AppPage } from "@/components/marketing/PageShells";
 import { getInitialHomePrayerWidgetData } from "@/lib/home-prayer-widget-data";
 import { getMosques } from "@/lib/mosques";
-import { MASJIDLY_WEB_APP_URL, MOSQUE_NAMES, SITE_NAME } from "@/lib/site";
+import { MASJIDLY_WEB_APP_URL, SITE_NAME } from "@/lib/site";
 
-const homeTitle = `UK Mosque Prayer Times Today | ${SITE_NAME}`;
+const homeTitle = "Mosque Prayer Times Today";
+const shareTitle = `${homeTitle} | ${SITE_NAME}`;
 const homeDescription =
-  "Find mosque adhan and iqamah times in Sheffield, across the UK and beyond. Browse by city or mosque for daily adhan times, monthly timetables and addresses.";
+  "Find today's published adhan and iqamah times for mosques around the world. Browse by city or country and choose your mosque.";
 
 export const metadata: Metadata = {
-  title: "UK Mosque Prayer Times Today",
+  title: homeTitle,
   description: homeDescription,
   alternates: {
     canonical: MASJIDLY_WEB_APP_URL,
   },
   openGraph: {
-    title: homeTitle,
+    title: shareTitle,
     description: homeDescription,
     url: MASJIDLY_WEB_APP_URL,
     type: "website",
+    siteName: SITE_NAME,
   },
   twitter: {
     card: "summary_large_image",
-    title: homeTitle,
+    title: shareTitle,
     description: homeDescription,
   },
-  keywords: [
-    "Sheffield prayer times",
-    "prayer times in Sheffield",
-    "Sheffield mosque prayer times",
-    "Sheffield masjid prayer times",
-    "prayer times Sheffield",
-    "Sheffield salah times",
-    ...MOSQUE_NAMES.map((n) => `${n} prayer times`),
-  ],
 };
 
 export const revalidate = 3600;

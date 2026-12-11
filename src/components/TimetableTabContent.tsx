@@ -17,9 +17,11 @@ const MONTH_LABELS = [
 
 interface TimetableTabContentProps {
   mosques: Mosque[];
+  /** The directory lives on the main site; passed in so dev server and browser agree on the port. */
+  directoryHref: string;
 }
 
-export default function TimetableTabContent({ mosques }: TimetableTabContentProps) {
+export default function TimetableTabContent({ mosques, directoryHref }: TimetableTabContentProps) {
   const { selectedMosque, isHydrated } = usePersistedMosque(mosques);
   const mosque = selectedMosque;
   const { theme } = useMasjidlyTheme();
@@ -49,19 +51,31 @@ export default function TimetableTabContent({ mosques }: TimetableTabContentProp
     };
   }, [isHydrated, mosque]);
 
+  const heading = <h1 className="sr-only">Timetable</h1>;
+  const directoryLink = (
+    <a
+      href={directoryHref}
+      className="rounded px-2 text-sm font-medium underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF] sm:text-base"
+    >
+      All mosques
+    </a>
+  );
+
   if (!isHydrated || !mosque) {
     return (
       <div className="mx-auto flex h-[calc(100dvh-var(--nav-space,0px)-env(safe-area-inset-bottom,0px))] w-full max-w-5xl flex-col px-4 pt-3 sm:px-6" style={{ color: fg }}>
+        {heading}
         <p className="py-16 text-center text-base" style={{ color: fgMuted }}>
           Loading your saved mosque...
         </p>
+        <p className="text-center">{directoryLink}</p>
       </div>
     );
   }
 
   return (
     <div className="mx-auto flex h-[calc(100dvh-var(--nav-space,0px)-env(safe-area-inset-bottom,0px))] w-full max-w-5xl flex-col overflow-hidden px-4 pb-2 pt-2 sm:px-6" style={{ color: fg }}>
-      <h1 className="sr-only">Timetable</h1>
+      {heading}
       <div className="flex min-h-0 flex-1 flex-col">
         <MasjidlyDayTimetable
           mosque={mosque}
@@ -70,7 +84,7 @@ export default function TimetableTabContent({ mosques }: TimetableTabContentProp
         />
       </div>
 
-      <div className="mt-2 flex shrink-0 justify-center">
+      <div className="mt-2 flex shrink-0 items-center justify-center gap-2">
         <MonthlyCalendarExportModal
           key={mosque.id}
           mosque={mosque}
@@ -80,6 +94,7 @@ export default function TimetableTabContent({ mosques }: TimetableTabContentProp
           monthLabel={MONTH_LABELS[selectedMonth - 1] ?? "Month"}
           triggerClassName="h-9 rounded-full border-0 bg-transparent px-4 text-sm font-medium shadow-none hover:opacity-90 sm:h-10 sm:text-base"
         />
+        {directoryLink}
       </div>
 
       {isRamadanPeriod && (

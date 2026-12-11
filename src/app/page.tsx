@@ -34,17 +34,14 @@ import {
   getPrayerTimesForDate,
 } from "@/lib/prayer-times";
 import type { Mosque } from "@/types/prayer-times";
-
-const title = "Muslim Prayer Times App for Mosques | Masjidly";
-const description =
-  "Masjidly shows the adhan and iqamah times your mosque publishes. Find your mosque on the web, or get the free app for iPhone and Android.";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
+  title: { absolute: SITE_TITLE },
+  description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
-  openGraph: { title, description, url: "/", type: "website" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { title: SITE_TITLE, description: SITE_DESCRIPTION, url: "/", type: "website", siteName: SITE_NAME },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
 };
 
 export const revalidate = 3600;

@@ -43,7 +43,7 @@ if [[ -z "$ANDROID_VERSION" || -z "$ANDROID_VERSION_CODE" ]]; then
 fi
 
 LATEST_JSON="public/masjidly/latest.json"
-PLAY_STORE_URL="https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly&hl=en"
+PLAY_STORE_URL="https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly"
 
 cd "$(dirname "$0")/.."
 

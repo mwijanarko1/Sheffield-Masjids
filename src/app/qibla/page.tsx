@@ -9,7 +9,7 @@ import QiblaFinder from "./QiblaFinder";
 
 const title = "Qibla Finder: Direction to the Kaaba";
 const description =
-  "Find the qibla direction from your location, in degrees from true north. See qibla bearings for Sheffield, London, Birmingham and other cities.";
+  "Find the qibla direction from your location in degrees from true north, or look up the bearing for a listed city.";
 
 export const metadata: Metadata = {
   title,
