@@ -407,8 +407,7 @@ export default async function HomePage() {
         <section id="get-app" data-sky="isha" className={story.closing}>
           <h2>Be there for the jamaat.</h2>
           <p>
-            Download Masjidly. It is free, with no ads and no account, and includes a countdown, reminders and a{" "}
-            <Link href="/qibla">qibla pointer</Link>.
+            Download Masjidly. It is free, with no ads and no account, and includes a countdown, reminders and a qibla pointer.
           </p>
           <StoreLinks variant="solid" />
           <p className={styles.webLink}>

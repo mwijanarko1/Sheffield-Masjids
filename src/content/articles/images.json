@@ -106,5 +106,95 @@
     "sourceUrl": "https://www.flickr.com/photos/67769030@N07/6488850547",
     "width": 1024,
     "height": 576
+  },
+  "adhan-and-iqamah": {
+    "src": "/images/articles/adhan-and-iqamah.jpg",
+    "alt": "A muezzin calling the faithful to prayer from the balcony of the Gazi Husrev-beg Mosque minaret.",
+    "creator": "BiHVolim",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Call_to_prayer_(close_up_Gazi_Husrev-beg_Mosque).JPG",
+    "width": 1280,
+    "height": 720
+  },
+  "why-prayer-times-differ": {
+    "src": "/images/articles/why-prayer-times-differ.jpg",
+    "alt": "A prayer-times indicator displaying a mosque's daily adhan and iqamah times.",
+    "creator": "Latschari",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alperenler-Moschee_Rheinfelden_(Baden),_Gebetszeiten-Anzeiger.jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "jummah-prayer-time": {
+    "src": "/images/articles/jummah-prayer-time.jpg",
+    "alt": "A congregation seated in rows for Friday Jumu'ah prayer in Bangladesh.",
+    "creator": "Ehsanul Siddiq Aranya",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Friday%27s_Congregation,_Jumu%27ah_Prayer_in_Bangladesh.jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "when-is-ramadan-2027": {
+    "src": "/images/articles/when-is-ramadan-2027.jpg",
+    "alt": "A stone alley in Jerusalem strung with Ramadan lights at night.",
+    "creator": "Guillaume Paumier",
+    "license": "CC BY 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ramadan_decorations._Jerusalem_by_night_054_-_Aug_2011.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "eid-al-fitr-2027": {
+    "src": "/images/articles/eid-al-fitr-2027.jpg",
+    "alt": "Worshippers gathered for Eid al-Fitr prayers at the Anbariya Sunni Community in Tamale.",
+    "creator": "Knowledge and philosophy",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Id_al-Fitr_Prayers_at_Anbariya_Sunni_Community,_Tamale.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "hijri-date-today": {
+    "src": "/images/articles/hijri-date-today.jpg",
+    "alt": "The crescent moon over the silhouette of a mosque dome and minaret at sunset.",
+    "creator": "Robert Couse-Baker",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crescent_moon_by_Robert_Couse-Baker.jpg",
+    "width": 1280,
+    "height": 914
+  },
+  "eid-al-adha-2027": {
+    "src": "/images/articles/eid-al-adha-2027.jpg",
+    "alt": "Worshippers seated in rows for Eid al-Adha prayer in Cebu Province, Philippines.",
+    "creator": "LadyPinayForever",
+    "license": "CC0 1.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eid_al-Adha_in_Cebu_Province_02.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "how-many-rakats-in-each-prayer": {
+    "src": "/images/articles/how-many-rakats-in-each-prayer.jpg",
+    "alt": "Rows of worshippers in prostration (sujud) during prayer inside a mosque.",
+    "creator": "Muhamad Izzul Fiqih",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jemaah_bersujud.jpg",
+    "width": 1280,
+    "height": 583
+  },
+  "wudu-steps": {
+    "src": "/images/articles/wudu-steps.jpg",
+    "alt": "Men performing wudu, washing their feet at an outdoor ablution fountain in Turkey.",
+    "creator": "Brocken Inaglory",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wudu_in_turkey.jpg",
+    "width": 1280,
+    "height": 853
+  },
+  "tahajjud-time": {
+    "src": "/images/articles/tahajjud-time.jpg",
+    "alt": "Men praying at night inside a dark mosque, seen from behind.",
+    "creator": "Fadlullah Baso",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shalat_Malam_Menjemput_Lailatul_Qadar.jpg",
+    "width": 1280,
+    "height": 960
   }
 }

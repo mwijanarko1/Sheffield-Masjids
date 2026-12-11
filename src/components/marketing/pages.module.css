@@ -334,6 +334,43 @@
   margin-top: 16px;
 }
 
+/* Topic chips under the search field; each topic below is its own section. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.chipCount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.topic {
+  margin-top: 48px;
+}
+
+.page .topic > h2 {
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.topic > h2 + .rows {
+  margin-top: 8px;
+}
+
 /* Name index: a country over its cities, set in columns. */
 .countryCount {
   display: block;

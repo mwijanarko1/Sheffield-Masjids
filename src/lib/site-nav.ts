@@ -1,8 +1,11 @@
 export const PRIMARY_NAV = [
+  { href: "/about", label: "About" },
   { href: "/mosques", label: "Mosques" },
-  { href: "/qibla", label: "Qibla finder" },
   { href: "/ramadan", label: "Ramadan" },
 ] as const;
+
+/** Sits after the "Resources" dropdown. */
+export const TRAILING_NAV = [{ href: "/contact", label: "Contact" }] as const;
 
 /** The "Resources" dropdown. */
 export const RESOURCES_NAV = [
@@ -16,8 +19,6 @@ export const FOOTER_NAV = [
     title: "Prayer times",
     links: [
       { href: "/mosques", label: "Find a mosque" },
-      { href: "/compare", label: "Compare mosques" },
-      { href: "/qibla", label: "Qibla finder" },
       { href: "/ramadan", label: "Ramadan" },
       { href: "/ramadan/timetables", label: "Ramadan timetables" },
     ],
@@ -28,8 +29,13 @@ export const FOOTER_NAV = [
       { href: "/blog", label: "Blog" },
       { href: "/how-to", label: "How-to guides" },
       { href: "/faq", label: "FAQs" },
-      { href: "/report-api-issue", label: "Report an issue" },
+    ],
+  },
+  {
+    title: "Masjidly",
+    links: [
       { href: "/about", label: "About" },
+      { href: "/contact", label: "Contact" },
     ],
   },
   {

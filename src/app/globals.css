@@ -590,19 +590,6 @@ body {
   }
 }
 
-/* Page changes crossfade (layout.tsx). Let clicks through while one runs. */
-::view-transition {
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-}
-
 /* No focus indicators anywhere. See "Do's and Don'ts" in docs/nimbo-reference/DESIGN.md. */
 *:focus,
 *:focus-visible,
