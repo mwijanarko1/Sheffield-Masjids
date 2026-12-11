@@ -2,8 +2,9 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SECTIONS, type ArticleImage, type SectionName } from "@/content/articles";
+import { SECTIONS, type ArticleImage, type ArticleTopic, type SectionName } from "@/content/articles";
 import { getArticle, getArticles, type PublishedArticle } from "@/lib/articles";
+import ArticleIndex, { type IndexGroup, type IndexRow } from "./ArticleIndex";
 import { PageHead, SkyPage } from "./PageShells";
 import styles from "./pages.module.css";
 
@@ -104,14 +105,37 @@ export function sectionMetadata(section: SectionName): Metadata {
   };
 }
 
+/** The section's posts under its topics, with any post no topic claims last under "More". */
+function groupByTopic(articles: PublishedArticle[], topics: ArticleTopic[]): IndexGroup[] {
+  const row = ({ slug, title, description, image }: PublishedArticle): IndexRow => ({
+    slug,
+    title,
+    description,
+    imageSrc: image?.src,
+  });
+  const claimed = new Set(topics.flatMap((topic) => topic.slugs));
+  const groups = topics.map((topic) => ({
+    id: topic.id,
+    title: topic.title,
+    rows: articles.filter((article) => topic.slugs.includes(article.slug)).map(row),
+  }));
+  groups.push({ id: "more", title: "More", rows: articles.filter((article) => !claimed.has(article.slug)).map(row) });
+  return groups.filter((group) => group.rows.length > 0);
+}
+
 export async function SectionIndex({ section }: { section: SectionName }) {
-  const { title, description } = SECTIONS[section];
+  const { path, title, description, topics }: { path: string; title: string; description: string; topics?: ArticleTopic[] } =
+    SECTIONS[section];
   const articles = await getArticles(section);
   return (
     <SkyPage sky="isha">
       <PageHead title={title} below={<p className={styles.lead}>{description}</p>} sky="isha" compact />
       <div data-sky="isha" className={styles.section}>
-        <ArticleRows section={section} articles={articles} />
+        {topics ? (
+          <ArticleIndex basePath={path} groups={groupByTopic(articles, topics)} />
+        ) : (
+          <ArticleRows section={section} articles={articles} />
+        )}
       </div>
     </SkyPage>
   );
