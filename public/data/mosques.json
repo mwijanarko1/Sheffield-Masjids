@@ -3057,6 +3057,20 @@
       "website": "https://masjid-alfalah.org.uk/"
     },
     {
+      "id": "al-kalaam",
+      "name": "Al Kalaam",
+      "address": "564-566 Cranbrook Rd, Ilford IG2 6RE, United Kingdom",
+      "lat": 51.5793366,
+      "lng": 0.0732593,
+      "slug": "al-kalaam",
+      "citySlug": "ilford",
+      "cityName": "Ilford",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "isHidden": false,
+      "website": "https://alkalaam.co.uk/"
+    },
+    {
       "id": "redbridge-islamic-centre",
       "name": "Redbridge Islamic Centre",
       "address": "28 Woodford Ave, Gants Hill, Ilford IG2 6XG, United Kingdom",
