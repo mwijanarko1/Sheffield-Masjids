@@ -75,3 +75,9 @@ __pycache__/
 /ocr_*.py
 /find_*.py
 /get_bounding_boxes*.py
+
+# Local agent/tool scratch (keep out of git)
+/.pstack/
+/.cursor/
+/.impeccable/
+/scripts/tmp-*
