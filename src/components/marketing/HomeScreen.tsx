@@ -90,6 +90,7 @@ function nextEvent(
   mosque: DemoMosque,
   nowSeconds: number,
   includeSunrise: boolean,
+  tomorrow?: DemoMosque,
 ): HeroEvent | null {
   const order = SKY_ORDER.filter((name) => includeSunrise || name !== "sunrise");
   let previousAdhan: number | null = null;
@@ -116,6 +117,16 @@ function nextEvent(
       return { index, kind: "iqamah", targetSeconds: iqamahMin * 60, startSeconds: adhanMin * 60 };
     }
     previousAdhan = adhanMin;
+  }
+  // After the last iqamah the countdown runs to tomorrow's Fajr, when we have it.
+  const fajrMin = tomorrow ? parseMinutes(slotFor(tomorrow, "fajr").adhan) : null;
+  if (!includeSunrise && fajrMin !== null) {
+    return {
+      index: 0,
+      kind: "adhan",
+      targetSeconds: 86400 + fajrMin * 60,
+      startSeconds: (previousAdhan ?? 0) * 60,
+    };
   }
   return null;
 }
@@ -159,6 +170,7 @@ export default function HomeScreen({
   nextDayDisabled = false,
   onCloseTab,
   onAddTab,
+  tomorrow,
 }: {
   mosques?: DemoMosque[];
   mosque: DemoMosque;
@@ -179,6 +191,8 @@ export default function HomeScreen({
   nextDayDisabled?: boolean;
   onCloseTab?: (slug: string) => void;
   onAddTab?: () => void;
+  /** The same mosque's times tomorrow; the countdown runs to its Fajr after Isha. */
+  tomorrow?: DemoMosque;
 }) {
   const [nowSeconds, setNowSeconds] = useState<number | null>(null);
   const [countdownOn, setCountdownOn] = useState(false);
@@ -197,7 +211,7 @@ export default function HomeScreen({
   const currentEvent = isToday && nowSeconds !== null ? nextEvent(mosque, nowSeconds, true) : null;
   const currentIndex = isToday && nowSeconds !== null ? (currentEvent?.index ?? 5) : null;
   const countdownEvent =
-    isToday && nowSeconds !== null ? nextEvent(mosque, nowSeconds, false) : null;
+    isToday && nowSeconds !== null ? nextEvent(mosque, nowSeconds, false, tomorrow) : null;
   const showCountdown = countdownOn && countdownEvent !== null && nowSeconds !== null;
 
   const countdownLabel = countdownEvent

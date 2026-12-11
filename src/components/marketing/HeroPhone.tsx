@@ -96,6 +96,7 @@ export default function HeroPhone({
           nextDayDisabled={dayPosition >= availableDays.length - 1}
           onCloseTab={closeTab}
           onAddTab={openSlugs.length < allSlugs.length ? addTab : undefined}
+          tomorrow={days[todayIndex + 1]?.find((item) => item.slug === mosque.slug)}
         />
       </Phone>
       <p className={styles.heroPhoneHint} aria-hidden>
