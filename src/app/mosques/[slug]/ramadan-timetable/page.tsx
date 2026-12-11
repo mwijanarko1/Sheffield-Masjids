@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import RamadanTimetable from "@/components/RamadanTimetable";
 import { MosqueSheet } from "@/components/marketing/PageShells";
 import { getMosqueBySlug } from "@/lib/mosques";
-import { isCityCalendar } from "@/lib/mosque-cities";
+import { getPublishedRamadan } from "@/lib/published-ramadan";
 import { SITE_NAME } from "@/lib/site";
 
 interface RamadanTimetablePageProps {
@@ -14,16 +14,23 @@ interface RamadanTimetablePageProps {
 
 export const dynamic = "force-dynamic";
 
+async function getPageData(slug: string) {
+  const mosque = await getMosqueBySlug(slug);
+  if (!mosque) return null;
+  const ramadan = await getPublishedRamadan(mosque);
+  return ramadan ? { mosque, ramadan } : null;
+}
+
 export async function generateMetadata({
   params,
 }: RamadanTimetablePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const mosque = await getMosqueBySlug(slug);
+  const data = await getPageData(slug);
 
-  // City calendars publish no Ramadan timetable: keep direct visits out of the index.
-  if (!mosque || isCityCalendar(mosque)) {
+  if (!data) {
     return { title: "Not Found", robots: { index: false, follow: false } };
   }
+  const { mosque } = data;
 
   const title = `${mosque.name} Ramadan Timetable in ${mosque.cityName}`;
   const fullTitle = `${title} | ${SITE_NAME}`;
@@ -47,10 +54,11 @@ export async function generateMetadata({
 
 export default async function RamadanTimetablePage({ params }: RamadanTimetablePageProps) {
   const { slug } = await params;
-  const mosque = await getMosqueBySlug(slug);
-  if (!mosque || isCityCalendar(mosque)) {
+  const data = await getPageData(slug);
+  if (!data) {
     notFound();
   }
+  const { mosque, ramadan } = data;
 
   return (
     <MosqueSheet
@@ -59,7 +67,7 @@ export default async function RamadanTimetablePage({ params }: RamadanTimetableP
       backLabel={`${mosque.name} prayer times`}
       below={<p className="mt-3">Ramadan timetable</p>}
     >
-      <RamadanTimetable mosque={mosque} />
+      <RamadanTimetable mosque={mosque} ramadan={ramadan} />
     </MosqueSheet>
   );
 }

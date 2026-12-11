@@ -14,7 +14,6 @@ interface MosqueJsonLdData {
   description: string;
   url: string;
   geo?: { "@type": string; latitude: number; longitude: number };
-  sameAs?: string;
   about?: {
     "@type": string;
     name: string;
@@ -45,7 +44,7 @@ export default function MosqueJsonLd({ mosque }: MosqueJsonLdProps) {
     name: cityCalendar ? `${mosque.cityName} Prayer Times` : mosque.name,
     description: cityCalendar
       ? `Adhan prayer times for ${mosque.cityName}, ${mosque.countryName} from the official city timetable. Daily timetables and monthly schedules.`
-      : `Adhan and iqamah times for ${mosque.name} in ${mosque.cityName}. Daily timetables, monthly schedules, and Ramadan times.`,
+      : `Adhan and iqamah times for ${mosque.name} in ${mosque.cityName}. Daily timetables and monthly schedules.`,
     url,
     ...(cityCalendar
       ? {
@@ -71,7 +70,6 @@ export default function MosqueJsonLd({ mosque }: MosqueJsonLdProps) {
             longitude: mosque.lng,
           },
         }),
-    ...(mosque.website && { sameAs: mosque.website }),
   };
 
   // Only a real mosque has a street address; city calendars must not claim one.

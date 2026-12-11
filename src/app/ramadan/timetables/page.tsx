@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { join } from "node:path";
 import { PageHead, SkyPage } from "@/components/marketing/PageShells";
 import styles from "@/components/marketing/pages.module.css";
-import { getMosqueRamadanJsonUrl } from "@/lib/mosque-data-path";
-import { getMosques } from "@/lib/mosques";
-import { RAMADAN_MOSQUE_SLUGS } from "@/lib/ramadan-keys";
-import { readRepoFile } from "@/lib/read-repo-file";
+import { listPublishedRamadanTimetables } from "@/lib/published-ramadan";
 
 const title = "Ramadan Timetables from Local Mosques";
 const description =
-  "Published Ramadan timetables from Sheffield mosques, with daily adhan times for suhoor and iftar. Choose your mosque.";
+  "Browse published Ramadan timetables by mosque and year, with daily prayer times for suhoor and iftar.";
 
 export const metadata: Metadata = {
   title,
@@ -19,29 +15,11 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: "/ramadan/timetables", type: "website" },
 };
 
-export const revalidate = 3600;
-
-async function getPublishedRamadanTimetables() {
-  const published = new Set(RAMADAN_MOSQUE_SLUGS);
-  const candidates = (await getMosques()).filter((mosque) => published.has(mosque.slug));
-  const results = await Promise.all(
-    candidates.map(async (mosque) => {
-      try {
-        const path = join(process.cwd(), "public", getMosqueRamadanJsonUrl(mosque, mosque.slug));
-        const { gregorian_start } = JSON.parse(await readRepoFile(path)) as { gregorian_start: string };
-        return { mosque, year: gregorian_start.slice(0, 4) };
-      } catch (error) {
-        if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
-        console.warn("Ramadan timetable unavailable for", mosque.slug, error);
-        return null;
-      }
-    }),
-  );
-  return results.filter((result) => result !== null);
-}
+// Rendered per request so the list matches the timetable pages and the sitemap.
+export const dynamic = "force-dynamic";
 
 export default async function RamadanTimetablesPage() {
-  const timetables = await getPublishedRamadanTimetables();
+  const timetables = await listPublishedRamadanTimetables();
 
   return (
     <SkyPage sky="maghrib">

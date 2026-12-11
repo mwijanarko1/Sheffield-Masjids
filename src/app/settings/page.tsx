@@ -8,6 +8,7 @@ const description = "Choose your preferred mosque for prayer times.";
 export const metadata: Metadata = {
   title: "Settings",
   description,
+  robots: { index: false, follow: true },
   alternates: {
     canonical: `${MASJIDLY_WEB_APP_URL}/settings`,
   },

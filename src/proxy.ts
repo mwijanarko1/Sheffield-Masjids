@@ -139,7 +139,12 @@ function routeByHost(request: NextRequest, host: string): NextResponse | null {
 
   if (pathname === '/prayer-times') return redirect(`${webOrigin}/${search}`);
 
-  if (WEB_APP_PATHS.has(pathname) || pathname.startsWith('/_next') || STATIC_ASSET_PATH_RE.test(pathname)) {
+  if (
+    WEB_APP_PATHS.has(pathname) ||
+    pathname === '/sitemap.xml' ||
+    pathname.startsWith('/_next') ||
+    STATIC_ASSET_PATH_RE.test(pathname)
+  ) {
     return null;
   }
 

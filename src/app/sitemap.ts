@@ -1,13 +1,35 @@
 import type { MetadataRoute } from "next";
 import { getMosques } from "@/lib/mosques";
 import { getBaseUrl, MASJIDLY_WEB_APP_URL } from "@/lib/site";
-import { getMosqueCities, isCityCalendar } from "@/lib/mosque-cities";
+import { getMosqueCities } from "@/lib/mosque-cities";
+import { getCrawlOrigin } from "@/lib/crawl-origin";
+import { listPublishedRamadanTimetables } from "@/lib/published-ramadan";
 import { SECTIONS } from "@/content/articles";
 import { getArticles } from "@/lib/articles";
 
 export const dynamic = "force-dynamic";
 
+const WEB_APP_ROUTES: MetadataRoute.Sitemap = [
+  {
+    url: `${MASJIDLY_WEB_APP_URL}/`,
+    changeFrequency: "daily",
+    priority: 0.95,
+  },
+  {
+    url: `${MASJIDLY_WEB_APP_URL}/compare`,
+    changeFrequency: "daily",
+    priority: 0.8,
+  },
+  {
+    url: `${MASJIDLY_WEB_APP_URL}/timetable`,
+    changeFrequency: "daily",
+    priority: 0.85,
+  },
+];
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if ((await getCrawlOrigin()) === MASJIDLY_WEB_APP_URL) return WEB_APP_ROUTES;
+
   const baseUrl = getBaseUrl();
   const mosques = await getMosques();
   const sections = await Promise.all(
@@ -22,11 +44,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/`,
       changeFrequency: "daily",
       priority: 1,
-    },
-    {
-      url: `${MASJIDLY_WEB_APP_URL}/`,
-      changeFrequency: "daily",
-      priority: 0.95,
     },
     {
       url: `${baseUrl}/qibla`,
@@ -56,16 +73,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/faq`,
       changeFrequency: "monthly",
       priority: 0.5,
-    },
-    {
-      url: `${MASJIDLY_WEB_APP_URL}/compare`,
-      changeFrequency: "daily",
-      priority: 0.8,
-    },
-    {
-      url: `${MASJIDLY_WEB_APP_URL}/timetable`,
-      changeFrequency: "daily",
-      priority: 0.85,
     },
     {
       url: `${baseUrl}/about`,
@@ -99,24 +106,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const mosqueRoutes: MetadataRoute.Sitemap = mosques.flatMap((mosque) => {
-    const routes: MetadataRoute.Sitemap = [
-      {
-        url: `${baseUrl}/mosques/${mosque.slug}`,
-        changeFrequency: "daily" as const,
-        priority: 0.9,
-      },
-    ];
-    // City calendars publish no separate Ramadan timetable.
-    if (!isCityCalendar(mosque)) {
-      routes.push({
-        url: `${baseUrl}/mosques/${mosque.slug}/ramadan-timetable`,
-        changeFrequency: "monthly" as const,
-        priority: 0.6,
-      });
-    }
-    return routes;
-  });
+  const mosqueRoutes: MetadataRoute.Sitemap = mosques.map((mosque) => ({
+    url: `${baseUrl}/mosques/${mosque.slug}`,
+    changeFrequency: "daily",
+    priority: 0.9,
+  }));
+
+  const ramadanRoutes: MetadataRoute.Sitemap = (await listPublishedRamadanTimetables()).map(({ mosque }) => ({
+    url: `${baseUrl}/mosques/${mosque.slug}/ramadan-timetable`,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
 
   const cityRoutes: MetadataRoute.Sitemap = getMosqueCities(mosques).map((city) => ({
     url: `${baseUrl}${city.href}`,
@@ -124,5 +124,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, { url: `${baseUrl}/mosques`, changeFrequency: "weekly", priority: 0.9 }, ...cityRoutes, ...mosqueRoutes];
+  return [...staticRoutes, { url: `${baseUrl}/mosques`, changeFrequency: "weekly", priority: 0.9 }, ...cityRoutes, ...mosqueRoutes, ...ramadanRoutes];
 }

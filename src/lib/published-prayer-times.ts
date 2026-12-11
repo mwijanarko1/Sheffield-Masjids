@@ -59,7 +59,8 @@ const MONTH_FILES = [
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-type RamadanData = {
+export type RamadanData = {
+  month: string;
   gregorian_start: string;
   gregorian_end: string;
   prayer_times: Array<PrayerTime & { ramadan_day: number; gregorian: string }>;
@@ -259,7 +260,7 @@ async function readStaticMonth(directory: string, month: number): Promise<Monthl
   }
 }
 
-async function readStaticRamadan(directory: string): Promise<RamadanData | null> {
+export async function readStaticRamadan(directory: string): Promise<RamadanData | null> {
   try {
     return await readJson<RamadanData>(join(directory, "ramadan.json"));
   } catch (error) {
@@ -293,7 +294,7 @@ const getMonthlyRef = makeFunctionReference<
   MonthlyPrayerTimes | null
 >("prayerTimes:getMonthly");
 
-const getRamadanRef = makeFunctionReference<
+export const getRamadanRef = makeFunctionReference<
   "query",
   { mosqueSlug: string; date?: string; readSecret?: string },
   RamadanData | null

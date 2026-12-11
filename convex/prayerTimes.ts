@@ -65,7 +65,8 @@ function parseOptionalDate(date?: string): Date | null {
  * so these can switch to requireReadSecret once the apps read through a server
  * endpoint instead.
  *
- * LOCKED (readSecret required): getUkDstDates. No external client calls it.
+ * LOCKED (readSecret required): getUkDstDates, listRamadanStarts. No external
+ * client calls them.
  */
 
 /**
@@ -162,6 +163,27 @@ export const getRamadan = query({
       iqamah_times: latest.iqamahTimes,
       jummah_iqamah: latest.jummahIqamah,
     };
+  },
+});
+
+/**
+ * Every mosque with a published Ramadan timetable, so the sitemap and Ramadan hub
+ * need one call instead of getRamadan per mosque. Published means what getRamadan
+ * returns without a date (the latest timetable) has prayer time rows.
+ */
+export const listRamadanStarts = query({
+  args: { readSecret: v.optional(v.string()) },
+  handler: async (ctx, args) => {
+    requireReadSecret(args.readSecret);
+    const docs = await ctx.db.query("ramadanTimetables").collect();
+    const latest = new Map<string, (typeof docs)[number]>();
+    for (const doc of docs) {
+      const current = latest.get(doc.mosqueSlug);
+      if (!current || doc.gregorianStart > current.gregorianStart) latest.set(doc.mosqueSlug, doc);
+    }
+    return Array.from(latest.values())
+      .filter((doc) => doc.prayerTimes.length > 0)
+      .map(({ mosqueSlug, gregorianStart }) => ({ mosqueSlug, gregorianStart }));
   },
 });
 

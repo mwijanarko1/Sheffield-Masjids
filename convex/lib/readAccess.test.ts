@@ -174,6 +174,7 @@ test("rateLimits:consume requires the read secret", async () => {
  */
 test("every public Convex query is either locked or explicitly left public", async () => {
   const classified = new Set([...LOCKED, ...PUBLIC_FOR_APPS].map(([name]) => name));
+  classified.add("prayerTimes:listRamadanStarts"); // Server-only sitemap and Ramadan hub. Requires the read secret.
   // Admin-secret guarded queries (requireAdmin), unchanged by this lock.
   const adminGuarded = new Set(["feedback:listReports", "feedback:counters"]);
   const convexDir = join(process.cwd(), "convex");
