@@ -91,7 +91,6 @@ const KNOWN_SUSPECT_FILES = new Set([
   "us/memphis/memphis-islamic-center/june.json",
   "us/memphis/memphis-islamic-center/march.json",
   "us/memphis/memphis-islamic-center/september.json",
-  "us/naperville/islamic-center-naperville/march.json",
   "us/pittsburgh/islamic-center-pittsburgh/april.json",
   "us/pittsburgh/islamic-center-pittsburgh/august.json",
   "us/pittsburgh/islamic-center-pittsburgh/july.json",
