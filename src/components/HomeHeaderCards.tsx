@@ -274,7 +274,7 @@ export default function HomeHeaderCards({ mosques }: HomeHeaderCardsProps) {
             <button
               type="button"
               onClick={requestUserLocation}
-              className="mt-2 min-h-[44px] py-2 text-xs font-semibold text-white underline underline-offset-4 hover:text-white/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB380] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1128] rounded touch-manipulation"
+              className="mt-2 min-h-[44px] py-2 text-xs font-semibold text-white hover:text-white/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB380] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1128] rounded touch-manipulation"
             >
               Retry location
             </button>

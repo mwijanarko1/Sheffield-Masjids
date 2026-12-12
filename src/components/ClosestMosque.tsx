@@ -50,7 +50,7 @@ export default function ClosestMosque({
     );
   }
 
-  const action = "inline-flex min-h-11 items-center underline underline-offset-4";
+  const action = "inline-flex min-h-11 items-center font-semibold";
 
   return (
     <div className="px-1 py-2 text-sm" role="status">

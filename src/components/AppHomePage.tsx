@@ -365,7 +365,7 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
                         <p className="text-sm">
                             No times published for this day.{" "}
                             <a
-                                className="underline"
+                                className="font-semibold"
                                 href={`mailto:mikhailspeaks@gmail.com?subject=${encodeURIComponent(`Missing prayer times: ${mosque.name}`)}`}
                             >
                                 Request them

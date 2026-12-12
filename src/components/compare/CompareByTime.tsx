@@ -28,7 +28,7 @@ function nowMinutes(): number {
   return clockToMinutes(clock) ?? 0;
 }
 
-/** Matches the app's `TextTabs`: dimmed labels, a capsule underline hugging the chosen label. */
+/** Text tabs: the chosen label is bold, the others dimmed. */
 function Tabs<T extends string>({
   label,
   options,
@@ -57,11 +57,7 @@ function Tabs<T extends string>({
             onClick={() => onChange(option.id)}
             className={`flex items-center justify-center py-1 ${fontClass} ${equalWidth ? "min-w-0 flex-1" : ""} ${selected ? "font-semibold" : "font-normal opacity-55"}`}
           >
-            {/* Inner stack sizes to the label so the capsule matches text width (iOS TextTabs). */}
-            <span className="inline-flex max-w-full flex-col items-center gap-1">
-              <span className="truncate">{option.label}</span>
-              <span className={`h-0.5 w-full rounded-full ${selected ? "bg-current" : "bg-transparent"}`} aria-hidden />
-            </span>
+            <span className="max-w-full truncate">{option.label}</span>
           </button>
         );
       })}
@@ -175,7 +171,7 @@ export default function CompareByTime({ mosques, home, date, isToday, isFriday, 
       {yourTime !== null ? (
         <button
           type="button"
-          className="text-base underline opacity-75"
+          className="text-base font-semibold opacity-75"
           onClick={() => {
             setType("iqamah");
             setDirection("after");
@@ -199,7 +195,7 @@ export default function CompareByTime({ mosques, home, date, isToday, isFriday, 
             revealedAt === queryKey ? (
               <ul>{atTime.map(renderHit)}</ul>
             ) : (
-              <button type="button" onClick={() => setRevealedAt(queryKey)} className="mt-2 font-semibold underline">
+              <button type="button" onClick={() => setRevealedAt(queryKey)} className="mt-2 font-semibold">
                 Show times at {time}
               </button>
             )
@@ -227,7 +223,7 @@ export default function CompareByTime({ mosques, home, date, isToday, isFriday, 
         {failed > 0 && loading === 0 ? (
           <p>
             {failed} {failed === 1 ? "entry" : "entries"} couldn&apos;t load{" "}
-            <button type="button" onClick={retry} className="font-semibold underline">Retry</button>
+            <button type="button" onClick={retry} className="font-semibold">Retry</button>
           </p>
         ) : null}
       </div>

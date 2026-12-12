@@ -55,7 +55,7 @@ export default function TimetableTabContent({ mosques, directoryHref }: Timetabl
   const directoryLink = (
     <a
       href={directoryHref}
-      className="rounded px-2 text-sm font-medium underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF] sm:text-base"
+      className="rounded px-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF] sm:text-base"
     >
       All mosques
     </a>
@@ -101,7 +101,7 @@ export default function TimetableTabContent({ mosques, directoryHref }: Timetabl
         <p className="mt-1 shrink-0 text-center text-sm sm:text-base">
           <Link
             href={`/mosques/${mosque.slug}/ramadan-timetable`}
-            className="underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded"
+            className="font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded"
             style={{ color: "#2E8DFF" }}
           >
             View Ramadan timetable

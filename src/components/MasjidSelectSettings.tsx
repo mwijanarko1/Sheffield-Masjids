@@ -463,7 +463,7 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
             href="https://mikhailwijanarko.xyz"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline underline-offset-2"
+            className="font-semibold"
             style={{ color: fg, opacity: 0.7 }}
           >
             @mikhailbuilds

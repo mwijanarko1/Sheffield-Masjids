@@ -6,10 +6,6 @@
   --hairline: color-mix(in srgb, currentColor 28%, transparent);
 }
 
-.page a {
-  text-underline-offset: 4px;
-}
-
 .head,
 .section,
 .split,
@@ -132,7 +128,6 @@
 .reading > section p a,
 .links a {
   font-weight: 600;
-  text-decoration: underline;
 }
 
 @media (min-width: 900px) {
@@ -196,7 +191,6 @@
 .reading > p a,
 .reading form a {
   font-weight: 600;
-  text-decoration: underline;
 }
 
 .reading > :not(section) + section {
@@ -245,14 +239,8 @@
   padding-block: 4px;
 }
 
-.rowName a:hover {
-  text-decoration: underline;
-}
-
 .rowName small {
-  /* On its own line, and inline-block so the link's hover underline skips it. */
-  display: inline-block;
-  width: 100%;
+  display: block;
   margin-top: 4px;
   font-family: var(--font-sans-local);
   font-size: 1rem;
@@ -269,7 +257,6 @@
   align-items: center;
   min-height: 44px;
   font-weight: 600;
-  text-decoration: underline;
 }
 
 .figure {
@@ -401,10 +388,6 @@
   border-bottom: 1px solid var(--hairline);
 }
 
-.names a:hover > :first-child {
-  text-decoration: underline;
-}
-
 .names a > :last-child {
   font-variant-numeric: tabular-nums;
 }
@@ -487,7 +470,6 @@
 
 .article a {
   font-weight: 600;
-  text-decoration: underline;
 }
 
 /* Quotations are in Arabic, with the translation in the paragraph after. */
@@ -592,7 +574,7 @@
 }
 
 .cover figcaption a {
-  text-decoration: underline;
+  font-weight: 600;
 }
 
 .rows > li.withThumb {

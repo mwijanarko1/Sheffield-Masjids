@@ -66,10 +66,6 @@
   text-wrap: pretty;
 }
 
-.section a:not(.button) {
-  text-underline-offset: 4px;
-}
-
 .button {
   display: inline-flex;
   align-items: center;
@@ -226,7 +222,6 @@
 
 .demoSummary a {
   font-weight: 600;
-  text-decoration: underline;
 }
 
 /* Narrow screens stack: heading, phone, then the prayer buttons and their summary. */
@@ -317,7 +312,6 @@
 
 .tabsCopy a {
   font-weight: 600;
-  text-decoration: underline;
 }
 
 @media (min-width: 960px) {
@@ -1121,7 +1115,6 @@ button.orb {
   min-height: 44px;
   margin: 12px 0 0 var(--inset);
   font-weight: 600;
-  text-decoration: underline;
 }
 
 /* Widgets: two phones leaning apart */
@@ -1252,13 +1245,11 @@ button.orb {
 
 .cmpTabs > span {
   padding: calc(6 * var(--u)) 0 calc(4 * var(--u));
-  border-bottom: calc(2 * var(--u)) solid transparent;
   color: rgba(17, 17, 17, 0.55);
   white-space: nowrap;
 }
 
 .cmpTabs > [data-on] {
-  border-color: #111;
   color: #111;
   font-weight: 600;
 }
@@ -1367,7 +1358,7 @@ button.orb {
   opacity: 0.7;
 }
 
-/* Both toggles take half the row, and every tab's underline spans its whole column. */
+/* Both toggles take half the row, and every tab spans its whole column. */
 .cmpFilters {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2321,10 +2312,6 @@ button.orb {
   padding: 4px 0;
 }
 
-.countries a:hover {
-  text-decoration: underline;
-}
-
 @media (min-width: 720px) {
   .countries {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2358,8 +2345,6 @@ button.orb {
 
 .closing > p a {
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 .fan {
@@ -2476,7 +2461,6 @@ button.orb {
 
 .faq details p a {
   font-weight: 600;
-  text-decoration: underline;
 }
 
 @media (min-width: 900px) {

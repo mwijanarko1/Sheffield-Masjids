@@ -31,7 +31,7 @@ export default async function RamadanTimetablesPage() {
         below={
           <p className={styles.lead}>
             These are the Ramadan timetables mosques have published so far, labelled by year. New ones appear here when
-            a mosque releases them. For other days, see <Link href="/prayer-times" className="underline">today&apos;s prayer times</Link>.
+            a mosque releases them. For other days, see <Link href="/prayer-times" className="font-semibold">today&apos;s prayer times</Link>.
           </p>
         }
       />

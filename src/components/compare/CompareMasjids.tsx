@@ -176,7 +176,7 @@ export default function CompareMasjids({ mosques, home, date, isFriday, color, f
                 })}
               </div>
             ) : state.status === "failed" ? (
-              <button type="button" onClick={retry} className="mt-2 text-base underline">
+              <button type="button" onClick={retry} className="mt-2 text-base font-semibold">
                 Couldn&apos;t load. Retry
               </button>
             ) : (

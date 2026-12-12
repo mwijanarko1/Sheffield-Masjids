@@ -137,9 +137,7 @@ html {
   --typography-p-margin-bottom: 1.25rem;
 
   --typography-a-color: #4f46e5;
-  --typography-a-text-decoration: underline;
-  --typography-a-text-decoration-thickness: 1px;
-  --typography-a-text-underline-offset: 2px;
+  --typography-a-text-decoration: none;
 
   --typography-a-hover-color: #4338ca;
 
@@ -312,8 +310,6 @@ body {
 
 .prose a {
   color: #2e8dff;
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }
 
 .prose a:hover {
