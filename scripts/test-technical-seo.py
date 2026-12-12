@@ -153,11 +153,17 @@ store_links = Counter(attrs['href'] for tag, attrs in homepage.elements if tag =
 check(set(store_links) == set(store_urls.values()) and all(count >= 2 for count in store_links.values()),
       f'all homepage download buttons link to neutral storefronts: {dict(store_links)}')
 
-status, content_type, body = fetch(apex, '/masjidly/latest.json')
-check(status == 200 and 'application/json' in content_type and len(body) < 4096,
-      f'public release manifest serves JSON: HTTP {status} {content_type}')
-if status == 200 and 'application/json' in content_type and len(body) < 4096:
-    manifest = json.loads(body)
+manifests = {}
+for path in ['/latest.json', '/masjidly/latest.json']:
+    status, content_type, body = fetch(apex, path)
+    valid_response = status == 200 and 'application/json' in content_type and len(body) < 4096
+    check(valid_response, f'{path} serves JSON directly: HTTP {status} {content_type}')
+    if valid_response:
+        manifests[path] = json.loads(body)
+
+if len(manifests) == 2:
+    manifest = manifests['/latest.json']
+    check(manifest == manifests['/masjidly/latest.json'], 'both release manifest URLs serve the same data')
     check(manifest['ios']['appStoreUrl'] == store_urls['apps.apple.com'] and
           manifest['android']['url'] == store_urls['play.google.com'],
           'app update links use the same neutral storefronts as the website')

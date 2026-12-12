@@ -7,6 +7,13 @@ set -euo pipefail
 # Updates public/masjidly/latest.json for a store-distributed Masjidly release.
 # Android is on Google Play; iOS is on the App Store. No APK is hosted.
 #
+# That single file is the only source for the release manifest. It is served
+# at both https://masjidly.com/latest.json (src/app/latest.json/route.ts
+# imports it) and https://masjidly.com/masjidly/latest.json (the static file,
+# kept for older app builds). Update only this file so both URLs stay in
+# sync; never maintain a second copy. scripts/test-technical-seo.py asserts
+# both URLs return identical data.
+#
 # Usage:
 #   ./scripts/publish-masjidly-release.sh \
 #     --android-version 1.3 --android-version-code 10 \
@@ -96,5 +103,5 @@ git push origin main
 
 echo ""
 echo "🎉 Done! Published Masjidly Android v${ANDROID_VERSION}"
-echo "   JSON: https://masjidly.com/masjidly/latest.json"
+echo "   JSON: https://masjidly.com/latest.json"
 echo "   Play: $PLAY_STORE_URL"

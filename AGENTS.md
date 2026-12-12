@@ -168,6 +168,7 @@ npx tsx scripts/seed-convex.ts --slug al-huda-preston,al-ansaar-preston
 - Omit both flags for a full re-seed (all 290 mosques x 12 months, takes ~10 min).
 - **Dev**: `upbeat-goat-583.eu-west-1.convex.cloud`, forces `isHidden: false`. Optional testing only; do not routinely maintain a duplicate dataset.
 - **Prod**: `zany-mockingbird-207.eu-west-1.convex.cloud`, respects file values. Default seeding target.
+- **CLI profiles (verified 2026-12-12)**: Convex profile is **`mikhailspeaks`** (team `mikhail-speaks`, project `sheffield-masjids`). The shared `~/.convex/config.json` login may point at a different profile (`ihsaan`, team `tech-ihsaan`, which does not own this project), so select `mikhailspeaks` explicitly and confirm `convex login status` shows team `mikhail-speaks` before any `convex dev`/`deploy`. Seeding via `scripts/seed-convex.ts` uses deploy/admin secrets from `.env.local`, not the account profile. Cloudflare (Wrangler) profile is **`mikhailspeaks`** (account `Mikhailspeaks@gmail.com's Account`, `dc1a8108c90503cfd36b11304986771c`), used with the `sheffield-masjids` worker in `wrangler.jsonc`. Confirm with `bunx wrangler whoami` (Active profile: mikhailspeaks) before deploying.
 
 ### Agent npm/npx allowlist (seed only)
 
@@ -239,6 +240,7 @@ Batley/Dewsbury/Scunthorpe are the three iOS "Salaah Times" apps (Dewsbury and B
 
 - Time format: **always 24h** (`HH:MM`). Convert from 12h on input (PM → +12, 12AM → 00).
 - Month names: **uppercase** in JSON (`"JANUARY"`, `"FEBRUARY"`, etc.)
+- Masjidly app release manifest: edit only `public/masjidly/latest.json`. It is the single source served at both `https://masjidly.com/latest.json` (canonical, via `src/app/latest.json/route.ts`) and `https://masjidly.com/masjidly/latest.json` (legacy static URL for older app builds). Never maintain a second copy; `scripts/test-technical-seo.py` asserts both URLs return identical data, and `scripts/publish-masjidly-release.sh` writes this file.
 - City slugs use `gb/` prefix (country code ISO 3166-1 alpha-2)
 - When seeding is requested, seed **production only** by default. Dev seeding requires an explicit request; never automatically seed both.
 - Use `--changed` for incremental seeding when possible
