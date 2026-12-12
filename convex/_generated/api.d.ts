@@ -17,6 +17,7 @@ import type * as lib_articleFields from "../lib/articleFields.js";
 import type * as lib_feedbackIntake from "../lib/feedbackIntake.js";
 import type * as lib_feedbackLimits from "../lib/feedbackLimits.js";
 import type * as lib_iqamahChangeDetect from "../lib/iqamahChangeDetect.js";
+import type * as lib_mcpRateLimit from "../lib/mcpRateLimit.js";
 import type * as lib_pushTransport from "../lib/pushTransport.js";
 import type * as lib_rateLimitBuckets from "../lib/rateLimitBuckets.js";
 import type * as lib_readAccess from "../lib/readAccess.js";
@@ -45,6 +46,7 @@ declare const fullApi: ApiFromModules<{
   "lib/feedbackIntake": typeof lib_feedbackIntake;
   "lib/feedbackLimits": typeof lib_feedbackLimits;
   "lib/iqamahChangeDetect": typeof lib_iqamahChangeDetect;
+  "lib/mcpRateLimit": typeof lib_mcpRateLimit;
   "lib/pushTransport": typeof lib_pushTransport;
   "lib/rateLimitBuckets": typeof lib_rateLimitBuckets;
   "lib/readAccess": typeof lib_readAccess;
