@@ -4,8 +4,8 @@ Remote MCP for published mosque prayer times.
 
 ## Endpoint
 
-- Production: `https://www.sheffieldmasjids.com/mcp`
-- Alias: `https://www.sheffieldmasjids.com/api/mcp`
+- Production: `https://masjidly.com/mcp`
+- Alias: `https://masjidly.com/api/mcp`
 - Auth: none
 - Tools: `search_mosques`, `get_prayer_times`
 

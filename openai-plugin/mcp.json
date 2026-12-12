@@ -3,7 +3,7 @@
   "mcpServers": {
     "sheffield-masjids": {
       "type": "streamable-http",
-      "url": "https://www.sheffieldmasjids.com/mcp",
+      "url": "https://masjidly.com/mcp",
       "extensions": {
         "com.openai": {
           "auth": {
