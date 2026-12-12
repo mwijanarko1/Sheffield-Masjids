@@ -12,10 +12,17 @@
  * Usage:
  *   node scripts/indexnow-submit.mjs [--dry-run] [--ignore-failure]
  *                                    [--sitemap <url-or-file>] [--limit <n>]
+ *                                    [--changed-within-days <n>]
  *
  * A submission failure exits non-zero when run standalone. Pass
  * --ignore-failure (as the `deploy` script does) to warn and exit 0 so a
- * failed IndexNow ping can never fail a deploy or a build.
+ * failed IndexNow ping can never fail a deploy or a build. Before posting,
+ * the script verifies the key file is reachable at its keyLocation; if it is
+ * not (e.g. a first deploy still propagating) the submission is skipped.
+ * --changed-within-days restricts a run to sitemap entries whose <lastmod>
+ * is within the window; entries without <lastmod> are then excluded, so it
+ * is an opt-in filter for manual runs, not the deploy default (most
+ * masjidly.com sitemap entries carry no <lastmod>).
  */
 
 import { readdir, readFile } from "node:fs/promises";
@@ -49,6 +56,9 @@ Options:
   --ignore-failure     Warn and exit 0 on failure instead of exiting non-zero.
   --sitemap <source>   Sitemap URL or local file (default: ${DEFAULT_SITEMAP_SOURCE}).
   --limit <n>          Submit at most n URLs (after filtering and dedupe).
+  --changed-within-days <n>
+                       Only submit entries whose <lastmod> is within n days
+                       (entries without <lastmod> are excluded).
   -h, --help           Show this help.`;
 
 function parseArgs(argv) {
@@ -57,6 +67,7 @@ function parseArgs(argv) {
     ignoreFailure: false,
     sitemapSource: DEFAULT_SITEMAP_SOURCE,
     limit: null,
+    changedWithinDays: null,
   };
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -92,6 +103,14 @@ function parseArgs(argv) {
           throw new Error("--limit must be a positive integer.");
         }
         options.limit = parsed;
+        break;
+      }
+      case "--changed-within-days": {
+        const parsed = Number(value());
+        if (!Number.isInteger(parsed) || parsed <= 0) {
+          throw new Error("--changed-within-days must be a positive integer.");
+        }
+        options.changedWithinDays = parsed;
         break;
       }
       case "-h":
@@ -141,6 +160,8 @@ async function resolveKey() {
 
 function decodeXmlEntities(text) {
   return text
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, code) =>
+      String.fromCodePoint(Number.parseInt(code, 16)))
     .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'")
@@ -149,10 +170,43 @@ function decodeXmlEntities(text) {
     .replace(/&amp;/g, "&");
 }
 
-function extractLocs(xml) {
-  return [...xml.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)].map((match) =>
-    decodeXmlEntities(match[1]).trim(),
-  );
+function cleanXmlText(rawText) {
+  const trimmed = rawText.trim();
+  const cdata = /^<!\[CDATA\[([\s\S]*?)\]\]>$/.exec(trimmed);
+  return decodeXmlEntities(cdata ? cdata[1] : trimmed).trim();
+}
+
+/**
+ * Parse sitemap entries ({ loc, lastmod }) from XML text. Node's standard
+ * library has no XML parser, so this stays a strict regex parse over
+ * comment-stripped XML: <!-- ... --> comments never contribute entries and
+ * the document must actually look like a sitemap (<urlset>/<sitemapindex>).
+ */
+function parseSitemapEntries(xml) {
+  const withoutComments = xml.replace(/<!--[\s\S]*?-->/g, "");
+  if (!/<(?:urlset|sitemapindex)[\s>]/i.test(withoutComments)) {
+    throw new Error("Sitemap source did not contain a <urlset> or <sitemapindex> element.");
+  }
+
+  const blocks = [...withoutComments.matchAll(/<(url|sitemap)>([\s\S]*?)<\/\1>/gi)];
+  if (blocks.length === 0) {
+    return [...withoutComments.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)].map((match) => ({
+      loc: cleanXmlText(match[1]),
+      lastmod: null,
+    }));
+  }
+
+  return blocks
+    .map(([, , block]) => {
+      const loc = /<loc>([\s\S]*?)<\/loc>/i.exec(block);
+      if (!loc) return null;
+      const lastmod = /<lastmod>([\s\S]*?)<\/lastmod>/i.exec(block);
+      return {
+        loc: cleanXmlText(loc[1]),
+        lastmod: lastmod ? cleanXmlText(lastmod[1]) : null,
+      };
+    })
+    .filter(Boolean);
 }
 
 /**
@@ -167,10 +221,15 @@ function normalizeToCanonicalHost(rawUrl) {
     return null;
   }
   if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+  // Credentials in a sitemap URL are never legitimate; drop the URL outright.
+  if (url.username !== "" || url.password !== "") return null;
   if (!ALIAS_HOSTS.has(url.hostname.toLowerCase())) return null;
 
   url.protocol = "https:";
   url.host = HOST;
+  // Setting host keeps any existing port, so clear it explicitly: only the
+  // canonical https origin (default port) is ever submitted or fetched.
+  url.port = "";
   url.hash = "";
   return url.toString();
 }
@@ -187,6 +246,17 @@ async function fetchText(source) {
     if (!response.ok) {
       throw new Error(`Failed to fetch sitemap ${source}: HTTP ${response.status}.`);
     }
+    // Automated reads stay on the requested origin (https://masjidly.com by
+    // default): a redirect to a different origin is refused, never parsed.
+    if (response.url) {
+      const finalOrigin = new URL(response.url).origin;
+      const requestedOrigin = new URL(source).origin;
+      if (finalOrigin !== requestedOrigin) {
+        throw new Error(
+          `Refusing sitemap redirect from ${requestedOrigin} to ${finalOrigin} (${source}).`,
+        );
+      }
+    }
     return response.text();
   }
 
@@ -196,15 +266,19 @@ async function fetchText(source) {
   });
 }
 
-/** Load every <loc> from the sitemap, following one level of sitemap index. */
-async function loadSitemapLocs(source, stats) {
+/**
+ * Load every sitemap entry, following one level of sitemap index. Child
+ * sitemap URLs are normalized onto the canonical host before fetching, so
+ * index entries pointing at alias hosts are fetched from masjidly.com.
+ */
+async function loadSitemapEntries(source, stats) {
   const xml = await fetchText(source);
-  const locs = extractLocs(xml);
+  const entries = parseSitemapEntries(xml);
 
-  if (!/<sitemapindex[\s>]/i.test(xml)) return locs;
+  if (!/<sitemapindex[\s>]/i.test(xml)) return entries;
 
-  const childUrls = locs
-    .map((loc) => normalizeToCanonicalHost(loc))
+  const childUrls = entries
+    .map((entry) => normalizeToCanonicalHost(entry.loc))
     .filter(Boolean);
   const collected = [];
   for (const childUrl of childUrls) {
@@ -214,9 +288,29 @@ async function loadSitemapLocs(source, stats) {
       console.warn(`[indexnow] WARNING: skipping nested sitemap index ${childUrl}.`);
       continue;
     }
-    collected.push(...extractLocs(childXml));
+    collected.push(...parseSitemapEntries(childXml));
   }
   return collected;
+}
+
+/** Verify the key file is live at keyLocation before submitting anything. */
+async function verifyKeyReachable(keyLocation, key) {
+  const response = await fetch(keyLocation, {
+    headers: { "user-agent": "masjidly-indexnow-submit/1.0" },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+  });
+  if (!response.ok) {
+    throw new Error(
+      `IndexNow key file is not reachable at ${keyLocation} (HTTP ${response.status}). ` +
+        "Deploy first so the key file is live, then re-run the submission.",
+    );
+  }
+  const body = (await response.text()).trim();
+  if (body !== key) {
+    throw new Error(
+      `IndexNow key file at ${keyLocation} does not contain the expected key.`,
+    );
+  }
 }
 
 function chunk(items, size) {
@@ -248,24 +342,37 @@ async function main() {
   const options = parseArgs(process.argv.slice(2));
   const { key, keyLocation } = await resolveKey();
 
-  const stats = { skippedNestedIndexes: 0, dropped: 0, rewritten: 0 };
-  const rawLocs = await loadSitemapLocs(options.sitemapSource, stats);
+  const stats = { skippedNestedIndexes: 0, dropped: 0, rewritten: 0, lastmodFilteredOut: 0 };
+  const rawEntries = await loadSitemapEntries(options.sitemapSource, stats);
+
+  // Optional change-set filter: keep only entries with a <lastmod> inside the
+  // window. Entries without <lastmod> cannot be proven changed, so they are
+  // excluded when this flag is set (it is not the deploy default).
+  let entries = rawEntries;
+  if (options.changedWithinDays !== null) {
+    const cutoff = Date.now() - options.changedWithinDays * 24 * 60 * 60 * 1000;
+    entries = rawEntries.filter((entry) => {
+      const modified = entry.lastmod ? Date.parse(entry.lastmod) : Number.NaN;
+      return Number.isFinite(modified) && modified >= cutoff;
+    });
+    stats.lastmodFilteredOut = rawEntries.length - entries.length;
+  }
 
   const seen = new Set();
   const urls = [];
-  for (const rawLoc of rawLocs) {
-    const normalized = normalizeToCanonicalHost(rawLoc);
+  for (const entry of entries) {
+    const normalized = normalizeToCanonicalHost(entry.loc);
     if (normalized === null) {
       stats.dropped += 1;
       continue;
     }
-    if (normalized !== rawLoc.trim()) stats.rewritten += 1;
+    if (normalized !== entry.loc.trim()) stats.rewritten += 1;
     if (seen.has(normalized)) continue;
     seen.add(normalized);
     urls.push(normalized);
   }
 
-  const duplicatesRemoved = rawLocs.length - stats.dropped - urls.length;
+  const duplicatesRemoved = entries.length - stats.dropped - urls.length;
   const limited = options.limit === null ? urls : urls.slice(0, options.limit);
   if (limited.length === 0) {
     throw new Error(
@@ -280,11 +387,13 @@ async function main() {
     key,
     keyLocation,
     sitemapSource: options.sitemapSource,
-    sitemapUrls: rawLocs.length,
+    sitemapUrls: rawEntries.length,
     keptUrls: limited.length,
     droppedUrls: stats.dropped,
     rewrittenUrls: stats.rewritten,
     duplicatesRemoved,
+    lastmodFilteredOut: stats.lastmodFilteredOut,
+    changedWithinDays: options.changedWithinDays,
     batches: batches.length,
   };
 
@@ -299,14 +408,20 @@ async function main() {
     return;
   }
 
+  await verifyKeyReachable(keyLocation, key);
+  console.log(`[indexnow] key file verified live at ${keyLocation}.`);
+
   console.log(
     `[indexnow] submitting ${limited.length} URLs from ${options.sitemapSource} ` +
       `in ${batches.length} batch(es) to ${INDEXNOW_ENDPOINT} (host: ${HOST}).`,
   );
   for (const [index, urlList] of batches.entries()) {
     const status = await postBatch({ host: HOST, key, keyLocation, urlList });
+    const detail = status === 202
+      ? "accepted, pending key validation"
+      : "accepted";
     console.log(
-      `[indexnow] batch ${index + 1}/${batches.length}: ${urlList.length} URLs accepted (HTTP ${status}).`,
+      `[indexnow] batch ${index + 1}/${batches.length}: ${urlList.length} URLs ${detail} (HTTP ${status}).`,
     );
   }
 }
