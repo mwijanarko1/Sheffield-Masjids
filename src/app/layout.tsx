@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import DynamicBackground from "@/components/DynamicBackground";
 import { MasjidlyPromoOverlayProvider } from "@/contexts/MasjidlyPromoOverlayContext";
 import { MasjidlyThemeProvider } from "@/contexts/MasjidlyThemeContext";
-import { hind, khand } from "@/lib/fonts";
+import { arabic, hind, khand } from "@/lib/fonts";
 import {
   getBaseUrl,
   SITE_DESCRIPTION,
@@ -76,7 +76,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${hind.variable} ${khand.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${hind.variable} ${khand.variable} ${arabic.variable}`} suppressHydrationWarning>
       <body className="antialiased text-foreground">
         <script dangerouslySetInnerHTML={{ __html: platformScript }} />
         <MasjidlyThemeProvider>
