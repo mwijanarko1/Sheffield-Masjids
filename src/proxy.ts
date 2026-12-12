@@ -120,8 +120,6 @@ function routeByHost(request: NextRequest, host: string): NextResponse | null {
   const local = isDev && (host === 'localhost' || host === 'web.localhost');
   const isWebApp = host === WEB_APP_HOST || (local && host === 'web.localhost');
 
-  if (!isWebApp && !local && !MAIN_SITE_HOSTS.has(host)) return null;
-
   const port = request.headers.get('host')?.split(':')[1] ?? '3000';
   const webOrigin = local ? `http://web.localhost:${port}` : `https://${WEB_APP_HOST}`;
   const siteOrigin = local ? `http://localhost:${port}` : 'https://masjidly.com';
@@ -129,12 +127,16 @@ function routeByHost(request: NextRequest, host: string): NextResponse | null {
   const redirect = (url: string) => NextResponse.redirect(url, local ? 307 : 308);
 
   // The IndexNow key file is submitted with keyLocation on masjidly.com only;
-  // every other host redirects there instead of serving the shared asset.
-  // wrangler.jsonc run_worker_first scopes this to the exact key path.
+  // every other host that reaches this Worker (including unconfigured ones)
+  // redirects there instead of serving the shared asset. The gate sits
+  // above the configured-host check below; wrangler.jsonc run_worker_first
+  // scopes worker execution for the exact key path.
   if (INDEXNOW_KEY_PATH_RE.test(pathname)) {
     if (local || host === 'masjidly.com') return null;
     return redirect(`https://masjidly.com${pathname}`);
   }
+
+  if (!isWebApp && !local && !MAIN_SITE_HOSTS.has(host)) return null;
 
   if (!isWebApp) {
     const appPath = WEB_APP_PATHS.get(pathname);

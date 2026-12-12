@@ -13,6 +13,13 @@
  *   node scripts/indexnow-submit.mjs [--dry-run] [--ignore-failure]
  *                                    [--sitemap <url-or-file>] [--limit <n>]
  *                                    [--changed-within-days <n>]
+ *                                    [--sitemap-env <VAR>]
+ *
+ * Routine deploys use --sitemap-env INDEXNOW_SITEMAP: only when the caller
+ * supplies a sitemap of changed URLs via that environment variable does the
+ * deploy ping IndexNow; otherwise it skips the submission entirely. Running
+ * the script standalone (bun run indexnow) submits the full production
+ * sitemap explicitly.
  *
  * A submission failure exits non-zero when run standalone. Pass
  * --ignore-failure (as the `deploy` script does) to warn and exit 0 so a
@@ -59,6 +66,7 @@ Options:
   --changed-within-days <n>
                        Only submit entries whose <lastmod> is within n days
                        (entries without <lastmod> are excluded).
+  --sitemap-env <VAR>  Use $VAR as the sitemap source; skip (exit 0) when unset.
   -h, --help           Show this help.`;
 
 function parseArgs(argv) {
@@ -68,6 +76,7 @@ function parseArgs(argv) {
     sitemapSource: DEFAULT_SITEMAP_SOURCE,
     limit: null,
     changedWithinDays: null,
+    sitemapEnv: null,
   };
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -113,6 +122,9 @@ function parseArgs(argv) {
         options.changedWithinDays = parsed;
         break;
       }
+      case "--sitemap-env":
+        options.sitemapEnv = value();
+        break;
       case "-h":
       case "--help":
         console.log(USAGE);
@@ -173,7 +185,12 @@ function decodeXmlEntities(text) {
 function cleanXmlText(rawText) {
   const trimmed = rawText.trim();
   const cdata = /^<!\[CDATA\[([\s\S]*?)\]\]>$/.exec(trimmed);
-  return decodeXmlEntities(cdata ? cdata[1] : trimmed).trim();
+  // CDATA content is literal text: entities inside it must not be decoded.
+  return cdata ? cdata[1].trim() : decodeXmlEntities(trimmed).trim();
+}
+
+function stripXmlComments(xml) {
+  return xml.replace(/<!--[\s\S]*?-->/g, "");
 }
 
 /**
@@ -183,7 +200,7 @@ function cleanXmlText(rawText) {
  * the document must actually look like a sitemap (<urlset>/<sitemapindex>).
  */
 function parseSitemapEntries(xml) {
-  const withoutComments = xml.replace(/<!--[\s\S]*?-->/g, "");
+  const withoutComments = stripXmlComments(xml);
   if (!/<(?:urlset|sitemapindex)[\s>]/i.test(withoutComments)) {
     throw new Error("Sitemap source did not contain a <urlset> or <sitemapindex> element.");
   }
@@ -234,30 +251,52 @@ function normalizeToCanonicalHost(rawUrl) {
   return url.toString();
 }
 
+const MAX_REDIRECTS = 5;
+
+/**
+ * Fetch a sitemap over HTTP, following redirects manually and checking every
+ * hop BEFORE following it: a redirect to any origin other than the requested
+ * one (https://masjidly.com by default) is refused without being fetched, so
+ * an off-origin hop can never be reached even transiently.
+ */
 async function fetchText(source) {
   if (/^https?:\/\//i.test(source)) {
-    const response = await fetch(source, {
-      headers: {
-        accept: "application/xml, text/xml, */*",
-        "user-agent": "masjidly-indexnow-submit/1.0",
-      },
-      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-    });
-    if (!response.ok) {
-      throw new Error(`Failed to fetch sitemap ${source}: HTTP ${response.status}.`);
-    }
-    // Automated reads stay on the requested origin (https://masjidly.com by
-    // default): a redirect to a different origin is refused, never parsed.
-    if (response.url) {
-      const finalOrigin = new URL(response.url).origin;
-      const requestedOrigin = new URL(source).origin;
-      if (finalOrigin !== requestedOrigin) {
-        throw new Error(
-          `Refusing sitemap redirect from ${requestedOrigin} to ${finalOrigin} (${source}).`,
-        );
+    const requestedOrigin = new URL(source).origin;
+    let currentUrl = source;
+
+    for (let redirectCount = 0; ; redirectCount += 1) {
+      const response = await fetch(currentUrl, {
+        headers: {
+          accept: "application/xml, text/xml, */*",
+          "user-agent": "masjidly-indexnow-submit/1.0",
+        },
+        redirect: "manual",
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      });
+
+      if (response.status >= 300 && response.status < 400) {
+        const location = response.headers.get("location");
+        if (!location) {
+          throw new Error(`Failed to fetch sitemap ${source}: HTTP ${response.status} without a Location header.`);
+        }
+        if (redirectCount >= MAX_REDIRECTS) {
+          throw new Error(`Failed to fetch sitemap ${source}: too many redirects (max ${MAX_REDIRECTS}).`);
+        }
+        const nextUrl = new URL(location, currentUrl);
+        if (nextUrl.origin !== requestedOrigin) {
+          throw new Error(
+            `Refusing sitemap redirect from ${requestedOrigin} to ${nextUrl.origin} (${source}).`,
+          );
+        }
+        currentUrl = nextUrl.toString();
+        continue;
       }
+
+      if (!response.ok) {
+        throw new Error(`Failed to fetch sitemap ${source}: HTTP ${response.status}.`);
+      }
+      return response.text();
     }
-    return response.text();
   }
 
   const filePath = source.startsWith("file://") ? fileURLToPath(source) : source;
@@ -275,7 +314,9 @@ async function loadSitemapEntries(source, stats) {
   const xml = await fetchText(source);
   const entries = parseSitemapEntries(xml);
 
-  if (!/<sitemapindex[\s>]/i.test(xml)) return entries;
+  // Root detection uses the same comment-stripped input as the parser, so a
+  // commented-out <sitemapindex> can never trigger child fetches.
+  if (!/<sitemapindex[\s>]/i.test(stripXmlComments(xml))) return entries;
 
   const childUrls = entries
     .map((entry) => normalizeToCanonicalHost(entry.loc))
@@ -283,7 +324,7 @@ async function loadSitemapEntries(source, stats) {
   const collected = [];
   for (const childUrl of childUrls) {
     const childXml = await fetchText(childUrl);
-    if (/<sitemapindex[\s>]/i.test(childXml)) {
+    if (/<sitemapindex[\s>]/i.test(stripXmlComments(childXml))) {
       stats.skippedNestedIndexes += 1;
       console.warn(`[indexnow] WARNING: skipping nested sitemap index ${childUrl}.`);
       continue;
@@ -293,15 +334,21 @@ async function loadSitemapEntries(source, stats) {
   return collected;
 }
 
-/** Verify the key file is live at keyLocation before submitting anything. */
+/**
+ * Verify the key file is live at keyLocation before submitting anything.
+ * Requires a direct 200 at the exact keyLocation: redirects (even same-host)
+ * are not followed, so a misrouted host can never pass by redirecting to a
+ * body that merely looks like the key.
+ */
 async function verifyKeyReachable(keyLocation, key) {
   const response = await fetch(keyLocation, {
     headers: { "user-agent": "masjidly-indexnow-submit/1.0" },
+    redirect: "manual",
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
-  if (!response.ok) {
+  if (response.status !== 200) {
     throw new Error(
-      `IndexNow key file is not reachable at ${keyLocation} (HTTP ${response.status}). ` +
+      `IndexNow key file is not directly reachable at ${keyLocation} (HTTP ${response.status}, expected 200). ` +
         "Deploy first so the key file is live, then re-run the submission.",
     );
   }
@@ -340,6 +387,23 @@ async function postBatch(payload) {
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
+
+  // Deploy mode: submit only a caller-supplied changed-URLs sitemap. With no
+  // sitemap supplied there is nothing new to announce, so skip quietly
+  // instead of resubmitting the whole site on every deploy.
+  if (options.sitemapEnv !== null) {
+    const supplied = process.env[options.sitemapEnv]?.trim();
+    if (!supplied) {
+      console.log(
+        `[indexnow] ${options.sitemapEnv} is not set; skipping IndexNow submission. ` +
+          `Set ${options.sitemapEnv} to a changed-URLs sitemap (file or URL) to ping on deploy, ` +
+          "or run `bun run indexnow` for a full-sitemap submission.",
+      );
+      return;
+    }
+    options.sitemapSource = supplied;
+  }
+
   const { key, keyLocation } = await resolveKey();
 
   const stats = { skippedNestedIndexes: 0, dropped: 0, rewritten: 0, lastmodFilteredOut: 0 };
@@ -350,10 +414,14 @@ async function main() {
   // excluded when this flag is set (it is not the deploy default).
   let entries = rawEntries;
   if (options.changedWithinDays !== null) {
-    const cutoff = Date.now() - options.changedWithinDays * 24 * 60 * 60 * 1000;
+    const now = Date.now();
+    const cutoff = now - options.changedWithinDays * 24 * 60 * 60 * 1000;
+    // Upper bound (with a day of clock-skew tolerance) so future-dated
+    // entries cannot pass as "recently changed".
+    const latest = now + 24 * 60 * 60 * 1000;
     entries = rawEntries.filter((entry) => {
       const modified = entry.lastmod ? Date.parse(entry.lastmod) : Number.NaN;
-      return Number.isFinite(modified) && modified >= cutoff;
+      return Number.isFinite(modified) && modified >= cutoff && modified <= latest;
     });
     stats.lastmodFilteredOut = rawEntries.length - entries.length;
   }

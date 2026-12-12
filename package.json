@@ -12,7 +12,7 @@
     "build": "next build",
     "start": "next start",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy && node scripts/indexnow-submit.mjs --ignore-failure",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy && node scripts/indexnow-submit.mjs --ignore-failure --sitemap-env INDEXNOW_SITEMAP",
     "indexnow": "node scripts/indexnow-submit.mjs",
     "test:smoke": "node scripts/smoke-site.mjs",
     "lint": "oxlint && tsc --noEmit",
