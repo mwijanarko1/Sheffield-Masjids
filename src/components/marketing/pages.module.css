@@ -15,7 +15,8 @@
 .split,
 .reading > section,
 .finder,
-.article {
+.article,
+.post {
   width: min(100% - 32px, 1120px);
   margin-inline: auto;
 }
@@ -501,6 +502,70 @@
 .article p:lang(ar) {
   font-size: 1.875rem;
   line-height: 1.9;
+}
+
+/* A post with its contents rail. The rail only shows where there is room beside the text. */
+.post > .article {
+  width: auto;
+  margin-inline: 0;
+}
+
+.contents {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .post {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) 280px;
+    justify-content: space-between;
+    column-gap: 48px;
+  }
+
+  /* The contents come first in the document and sit second on screen. */
+  .post > .article {
+    grid-area: 1 / 1;
+  }
+
+  .contents {
+    grid-area: 1 / 2;
+    display: block;
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    max-height: calc(100vh - 120px);
+    margin-top: 8px;
+    overflow-y: auto;
+  }
+}
+
+.contents ol {
+  border-top: 1px solid var(--hairline);
+}
+
+.contents li {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.contents a {
+  display: block;
+  padding-block: 12px;
+  line-height: 1.35;
+  opacity: 0.8;
+  text-wrap: pretty;
+}
+
+.contents a:hover,
+.contents a[aria-current] {
+  opacity: 1;
+}
+
+.contents a[aria-current] {
+  font-weight: 600;
+}
+
+.page .article h2 {
+  scroll-margin-top: 96px;
 }
 
 /* Cover photo, with its credit underneath. */

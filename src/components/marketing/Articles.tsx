@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SECTIONS, type ArticleImage, type ArticleTopic, type SectionName } from "@/content/articles";
 import { getArticle, getArticles, type PublishedArticle } from "@/lib/articles";
+import ArticleContents from "./ArticleContents";
 import ArticleIndex, { type IndexGroup, type IndexRow } from "./ArticleIndex";
 import { PageHead, SkyPage } from "./PageShells";
 import styles from "./pages.module.css";
@@ -44,18 +45,20 @@ export function CoverImage({ image }: { image: ArticleImage }) {
   );
 }
 
-/** The layout every resource reads in: a title, then one column of text. */
+/** The layout every resource reads in: a title, then one column of text, with an optional rail beside it. */
 export function ArticleLayout({
   title,
   lead,
   backHref,
   backLabel,
+  aside,
   children,
 }: {
   title: string;
   lead?: string;
   backHref?: string;
   backLabel?: string;
+  aside?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -68,9 +71,11 @@ export function ArticleLayout({
         sky="isha"
         compact
       />
-      <article data-sky="isha" className={styles.article}>
-        {children}
-      </article>
+      <div data-sky="isha" className={aside ? styles.post : undefined}>
+        {/* First, so the keyboard reaches the contents before the text they skip through. */}
+        {aside}
+        <article className={styles.article}>{children}</article>
+      </div>
     </SkyPage>
   );
 }
@@ -167,7 +172,14 @@ export async function ArticlePage({ section, slug }: { section: SectionName; slu
   const { path, title: sectionTitle } = SECTIONS[section];
 
   return (
-    <ArticleLayout title={article.title} lead={article.description} backHref={path} backLabel={sectionTitle}>
+    <ArticleLayout
+      key={slug}
+      title={article.title}
+      lead={article.description}
+      backHref={path}
+      backLabel={sectionTitle}
+      aside={<ArticleContents />}
+    >
       {article.image ? <CoverImage image={article.image} /> : null}
       {"html" in article.content ? (
         <div className={styles.body} dangerouslySetInnerHTML={{ __html: article.content.html }} />
