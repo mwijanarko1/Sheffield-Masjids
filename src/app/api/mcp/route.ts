@@ -1,16 +1,13 @@
 import { createMcpHandler } from "mcp-handler";
 import { registerPrayerTools } from "@/lib/mcp/register-prayer-tools";
 import {
-  checkSharedRateLimit,
+  checkMcpRateLimit,
   rateLimitHeaders,
   retryAfterSeconds,
 } from "@/lib/request-rate-limit";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
-
-const RATE_LIMIT = 60;
-const RATE_WINDOW_MS = 60_000;
 
 const handler = createMcpHandler(
   (server) => {
@@ -27,25 +24,20 @@ const handler = createMcpHandler(
 );
 
 async function withRateLimit(request: Request): Promise<Response> {
-  const rate = await checkSharedRateLimit({
-    scope: "mcp",
-    headers: request.headers,
-    limit: RATE_LIMIT,
-    windowMs: RATE_WINDOW_MS,
-  });
-  const limitHeaders = rateLimitHeaders(RATE_LIMIT, rate);
+  const rate = await checkMcpRateLimit(request.headers);
+  if (!rate) {
+    return Response.json({ error: "MCP is temporarily unavailable." }, {
+      status: 503,
+      headers: { "Cache-Control": "no-store", "Retry-After": "60" },
+    });
+  }
+
+  const limitHeaders = rateLimitHeaders(rate.limit, rate);
   if (!rate.allowed) {
-    return new Response(
-      JSON.stringify({ error: "Rate limit exceeded. Try again in one minute." }),
-      {
-        status: 429,
-        headers: {
-          "Content-Type": "application/json",
-          "Retry-After": retryAfterSeconds(rate.resetAt),
-          ...limitHeaders,
-        },
-      },
-    );
+    return Response.json({ error: "Rate limit exceeded. Wait for Retry-After." }, {
+      status: 429,
+      headers: { ...limitHeaders, "Cache-Control": "no-store", "Retry-After": retryAfterSeconds(rate.resetAt) },
+    });
   }
 
   const response = await handler(request);

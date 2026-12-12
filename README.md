@@ -77,7 +77,7 @@ https://masjidly.com/mcp
 | `search_mosques` | Find mosques by name, city, or country |
 | `get_prayer_times` | Adhan + iqamah for a mosque on `YYYY-MM-DD` (default: today Europe/London) |
 
-Auth: none (public published times). Rate limit: 60 requests/minute/IP (same best-effort pattern as the HTTP API).
+MCP serves public prayer times without authentication. Both paths share a per-IP quota of 20 HTTP requests per rolling minute and 100 per rolling hour. `429` responses include `Retry-After`. Production returns `503` with `Retry-After` if the shared Convex limiter is unavailable.
 
 Plugin package for OpenAI directory submission lives in `openai-plugin/` (`plugin.json`, `mcp.json`, `skills/`). Zip that folder when uploading to [platform.openai.com/plugins](https://platform.openai.com/plugins).
 
@@ -201,6 +201,7 @@ When `CONVEX_URL` is set, the server uses a live backend:
 | `prayerTimes:getUkDstDates` | Query | Get UK DST dates (requires `readSecret`) |
 | `mosques:listByCity`, `mosques:listCities` | Query | City views (require `readSecret`) |
 | `rateLimits:consume` | Mutation | Shared API rate limit (requires `readSecret`) |
+| `rateLimits:consumeMcp` | Mutation | Shared minute and hour limits for remote MCP (requires `readSecret`) |
 | `seed.*` | Mutations | Seed data from JSON |
 
 **Data flow:** All data access tries Convex first, falls back to static JSON. When Convex is configured, new masjids can be added without redeploying the site.

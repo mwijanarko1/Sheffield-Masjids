@@ -3,6 +3,7 @@ import { mutation, internalMutation } from "./_generated/server";
 import { v } from "convex/values";
 import { requireReadSecret } from "./lib/readAccess";
 import { evaluateBucket } from "./lib/rateLimitBuckets";
+import { evaluateMcpRateLimit, MCP_RATE_LIMIT_SCOPE } from "./lib/mcpRateLimit";
 
 const KEY_RE = /^api:[a-z0-9-]{1,32}:[A-Za-z0-9_-]{8,128}$/;
 const MAX_LIMIT = 10_000;
@@ -12,7 +13,7 @@ const SCAN_BATCH = 200;
 
 /**
  * Shared per-client rate limit for the public Next.js API routes
- * (/api/prayer-times, /api/mcp, /api/timetable). Only the Next.js server calls
+ * (including /api/prayer-times and /api/timetable). Only the Next.js server calls
  * this; it authenticates with CONVEX_READ_SECRET. Keys are an HMAC of the
  * client IP computed on the web server, so raw IPs are never stored.
  *
@@ -52,6 +53,33 @@ export const consume = mutation({
     }
 
     return { allowed: decision.allowed, remaining: decision.remaining, resetAt: decision.resetAt };
+  },
+});
+
+/** Reserve one MCP request against both rolling windows in one transaction. */
+export const consumeMcp = mutation({
+  args: { readSecret: v.string(), key: v.string() },
+  handler: async (ctx, args) => {
+    requireReadSecret(args.readSecret);
+    if (!KEY_RE.test(args.key) || !args.key.startsWith(`api:${MCP_RATE_LIMIT_SCOPE}:`)) {
+      throw new Error("Invalid MCP rate limit key");
+    }
+
+    const existing = await ctx.db
+      .query("rateLimitBuckets")
+      .withIndex("by_key", (q) => q.eq("key", args.key))
+      .unique();
+    const now = Date.now();
+    const { result, next } = evaluateMcpRateLimit(existing?.acceptedAt ?? [], now);
+    if (next) {
+      const bucket = { acceptedAt: next, count: next.length, windowStart: next[0] ?? now };
+      if (existing) {
+        await ctx.db.patch(existing._id, bucket);
+      } else {
+        await ctx.db.insert("rateLimitBuckets", { key: args.key, ...bucket });
+      }
+    }
+    return result;
   },
 });
 

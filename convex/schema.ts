@@ -203,11 +203,12 @@ export default defineSchema({
     count: v.number(),
   }).index("by_key", ["key"]),
 
-  /** Simple fixed-window counters for unauthenticated public mutations. */
+  /** Rate limit counters for unauthenticated public requests. */
   rateLimitBuckets: defineTable({
     key: v.string(),
     windowStart: v.number(),
     count: v.number(),
+    acceptedAt: v.optional(v.array(v.number())),
   })
     .index("by_key", ["key"])
     .index("by_window_start", ["windowStart"]),

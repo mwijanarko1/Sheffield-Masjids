@@ -8,6 +8,7 @@ Remote MCP for published mosque prayer times.
 - Alias: `https://masjidly.com/api/mcp`
 - Auth: none
 - Tools: `search_mosques`, `get_prayer_times`
+- Shared quota per IP: 20 HTTP requests per rolling minute and 100 per rolling hour. Wait for `Retry-After` after a `429` or `503`.
 
 ## Package
 

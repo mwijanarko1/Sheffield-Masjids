@@ -11,6 +11,8 @@ Prefer the remote MCP server when your runtime supports Streamable HTTP MCP:
 3. Call `get_prayer_times` with that mosque and an optional `YYYY-MM-DD` date.
 4. Report adhan and iqamah separately, with the returned date and timezone.
 
+MCP allows 20 HTTP requests per IP per rolling minute and 100 per rolling hour. Wait for `Retry-After` after a `429` or `503`.
+
 If your browser supports WebMCP, you may instead open this site and discover the same tool names through `document.modelContext` (plus browser-only `open_mosque` / `select_mosque`).
 
 If neither MCP nor WebMCP is available, use the HTTP API instead. Do not scrape the rendered interface or claim to have called MCP when the agent runtime does not support it.

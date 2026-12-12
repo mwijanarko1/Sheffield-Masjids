@@ -168,6 +168,21 @@ test("rateLimits:consume requires the read secret", async () => {
   });
 });
 
+test("rateLimits:consumeMcp requires the read secret and an MCP key", async (t) => {
+  t.mock.method(Date, "now", () => 1_000);
+  const consume = registered(rateLimits.consumeMcp);
+  const key = "api:mcp-rolling:abcdefghijklmnop";
+  await withSecret(SECRET, async () => {
+    await assert.rejects(consume._handler(emptyCtx(), { key, readSecret: "wrong" }), /Invalid or missing read secret/);
+    await assert.rejects(
+      consume._handler(emptyCtx(), { key: "api:prayer-times:abcdefghijklmnop", readSecret: SECRET }),
+      /Invalid MCP rate limit key/,
+    );
+    const result = await consume._handler(emptyCtx(), { key, readSecret: SECRET });
+    assert.deepEqual(result, { allowed: true, limit: 20, remaining: 19, resetAt: 61_000 });
+  });
+});
+
 /**
  * Inventory: every public query in convex/ must be classified above, so a new
  * public query cannot ship without deciding whether it is locked.
