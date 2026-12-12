@@ -33,8 +33,8 @@ export const BLOG_ARTICLES: Article[] = [
           You don&apos;t need a complete overhaul before Ramadan starts. You do need a few decisions made in good
           time, so that the first week doesn&apos;t catch you out. Four decisions matter: when the month starts, what
           to do with missed days from last Ramadan, whether to fast the day or two before, and how to think about your
-          intention. We&apos;ll use one real Sheffield timetable, Muslim Welfare House Sheffield, for December 2026
-          and for Ramadan 2026, so you can see how the numbers work in practice.
+          intention. We&apos;ll work through a plan for Ramadan 2027 and use Muslim Welfare House Sheffield&apos;s
+          published timetables to show how fasting hours change from winter to Ramadan.
         </p>
         <h2>How do we know when Ramadan begins?</h2>
         <p>
@@ -65,15 +65,13 @@ export const BLOG_ARTICLES: Article[] = [
           them.
         </p>
         <p>
-          Here&apos;s a worked example using Muslim Welfare House Sheffield&apos;s published timetable. Its Ramadan
-          2026 file runs for thirty days, from February 18th, 2026 to March 19th, 2026. That Ramadan is now past; the
-          next one is expected around February 8th, 2027. Suppose you missed five days last Ramadan: you still owe
-          five makeup days. From February 10th to February
-          17th, 2026 there are eight days before Ramadan Day 1 on February 18th. Five makeup days fit inside eight
-          days with three days to spare: 8 minus 5 equals 3. If you&apos;d left it until February 16th, you&apos;d
-          have had only two days, February 16th and February 17th, for five days of makeup, which doesn&apos;t work.
-          So count your missed days in December or January, count the days left before Sha&apos;ban ends, and start
-          while the numbers still favour you. If illness or travel is part of your situation, read{" "}
+          Suppose you owe five days from last Ramadan. The first fast of{" "}
+          <Link href="/blog/when-is-ramadan-2027">Ramadan 2027</Link> is expected around February 8th. You could set
+          aside January 25th to February 1st, 2027. That gives you seven days in January and one in February, so
+          7 + 1 = 8 days. Five makeup days fit with three to spare, since 8 − 5 = 3. If you wait until February
+          6th and Ramadan starts on February 8th, you&apos;ll have just February 6th and 7th for all five fasts.
+          Count the days you owe and give yourself some room before the expected start. If illness or travel is part
+          of your situation, read{" "}
           <Link href="/blog/who-does-not-have-to-fast">who is excused from fasting</Link> before you plan.
         </p>
         <h2>Should you fast the day or two before Ramadan?</h2>
@@ -494,15 +492,16 @@ export const BLOG_ARTICLES: Article[] = [
   {
     slug: "who-does-not-have-to-fast",
     title: "Who does not have to fast in Ramadan?",
-    description: "Illness, travel, pregnancy, nursing, age, and what each situation actually requires.",
+    description:
+      "When to skip a Ramadan fast and what to do afterwards, including illness, travel, menstruation, postnatal bleeding, pregnancy, nursing and age.",
     published: "2026-12-11",
     ramadan: true,
     body: (
       <>
         <p>
-          Not everyone fasts every day of Ramadan. The sick and the traveller make up missed days later. The pregnant
-          and nursing woman, the elderly person who cannot manage the fast, and the child before puberty are treated
-          differently.
+          Not everyone fasts every day of Ramadan. The sick and the traveller make up missed days later. Anyone
+          who&apos;s menstruating or experiencing postnatal bleeding skips the fast and makes it up afterwards.
+          Pregnancy, nursing, old age and childhood have their own rules.
         </p>
         <h2>What does the Qur&apos;an say about being excused?</h2>
         <p>
@@ -523,7 +522,8 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <h2>Who makes up the days later?</h2>
         <p>
-          The sick person and the traveller. Ibn Kathir, in his Tafsir, vol. 1, p. 503, writes:
+          The sick person and the traveller are the two cases named in the verse. Ibn Kathir, in his Tafsir,
+          vol. 1, p. 503, writes:
         </p>
         <blockquote>
           <p lang="ar" dir="rtl">
@@ -537,6 +537,25 @@ export const BLOG_ARTICLES: Article[] = [
         <p>
           If you&apos;re ill or travelling, you make the days up afterwards, day for day, before the next Ramadan.
           No feeding option replaces missed days someone can still fast later.
+        </p>
+        <h2>What about menstruation and postnatal bleeding?</h2>
+        <p>
+          If you&apos;re menstruating or have postnatal bleeding (nifas), you must skip the fast and make up each
+          missed day after Ramadan. Imam Muslim reported in his Sahih that Muʿadha asked Aisha about making up fasts
+          missed during menstruation. Aisha replied:
+        </p>
+        <blockquote>
+          <p lang="ar" dir="rtl">
+            &ldquo;كَانَ يُصِيبُنَا ذَلِكَ فَنُؤْمَرُ بِقَضَاءِ الصَّوْمِ وَلَا نُؤْمَرُ بقضاء الصلاة&rdquo;
+          </p>
+        </blockquote>
+        <p>
+          &ldquo;That used to happen to us, and we were told to make up the fasts. We weren&apos;t told to make up
+          the prayers.&rdquo; (Sahih Muslim 335)
+        </p>
+        <p>
+          Al-Nawawi records scholarly agreement on skipping and making up the fasts in both cases in{" "}
+          <em>al-Majmu&apos;</em>, vol. 6, p. 257.
         </p>
         <h2>What about pregnancy and nursing?</h2>
         <p>
@@ -635,7 +654,8 @@ export const BLOG_ARTICLES: Article[] = [
           revealed and abrogated it.&rdquo; (Sahih Muslim 1145)
         </p>
         <p>
-          So the feeding ransom is not a general alternative for healthy people. Healthy residents fast.
+          The feeding ransom applies in specific cases, such as the one discussed above for people who can no longer
+          fast because of old age.
         </p>
         <h2>What does a day of fidya look like in practice?</h2>
         <p>
@@ -648,8 +668,10 @@ export const BLOG_ARTICLES: Article[] = [
         <h2>So who, in one list, does not have to fast?</h2>
         <p>
           The sick and the traveller make up the days. The pregnant or nursing woman who fears for herself or her child may break the fast, and scholars differ over what she owes afterwards. The elderly person
-          who cannot fast may break it, with scholars differing over fidya. The child before puberty is not accountable.
-          If none describes you and you&apos;re a healthy resident, you fast.
+          who cannot fast may break it, with scholars differing over fidya. Anyone who&apos;s menstruating or
+          experiencing postnatal bleeding must skip the fast and make up the missed days later. Children below
+          puberty aren&apos;t required to fast. If you&apos;re a healthy adult resident, you fast on the days when
+          none of these exemptions applies to you.
         </p>
         <p>Read more: <Link href="/blog/zakat-al-fitr">What is Zakat al-Fitr?</Link></p>
         <blockquote>
@@ -676,6 +698,8 @@ export const BLOG_ARTICLES: Article[] = [
     sources: [
       quran("2:184"),
       turath("Ibn Kathir, Tafsir al-Qur'an al-Azim, vol. 1, p. 503", 8473, 552),
+      muslim(335, 708),
+      turath("al-Nawawi, al-Majmu', vol. 6, p. 257", 2186, 3163),
       turath("Ibn Kathir, Tafsir al-Qur'an al-Azim, vol. 1, p. 501", 8473, 550),
       turath("al-Nawawi, al-Majmu', vol. 6, p. 267", 2186, 3173),
       turath("al-Qurtubi, al-Jami' li-Ahkam al-Qur'an, vol. 2, p. 289", 20855, 761),
@@ -1056,15 +1080,16 @@ export const BLOG_ARTICLES: Article[] = [
   {
     slug: "zakat-al-fitr",
     title: "What is Zakat al-Fitr?",
-    description: "The food due at the end of Ramadan: who pays, what is due, and when it must be given.",
+    description: "Who pays Zakat al-Fitr, what to give, why to give before Eid prayer and how schools differ on later payment.",
     published: "2026-12-11",
     ramadan: true,
     body: (
       <>
         <p>
-          Zakat al-Fitr is the food given at the end of Ramadan. A narration in Sunan Abi Dawud gives its purpose in one line: purification for the fasting person and food for the needy. The hadiths below fix what is due and when, the
-          disagreement over giving cash instead of food is reported with the scholars named on each side, and the
-          quantity for a household is worked through using the measures the sources themselves give.
+          Zakat al-Fitr is given at the end of Ramadan. A narration in Sunan Abi Dawud gives its purpose in one
+          line: purification for the fasting person and food for the needy. The hadiths give the amount due and
+          encourage giving before Eid prayer. Scholars differ on paying after the prayer and on giving cash in place
+          of food.
         </p>
         <h2>What is Zakat al-Fitr for?</h2>
         <p>
@@ -1104,11 +1129,13 @@ export const BLOG_ARTICLES: Article[] = [
           A sa&apos; per person. Slave and free, male and female, young and old. The measure is food, dates or barley
           in the hadith&apos;s wording, given before the Eid prayer.
         </p>
-        <h2>When must it be given?</h2>
+        <h2>When should you give Zakat al-Fitr?</h2>
         <p>
-          Before the Eid prayer. Both hadiths above say so. Give it before the Eid prayer and it counts as the
-          obligatory Zakat al-Fitr. Give it after, and on Abu Dawud&apos;s wording it&apos;s ordinary charity. Arrange
-          it in the last days of Ramadan, and confirm your mosque&apos;s collection timing if it collects fitr centrally.
+          Aim to give it before the Eid prayer. The schools differ on payment after the prayer. In{" "}
+          <em>al-Mudawwana</em>, Malik allows payment before or after the prayer. Al-Nawawi explains in{" "}
+          <em>al-Majmu&apos;</em> that the Shafiʿi school prefers giving it before prayer and accepts it throughout
+          Eid day. In that school, payment delayed beyond Eid day is still owed and must be made up (qadaʾ).
+          If your mosque collects fitr, check its collection deadline so it can distribute it in time.
         </p>
         <h2>Can you give cash instead of food?</h2>
         <p>
@@ -1169,9 +1196,8 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <p>
           So on al-Nawawi&apos;s own school&apos;s well-known position, fitr is distributed across the zakat categories,
-          while Malik, Abu Hanifa, Ahmad and Ibn al-Mundhir permit giving to one person. Follow the position of the
-          school you follow, and give it before Eid prayer either way. What doesn&apos;t work is leaving it until
-          after Eid prayer and calling it fitr. Timing is part of the obligation, not an administrative detail.
+          while Malik, Abu Hanifa, Ahmad and Ibn al-Mundhir permit giving to one person. Follow your school&apos;s
+          guidance on distribution and aim to give it before the Eid prayer.
         </p>
         <p>Read more: <Link href="/blog/who-does-not-have-to-fast">Who does not have to fast in Ramadan?</Link></p>
         <blockquote>
@@ -1198,6 +1224,8 @@ export const BLOG_ARTICLES: Article[] = [
     sources: [
       abuDawud(1609, 2153),
       bukhari(1503, 2436),
+      turath("Malik, al-Mudawwana, vol. 1, p. 385", 587, 273),
+      turath("al-Nawawi, al-Majmu', vol. 6, p. 128", 2186, 3034),
       turath("al-Nawawi, al-Majmu', vol. 6, p. 144", 2186, 3050),
     ],
   },
@@ -1269,9 +1297,9 @@ export const BLOG_ARTICLES: Article[] = [
         <p>
           Maghrib works the other way round. Because Maghrib is prayed soon after sunset, its iqamah is usually only
           a few minutes after the adhan — some mosques publish &ldquo;adhan + 5&rdquo; or simply use the adhan time
-          itself. Fajr sits at the opposite extreme: the adhan comes at dawn, but many mosques set the iqamah well
-          after sunrise so people can travel to the mosque in daylight. So there&apos;s no single &ldquo;normal&rdquo;
-          gap to learn. There&apos;s only your mosque&apos;s published gap.
+          itself. A mosque may leave a much longer gap between dawn and the Fajr iqamah. The congregation must
+          start before sunrise, when Fajr&apos;s prayer time ends. Check your mosque&apos;s published iqamah for
+          the gap it uses that day.
         </p>
         <h2>Which time should you aim for?</h2>
         <p>
@@ -1294,9 +1322,8 @@ export const BLOG_ARTICLES: Article[] = [
         <p>
           Because Maghrib&apos;s window is the shortest of the five prayers: it runs from sunset until the twilight
           fades, and mosques don&apos;t leave much of that window unused. So you&apos;ll often see Maghrib iqamah at
-          the adhan plus a few minutes, or exactly at the adhan. Fajr is the mirror image. Its adhan comes at first light, and many mosques set the iqamah considerably later — still inside Fajr&apos;s time, which ends at sunrise (shurooq on the timetable) — so people can travel in daylight. Neither
-          pattern is a mistake. They&apos;re the same logic — start the congregation as early as your community can
-          actually gather — applied to two very different mornings and evenings.
+          the adhan plus a few minutes, or exactly at the adhan. At Fajr, a mosque can give people more time to
+          arrive after dawn. The sunrise entry (shurooq) shows when Fajr&apos;s window closes.
         </p>
         <p>
           Read more: <Link href="/blog/why-prayer-times-differ">Why do prayer times differ between mosques and apps?</Link>
@@ -1331,6 +1358,7 @@ export const BLOG_ARTICLES: Article[] = [
     ),
     sources: [
       turath("Sahih Muslim 838, vol. 1, p. 573", 1727, 1870),
+      turath("al-Sanʿani, al-Tahbir, vol. 5, p. 83 (citing Sahih Muslim 612)", 14309, 2894),
       turath("ʿIzz ibn ʿAbd al-Salam, al-Ghaya fi Ikhtisar al-Nihaya, vol. 2, p. 17", 127703, 413),
     ],
   },
@@ -1457,7 +1485,7 @@ export const BLOG_ARTICLES: Article[] = [
     slug: "jummah-prayer-time",
     title: "What time is Jumu'ah prayer?",
     description:
-      "There is no single UK Jumu'ah time — each mosque sets its own khutbah and prayer times, sometimes holding two sittings. How to find yours, and why the listed time isn't when the khutbah starts.",
+      "Each mosque sets its own Jumu'ah time. Find out whether the timetable shows the khutbah or prayer start and when to arrive.",
     published: "2026-12-11",
     body: (
       <>
@@ -1485,12 +1513,11 @@ export const BLOG_ARTICLES: Article[] = [
           communities.
         </p>
         <h2>Is the listed time the khutbah or the prayer?</h2>
-        <p>          Two things happen on Friday. The khutbah (sermon) comes first, then the congregation prays. But mosques
-          don&apos;t all label the single published time the same way: some publish the time the prayer (jamaat)
-          starts, others publish when the khutbah begins — East London Mosque, for example, lists khutbah and jamaat
-          times separately, while Zakariya Masjid labels its sittings by their khutbah start. So don&apos;t assume
-          the listed time is either one until you&apos;ve checked how your mosque labels it. The safe habit either
-          way: arrive early enough to be seated before the earlier of the two.
+        <p>
+          The khutbah (sermon) comes first, then the congregation prays. A published Jumu&apos;ah time may be the
+          start of the khutbah or the start of the prayer (jamaat). East London Mosque lists both times separately.
+          Zakariya Masjid&apos;s winter schedule from October 30th, 2026 gives the khutbah starts as 12:20 and 13:15.
+          Check how your mosque labels its time and aim to be seated before the khutbah begins.
         </p>
         <h2>Why do mosques start at different times?</h2>
         <p>
@@ -1536,16 +1563,13 @@ export const BLOG_ARTICLES: Article[] = [
           Eid comes after its prayer.
         </p>
         <p>
-          That ordering is exactly why the published time matters. The clock time a mosque lists is built around a
-          khutbah that must happen first — so the time on the timetable is the end of the arrangement, not the start
-          of it. Plan to be in your seat well before it, and the whole Friday works.
+          If your mosque lists the prayer time alone, ask when the khutbah starts so you can hear it from the
+          beginning.
         </p>
-        <h2>How early should you actually arrive?</h2>        <p>
-          Work backwards from whatever your mosque publishes. If its listed time is the prayer (jamaat) start, the
-          khutbah has already begun before it — so you need to be seated before the listed time, not arriving at it.
-          If its listed time is the khutbah start, you have the khutbah&apos;s length as your buffer. Either way, add
-          time to find a seat and park on a Friday, and add more at an unfamiliar mosque: an unfamiliar car park at
-          Friday lunchtime eats minutes you&apos;ve already spent in your head.
+        <h2>How early should you actually arrive?</h2>
+        <p>
+          Use the khutbah start as your target. Allow time to park, get inside and find a seat before it begins.
+          Give yourself a little longer if you&apos;re going to an unfamiliar mosque.
         </p>
         <h2>What if you&apos;re travelling on a Friday?</h2>
         <p>
@@ -1725,16 +1749,16 @@ export const BLOG_ARTICLES: Article[] = [
     slug: "eid-al-fitr-2027",
     title: "Eid al-Fitr 2027: expected date and Eid prayer time",
     description:
-      "Eid al-Fitr 2027 is expected on Tuesday, March 9th or Wednesday, March 10th, 2027, confirmed the night before. Eid prayer time is set by your mosque after sunrise — here's how to find yours.",
+      "Eid al-Fitr 2027 is expected on March 9th or 10th if Ramadan starts on February 8th. Check your mosque's announcement after the crescent check on the 29th day of Ramadan.",
     published: "2026-12-11",
     ramadan: true,
     body: (
       <>
         <p>
           Short answer: Eid al-Fitr 2027 is expected to fall on <strong>Tuesday, March 9th, 2027</strong> or{" "}
-          <strong>Wednesday, March 10th, 2027</strong>, depending on whether Ramadan runs to 29 or 30 days and on how
-          the new month is confirmed. There&apos;s no single confirmed date until the evening before, and Eid prayer
-          time isn&apos;t calculated at all — each mosque announces its own Eid prayer, in the morning after sunrise.
+          <strong>Wednesday, March 10th, 2027</strong> if Ramadan begins on February 8th. For communities that follow
+          moon sighting, the date is determined after the crescent check on the evening of the 29th day of Ramadan.
+          Your mosque announces its own Eid prayer time, in the morning after sunrise.
         </p>
         <h2>Why are there two possible dates?</h2>
         <p>
@@ -1748,10 +1772,10 @@ export const BLOG_ARTICLES: Article[] = [
           — not because one side has made a mistake.
         </p>
         <h2>When is it confirmed?</h2>
-        <p>          On the evening of the 29th day of Ramadan — expected to be Monday, March 8th, 2027 if your community&apos;s
-          first fast is February 8th. The sighting report itself is quoted in{" "}
-          <Link href="/blog/when-is-ramadan-2027">When is Ramadan 2027?</Link> Allah تبارك وتعالى describes the end
-          of the fasting prescription in these words:
+        <p>
+          The crescent check is on the evening of the 29th day of Ramadan. That&apos;s Monday, March 8th, 2027 if
+          your community&apos;s first fast is February 8th. Allah تبارك وتعالى describes the end of the fasting
+          prescription in these words:
         </p>
         <blockquote>
           <p lang="ar" dir="rtl">
@@ -1760,10 +1784,25 @@ export const BLOG_ARTICLES: Article[] = [
         </blockquote>
         <p>
           &ldquo;…so that you complete the count, and magnify Allah تبارك وتعالى for having guided you.&rdquo;
-          (Qur&apos;an 2:185) &ldquo;Completing the count&rdquo; is the phrase in the verse; how the count is completed in a doubtful
-          case is what the sighting report governs — 29 days seen, or 30 completed. If the crescent is sighted, the next day is 1 Shawwal and Eid. If not, Ramadan completes
-          thirty days and Eid follows a day later. This is why Eid plans are often confirmed at short notice: check
-          with your mosque that evening rather than assuming from a calendar printed months earlier.
+          (Qur&apos;an 2:185)
+        </p>
+        <p>
+          Imam Muslim reported in his Sahih, on the authority of Abu Huraira, that the Prophet Muhammad (peace be
+          upon him) said:
+        </p>
+        <blockquote>
+          <p lang="ar" dir="rtl">
+            &ldquo;صوموا لرؤيته وأفطروا لرؤيته. فإن غمي عليكم الشَّهْرُ فَعُدُّوا ثَلَاثِينَ&rdquo;
+          </p>
+        </blockquote>
+        <p>
+          &ldquo;Fast when you see it and break the fast when you see it. If the month is obscured from you, count
+          thirty days.&rdquo; (Sahih Muslim 1081)
+        </p>
+        <p>
+          If the crescent is sighted, Eid is the next day. If the crescent isn&apos;t sighted, Ramadan completes
+          thirty days and Eid follows. In that case, the date can be known two evenings before Eid. Check your
+          mosque&apos;s announcement after the crescent check.
         </p>
         <h2>What time is Eid prayer?</h2>
         <p>
@@ -1806,38 +1845,35 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <h2>What if your mosque announces the other date?</h2>
         <p>
-          Then follow your mosque. If a calculation-based calendar says Tuesday, March 9th, 2027 and your mosque
-          announces Wednesday, March 10th, 2027 after completing the month to thirty days, your Eid is the Wednesday
-          — and the Tuesday is simply a normal day for your community. Families sometimes split across this, with
-          relatives in different cities celebrating on different days. It isn&apos;t anybody&apos;s maths you&apos;ve
-          got wrong; it&apos;s two established methods reaching two different evenings. The practical move is the one
-          from the confirmation section above: check your mosque&apos;s announcement on the evening of March 8th,
-          2027, and plan the morning around that.
+          If a calculated calendar lists Eid on Tuesday, March 9th, 2027 and your mosque announces after the
+          crescent check that Ramadan will complete thirty days, Tuesday is your last fast and Wednesday,
+          March 10th is your Eid. Check your mosque&apos;s announcement before making plans with family who may
+          follow a different calendar or sighting method.
         </p>
         <h2>What should you sort out before Eid morning?</h2>
         <p>
-          Three things, and none of them benefit from being left until the day. First, Zakat al-Fitr, which is due
-          before the Eid prayer — if you&apos;re giving food, it needs to reach people before you leave for the
-          mosque, not after you get home. Second, the mosque itself: which sitting you&apos;re aiming for, how
-          you&apos;re getting there, and where you&apos;ll park when half the neighbourhood has the same idea at the
-          same time. Third, the announcement check on the evening of March 8th, 2027, because until that evening
-          &ldquo;March 9th or March 10th&rdquo; is a prediction, not a plan. Sort those three on March 7th and Eid
-          morning becomes what it should be: a walk to prayer, not a sequence of discoveries.
-        </p>        <p>
+          Aim to give Zakat al-Fitr before the Eid prayer. If your mosque collects it, check when it needs your
+          contribution. Malik allows payment after the prayer in <em>al-Mudawwana</em>, and al-Nawawi explains in{" "}
+          <em>al-Majmu&apos;</em> that payment throughout Eid day is valid in the Shafiʿi school, with payment before
+          prayer preferred. Check which Eid sitting you&apos;ll attend and how you&apos;ll get there.
+        </p>
+        <p>
           Read more: <Link href="/blog/zakat-al-fitr">What is Zakat al-Fitr?</Link>
         </p>
         <h2>What should you do next?</h2>
-        <p>          Zakat al-Fitr is due before the Eid prayer (Sahih al-Bukhari 1503), so settle it before you leave for the
-          mosque — giving it afterwards still counts as charity, but it no longer carries the fitr timing.{" "}
-          <Link href="/blog/zakat-al-fitr">what is Zakat al-Fitr?</Link> covers who pays, what is due, and when it
-          must be given. For the expected start of the month itself, see{" "}
-          <Link href="/blog/when-is-ramadan-2027">When is Ramadan 2027?</Link> And on the evening of March 8th, 2027,
-          check your mosque&apos;s announcement before you plan the morning.
+        <p>
+          Check <Link href="/mosques">your mosque&apos;s page</Link> for its Eid announcement and prayer times.
+          For the expected start of the month and the dates that follow from it, see{" "}
+          <Link href="/blog/when-is-ramadan-2027">When is Ramadan 2027?</Link>
         </p>
       </>
     ),
     sources: [
       quran("2:185"),
+      muslim(1081, 2448),
+      bukhari(1503, 2436),
+      turath("Malik, al-Mudawwana, vol. 1, p. 385", 587, 273),
+      turath("al-Nawawi, al-Majmu', vol. 6, p. 128", 2186, 3034),
       turath("Ibn Hajar al-Haytami, al-Minhaj al-Qawim, vol. 1, p. 190", 9973, 193),
       turath("al-Nawawi, al-Majmuʿ, vol. 4, p. 513", 2186, 2170),
       {
@@ -1857,14 +1893,13 @@ export const BLOG_ARTICLES: Article[] = [
       "Websites disagree by a day because Hijri calendars use different methods — and your Islamic date changes at sunset, not midnight. How to convert, with December 11th, 2026 worked through.",
     published: "2026-12-11",
     body: (
-      <>        <p>
-          Short answer: it depends which calendar you ask, which is why this answer is dated. As of Friday, December
-          11th, 2026: Umm al-Qura calculators give 2 Rajab 1448 AH that day, while Moon Sighting UK&apos;s forecast
-          had Rajab beginning on December 11th for Morocco but December 12th for UK-only sighting — so under that
-          reckoning, December 11th daytime in the UK is still the last day of Jumada al-Akhirah. After sunset the
-          date ticks over anyway. For today&apos;s date right now, check the Hijri date shown alongside the prayer
-          times on our home page; this post explains why the answers differ, when your Islamic date actually changes,
-          and how a conversion is worked out.
+      <>
+        <p>
+          Your Hijri date depends on the calendar or sighting method you follow. During daylight on Friday, December
+          11th, 2026, Umm al-Qura showed 2 Rajab 1448 AH and the civil tabular calendar showed 1 Rajab. For
+          communities following Moon Sighting UK&apos;s local report, it was still 29 Jumada al-Akhirah. The
+          crescent sighting that evening marked the start of Rajab. For today&apos;s calculated date, check the Hijri
+          date alongside the prayer times on our <Link href="/">home page</Link>.
         </p>
         <h2>What is the Hijri calendar?</h2>
         <p>
@@ -1885,30 +1920,28 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <h2>Why do websites disagree by a day?</h2>
         <p>
-          Three reasons, and December 11th, 2026 shows all three at once. First, method: some calendars use the Umm
-          al-Qura calculation, others use astronomical criteria, others wait for reported sightings — and those
-          methods can put the start of Rajab a day apart. One converter gave December 10th, 2026 as 1 Rajab 1448 AH
-          (2 Rajab on December 11th), while another Islamic date page still showed 1 Rajab on December 11th itself.
-          Second, place: the crescent is sighted, or not, in particular skies, so neighbouring countries can start a
-          month on different days. Third, the sunset rule below.
+          The civil tabular calendar uses a fixed pattern of month lengths. Umm al-Qura uses astronomical criteria.
+          A local sighting calendar follows reports from observers in the area it covers. Moon Sighting UK recorded
+          a sighting in Morocco on December 10th and in the UK on December 11th. The same Gregorian date can also
+          cover two Hijri dates because the Islamic day begins at sunset.
         </p>
         <h2>When does your Hijri date change?</h2>
         <p>
-          At sunset, not at midnight. The Islamic day begins in the evening — which is why the first Taraweeh of
-          Ramadan is prayed on the night before the first fast. So on December 11th, 2026, the daytime date and the
-          date after Maghrib aren&apos;t the same number: once the sun sets, 2 Rajab (or 3 Rajab, on a calendar
-          running a day ahead) has already begun where you are. Prayer timetables encode this without making a fuss
-          about it: the evening prayer you&apos;re about to pray belongs, Islamically, to tomorrow.
+          The Islamic day begins at sunset, which is why the first Taraweeh of Ramadan is prayed on the night
+          before the first fast. On December 11th, 2026, sunset began <strong>1 Rajab</strong> under UK-only
+          sighting, <strong>2 Rajab</strong> if you follow the civil tabular dates and apply the sunset rule, and{" "}
+          <strong>3 Rajab</strong> if you do the same with Umm al-Qura. A converter that takes a Gregorian date
+          will normally give you the Hijri date for that date&apos;s daylight hours.
         </p>
-        <h2>How do you convert a date?</h2>        <p>
-          Work it from a known anchor, with both intervening month lengths from the same calendar. Anchor:
-          Umm al-Qura puts 1 Rajab 1448 AH on December 10th, 2026 and 1 Shaʿban on January 9th, 2027 — so Rajab has
-          30 days there; Sha&apos;ban then runs to February 8th, 2027 (1 Ramadan), another 30 days. From 1 Rajab
-          (December 10th) to 1 Ramadan (February 8th) is 30 + 30 = 60 days, so December 11th — 59 days before
-          February 8th (20 days to December 31st, plus 31 in January, plus 8: 20 + 31 + 8 = 59) — is day 60 − 59 = 2
-          Rajab. The civil tabular calendar instead has a 30-day Rajab followed by a 29-day Shaʿban: 30 + 29 = 59
-          days, putting December 11th at 1 Rajab. Same anchor dates, different month lengths, a day apart — that
-          arithmetic is the whole disagreement in miniature.
+        <h2>How do you convert a date?</h2>
+        <p>
+          Start from a known date and use the month lengths from the same calendar. In Umm al-Qura, 1 Rajab 1448 AH
+          falls on December 10th, 2026. Rajab and Shaʿban each last 30 days, so it&apos;s 30 + 30 = 60 days from 1
+          Rajab to 1 Ramadan on February 8th, 2027. December 11th is 59 days before February 8th (20 days in
+          December + 31 in January + 8 in February = 59). It&apos;s one day after the start of Rajab, so counting
+          from day one gives 1 + (60 − 59) = 2 Rajab. The civil tabular calendar has a 30-day Rajab and a 29-day
+          Shaʿban. Counting back 59 days from the same February 8th Ramadan date gives December 11th as 1 Rajab
+          in that calendar.
         </p>
         <h2>Which Hijri months should you know?</h2>
         <p>
@@ -1916,9 +1949,8 @@ export const BLOG_ARTICLES: Article[] = [
           Shaʿban, Ramadan, Shawwal, Dhul Qaʿdah, Dhul Hijjah. Count Rajab&apos;s position: it&apos;s the 7th month,
           which is why Rajab dates are written 1448/7 — month 7 of year 1448. The three months people check most are
           Shaʿban, because its end decides Ramadan; Ramadan itself, the fasting month; and Dhul Hijjah, whose 9th day
-          is Arafah and whose 10th is Eid al-Adha. If you can place those three, you can place most of the year: on
-          December 11th, 2026 you&apos;re in Rajab, two months before Ramadan — which is why the Ramadan planning
-          posts are already live in December.
+          is Arafah and whose 10th is Eid al-Adha. Rajab comes two months before Ramadan, so it&apos;s a good time
+          to <Link href="/blog/how-to-prepare-for-ramadan">start preparing for Ramadan</Link>.
         </p>
         <h2>Which calendar does your mosque use?</h2>
         <p>
@@ -1930,11 +1962,9 @@ export const BLOG_ARTICLES: Article[] = [
           mosque&apos;s announcement outranks every website, including ours.
         </p>
         <p>
-          Conversion apps are fine for what they are — counters, not authorities. They&apos;ll tell you December
-          11th, 2026 is Rajab 1448 within a day, every time, and for most purposes (letters, diaries, checking how
-          far Ramadan is) within-a-day is exactly right. It&apos;s only when a date triggers an obligation — a fast
-          beginning, Eid morning — that the ±1 day matters, and those dates are precisely the ones your mosque
-          announces locally. Use apps to plan; use your mosque to decide.
+          Check which calendar an app uses before you compare it with your mosque&apos;s date. Even a day&apos;s
+          difference can change when you start fasting or go to Eid prayer, so use your mosque&apos;s announcement
+          for those dates.
         </p>
         <p>
           Al-Baji, explaining the hadith wording about estimating the month, writes — quoted in the journal of the
@@ -1970,12 +2000,12 @@ export const BLOG_ARTICLES: Article[] = [
       quran("9:36"),
       turath("Majallat Majmaʿ al-Fiqh al-Islami, vol. 3, p. 1214 (quoting al-Baji)", 8356, 2438),
       {
-        label: "HNCO, “Islamic Date Today” (1 Rajab on December 11th, 2026)",
-        href: "https://hnco.org.uk/prayer-times/islamic-date-today/",
+        label: "Moon Sighting UK, observation report and announcement for Rajab 1448 AH",
+        href: "https://www.moonsighting.org.uk/moon/sighting-reports/report-1448-07.html",
       },
       {
-        label: "Today's Islamic Date, Umm al-Qura calendar (1 Rajab on December 10th, 2026)",
-        href: "https://todaysislamicdate.com/en/",
+        label: "ImanAtlas, Islamic Calendar 1448 AH (civil tabular and Umm al-Qura dates)",
+        href: "https://imanatlas.com/tools/islamic-calendar-1448/",
       },
     ],
   },
@@ -2142,12 +2172,11 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <h2>What changes on Fridays?</h2>
         <p>
-          The four obligatory rakʿahs of Dhuhr are replaced by the two of Jumuʿah. Everything else stays in place:
-          the sunnah prayers before Dhuhr on other days don&apos;t transfer to Friday lunchtime in the same way, and
-          the two sunnahs after the Friday prayer complete the pattern. So Friday&apos;s obligatory count is Fajr 2 +
-          Jumu&apos;ah 2 + Asr 4 + Maghrib 3 + Isha 4 = 15, not 17. It&apos;s also why arriving late on Friday costs
-          you more than arriving late on a weekday: miss the khutbah and prayer and there&apos;s no identical
-          replacement waiting in the timetable. Our{" "}
+          For those attending Jumuʿah, its two obligatory rakʿahs replace the four of Dhuhr. That gives a Friday
+          total of Fajr 2 + Jumuʿah 2 + Asr 4 + Maghrib 3 + Isha 4 = 15 obligatory rakʿahs. The sunnah prayers
+          around Jumuʿah vary by school. In the Hanafi manual <em>Tuhfat al-Muluk</em>, al-Razi lists four
+          rakʿahs before Jumuʿah and four afterwards. In his commentary on Sahih Muslim, al-Nawawi gives two
+          rakʿahs as the minimum sunnah after Jumuʿah and four as the fuller practice. Our{" "}
           <Link href="/blog/jummah-prayer-time">Jumu&apos;ah time post</Link> explains how to check your mosque&apos;s
           Friday time.
         </p>
@@ -2165,9 +2194,9 @@ export const BLOG_ARTICLES: Article[] = [
           By the shape of the day. Read the obligatory numbers in order — 2, 4, 4, 3, 4 — and notice the symmetry:
           a short dawn prayer, two long midday-and-afternoon prayers, the odd three at sunset, and four to close the
           day. The sunnah frame hangs off the same pegs: two before the dawn pair, the big block around midday, two
-          after sunset&apos;s three, two after the night&apos;s four. Learn the fard pattern first, because it never
-          changes; then attach the sunnahs one at a time as habit allows. A count you can recite is a count you can
-          pray without panic when you&apos;re joining a congregation mid-prayer and need to know what comes next.
+          after sunset&apos;s three, two after the night&apos;s four. Learn the usual fard pattern first, then add
+          the sunnahs one at a time as habit allows. Knowing the count helps when you join a congregation
+          mid-prayer and need to work out how many rakʿahs you still owe.
         </p>
         <p>
           Al-Fayumi, summarising al-Nawawi&apos;s commentary on Sahih Muslim (vol. 6, p. 8), in{" "}
@@ -2193,9 +2222,8 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <h2>What should you do next?</h2>
         <p>
-          Pray the 17 obligatory rakʿahs on time first — that&apos;s the non-negotiable core. Then add sunnahs as
-          you&apos;re able, following your school&apos;s teaching; your mosque&apos;s imam is the best guide to which
-          counts your community keeps. Find the times on <Link href="/mosques">your mosque&apos;s page</Link>, and see{" "}
+          Pray the obligatory rakʿahs on time first. Then add sunnahs as you&apos;re able, following your
+          school&apos;s teaching. Find the times on <Link href="/mosques">your mosque&apos;s page</Link>, and see{" "}
           <Link href="/how-to/find-your-mosques-iqamah-times">how to find your mosque&apos;s iqamah times</Link> if you&apos;re
           still getting your bearings.
         </p>
@@ -2203,6 +2231,8 @@ export const BLOG_ARTICLES: Article[] = [
     ),    sources: [
       turath("Sahih Muslim 728 (twelve rakʿahs)", 1727, 1649),
       turath("al-Tirmidhi 430 (voluntary prayer before Asr)", 7895, 751),
+      turath("Zayn al-Din al-Razi, Tuhfat al-Muluk, vol. 1, p. 78", 6173, 57),
+      turath("al-Nawawi, Sharh Sahih Muslim, vol. 6, p. 169", 1711, 1345),
       turath("al-Fayumi, Fath al-Qarib al-Mujib, vol. 4, p. 123 (summarising al-Nawawi, Sharh Muslim 6/8)", 660, 2277),
       turath("Ibn Taymiyya, in al-Durra fi-l-Hajj wa-l-ʿUmra, vol. 1, p. 43 (17 fard rakʿahs)", 30133, 39),
     ],
@@ -2280,13 +2310,12 @@ export const BLOG_ARTICLES: Article[] = [
           with the head, and related points. The practical rule: learn wudu the way your mosque teaches it, and
           don&apos;t copy a checklist from a different school&apos;s poster and panic that you&apos;ve done it wrong.
         </p>
-        <h2>What breaks wudu?</h2>        <p>
-          The commonly taught breaks are: passing urine or stool, passing wind, deep sleep in which control is lost,
-          fainting or intoxication, and heavy bleeding from a wound in the Hanafi school&apos;s teaching. Using the
-          toilet is itself a break — relieve yourself, clean yourself, then make wudu afresh before praying. The
-          schools differ on details at the edges — a light doze sitting up is treated differently from deep sleep,
-          for example — so learn the list your mosque teaches and follow that. The safe default when you&apos;re
-          unsure whether your wudu still stands: renew it. Nobody was ever criticised for praying with fresh wudu.
+        <h2>What breaks wudu?</h2>
+        <p>
+          Common examples include passing urine or stool, passing wind, deep sleep in which control is lost,
+          fainting and intoxication. In the Hanafi school, blood breaks wudu if it flows beyond the wound to an
+          area that must be washed. A spot of blood that stays at the wound doesn&apos;t break wudu on that basis.
+          The schools also differ on some details about sleep, such as a light doze while sitting up.
         </p>
         <h2>What if you&apos;re out and about?</h2>
         <p>
@@ -2340,6 +2369,7 @@ export const BLOG_ARTICLES: Article[] = [
       quran("5:6"),
       turath("Sahih Muslim 277 (several prayers with one wudu)", 1727, 586),
       turath("Sahih al-Bukhari (Humran's report of ʿUthman's wudu)", 735, 3100),
+      turath("al-Babarti, al-ʿInaya Sharh al-Hidaya, vol. 1, p. 39", 9403, 35),
       turath("al-Dubian, Mawsuʿat Ahkam al-Tahara, vol. 2, p. 397 (quoting Ibn ʿAbd al-Barr, al-Tamhid 4/31)", 157, 859),
     ],
   },
