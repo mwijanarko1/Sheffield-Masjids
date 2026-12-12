@@ -6,7 +6,15 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // The IndexNow key file must be served only on masjidly.com (see the
+    // hostname gate in src/proxy.ts), so the worker runs first for this path
+    // instead of the shared asset binding serving it on every host.
+    // html_handling/not_found_handling "none" are required by OpenNext when
+    // run_worker_first is enabled (assets servable only at their exact path).
+    "run_worker_first": ["/500607ecda2da4917d16eba9aad62a34.txt"],
+    "html_handling": "none",
+    "not_found_handling": "none"
   },
   "workers_dev": false,
   "preview_urls": false,
