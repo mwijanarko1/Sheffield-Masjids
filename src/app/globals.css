@@ -4,7 +4,7 @@
 html {
   color-scheme: light dark;
   overflow-x: hidden;
-  overscroll-behavior: none;
+  overscroll-behavior-y: none;
 }
 
 /* Masjidly-aligned tokens from HomeDesign.swift */
@@ -267,7 +267,7 @@ body {
   line-height: 1.5;
   -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
-  overscroll-behavior: none;
+  overscroll-behavior-y: none;
 }
 
 /* Prose styles for content */
