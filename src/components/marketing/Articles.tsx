@@ -3,9 +3,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SECTIONS, type ArticleImage, type ArticleTopic, type SectionName } from "@/content/articles";
+import { ArticleSources } from "@/content/articles/source-reference";
 import { getArticle, getArticles, type PublishedArticle } from "@/lib/articles";
 import ArticleContents from "./ArticleContents";
 import ArticleIndex, { type IndexGroup, type IndexRow } from "./ArticleIndex";
+import BlogArticleBody from "./BlogArticleBody";
 import { PageHead, SkyPage } from "./PageShells";
 import styles from "./pages.module.css";
 
@@ -112,19 +114,23 @@ export function sectionMetadata(section: SectionName): Metadata {
 
 /** The section's posts under its topics, with any post no topic claims last under "More". */
 function groupByTopic(articles: PublishedArticle[], topics: ArticleTopic[]): IndexGroup[] {
-  const row = ({ slug, title, description, image }: PublishedArticle): IndexRow => ({
+  const rows = articles.map(({ slug, title, description, image }): IndexRow => ({
     slug,
     title,
     description,
     imageSrc: image?.src,
-  });
+  }));
+  const rowsBySlug = new Map(rows.map((row) => [row.slug, row]));
   const claimed = new Set(topics.flatMap((topic) => topic.slugs));
   const groups = topics.map((topic) => ({
     id: topic.id,
     title: topic.title,
-    rows: articles.filter((article) => topic.slugs.includes(article.slug)).map(row),
+    rows: topic.slugs.flatMap((slug) => {
+      const row = rowsBySlug.get(slug);
+      return row ? [row] : [];
+    }),
   }));
-  groups.push({ id: "more", title: "More", rows: articles.filter((article) => !claimed.has(article.slug)).map(row) });
+  groups.push({ id: "more", title: "More", rows: rows.filter((row) => !claimed.has(row.slug)) });
   return groups.filter((group) => group.rows.length > 0);
 }
 
@@ -181,25 +187,14 @@ export async function ArticlePage({ section, slug }: { section: SectionName; slu
       aside={<ArticleContents />}
     >
       {article.image ? <CoverImage image={article.image} /> : null}
-      {"html" in article.content ? (
+      {section === "blog" ? (
+        <BlogArticleBody content={article.content} />
+      ) : "html" in article.content ? (
         <div className={styles.body} dangerouslySetInnerHTML={{ __html: article.content.html }} />
       ) : (
         <div className={styles.body}>{article.content.node}</div>
       )}
-      {article.sources ? (
-        <>
-          <h2>Sources</h2>
-          <ul>
-            {article.sources.map((source) => (
-              <li key={source.href}>
-                <a href={source.href} target="_blank" rel="noopener noreferrer">
-                  {source.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : null}
+      {article.sources?.length ? <ArticleSources sources={article.sources} /> : null}
       <p>
         Published <time dateTime={article.published}>{articleDate(article.published)}</time>
       </p>

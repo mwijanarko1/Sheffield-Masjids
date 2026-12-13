@@ -268,7 +268,7 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
-          <div className={story.proofActions}>
+          <div id="request-a-mosque" className={`${story.proofActions} scroll-mt-24`}>
             <Link href="/mosques" className={`liquid-glass ${story.button}`}>
               Find your mosque
             </Link>

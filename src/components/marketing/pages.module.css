@@ -472,6 +472,37 @@
   font-weight: 600;
 }
 
+.blogBody a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.body a[href^="#article-source-"] {
+  margin-inline-start: 0.2em;
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: super;
+  text-decoration: underline;
+}
+
+.body a[href^="#article-source-"] > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.article li[id^="article-source-"] {
+  scroll-margin-top: 96px;
+}
+
+.article li[id^="article-source-"]:target {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+
 /* Quotations are in Arabic, with the translation in the paragraph after. */
 .article blockquote {
   padding-block: 12px 4px;

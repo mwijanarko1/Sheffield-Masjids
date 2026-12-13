@@ -38,6 +38,38 @@ interface RequestMosqueButtonProps {
 
 export default function RequestMosqueButton({ cityName, className, children }: RequestMosqueButtonProps) {
   const [open, setOpen] = useState(false);
+
+  return (
+    <RequestMosqueDialog cityName={cityName} open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <button type="button" className={className}>
+          {children ?? (
+            <>
+              <Plus size={18} aria-hidden />
+              Request a mosque{cityName ? <span className="sr-only"> in {cityName}</span> : null}
+            </>
+          )}
+        </button>
+      </DialogTrigger>
+    </RequestMosqueDialog>
+  );
+}
+
+interface RequestMosqueDialogProps {
+  cityName?: string;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onCloseAutoFocus?: (event: Event) => void;
+  children?: ReactNode;
+}
+
+export function RequestMosqueDialog({
+  cityName,
+  open,
+  onOpenChange,
+  onCloseAutoFocus,
+  children,
+}: RequestMosqueDialogProps) {
   const [scriptReady, setScriptReady] = useState(false);
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState("");
@@ -76,19 +108,9 @@ export default function RequestMosqueButton({ cityName, className, children }: R
   }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <button type="button" className={className}>
-          {children ?? (
-            <>
-              <Plus size={18} aria-hidden />
-              Request a mosque{cityName ? <span className="sr-only"> in {cityName}</span> : null}
-            </>
-          )}
-        </button>
-      </DialogTrigger>
-
-      <DialogContent showCloseButton={false} className="max-w-md">
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      {children}
+      <DialogContent showCloseButton={false} className="max-w-md" onCloseAutoFocus={onCloseAutoFocus}>
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
           onReady={() => setScriptReady(true)}
