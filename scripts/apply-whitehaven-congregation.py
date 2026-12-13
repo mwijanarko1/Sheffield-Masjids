@@ -227,14 +227,17 @@ def main() -> None:
     if len(changes) > 40:
         print(f"  ... {len(changes) - 40} more")
 
-    # Spot-check December day 1 and last day
+    # Spot-check a day on/after the congregation start (mid-month updates leave earlier days alone)
     dec = json.loads((MOSQUE / "december.json").read_text())
     assert len(dec["iqamah_times"]) == 31, len(dec["iqamah_times"])
-    assert dec["iqamah_times"][0]["fajr"] == prayers["fajr"]["time"]
-    assert dec["iqamah_times"][0]["asr"] == prayers["asr"]["time"]
-    assert dec["iqamah_times"][0]["maghrib"] == shift(dec["prayer_times"][0]["maghrib"], 1)
+    check_day = start.day if start.year == year and start.month == 12 else 1
+    check_iq = next(r for r in dec["iqamah_times"] if r["date_range"] == str(check_day))
+    check_adhan = next(r for r in dec["prayer_times"] if r["date"] == check_day)
+    assert check_iq["fajr"] == prayers["fajr"]["time"]
+    assert check_iq["asr"] == prayers["asr"]["time"]
+    assert check_iq["maghrib"] == shift(check_adhan["maghrib"], 1)
     assert dec["jummah_iqamah"] == jummah
-    print("December iqamah OK")
+    print(f"December iqamah OK (checked day {check_day})")
 
 
 if __name__ == "__main__":
