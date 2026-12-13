@@ -10,6 +10,7 @@
 ## Coverage
 
 - **october.json**: full October 2026 (31 days). Header: Outubro 2026 | Rabi al-Thani / Jumada al-Ula 1448.
+- **december.json**: full December 2026 (31 days). Header: Dezembro 2026 | Jumada al-Thaniyah / Rajab 1448. PDF: https://www.comunidadeislamica.pt/_files/ugd/1fdabb_b2f2e8c206ee4381a203d5523c08cd5f.pdf. Same column mapping as October; Friday Zuhr jamaat `*` → `13:50` daily Friday iqamah / `jummah_iqamah`. Assr jamaat changes 15:45 → 16:00 on 26 Dec as printed.
 
 ## Column mapping
 
