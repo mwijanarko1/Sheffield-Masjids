@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AppHomePage from "@/components/AppHomePage";
 import { AppPage } from "@/components/marketing/PageShells";
+import SkipPageCache from "@/components/SkipPageCache";
 import { getInitialHomePrayerWidgetData } from "@/lib/home-prayer-widget-data";
 import { getMosques } from "@/lib/mosques";
 import { MASJIDLY_WEB_APP_URL, SITE_NAME } from "@/lib/site";
@@ -38,6 +39,7 @@ export default async function PrayerTimesPage() {
 
   return (
     <AppPage>
+      {initialPrayerWidgetData ? null : <SkipPageCache />}
       <AppHomePage
         mosques={mosques}
         initialPrayerWidgetData={initialPrayerWidgetData}

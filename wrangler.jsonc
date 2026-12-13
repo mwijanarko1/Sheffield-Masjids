@@ -1,7 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sheffield-masjids",
-  "main": ".open-next/worker.js",
+  "main": "custom-worker.ts",
+  // The page cache in custom-worker.ts keys entries by deployed version.
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {

@@ -14,6 +14,7 @@ import MosqueTabs from "@/components/marketing/MosqueTabs";
 import MosqueSearch from "@/components/marketing/MosqueSearch";
 import Phone from "@/components/marketing/Phone";
 import PrayerDemo, { type DemoMosque } from "@/components/marketing/PrayerDemo";
+import SkipPageCache from "@/components/SkipPageCache";
 import RequestMosqueButton from "@/components/marketing/RequestMosqueButton";
 import { SkyLayers } from "@/components/marketing/skies";
 import SkyStage from "@/components/marketing/SkyStage";
@@ -297,6 +298,7 @@ export default async function HomePage() {
             </HomeTimetable>
           ) : (
             <>
+              <SkipPageCache />
               <div className={story.monthCopy}>
                 {monthIntro}
                 <p>

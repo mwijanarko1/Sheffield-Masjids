@@ -6,6 +6,7 @@ import StaticPrayerTimesWidget from '@/components/StaticPrayerTimesWidget';
 import MosqueMap from '@/components/MosqueMap';
 import MonthlyTimetable from '@/components/MonthlyTimetable';
 import MosqueJsonLd from '@/components/MosqueJsonLd';
+import SkipPageCache from '@/components/SkipPageCache';
 import Link from 'next/link';
 import { MosqueSheet } from '@/components/marketing/PageShells';
 import styles from '@/components/marketing/pages.module.css';
@@ -162,7 +163,9 @@ export default async function MosquePage({ params }: MosquePageProps) {
                 selectedDate={new Date(initialPrayerWidgetData.selectedDate)}
               />
             </div>
-          ) : null}
+          ) : (
+            <SkipPageCache />
+          )}
           <PrayerTimesEnhancer
             staticFallbackId={`mosque-prayer-times-static-${mosque.id}`}
             hasStaticFallback={Boolean(initialPrayerWidgetData)}
