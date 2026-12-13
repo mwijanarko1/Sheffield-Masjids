@@ -20,6 +20,13 @@ module.exports = defineConfig({
   ],
   jsPlugins: [
     { name: "anti-slop", specifier: "./tools/oxlint/anti-slop/index.ts" },
+    { name: "blog-style", specifier: "./tools/oxlint/blog-style.mts" },
+  ],
+  overrides: [
+    {
+      files: ["src/content/articles/blog.tsx", "src/app/blog/**/*.tsx"],
+      rules: { "blog-style/no-em-en-dash": "error" },
+    },
   ],
   rules: {
     "anti-slop/no-chained-type-assertions": "error",
