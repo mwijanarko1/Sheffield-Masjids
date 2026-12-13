@@ -9,8 +9,20 @@ export const IMAGES: Partial<Record<string, ArticleImage>> = images;
 
 export type ArticleTopic = { id: string; title: string; slugs: string[] };
 
-/** How the blog index groups posts. A post in no topic is listed under "More". */
+/** Display order for blog topics and their posts. Unlisted posts appear under "More". */
 export const BLOG_TOPICS: ArticleTopic[] = [
+  {
+    id: "prayer",
+    title: "Prayer and mosque basics",
+    slugs: [
+      "adhan-and-iqamah",
+      "wudu-steps",
+      "jummah-prayer-time",
+      "how-many-rakats-in-each-prayer",
+      "why-prayer-times-differ",
+      "tahajjud-time",
+    ],
+  },
   {
     id: "ramadan",
     title: "Ramadan and fasting",
@@ -25,18 +37,6 @@ export const BLOG_TOPICS: ArticleTopic[] = [
     ],
   },
   {
-    id: "prayer",
-    title: "Prayer",
-    slugs: [
-      "adhan-and-iqamah",
-      "why-prayer-times-differ",
-      "jummah-prayer-time",
-      "how-many-rakats-in-each-prayer",
-      "wudu-steps",
-      "tahajjud-time",
-    ],
-  },
-  {
     id: "dates",
     title: "Dates and Eid",
     slugs: ["when-is-ramadan-2027", "eid-al-fitr-2027", "eid-al-adha-2027", "hijri-date-today"],
@@ -47,7 +47,7 @@ export const SECTIONS = {
   blog: {
     path: "/blog",
     title: "Blog",
-    description: "Articles about Ramadan, prayer and the mosque.",
+    description: "Guides to prayer, wudu and going to the mosque, plus Ramadan and Eid.",
     articles: BLOG_ARTICLES,
     topics: BLOG_TOPICS,
   },

@@ -1,23 +1,14 @@
 import Link from "next/link";
+import { Cite } from "./source-reference";
 import type { Article } from "./types";
 
 /*
- * Every religious claim here was checked against the page it cites. Qur'an verses
- * link to quran.com; Arabic sources link to the exact page on Turath, with the
- * printed volume and page given in each label. Hadith numbers follow the standard
- * numbering; the linked Bukhari edition prints its own numbers. Translations are our own.
+ * Fiqh sources link to the exact Turath page, with the printed location in the
+ * label. Translations are our own unless credited in the article.
  */
 const turath = (label: string, book: number, page: number) => ({
   label,
   href: `https://app.turath.io/book/${book}?page=${page}`,
-});
-const bukhari = (number: number, page: number) => turath(`Sahih al-Bukhari ${number}`, 735, page);
-const muslim = (number: number, page: number) => turath(`Sahih Muslim ${number}`, 1727, page);
-const abuDawud = (number: number, page: number) => turath(`Sunan Abi Dawud ${number}`, 1726, page);
-const tirmidhi = (number: number, page: number) => turath(`Sunan al-Tirmidhi ${number}`, 7895, page);
-const quran = (reference: string) => ({
-  label: `Qur'an ${reference}`,
-  href: `https://quran.com/${reference.replace(":", "/")}`,
 });
 
 export const BLOG_ARTICLES: Article[] = [
@@ -38,31 +29,18 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <h2>How do we know when Ramadan begins?</h2>
         <p>
-          Imam al-Bukhari reported in his Sahih, on the authority of Abu Huraira, that the Prophet Muhammad (peace be
-          upon him) said:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;صُومُوا لِرُؤْيَتِهِ وَأَفْطِرُوا لِرُؤْيَتِهِ، فَإِنْ غُبِّيَ عَلَيْكُمْ فَأَكْمِلُوا عِدَّةَ شَعْبَانَ ثَلَاثِينَ&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Fast when you see it and break the fast when you see it. If it isn&apos;t clear to you, complete the
-          count of Sha&apos;ban at thirty.&rdquo; (Sahih al-Bukhari 1909)
+          In the Maliki school, Ramadan begins when the crescent is seen or a reliable sighting is confirmed.
+          If there&apos;s no confirmed sighting, Shaʿban is counted as thirty days.<Cite n={1} />
         </p>
         <p>
-          That hadith is why your mosque&apos;s announcement matters more than any calendar prediction. A printed
-          timetable can only estimate the crescent; the fast itself begins when the month is established. If you
-          don&apos;t know where your mosque announces the start, find out now. See the{" "}
-          <Link href="/ramadan">Ramadan hub</Link> for how the site handles the start of the month, and check your
-          mosque&apos;s own <Link href="/mosques">timetable</Link> once it publishes its Ramadan dates.
+          Find out where your mosque announces the start. See the <Link href="/ramadan">Ramadan hub</Link> for
+          an overview and check the <Link href="/mosques">mosque directory</Link> for your local timetable.
         </p>
         <h2>What do you do about last Ramadan&apos;s missed days?</h2>
         <p>
-          If you still owe fasts from last Ramadan, Sha&apos;ban is not the time to discover that. You make those days
-          up one for one on other days, and you need enough spare days before the next Ramadan begins to fit them in
-          without rushing. The practical question is how many you owe, and whether the days left are enough to cover
-          them.
+          Make up each missed fast on another day when you&apos;re able. In the Maliki school, if you could
+          have made the days up and put them off until the next Ramadan, you also owe fidya (feeding someone
+          in need).<Cite n={2} />
         </p>
         <p>
           Suppose you owe five days from last Ramadan. The first fast of{" "}
@@ -74,57 +52,17 @@ export const BLOG_ARTICLES: Article[] = [
           of your situation, read{" "}
           <Link href="/blog/who-does-not-have-to-fast">who is excused from fasting</Link> before you plan.
         </p>
-        <h2>Should you fast the day or two before Ramadan?</h2>
+        <h2>Should you fast on the day of doubt?</h2>
         <p>
-          Imam Muslim reported in his Sahih, on the authority of Abu Huraira, that the Prophet Muhammad (peace be
-          upon him) said:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;لَا تَقَدَّمُوا رَمَضَانَ بِصَوْمِ يَوْمٍ وَلَا يَوْمَيْنِ. إِلَّا رَجُلٌ كان يصوم صوما، فليصمه&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Don&apos;t go ahead of Ramadan by fasting a day or two before it, unless it&apos;s a fast you keep
-          regularly. If it&apos;s your regular fast, keep it.&rdquo; (Sahih Muslim 1082)
-        </p>
-        <p>
-          So don&apos;t add an extra day or two of fasting just to feel ready. If you keep regular voluntary fasts,
-          like Mondays and Thursdays, keep that routine. If you don&apos;t, don&apos;t start one in the last day or two.
+          If you&apos;re unsure whether Ramadan has begun, don&apos;t fast that day just in case. You can
+          still keep a regular voluntary fast that happens to fall on that day.<Cite n={3} />
         </p>
         <h2>How often do you need to intend the fast?</h2>
         <p>
-          Imam al-Bukhari reported in his Sahih, on the authority of Umar ibn al-Khattab, that the Prophet Muhammad
-          (peace be upon him) said:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Actions are only by intentions, and every person shall have only that which he intended.&rdquo;
-          (Sahih al-Bukhari 1)
-        </p>
-        <p>
-          Scholars differ on how that intention works across a month of fasting, and al-Nawawi sets out the positions
-          in al-Majmu&apos;. Al-Nawawi, in al-Majmu&apos;, vol. 6, p. 302, writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            مَذْهَبُنَا أَنَّ كُلَّ يَوْمٍ يَفْتَقِرُ إلَى نِيَّةٍ سَوَاءٌ نِيَّةُ صَوْمِ رَمَضَانَ وَالْقَضَاءِ وَالْكَفَّارَةِ وَالنَّذْرِ وَالتَّطَوُّعِ وَبِهِ قَالَ أَبُو حنيفة واسحق بن راهوايه وَدَاوُد وَابْنُ الْمُنْذِرِ وَالْجُمْهُورُ وَقَالَ مَالِكٌ إذَا نَوَى فِي أَوَّلِ لَيْلَةٍ مِنْ رَمَضَانَ صَوْمَ جَمِيعِهِ كَفَاهُ لِجَمِيعِهِ وَلَا يَحْتَاجُ إلَى النِّيَّةِ لكل يوم
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Our school&apos;s position is that each day needs an intention, whether it&apos;s a Ramadan fast, a
-          makeup fast, an expiation fast, a vow fast or a voluntary fast. Abu Hanifa, Ishaq ibn Rahwayh, Dawud,
-          Ibn al-Mundhir and the majority said the same. Malik said that if a person intends at the start of the
-          first night of Ramadan to fast the whole month, that suffices for the whole month, and he doesn&apos;t need
-          an intention for each day.&rdquo;
-        </p>
-        <p>
-          Intend once at the start of the month on Malik&apos;s position, or each night with the majority al-Nawawi
-          lists. Either way, don&apos;t turn a school difference into anxiety. Intend to fast, and mean it.
+          In the Maliki school, you can intend to fast the whole month on the first night. If you keep
+          fasting during an excuse such as illness or travel, make a separate intention each night. Renew
+          your intention when you return to fasting on consecutive days, and make a separate intention for
+          each makeup fast.<Cite n={4} />
         </p>
         <h2>What practical things should you sort out early?</h2>
         <p>
@@ -139,23 +77,12 @@ export const BLOG_ARTICLES: Article[] = [
           Ramadan. Start from your own mosque&apos;s dates for any such plan, not from a generic calendar. You can add
           them straight to your phone calendar using{" "}
           <Link href="/how-to/add-prayer-times-to-your-calendar">how to add prayer times to your calendar</Link>.
-           You&apos;re ready when you know your mosque&apos;s start announcement, you&apos;ve counted any makeup days,
-          you&apos;ve decided not to add extra fasts in the last day or two, and you&apos;ve settled your
-          intention. You need a plan that fits the days you actually have, not a feeling of being perfect.
-        </p>
-        <p>Read more: <Link href="/blog/who-does-not-have-to-fast">Who does not have to fast in Ramadan?</Link></p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            مَحَلُّ النِّيَّةِ الْقَلْبُ وَلَا يُشْتَرَطُ نُطْقُ اللِّسَانِ
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;The place of the intention is the heart, and pronouncing it with the tongue is not required.&rdquo;
-          Al-Nawawi, al-Majmu&apos;, vol. 6, p. 289.
         </p>
         <p>
-          These are small preparations, and they are all doable now, while there is still time to choose the days
-          yourself.
+          Read more: <Link href="/blog/who-does-not-have-to-fast">Who does not have to fast in Ramadan?</Link>
+        </p>
+        <p>
+          Settle your intention on the first night, once the start of Ramadan has been announced.
         </p>
         <h2>What should you do next?</h2>
         <p>
@@ -166,11 +93,10 @@ export const BLOG_ARTICLES: Article[] = [
       </>
     ),
     sources: [
-      bukhari(1909, 3062),
-      muslim(1082, 2450),
-      bukhari(1, 13),
-      turath("al-Nawawi, al-Majmu', vol. 6, p. 302", 2186, 3208),
-      turath("al-Nawawi, al-Majmu', vol. 6, p. 289", 2186, 3195),
+      turath("al-Lakhmi, al-Tabsira, vol. 2, p. 724 (establishing Ramadan and Eid)", 14591, 822),
+      turath("Meyara, al-Durr al-Thamin, vol. 1, p. 481 (feeding and delayed makeup fasts)", 14249, 475),
+      turath("al-Kashnawi, As-hal al-Madarik, vol. 1, p. 416 (the day of doubt)", 17682, 415),
+      turath("al-Dardir with al-Dasuqi, al-Sharh al-Kabir, vol. 1, p. 521 (fasting intentions)", 21604, 520),
     ],
   },
   {
@@ -188,59 +114,42 @@ export const BLOG_ARTICLES: Article[] = [
           hours across a month.
         </p>
         <h2>What does the Qur&apos;an actually command?</h2>
-        <p>
-          Allah تبارك وتعالى says in Surah al-Baqarah:
-        </p>
         <blockquote>
           <p lang="ar" dir="rtl">
-            يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُتِبَ عَلَيْكُمُ ٱلصِّيَامُ كَمَا كُتِبَ عَلَى ٱلَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ
+            يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِنْ قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ
           </p>
         </blockquote>
         <p>
-          &ldquo;O you who have believed, decreed upon you is fasting as it was decreed upon those before you that you may become righteous&rdquo; (Qur&apos;an 2:183)
+          &ldquo;O you who have believed, decreed upon you is fasting as it was decreed upon those before you that you may become righteous&rdquo; (Qur&apos;an 2:183)<Cite n={1} />
         </p>
         <p>
-          You can read the verse yourself on{" "}
-          <a href="https://quran.com/2/183" target="_blank" rel="noopener noreferrer">quran.com</a>. The command is
-          addressed to those who believe, and it links fasting to becoming righteous, meaning mindful and
-          God-conscious in daily life. Fasting isn&apos;t presented as a health routine or a cultural custom. It&apos;s
-          presented as worship with a purpose.
+          The verse links fasting to becoming mindful of Allah تبارك وتعالى in daily life.
         </p>
         <h2>How does the Qur&apos;an describe the month?</h2>
-        <p>
-          Two verses later, the Qur&apos;an names the month in which the fast is kept:
-        </p>
         <blockquote>
           <p lang="ar" dir="rtl">
-            شَهْرُ رَمَضَانَ ٱلَّذِىٓ أُنزِلَ فِيهِ ٱلْقُرْءَانُ هُدًى لِّلنَّاسِ وَبَيِّنَـٰتٍ مِّنَ ٱلْهُدَىٰ وَٱلْفُرْقَانِ ۚ فَمَن شَهِدَ مِنكُمُ ٱلشَّهْرَ فَلْيَصُمْهُ ۖ وَمَن كَانَ مَرِيضًا أَوْ عَلَىٰ سَفَرٍ فَعِدَّةٌ مِّنْ أَيَّامٍ أُخَرَ ۗ يُرِيدُ ٱللَّهُ بِكُمُ ٱلْيُسْرَ وَلَا يُرِيدُ بِكُمُ ٱلْعُسْرَ وَلِتُكْمِلُوا۟ ٱلْعِدَّةَ وَلِتُكَبِّرُوا۟ ٱللَّهَ عَلَىٰ مَا هَدَىٰكُمْ وَلَعَلَّكُمْ تَشْكُرُونَ
+            فَمَنْ شَهِدَ مِنْكُمُ الشَّهْرَ فَلْيَصُمْهُ
           </p>
         </blockquote>
         <p>
-          &ldquo;The month of Ramaḍān [is that] in which was revealed the Qur’ān, a guidance for the people and clear proofs of guidance and criterion. So whoever sights [the crescent of] the month, let him fast it; and whoever is ill or on a journey - then an equal number of other days. Allāh intends for you ease and does not intend for you hardship and [wants] for you to complete the period and to glorify Allāh for that [to] which He has guided you; and perhaps you will be grateful.&rdquo; (Qur&apos;an 2:185)
+          &ldquo;So whoever among you witnesses the month, let them fast it.&rdquo; (Qur&apos;an 2:185)<Cite n={2} />
         </p>
         <p>
-          Read it on <a href="https://quran.com/2/185" target="_blank" rel="noopener noreferrer">quran.com</a>. Three
-          things stand out. First, Ramadan is the month in which the Qur&apos;an was revealed, so the fast is tied to
-          revelation, not just to self-discipline. Second, whoever witnesses the month should fast it, with illness
-          and travel covered by makeup days. Third, Allah تبارك وتعالى states the intent plainly: ease, not hardship,
-          and completion of the count. If you want the practical side of illness and travel, that&apos;s covered in{" "}
-          <Link href="/blog/who-does-not-have-to-fast">who is excused from fasting</Link>. If you want to know where
-          fasting sits in the wider faith, read on.
+          There are allowances for illness and travel. See <Link href="/blog/who-does-not-have-to-fast">who
+          is excused from fasting</Link> for what to do if you miss a day.
         </p>
         <h2>How did the Prophet Muhammad (peace be upon him) describe fasting?</h2>
         <p>
-          Imam al-Bukhari reported in his Sahih, on the authority of Ibn Umar, that the Prophet Muhammad (peace be
-          upon him) said:
+          In a hadith narrated by Ibn Umar, the Prophet Muhammad (peace be upon him) counted fasting Ramadan
+          among the five pillars of Islam:
         </p>
         <blockquote>
           <p lang="ar" dir="rtl">
-            &ldquo;بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلَاةِ، وَإِيتَاءِ الزَّكَاةِ، وَالْحَجِّ، وَصَوْمِ رَمَضَانَ&rdquo;
+            &ldquo;بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ ... وَصَوْمِ رَمَضَانَ&rdquo;
           </p>
         </blockquote>
         <p>
-          &ldquo;Islam is built upon five: the testimony that there is no god but Allah and that Muhammad
-          is the Messenger of Allah, establishing prayer, giving zakat, Hajj, and fasting Ramadan.&rdquo;
-          (Sahih al-Bukhari 8)
+          &ldquo;Islam is built upon five … and fasting Ramadan.&rdquo; (Sahih al-Bukhari 8, excerpt)<Cite n={2} />
         </p>
         <p>
           Fasting isn&apos;t treated as an optional extra, because the Prophet Muhammad (peace be upon him) counted it
@@ -248,8 +157,7 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <h2>What does fasting in Ramadan promise?</h2>
         <p>
-          Imam al-Bukhari reported in his Sahih, on the authority of Abu Huraira, that the Prophet Muhammad (peace be
-          upon him) said:
+          Abu Huraira narrated this hadith from the Prophet Muhammad (peace be upon him):
         </p>
         <blockquote>
           <p lang="ar" dir="rtl">
@@ -258,7 +166,7 @@ export const BLOG_ARTICLES: Article[] = [
         </blockquote>
         <p>
           &ldquo;Whoever fasts Ramadan out of faith and seeking reward, his previous sins will be forgiven.&rdquo;
-          (Sahih al-Bukhari 38)
+          (Sahih al-Bukhari 38)<Cite n={3} />
         </p>
         <p>
           Notice the two conditions in that wording: faith, and seeking reward. The promise isn&apos;t attached to
@@ -266,21 +174,8 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <h2>What exactly does the fast involve?</h2>
         <p>
-          Ibn Kathir, commenting on the prescribed fast, glosses the fast as abstinence from food, drink and marital
-          relations with a sincere intention for Allah تبارك وتعالى. In his Tafsir, vol. 1, p. 497, he writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            الإمساك عن الطعام والشراب والوقاع بنية خالصة لله
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Abstinence from food, drink and marital relations with a sincere intention for Allah.&rdquo;
-        </p>
-        <p>
-          That gloss matters because it names three things, not one. Fasting isn&apos;t only about food. It&apos;s
-          about food, drink and intimacy, all refrained from with intention. During the daylight hours of Ramadan,
-          that&apos;s the discipline. At night, eating and drinking resume.
+          To fast, intend to give up food, drink and sexual relations from true dawn until
+          sunset.<Cite n={4} /> You can eat and drink again after sunset.
         </p>
         <h2>How long does that abstinence last in Sheffield?</h2>
         <p>
@@ -296,28 +191,12 @@ export const BLOG_ARTICLES: Article[] = [
           refrained from. Check your own mosque&apos;s dates on the <Link href="/mosques">mosques page</Link> before
           you plan around them, because the exact times vary by mosque.
         </p>
-        <h2>Why fast, then, if the hours are demanding?</h2>
         <p>
-          Because the sources don&apos;t present the fast as mere endurance. The Qur&apos;an gives it a purpose,
-          righteousness. The Prophet Muhammad (peace be upon him) places it among the five foundations and attaches
-          forgiveness to fasting with faith and hope of reward. Ibn Kathir&apos;s gloss ties abstinence to sincere
-          intention. You refrain from food, drink and intimacy during the day, you intend it for Allah تبارك وتعالى,
-          and you do it inside a month defined by revelation. That&apos;s why Muslims fast in Ramadan.
-        </p>
-        <p>Read more: <Link href="/blog/suhoor-and-iftar">What is suhoor and iftar?</Link></p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            لما فيه زكاة النفس وطهارتها وتنقيتها من الأخلاط الرديئة والأخلاق الرذيلة
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Because in it there is purification of the soul and its cleansing and refining from corrupt humours
-          and base traits.&rdquo; Ibn Kathir, Tafsir al-Qur&apos;an al-Azim, vol. 1, p. 497.
+          Read more: <Link href="/blog/suhoor-and-iftar">What is suhoor and iftar?</Link>
         </p>
         <p>
-          The fast is abstinence with a purpose attached, not a test of endurance for its own sake. Last Ramadan&apos;s
-          hours at Muslim Welfare House Sheffield came to an average of about twelve hours and forty-eight minutes a
-          day, and the month was still described by the Qur&apos;an in terms of ease.
+          That daily window is why the first two times to find on a Ramadan timetable are true dawn and
+          sunset.
         </p>
         <h2>What should you do next?</h2>
         <p>
@@ -329,11 +208,10 @@ export const BLOG_ARTICLES: Article[] = [
       </>
     ),
     sources: [
-      quran("2:183"),
-      quran("2:185"),
-      bukhari(8, 23),
-      bukhari(38, 79),
-      turath("Ibn Kathir, Tafsir al-Qur'an al-Azim, vol. 1, p. 497", 8473, 546),
+      turath("Ibn al-ʿArabi, Ahkam al-Qurʾan, vol. 1, p. 106 (Qurʾan 2:183)", 1464, 104),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 303 (the obligation to fast and the five pillars)", 21589, 301),
+      turath("al-Lakhmi, al-Tabsira, vol. 2, p. 761 (fasting with faith and hope of reward)", 14591, 859),
+      turath("al-Dardir with al-Dasuqi, al-Sharh al-Kabir, vol. 1, p. 509 (what constitutes fasting)", 21604, 508),
     ],
   },
   {
@@ -345,98 +223,38 @@ export const BLOG_ARTICLES: Article[] = [
     body: (
       <>
         <p>
-          Suhoor is the meal before dawn. Iftar is the meal that breaks the fast at sunset. The sources treat both
-          seriously: suhoor carries a blessing the Prophet Muhammad (peace be upon him) named explicitly, and iftar
-          should be hastened, not delayed. Al-Nawawi explains the blessing, and one real Sheffield timetable shows the
-          gap between Maghrib and Isha on a fasting day.
+          Suhoor is the meal before dawn. Iftar is when you break the fast at sunset. In the Maliki school,
+          taking suhoor close to dawn and breaking the fast promptly after sunset are both recommended.<Cite n={1} />
         </p>
         <h2>What is suhoor?</h2>
         <p>
-          Imam al-Bukhari reported in his Sahih, on the authority of Anas ibn Malik, that the Prophet Muhammad
-          (peace be upon him) said:
+          Anas ibn Malik narrated this hadith from the Prophet Muhammad (peace be upon him):
         </p>
         <blockquote>
           <p lang="ar" dir="rtl">
-            &ldquo;تَسَحَّرُوا، فَإِنَّ فِي السَّحُورِ بَرَكَةً&rdquo;
+            &ldquo;تَسَحَّرُوا فَإِنَّ السُّحُورَ بَرَكَةٌ&rdquo;
           </p>
         </blockquote>
         <p>
-          &ldquo;Take suhoor, for in suhoor there is blessing.&rdquo; (Sahih al-Bukhari 1923)
+          &ldquo;Take suhoor, for suhoor is a blessing.&rdquo; (Sahih al-Bukhari 1923)<Cite n={2} />
         </p>
         <p>
-          So suhoor is more than a snack if you happen to wake up. It&apos;s a meal the Prophet Muhammad (peace be upon him) encouraged believers to take, because of the blessing in it. Al-Nawawi records what that
-          blessing consists of, and then states the ruling plainly. In al-Majmu&apos;, vol. 6, p. 360, he writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            وَسَبَبُ الْبَرَكَةِ فِيهِ تَقْوِيَتُهُ الصَّائِمَ عَلَى الصَّوْمِ وَتَنْشِيطُهُ لَهُ وَفَرَحُهُ بِهِ وَتَهْوِينُهُ عَلَيْهِ وَذَلِكَ سَبَبٌ لِكَثْرَةِ الصَّوْمِ (أَمَّا) حُكْمُ الْمَسْأَلَةِ فَاتَّفَقَ أَصْحَابُنَا وَغَيْرُهُمْ مِنْ الْعُلَمَاءِ عَلَى أَنَّ السَّحُورَ سُنَّةٌ وَأَنَّ تَأْخِيرَهُ أَفْضَلُ وَعَلَى أَنَّ تَعْجِيلَ الْفِطْرِ سُنَّةٌ بَعْدَ تَحَقُّقِ غُرُوبِ الشَّمْسِ
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;The reason for the blessing in it is that it strengthens the fasting person for the fast, energises
-          him for it, cheers him toward it and makes it easier for him. That is a reason for frequent fasting. As for
-          the ruling of the matter, our companions and others besides them among the scholars agreed that suhoor is a
-          sunnah and that delaying it is better, and that hastening iftar is a sunnah once sunset is certain.&rdquo;
-        </p>
-        <p>
-          Even a light suhoor counts as taking it. The point is to eat something before Fajr, not to skip the meal
-          entirely. And delaying suhoor toward Fajr is the practice the sources describe, as long as you finish before
-          Fajr begins.
+          Eating before dawn can give you strength for the fast.
         </p>
         <h2>How late can you eat?</h2>
         <p>
-          The limit is Fajr. That&apos;s the boundary between eating before the fast and eating during it. One narration shows how close suhoor was to dawn. Imam Muslim reported in his Sahih, on the authority of Anas, that Zayd ibn Thabit said they ate suhoor with the Prophet Muhammad (peace be upon him) and then stood for the prayer. Anas asked about the gap between the two:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;قُلْتُ: كَمْ كَانَ قَدْرُ مَا بَيْنَهُمَا؟ قَالَ: خَمْسِينَ آية&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;I said: How much time was between them? He said: Fifty verses.&rdquo; (Sahih Muslim 1097)
-        </p>
-        <p>
-          You don&apos;t need to time fifty verses yourself. The practical point is that suhoor is eaten close to dawn,
-          not at midnight. Check your mosque&apos;s Fajr time on the <Link href="/mosques">mosques page</Link> and
-          work backwards from it.
+          Finish eating and drinking by true dawn, when the fast begins.<Cite n={1} /> Check which time on
+          your timetable marks true dawn if your mosque gives a separate pre-dawn call.
         </p>
         <h2>What is iftar?</h2>
         <p>
-          Iftar is breaking the fast at Maghrib. Imam Muslim reported in his Sahih, on the authority of Sahl ibn
-          Sa&apos;d, that the Prophet (peace be upon him) said:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;لا يَزَالُ النَّاسُ بِخَيْرٍ مَا عَجَّلُوا الْفِطْرَ&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;People will remain well so long as they hasten iftar.&rdquo; (Sahih Muslim 1098)
-        </p>
-        <p>
-          Hastening iftar means breaking the fast promptly when Maghrib begins, rather than delaying for no reason.
-          You don&apos;t need to wait for Isha, and you don&apos;t need a full meal before you&apos;ve technically
-          broken the fast. Something small at Maghrib is enough to hasten it. The full meal can follow.
+          Break your fast promptly after sunset, before you pray Maghrib.<Cite n={3} /> You can start with
+          something small and eat your main meal after the prayer.
         </p>
         <h2>What should you break the fast with?</h2>
         <p>
-          Imam Abu Dawud reported in his Sunan, on the authority of Anas ibn Malik, that Anas described how the
-          Prophet Muhammad (peace be upon him) broke his fast:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;كَانَ رَسُولُ اللَّهِ ﷺ يُفْطِرُ عَلَى رُطَبَاتٍ قَبْلَ أَنْ يُصَلِّيَ، فَإِنْ لَمْ تَكُنْ رُطَبَاتٌ، فَعَلَى تَمَرَاتٍ، فَإِنْ لَمْ تَكُنْ حَسَا حَسَوَاتٍ مِنْ مَاءٍ&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;The Messenger of Allah used to break his fast with fresh dates before praying. If there
-          were no fresh dates, he&apos;d use dry dates. If there were no dry dates, he&apos;d take sips of water.&rdquo;
-          (Sunan Abi Dawud 2356)
-        </p>
-        <p>
-          That gives you a simple ladder. Fresh dates if you have them. Dry dates if you don&apos;t. Sips of water if
-          you have neither. You don&apos;t need to hunt for a particular food to break the fast correctly. Water alone
-          works when that&apos;s what you have. 
+          Fresh dates are recommended. If you don&apos;t have any, have dried dates or a few sips of
+          water.<Cite n={3} />
         </p>
         <h2>How does this look in a real Sheffield timetable?</h2>
         <p>
@@ -452,26 +270,17 @@ export const BLOG_ARTICLES: Article[] = [
           the fast and Isha. Use your own mosque&apos;s{" "}
           <Link href="/ramadan/timetables">Ramadan timetables</Link> for your exact times.
         </p>
-        <h2>So what should you actually do each day?</h2>
+        <h2>How can you plan suhoor and iftar?</h2>
         <p>
-          Eat suhoor before Fajr, as close to dawn as you comfortably can, so you have strength for the day. Break
-          the fast promptly at Maghrib, with dates, water, or whatever simple food you have. Then eat properly
-          before Isha if you&apos;re praying at the mosque. That&apos;s the whole rhythm, and it&apos;s exactly what
-          the sources describe: suhoor for blessing and strength, hastened iftar, and a simple ladder for breaking
-          the fast.
-        </p>
-        <p>Read more: <Link href="/blog/what-is-tarawih">How are Tarawih prayers performed?</Link></p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            يَحْصُلُ السَّحُورُ بِكَثِيرِ الْمَأْكُولِ وَقَلِيلِهِ وَيَحْصُلُ بِالْمَاءِ أَيْضًا
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Suhoor is attained with much food and with little of it, and it is also attained with water.&rdquo;
-          Al-Nawawi, al-Majmu&apos;, vol. 6, p. 360.
+          Set your alarm early enough to eat and drink before true dawn, and check Maghrib each day as sunset
+          shifts. If you&apos;re going to the mosque for Maghrib, check its iqamah as well so you know how
+          much time you have between sunset and the congregation.
         </p>
         <p>
-          A glass of water before dawn counts. The alarm and the timing do the work, not the size of the meal.
+          Read more: <Link href="/blog/why-muslims-fast">Why do Muslims fast in Ramadan?</Link>
+        </p>
+        <p>
+          Keep both times within reach if you&apos;re arranging meals around work or school.
         </p>
         <h2>What should you do next?</h2>
         <p>
@@ -482,11 +291,9 @@ export const BLOG_ARTICLES: Article[] = [
       </>
     ),
     sources: [
-      bukhari(1923, 3084),
-      turath("al-Nawawi, al-Majmu', vol. 6, p. 360", 2186, 3266),
-      muslim(1097, 2483),
-      muslim(1098, 2485),
-      abuDawud(2356, 3157),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 304 (timing suhoor and iftar)", 21589, 302),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 305 (the blessing of suhoor)", 21589, 303),
+      turath("al-Dardir with al-Dasuqi, al-Sharh al-Kabir, vol. 1, p. 515 (the recommendations for both meals)", 21604, 514),
     ],
   },
   {
@@ -503,188 +310,55 @@ export const BLOG_ARTICLES: Article[] = [
           who&apos;s menstruating or experiencing postnatal bleeding skips the fast and makes it up afterwards.
           Pregnancy, nursing, old age and childhood have their own rules.
         </p>
-        <h2>What does the Qur&apos;an say about being excused?</h2>
+        <h2>When is someone excused from fasting?</h2>
         <p>
-          The passage after the command to fast reads:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            أَيَّامًا مَّعْدُودَٰتٍ ۚ فَمَن كَانَ مِنكُم مَّرِيضًا أَوْ عَلَىٰ سَفَرٍ فَعِدَّةٌ مِّنْ أَيَّامٍ أُخَرَ ۚ وَعَلَى ٱلَّذِينَ يُطِيقُونَهُۥ فِدْيَةٌ طَعَامُ مِسْكِينٍ ۖ فَمَن تَطَوَّعَ خَيْرًا فَهُوَ خَيْرٌ لَّهُۥ ۚ وَأَن تَصُومُوا۟ خَيْرٌ لَّكُمْ ۖ إِن كُنتُمْ تَعْلَمُونَ
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;[Fasting for] a limited number of days. So whoever among you is ill or on a journey [during them] - then an equal number of other days [are to be made up]. And upon those who are able [to fast, but with hardship] - a ransom [as substitute] of feeding a poor person [each day]. And whoever volunteers good [i.e., excess] - it is better for him. But to fast is best for you, if you only knew.&rdquo; (Qur&apos;an 2:184)
-        </p>
-        <p>
-          Read it on <a href="https://quran.com/2/184" target="_blank" rel="noopener noreferrer">quran.com</a>. The
-          verse contains two distinct provisions: makeup days for illness and travel, and a feeding ransom for those
-          who fast only with hardship. Different cases, different remedies.
+          In the Maliki school, the obligation to fast begins at puberty and depends on being able to
+          fast.<Cite n={1} /> Illness and certain journeys allow you to postpone the fast.<Cite n={2} />
         </p>
         <h2>Who makes up the days later?</h2>
         <p>
-          The sick person and the traveller are the two cases named in the verse. Ibn Kathir, in his Tafsir,
-          vol. 1, p. 503, writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            إنما رخَّصَ لكم في الفطر في حال المرض وفي السفر، مع تحتمه في حق المقيم الصحيح، تيسيرًا عليكم ورحمة بكم
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;He only permitted you to break the fast in illness and travel, while it remains obligatory
-          for the resident who is healthy, as a facilitation for you and mercy toward you.&rdquo;
-        </p>
-        <p>
-          If you&apos;re ill or travelling, you make the days up afterwards, day for day, before the next Ramadan.
-          No feeding option replaces missed days someone can still fast later.
+          If you miss fasts because of illness or qualifying travel, make them up day for day when
+          you&apos;re able.<Cite n={2} /> If you could have made them up but put them off until the next
+          Ramadan, you still owe the missed days and also give fidya (feeding someone in need).<Cite n={3} />
         </p>
         <h2>What about menstruation and postnatal bleeding?</h2>
         <p>
-          If you&apos;re menstruating or have postnatal bleeding (nifas), you must skip the fast and make up each
-          missed day after Ramadan. Imam Muslim reported in his Sahih that Muʿadha asked Aisha about making up fasts
-          missed during menstruation. Aisha replied:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;كَانَ يُصِيبُنَا ذَلِكَ فَنُؤْمَرُ بِقَضَاءِ الصَّوْمِ وَلَا نُؤْمَرُ بقضاء الصلاة&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;That used to happen to us, and we were told to make up the fasts. We weren&apos;t told to make up
-          the prayers.&rdquo; (Sahih Muslim 335)
-        </p>
-        <p>
-          Al-Nawawi records scholarly agreement on skipping and making up the fasts in both cases in{" "}
-          <em>al-Majmu&apos;</em>, vol. 6, p. 257.
+          During menstruation or postnatal bleeding, skip the fast and make up the days afterwards. The missed
+          daily prayers aren&apos;t made up.<Cite n={4} /><Cite n={5} />
         </p>
         <h2>What about pregnancy and nursing?</h2>
         <p>
-          Here scholars differ, and Ibn Kathir names the disagreement. In his Tafsir, vol. 1, p. 501, on the pregnant
-          and nursing woman who fears for herself or her child, he writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            الحامل والمرضع، إذا خافتا على أنفسهما أو ولديهما، ففيهما خلاف كثير بين العلماء، فمنهم من قال: يفطران ويفديان ويقضيان. وقيل: يفديان فقط، ولا قضاء. وقيل: يجب القضاء بلا فدية. وقيل: يفطران، ولا فدية ولا قضاء
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;The pregnant woman and the nursing woman, if they fear for themselves or their children, there is
-          much disagreement among the scholars about them. Some said they break the fast, feed a poor person, and make
-          up the fasts. It was said they feed a poor person only, with no makeup. It was said makeup alone is required,
-          with no feeding. And it was said they break the fast with neither feeding nor makeup.&rdquo;
-        </p>
-        <p>
-          Al-Nawawi records his own school&apos;s position on the same case, and extends it to fear for herself or for
-          both herself and her child. In al-Majmu&apos;, vol. 6, p. 267, he writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            الْحَامِلُ وَالْمُرْضِعُ إنْ خَافَتَا مِنْ الصَّوْمِ عَلَى أَنْفُسِهِمَا أَفْطَرَتَا وَقَضَتَا وَلَا فِدْيَةَ عَلَيْهِمَا كَالْمَرِيضِ وَهَذَا كُلُّهُ لَا خِلَافَ فِيهِ وَإِنْ خَافَتَا عَلَى أَنْفُسِهِمَا وَوَلَدَيْهِمَا فَكَذَلِكَ بِلَا خِلَافٍ صَرَّحَ بِهِ الدَّارِمِيُّ وَالسَّرَخْسِيُّ وَغَيْرُهُمَا وَإِنْ خَافَتَا عَلَى وَلَدَيْهِمَا لَا عَلَى أَنْفُسِهِمَا أَفْطَرَتَا وَقَضَتَا بِلَا خِلَافٍ وَفِي الْفِدْيَةِ هَذِهِ الْأَقْوَالُ الَّتِي ذَكَرَهَا الْمُصَنِّفُ (أَصَحُّهَا) بِاتِّفَاقِ الْأَصْحَابِ وُجُوبُهَا
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;The pregnant woman and the nursing woman: if they fear from fasting for themselves, they break the
-          fast and make it up, with no fidya upon them, like the sick person. And this whole matter has no
-          disagreement. And if they fear for themselves and their children, it is likewise, without disagreement, as
-          al-Darimi, al-Sarakhsi and others stated. And if they fear for their children and not for themselves, they
-          break the fast and make it up, without disagreement, and regarding the fidya, these are the positions the
-          author mentioned, the soundest of which, by agreement of our school&apos;s scholars, is that it is obligatory.&rdquo;
-        </p>
-        <p>
-          So in al-Nawawi&apos;s school, fear for herself, or for herself and her child, means making the days up with no fidya. Fear for the child alone still means making them up, and the soundest view in the school adds fidya. If you&apos;re pregnant or nursing
-          and worried, talk to your doctor and to a scholar you trust.
+          In the well-known Maliki position, a pregnant woman who breaks the fast out of concern for herself
+          or her baby makes up the days without fidya. A nursing woman who breaks the fast out of concern for
+          the child, when suitable alternative nursing is unavailable, makes up the days and gives
+          fidya.<Cite n={6} /> Another Maliki view requires makeup alone.<Cite n={7} /> If you&apos;re pregnant
+          or nursing and worried, talk to your doctor and a scholar you trust.
         </p>
         <h2>What about elderly people who cannot manage?</h2>
         <p>
-          Al-Qurtubi records agreement on the elderly case, then disagreement about what follows. In his al-Jami&apos;
-          li-Ahkam al-Qur&apos;an, vol. 2, p. 289, he writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            وَأَجْمَعُوا عَلَى أَنَّ الْمَشَايِخَ وَالْعَجَائِزَ الَّذِينَ لَا يُطِيقُونَ الصِّيَامَ أَوْ يُطِيقُونَهُ عَلَى مَشَقَّةٍ شَدِيدَةٍ أَنْ يُفْطِرُوا. وَاخْتَلَفُوا فِيمَا عَلَيْهِمْ، فَقَالَ رَبِيعَةُ ومالك: لا شي عَلَيْهِمْ، غَيْرَ أَنَّ مَالِكًا قَالَ: لَوْ أَطْعَمُوا عَنْ كُلِّ يَوْمٍ مِسْكِينًا كَانَ أَحَبَّ إِلَيَّ. وَقَالَ أَنَسٌ وَابْنُ عَبَّاسٍ وَقَيْسُ بْنُ السَّائِبِ وَأَبُو هُرَيْرَةَ: عَلَيْهِمُ الْفِدْيَةُ. وَهُوَ قَوْلُ الشَّافِعِيِّ وَأَصْحَابِ الرَّأْيِ وَأَحْمَدَ وَإِسْحَاقَ
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;They agreed that elderly men and women who cannot fast, or can fast only with severe hardship, may
-          break the fast. They differed over what is upon them. Rabi&apos;a and Malik said nothing is upon them, except
-          that Malik said if they feed a poor person for each day, that would be dearer to me. Anas, Ibn Abbas, Qays
-          ibn al-Sa&apos;ib and Abu Huraira said the fidya is upon them, and it is the position of al-Shafi&apos;i,
-          the people of opinion, Ahmad and Ishaq.&rdquo;
-        </p>
-        <p>
-          On the same page, al-Qurtubi says that those who require fidya differ over the amount:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            فَقَالَ مَالِكٌ: مُدَّ بِمُدِّ النَّبِيَّ ﷺ عَنْ كُلِّ يَوْمٍ أَفْطَرَهُ، وَبِهِ قَالَ الشَّافِعِيُّ. وَقَالَ أَبُو حَنِيفَةَ: كَفَّارَةُ كُلِّ يَوْمٍ صَاعُ تَمْرٍ أَوْ نِصْفُ صَاعِ بُرٍّ
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Malik said: a mudd, by the Prophet&apos;s mudd, for each day missed, and al-Shafi&apos;i said the same.
-          Abu Hanifa said: expiation for each day is a sa&apos; of dates or half a sa&apos; of wheat.&rdquo;
-        </p>
-        <p>
-          Malik and al-Shafi&apos;i set a mudd a day. Abu Hanifa sets a sa&apos; of dates or half a sa&apos; of wheat. Remember from the passage above that Malik doesn&apos;t require fidya from the elderly, though Malik preferred it. Follow your school&apos;s position.
+          If an elderly person can&apos;t fast, the well-known Maliki position recommends feeding someone in
+          need for each missed day.<Cite n={3} /> The amount is one mudd, a traditional measure of food, per
+          day.<Cite n={6} />
         </p>
         <h2>Do children fast?</h2>
         <p>
-          Imam Abu Dawud reported in his Sunan, on the authority of Ali ibn Abi Talib, that the Prophet (peace be upon him) said:
+          Children who haven&apos;t reached puberty aren&apos;t required to fast Ramadan.<Cite n={1} />
         </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;رُفِعَ الْقَلَمُ عَنْ ثَلَاثَةٍ، عَنِ الصَّبِيِّ حَتَّى يَبْلُغَ، وَعَنِ النَّائِمِ حَتَّى يَسْتَيْقِظَ، وَعَنِ المَعْتُوهِ حَتَّى يَبْرَأَ&rdquo;
-          </p>
-        </blockquote>
+        <h2>What does a month of recommended feeding look like?</h2>
         <p>
-          &ldquo;The pen is lifted from three: from the child until he reaches puberty, from the one asleep until he
-          wakes, and from the afflicted person until he recovers.&rdquo; (Sunan Abi Dawud 4402)
-        </p>
-        <h2>How did the early community handle the feeding option?</h2>
-        <p>
-          Imam Muslim reported in his Sahih, on the authority of Salama ibn al-Akwa&apos;, that Salama said:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;لَمَّا نَزَلَتْ هَذِهِ الْآيَةُ: وَعَلَى الَّذِينَ يُطِيقُونَهُ فِدْيَةٌ طَعَامُ مسكين كَانَ مَنْ أَرَادَ أَنْ يُفْطِرَ وَيَفْتَدِيَ. حَتَّى نزلت الآية التي بعدها فنسختها&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;When this verse was revealed, &lsquo;and upon those who are able, a ransom of feeding a poor
-          person,&rsquo; whoever wished used to break the fast and pay the ransom, until the verse after it was
-          revealed and abrogated it.&rdquo; (Sahih Muslim 1145)
+          Muslim Welfare House Sheffield&apos;s Ramadan 2026 timetable ran for thirty days, from February 18th
+          to March 19th. An elderly person who couldn&apos;t fast that month and chose to give the recommended
+          feeding would give one mudd per day. Thirty days × one mudd makes thirty mudds of food.
         </p>
         <p>
-          The feeding ransom applies in specific cases, such as the one discussed above for people who can no longer
-          fast because of old age.
-        </p>
-        <h2>What does a day of fidya look like in practice?</h2>
-        <p>
-          Here&apos;s the worked example, using Muslim Welfare House Sheffield&apos;s Ramadan 2026 timetable and
-          al-Qurtubi&apos;s amounts. Suppose an elderly person cannot fast at all during Ramadan 2026 there, thirty days
-          from February 18th, 2026 to March 19th, 2026. On al-Shafi&apos;i&apos;s position, one mudd a day for thirty days equals thirty mudds. On Abu Hanifa&apos;s position, one sa&apos; of dates a day equals
-          thirty sa&apos;, and half a sa&apos; of wheat a day equals fifteen sa&apos;. The sources specify food, so
-          ask your scholar how your school handles the feeding in Sheffield, and arrange the food.
-        </p>
-        <h2>So who, in one list, does not have to fast?</h2>
-        <p>
-          The sick and the traveller make up the days. The pregnant or nursing woman who fears for herself or her child may break the fast, and scholars differ over what she owes afterwards. The elderly person
-          who cannot fast may break it, with scholars differing over fidya. Anyone who&apos;s menstruating or
-          experiencing postnatal bleeding must skip the fast and make up the missed days later. Children below
-          puberty aren&apos;t required to fast. If you&apos;re a healthy adult resident, you fast on the days when
-          none of these exemptions applies to you.
-        </p>
-        <p>Read more: <Link href="/blog/zakat-al-fitr">What is Zakat al-Fitr?</Link></p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            لا يجب التتابع، بل إن شاء فَرّق، وإن شاء تابع. وهذا قول جُمهور السلف والخلف
-          </p>
-        </blockquote>
-        <p>
-            &ldquo;Making the days up consecutively is not required. A person may separate them if they wish, or fast them consecutively if they wish. This is the position of the majority of the earlier and later scholars.&rdquo; Ibn Kathir, Tafsir
-          al-Qur&apos;an al-Azim, vol. 1, p. 504.
+          Read more: <Link href="/blog/zakat-al-fitr">What is Zakat al-Fitr?</Link>
         </p>
         <p>
-          That gives you room to fit missed days around work, health and travel. The one thing to keep hold of is the count.
+          You can make up missed Ramadan fasts on separate days.<Cite n={8} />
+        </p>
+        <p>
+          If you owe makeup fasts, you can fit them around work or travel while keeping track of how many days
+          remain.
         </p>
         <h2>What should you do next?</h2>
         <p>
@@ -696,16 +370,14 @@ export const BLOG_ARTICLES: Article[] = [
       </>
     ),
     sources: [
-      quran("2:184"),
-      turath("Ibn Kathir, Tafsir al-Qur'an al-Azim, vol. 1, p. 503", 8473, 552),
-      muslim(335, 708),
-      turath("al-Nawawi, al-Majmu', vol. 6, p. 257", 2186, 3163),
-      turath("Ibn Kathir, Tafsir al-Qur'an al-Azim, vol. 1, p. 501", 8473, 550),
-      turath("al-Nawawi, al-Majmu', vol. 6, p. 267", 2186, 3173),
-      turath("al-Qurtubi, al-Jami' li-Ahkam al-Qur'an, vol. 2, p. 289", 20855, 761),
-      abuDawud(4402, 6061),
-      muslim(1145, 2613),
-      turath("Ibn Kathir, Tafsir al-Qur'an al-Azim, vol. 1, p. 504", 8473, 553),
+      turath("al-Dardir with al-Dasuqi, al-Sharh al-Kabir, vol. 1, p. 509 (conditions of fasting)", 21604, 508),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 313 (illness and travel)", 21589, 311),
+      turath("Meyara, al-Durr al-Thamin, vol. 1, p. 481 (feeding and delayed makeup fasts)", 14249, 475),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 119 (menstruation, fasting and prayer)", 21589, 117),
+      turath("al-Dardir with al-Dasuqi, al-Sharh al-Kabir, vol. 1, p. 544 (missed fasts during postnatal bleeding)", 21604, 543),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 309 (pregnancy, nursing and feeding)", 21589, 307),
+      turath("Ibn Hanifa al-Abidin, al-ʿAjala fi Sharh al-Risala, vol. 2, p. 318 (nursing)", 30008, 940),
+      turath("al-Dardir with al-Dasuqi, al-Sharh al-Kabir, vol. 1, p. 521 (makeup fasts)", 21604, 520),
     ],
   },
   {
@@ -717,15 +389,12 @@ export const BLOG_ARTICLES: Article[] = [
     body: (
       <>
         <p>
-          Tarawih is the voluntary night prayer of Ramadan. Two questions come up every year: when does it start, and
-          how many rak&apos;ahs is it? The sources answer both, and they record real disagreement on the number.
-          Al-Nawawi and Ibn Qudama both state the position of their own schools in the Tarawih chapters themselves,
-          and one real Sheffield timetable shows when Tarawih begins after Isha on a Ramadan night.
+          Tarawih is the voluntary night prayer of Ramadan. It begins after Isha and runs until true
+          dawn.<Cite n={1} /><Cite n={2} />
         </p>
         <h2>What did the Prophet Muhammad (peace be upon him) promise about Ramadan nights?</h2>
         <p>
-          Imam al-Bukhari reported in his Sahih, on the authority of Abu Huraira, that the Prophet Muhammad (peace be
-          upon him) said:
+          Abu Huraira narrated this hadith from the Prophet Muhammad (peace be upon him):
         </p>
         <blockquote>
           <p lang="ar" dir="rtl">
@@ -734,95 +403,29 @@ export const BLOG_ARTICLES: Article[] = [
         </blockquote>
         <p>
           &ldquo;Whoever stands in prayer in Ramadan out of faith and seeking reward, his previous sins will be
-          forgiven.&rdquo; (Sahih al-Bukhari 2009)
+          forgiven.&rdquo; (Sahih al-Bukhari 2009)<Cite n={3} />
         </p>
         <p>
-          Tarawih sits inside that promise. It&apos;s Ramadan night prayer offered with faith and hope of reward. That
-          framing matters, because it tells you Tarawih is about standing in prayer at night during Ramadan, not about
-          hitting a particular number like a target to beat.
+          Seeking reward means praying sincerely in the hope of reward from Allah تبارك وتعالى.<Cite n={3} />
         </p>
         <h2>When does Tarawih begin?</h2>
         <p>
-          Al-Nawawi states the start time plainly. In al-Majmu&apos;, vol. 4, p. 32, he writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            يَدْخُلُ وَقْتُ التَّرَاوِيحِ بِالْفَرَاغِ مِنْ صَلَاةِ الْعِشَاءِ
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;The time of Tarawih begins after finishing Isha prayer.&rdquo;
-        </p>
-        <p>
-          So Tarawih follows Isha. You don&apos;t pray it before Isha, and you don&apos;t need a separate signal to
-          start. Once Isha is finished, Tarawih time has begun, and it continues through the night. At the mosque,
-          that usually means Tarawih follows Isha directly, sometimes with a short break between them.
+          Pray Tarawih after you&apos;ve prayed Isha and before true dawn.<Cite n={2} /> Check when your
+          mosque prays Isha if you plan to join its Tarawih.
         </p>
         <h2>How did Tarawih come to be prayed behind one imam?</h2>
         <p>
-          Imam al-Bukhari reported in his Sahih, on the authority of Abd al-Rahman ibn &apos;Abd al-Qari, that Umar ibn
-          al-Khattab went out one night in Ramadan and found people praying in separate groups. Umar said:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;إِنِّي أَرَى لَوْ جَمَعْتُ هَؤُلَاءِ عَلَى قَارِئٍ وَاحِدٍ لَكَانَ أَمْثَلَ، ثُمَّ عَزَمَ فَجَمَعَهُمْ عَلَى أُبَيِّ بْنِ كَعْبٍ&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;I think if I gathered these people behind one reciter, it would be best.&rdquo; Then he gathered them
-          behind Ubayy ibn Ka&apos;b. (Sahih al-Bukhari 2010)
-        </p>
-        <p>
-          Umar saw scattered groups and brought them
-          behind one imam. When mosques pray Tarawih in congregation behind an imam today, they&apos;re following that
-          arrangement. You can also pray it on your own.
+          During his caliphate, ʿUmar ibn al-Khattab found people praying separately in Ramadan and gathered
+          worshippers behind reciters, including Ubayy ibn Kaʿb.<Cite n={2} /> You can also pray at home. In
+          the Maliki school, praying at home can be preferable if you&apos;ll keep it up, the mosque
+          congregation will continue, and you aren&apos;t visiting the holy sanctuaries in Makkah or
+          Madinah.<Cite n={4} />
         </p>
         <h2>How many rak&apos;ahs is Tarawih?</h2>
         <p>
-          Here scholars differ, and you should hear each position from the page that states it. Al-Nawawi states his
-          school&apos;s position first. In al-Majmu&apos;, vol. 4, p. 32, he writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            مَذْهَبُنَا أَنَّهَا عِشْرُونَ رَكْعَةً بِعَشْرِ تَسْلِيمَاتٍ غَيْرَ الْوِتْرِ وَذَلِكَ خَمْسُ تَرْوِيحَاتٍ وَالتَّرْوِيحَةُ أَرْبَعُ رَكَعَاتٍ بِتَسْلِيمَتَيْنِ هَذَا مَذْهَبُنَا وَبِهِ قَالَ أَبُو حَنِيفَةَ وَأَصْحَابُهُ وَأَحْمَدُ وَدَاوُد وَغَيْرُهُمْ وَنَقَلَهُ الْقَاضِي عِيَاضٌ عَنْ جُمْهُورِ الْعُلَمَاءِ وَحُكِيَ أن الاسود بن مزيد كَانَ يَقُومُ بِأَرْبَعِينَ رَكْعَةً وَيُوتِرُ بِسَبْعٍ وَقَالَ مالك التراويح تسع ترويحات وهى ستة وَثَلَاثُونَ رَكْعَةً غَيْرَ الْوِتْرِ
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Our school&apos;s position is that it is twenty rak&apos;ahs in ten taslims, excluding witr. That is
-          five tarwihas, a tarwiha being four rak&apos;ahs with two taslims. This is our school&apos;s position, and
-          Abu Hanifa, his companions, Ahmad, Dawud and others said the same. Al-Qadi &apos;Iyad transmitted it from
-          the majority of scholars. It is related that al-Aswad ibn Yazid used to pray forty rak&apos;ahs and pray
-          witr with seven, and Malik said Tarawih is nine tarwihas, thirty-six rak&apos;ahs excluding witr.&rdquo;
-        </p>
-        <p>
-          Ibn Qudama&apos;s Tarawih chapter in al-Mughni, mas&apos;ala 247, holds the same number for Ahmad&apos;s
-          school. In al-Mughni, vol. 2, p. 601, he states the mas&apos;ala, and in vol. 2, p. 604, he gives the chosen
-          position:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            والمُخْتَارُ عند أبى عبدِ اللهِ، فيها عِشْرُونَ رَكْعَةً. وبهذا قال الثَّوْرِىّ، وأبو حنيفة، والشَّافِعِىُّ. وقال مالِكٌ: سِتَّةٌ وثَلَاثُونَ
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;The chosen position with Abu Abdullah [Ahmad] regarding it is twenty rak&apos;ahs. Al-Thawri, Abu
-          Hanifa and al-Shafi&apos;i said the same. Malik said thirty-six.&rdquo;
-        </p>
-        <p>
-          Al-Nawawi&apos;s twenty doesn&apos;t include witr. The narration about eleven rak&apos;ahs is also worth
-          knowing. Imam al-Bukhari reported in his Sahih, on the authority of Aisha, that Aisha said about the
-          night prayer of the Prophet Muhammad (peace be upon him):
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;مَا كَانَ يَزِيدُ فِي رَمَضَانَ وَلَا فِي غَيْرِهِ عَلَى إِحْدَى عَشْرَةَ رَكْعَةً&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;He did not exceed eleven rak&apos;ahs, in Ramadan or outside it.&rdquo; (Sahih al-Bukhari 2013)
-        </p>
-        <p>
-          Pray according to the practice of your mosque or your school.
+          One Maliki practice is twenty rakʿahs, saying salam after each pair and praying shafʿ and witr
+          separately.<Cite n={4} /> Twenty rakʿahs were prayed in ʿUmar&apos;s time. A later practice in
+          Madinah was thirty-six before shafʿ and witr.<Cite n={2} />
         </p>
         <h2>How does Tarawih fit around Isha in a real timetable?</h2>
         <p>
@@ -832,26 +435,13 @@ export const BLOG_ARTICLES: Article[] = [
           that night it begins after 19:14. By Day 30, March 19th, 2026, Isha is at 19:48 and Maghrib is at 18:20.
           The gap is one hour and twenty-eight minutes: 19:48 minus 18:20 equals 1 hour 28 minutes. Tarawih on that
           night begins after 19:48. So across Ramadan 2026 at that mosque, Tarawih starts a little later each night, as Isha moves from 19:14 to 19:48. If your mosque follows the twenty
-          rak&apos;ah practice, that&apos;s twenty rak&apos;ahs before witr. If it follows Malik&apos;s thirty-six,
+          rak&apos;ah practice, that&apos;s twenty rak&apos;ahs before witr. If it follows the later Medinan practice of thirty-six,
           that&apos;s sixteen more than twenty. Check your mosque&apos;s
           Isha time on the{" "}
           <Link href="/ramadan/timetables">Ramadan timetables</Link> page and plan from there.
         </p>
-        <h2>What if you can only stay for part of Tarawih?</h2>
         <p>
-          Pray what you can and leave when you need to leave. If you arrive late, join the prayer where it is. Not being able to stay for all of it is no reason to skip it entirely.
-        </p>
-        <p>Read more: <Link href="/blog/laylat-al-qadr">When is Laylat al-Qadr?</Link></p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            فَصَلَاةُ التَّرَاوِيحِ سُنَّةٌ بِإِجْمَاعِ الْعُلَمَاءِ
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Tarawih prayer is a sunnah by consensus of the scholars.&rdquo; Al-Nawawi, al-Majmu&apos;, vol. 4, p. 31.
-        </p>
-        <p>
-          The number is debated. The prayer itself isn&apos;t, so you can join your mosque&apos;s practice with an easy heart and learn the finer points as you go.
+          Read more: <Link href="/blog/laylat-al-qadr">When is Laylat al-Qadr?</Link>
         </p>
         <h2>What should you do next?</h2>
         <p>
@@ -863,13 +453,10 @@ export const BLOG_ARTICLES: Article[] = [
       </>
     ),
     sources: [
-      bukhari(2009, 3217),
-      bukhari(2010, 3218),
-      bukhari(2013, 3221),
-      turath("al-Nawawi, al-Majmu', vol. 4, p. 31", 2186, 1688),
-      turath("al-Nawawi, al-Majmu', vol. 4, p. 32", 2186, 1689),
-      turath("Ibn Qudama, al-Mughni, mas'ala 247, vol. 2, p. 601", 6910, 1107),
-      turath("Ibn Qudama, al-Mughni, vol. 2, p. 604", 6910, 1110),
+      turath("al-Adawi, Hashiyat Kifayat al-Talib al-Rabbani, vol. 1, p. 461 (Ramadan night prayer)", 21597, 459),
+      turath("al-Adawi, Hashiyat Kifayat al-Talib al-Rabbani, vol. 1, p. 462 (the congregation, the prayer window and Malik’s preference for thirty-six rakʿahs)", 21597, 460),
+      turath("al-Adawi, Hashiyat Kifayat al-Talib al-Rabbani, vol. 1, p. 460 (the merit of Ramadan night prayer)", 21597, 458),
+      turath("al-Sawi, Hashiyat al-Sharh al-Saghir, vol. 1, p. 146 (twenty rakʿahs and praying at home)", 150969, 145),
     ],
   },
   {
@@ -881,131 +468,71 @@ export const BLOG_ARTICLES: Article[] = [
     body: (
       <>
         <p>
-          Laylat al-Qadr is the night the Qur&apos;an describes as better than a thousand months. The hadiths narrow it
-          to the last ten nights of Ramadan, and one narration narrows the search further to the last seven. No hadith
-          fixes it to a single calendar date for every year, and pretending otherwise would be dishonest. One real Sheffield timetable shows how to turn those nights into dates.
+          Laylat al-Qadr is the Night of Decree. Seek it in the last ten nights of Ramadan, especially the
+          odd nights.<Cite n={1} /> In the Maliki school, the night can fall on different dates in different
+          years.<Cite n={2} />
         </p>
         <h2>What does the Qur&apos;an say about Laylat al-Qadr?</h2>
-        <p>
-          Surah al-Qadr, verses 1 to 3, read:
-        </p>
         <blockquote>
           <p lang="ar" dir="rtl">
-            إِنَّآ أَنزَلْنَـٰهُ فِى لَيْلَةِ ٱلْقَدْرِ
+            إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ
           </p>
         </blockquote>
         <p>
-          &ldquo;Indeed, We sent it [i.e., the Qur’ān] down during the Night of Decree.&rdquo; (Qur&apos;an 97:1)
+          &ldquo;Indeed, We sent it [i.e., the Qur’ān] down during the Night of Decree.&rdquo; (Qur&apos;an 97:1)<Cite n={3} />
         </p>
         <blockquote>
           <p lang="ar" dir="rtl">
-            وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ
+            وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ
           </p>
         </blockquote>
         <p>
-          &ldquo;And what can make you know what is the Night of Decree?&rdquo; (Qur&apos;an 97:2)
+          &ldquo;And what can make you know what is the Night of Decree?&rdquo; (Qur&apos;an 97:2)<Cite n={4} />
         </p>
         <blockquote>
           <p lang="ar" dir="rtl">
-            لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ
+            لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ
           </p>
         </blockquote>
         <p>
-          &ldquo;The Night of Decree is better than a thousand months.&rdquo; (Qur&apos;an 97:3)
+          &ldquo;The Night of Decree is better than a thousand months.&rdquo; (Qur&apos;an 97:3)<Cite n={4} />
         </p>
         <p>
-          Read the surah on <a href="https://quran.com/97" target="_blank" rel="noopener noreferrer">quran.com</a>.
           A thousand months is eighty-three years and four months: eighty-three times twelve equals nine hundred and
           ninety-six, plus four months equals one thousand months. That&apos;s the scale of the comparison. One night
           outweighs a lifetime of ordinary months.
         </p>
         <h2>Which nights do the hadiths point to?</h2>
         <p>
-          Imam al-Bukhari reported in his Sahih, on the authority of Aisha, that the Prophet Muhammad (peace be upon
-          him) said:
+          One hadith encourages seeking Laylat al-Qadr on the odd nights of the last ten.<Cite n={1} /> Another
+          points to the last seven nights:
         </p>
         <blockquote>
           <p lang="ar" dir="rtl">
-            &ldquo;تَحَرَّوْا لَيْلَةَ الْقَدْرِ فِي الْوِتْرِ، مِنَ الْعَشْرِ الْأَوَاخِرِ مِنْ رَمَضَانَ&rdquo;
+            &ldquo;تَحَرَّوْا لَيْلَةَ الْقَدْرِ فِي السَّبْعِ الْأَوَاخِرِ&rdquo;
           </p>
         </blockquote>
         <p>
-          &ldquo;Seek Laylat al-Qadr in the odd nights among the last ten nights of Ramadan.&rdquo; (Sahih al-Bukhari
-          2017)
+          &ldquo;Seek Laylat al-Qadr in the last seven nights.&rdquo;<Cite n={5} />
         </p>
         <p>
-          Imam Muslim reported in his Sahih, on the authority of Ibn Umar, that the Prophet Muhammad (peace be upon
-          him) said:
+          The last ten nights are an especially recommended time for iʿtikaf, a retreat for worship in the
+          mosque.<Cite n={2} /> Plan time to pray across those nights if you can.
+        </p>
+        <h2>What dua can you make on Laylat al-Qadr?</h2>
+        <p>
+          You can make this dua to ask for pardon:
         </p>
         <blockquote>
           <p lang="ar" dir="rtl">
-            &ldquo;أَرَى رُؤْيَاكُمْ قَدْ تَوَاطَأَتْ فِي السَّبْعِ الْأَوَاخِرِ. فَمَنْ كَانَ مُتَحَرِّيَهَا، فَلْيَتَحَرَّهَا فِي السَّبْعِ الْأَوَاخِرِ&rdquo;
+            &ldquo;اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي&rdquo;
           </p>
         </blockquote>
         <p>
-          &ldquo;I see your dreams have coincided in the last seven nights. Whoever seeks it, let him seek it in the
-          last seven nights.&rdquo; (Sahih Muslim 1165)
+          &ldquo;O Allah, You are Pardoning and You love pardon, so pardon me.&rdquo;<Cite n={6} />
         </p>
         <p>
-          Those two wordings give you a search window, not a date: odd nights in the last ten, and the last seven.
-          Neither narration fixes the 27th every year.
-        </p>
-        <h2>What happens if you stand in prayer that night?</h2>
-        <p>
-          Imam al-Bukhari reported in his Sahih, on the authority of Abu Huraira, that the Prophet Muhammad (peace be
-          upon him) said:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;مَنْ قَامَ لَيْلَةَ الْقَدْرِ إِيمَانًا وَاحْتِسَابًا، غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Whoever stands in prayer on Laylat al-Qadr out of faith and seeking reward, his previous sins will be
-          forgiven.&rdquo; (Sahih al-Bukhari 1901)
-        </p>
-        <p>
-          That&apos;s the same faith-and-reward condition as the Ramadan fasting and Tarawih hadiths. Standing in
-          prayer that night, believing and hoping for reward, brings forgiveness of previous sins. The practical
-          response is to pray through the last ten nights, not to gamble on one night and neglect the rest.
-        </p>
-        <h2>What did the Prophet Muhammad (peace be upon him) do in the last ten nights?</h2>
-        <p>
-          Imam al-Bukhari reported in his Sahih, on the authority of Aisha, that Aisha described the Prophet
-          Muhammad&apos;s practice (peace be upon him):
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;أَنَّ النَّبِيَّ ﷺ كَانَ يَعْتَكِفُ الْعَشْرَ الْأَوَاخِرَ مِنْ رَمَضَانَ حَتَّى تَوَفَّاهُ اللَّهُ، ثُمَّ اعْتَكَفَ أَزْوَاجُهُ مِنْ بَعْدِهِ&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;The Prophet Muhammad (peace be upon him) used to perform i&apos;tikaf in the last ten nights of
-          Ramadan until Allah took him, then his wives performed i&apos;tikaf after him.&rdquo; (Sahih
-          al-Bukhari 2026)
-        </p>
-        <p>
-          I&apos;tikaf means staying in the mosque for worship during those nights. You don&apos;t need full
-          i&apos;tikaf to seek Laylat al-Qadr: Tarawih, prayer after Tarawih, Qur&apos;an reading and dua in the
-          last ten nights are seeking it. I&apos;tikaf is the fuller form for those who can do it.
-        </p>
-        <h2>What dua did the Prophet Muhammad (peace be upon him) teach for that night?</h2>
-        <p>
-          Imam al-Tirmidhi reported in his Sunan, on the authority of Aisha, that Aisha asked what to say on Laylat
-          al-Qadr if she recognised it, and the Prophet (peace be upon him) said:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;قُولِي: اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Say: O Allah, You are Pardoning and You love pardon, so pardon me.&rdquo; (Sunan al-Tirmidhi
-          3513)
-        </p>
-        <p>
-          Make that dua through the last ten nights, in your own words as well. It is short enough to repeat while
-          you pray.
+          It&apos;s short enough to learn and repeat during the last ten nights.
         </p>
         <h2>Which dates did those nights fall on in Ramadan 2026?</h2>
         <p>
@@ -1024,37 +551,16 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <h2>How do scholars explain the Qur&apos;an being sent down that night?</h2>
         <p>
-          Ibn Kathir explains the descent in his Tafsir, vol. 8, p. 441, reporting the words of Ibn Abbas and others.
-          He writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            قال ابن عباس وغيره: أنزل الله القرآن جملة واحدة من اللوح المحفوظ إلى بيت العِزّة من السماء الدنيا، ثم نزل مفصلا بحسب الوقائع في ثلاث وعشرين سنة على رسول الله ﷺ
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Ibn Abbas and others said: Allah sent the Qur&apos;an down all at once from the Preserved Tablet to
-          the House of Might in the lowest heaven, then sent it down in detail according to events over twenty-three
-          years upon the Messenger of Allah.&rdquo;
+          One Maliki explanation is that the Qur&apos;an descended as a whole to the lowest heaven on Laylat
+          al-Qadr, then was revealed to the Prophet Muhammad (peace be upon him) in stages. On that reading,
+          worship on this night is better than worship for a thousand months without it.<Cite n={2} />
         </p>
         <p>
-          The Qur&apos;an was sent down all at once that night, then revealed in stages over twenty-three years.
-        </p>
-        <p>Read more: <Link href="/blog/zakat-al-fitr">What is Zakat al-Fitr?</Link></p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            يُرْوَى أنَّ جِبْرِيلَ نَزَلَ به من بَيْتِ العِزَّةِ إلى السَّمَاءِ الدُّنْيَا فى لَيْلَةِ القَدْرِ، ثم نَزَل به على النَّبىِّ -ﷺ- نُجُومًا فى ثَلَاثٍ وعِشْرِينَ سَنَةً
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;It is related that Gabriel descended with it from the House of Might to the lowest heaven on
-          Laylat al-Qadr, then descended with it upon the Prophet (peace be upon him) in stages over twenty-three
-          years.&rdquo; Ibn Qudama, al-Mughni, vol. 4, p. 448.
+          You can make time for worship on several evenings, even if work or family commitments limit how long
+          you can stay up.
         </p>
         <p>
-          Two descriptions, one all-at-once descent and then staged revelation, both placed in this month. That is
-          why the search stays inside Ramadan, and why the last ten nights are prayed through rather than marked on a
-          single date.
+          Read more: <Link href="/blog/zakat-al-fitr">What is Zakat al-Fitr?</Link>
         </p>
         <h2>What should you do next?</h2>
         <p>
@@ -1065,16 +571,12 @@ export const BLOG_ARTICLES: Article[] = [
       </>
     ),
     sources: [
-      quran("97:1"),
-      quran("97:2"),
-      quran("97:3"),
-      bukhari(2017, 3228),
-      muslim(1165, 2686),
-      bukhari(1901, 3049),
-      bukhari(2026, 3242),
-      tirmidhi(3513, 5955),
-      turath("Ibn Kathir, Tafsir al-Qur'an al-Azim, vol. 8, p. 441", 8473, 4487),
-      turath("Ibn Qudama, al-Mughni, vol. 4, p. 448", 6910, 2094),
+      turath("Malik, al-Muwattaʾ, vol. 1, p. 319 (the last ten nights)", 1699, 927),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 324 (Laylat al-Qadr and iʿtikaf)", 21589, 322),
+      turath("Ibn al-ʿArabi, Ahkam al-Qurʾan, vol. 4, p. 426 (Qurʾan 97:1)", 1464, 2314),
+      turath("al-Qurtubi, al-Jamiʿ li-Ahkam al-Qurʾan, vol. 20, p. 131 (Qurʾan 97:2 and 97:3)", 20855, 7320),
+      turath("Malik, al-Muwattaʾ, vol. 1, p. 320 (the last seven nights)", 1699, 929),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 325 (the supplication)", 21589, 323),
     ],
   },
   {
@@ -1086,135 +588,59 @@ export const BLOG_ARTICLES: Article[] = [
     body: (
       <>
         <p>
-          Zakat al-Fitr is given at the end of Ramadan. A narration in Sunan Abi Dawud gives its purpose in one
-          line: purification for the fasting person and food for the needy. The hadiths give the amount due and
-          encourage giving before Eid prayer. Scholars differ on paying after the prayer and on giving cash in place
-          of food.
+          Zakat al-Fitr is given at the end of Ramadan. In the Maliki school, the preferred time is after dawn
+          on Eid day before leaving for prayer. The amount is one saʿ of an eligible staple food for each
+          person you owe fitr for.
         </p>
         <h2>What is Zakat al-Fitr for?</h2>
         <p>
-          Imam Abu Dawud reported in his Sunan, on the authority of Ibn Abbas, that Ibn Abbas described the obligation:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;فَرَضَ رَسُولُ اللَّهِ ﷺ زَكَاةَ الْفِطْرِ طُهْرَةً لِلصَّائِمِ مِنَ اللَّغْوِ وَالرَّفَثِ، وَطُعْمَةً لِلْمَسَاكِينِ، مَنْ أَدَّاهَا قَبْلَ الصَّلَاةِ، فَهِيَ زَكَاةٌ مَقْبُولَةٌ، وَمَنْ أَدَّاهَا بَعْدَ الصَّلَاةِ، فَهِيَ صَدَقَةٌ مِنَ الصَّدَقَاتِ&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;The Messenger of Allah obligated Zakat al-Fitr as purification for the fasting person from
-          idle and obscene talk, and as food for the needy. Whoever gives it before the prayer, it is an accepted
-          zakat. Whoever gives it after the prayer, it is just a charity among charities.&rdquo; (Sunan Abi Dawud
-          1609)
-        </p>
-        <p>
-          Two purposes, stated together. Purification for the fasting person, cleansing the month&apos;s shortcomings
-          in speech, and food for the needy. If you&apos;ve spoken carelessly during Ramadan, this
-          is the remedy the Prophet Muhammad (peace be upon him) attached to the end of the month.
+          Zakat al-Fitr helps make up for idle or indecent speech during the fast and provides food for
+          people in need at Eid.<Cite n={1} />
         </p>
         <h2>What exactly is due, and for whom?</h2>
         <p>
-          Imam al-Bukhari reported in his Sahih, on the authority of Ibn Umar, that Ibn Umar described the obligation:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;فَرَضَ رَسُولُ اللَّهِ ﷺ زَكَاةَ الْفِطْرِ، صَاعًا مِنْ تَمْرٍ أَوْ صَاعًا مِنْ شَعِيرٍ، عَلَى الْعَبْدِ وَالْحُرِّ، وَالذَّكَرِ وَالْأُنْثَى، وَالصَّغِيرِ وَالْكَبِيرِ، مِنَ الْمُسْلِمِينَ، وَأَمَرَ بِهَا أَنْ تُؤَدَّى قَبْلَ خُرُوجِ النَّاسِ إِلَى الصَّلَاةِ&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;The Messenger of Allah obligated Zakat al-Fitr: a sa&apos; of dates or a sa&apos; of barley,
-          upon the slave and the free, the male and the female, the young and the old among the Muslims. And he
-          commanded that it be given before the people go out to the prayer.&rdquo; (Sahih al-Bukhari 1503)
-        </p>
-        <p>
-          A sa&apos; per person. Slave and free, male and female, young and old. The measure is food, dates or barley
-          in the hadith&apos;s wording, given before the Eid prayer.
+          A saʿ is a traditional measure of food. In the Maliki school, give one saʿ of the main eligible
+          staple where you live for each person you owe fitr for. If you have enough beyond your household&apos;s
+          needs on Eid day, count yourself and the Muslim dependants you&apos;re obliged to support and owe fitr
+          for.<Cite n={2} /><Cite n={3} />
         </p>
         <h2>When should you give Zakat al-Fitr?</h2>
         <p>
-          Aim to give it before the Eid prayer. The schools differ on payment after the prayer. In{" "}
-          <em>al-Mudawwana</em>, Malik allows payment before or after the prayer. Al-Nawawi explains in{" "}
-          <em>al-Majmu&apos;</em> that the Shafiʿi school prefers giving it before prayer and accepts it throughout
-          Eid day. In that school, payment delayed beyond Eid day is still owed and must be made up (qadaʾ).
-          If your mosque collects fitr, check its collection deadline so it can distribute it in time.
+          The preferred time to give fitr is after dawn on Eid day and before leaving for prayer. You can
+          still give fitr after the prayer that day.<Cite n={4} /> Deliberately delaying it past Eid day when
+          you could have given it is sinful, and you still owe it.<Cite n={5} />
+        </p>
+        <p>
+          You can give fitr one or two days before Eid.<Cite n={5} /> If you appoint a mosque or charity to
+          give it for you, check when the food will reach recipients as well as when the collection closes.
         </p>
         <h2>Can you give cash instead of food?</h2>
         <p>
-          Here scholars differ, and al-Nawawi names the sides. In al-Majmu&apos;, vol. 6, p. 144, he writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            لَا تُجْزِئُ الْقِيمَةُ فِي الْفِطْرَةِ عِنْدَنَا وَبِهِ قَالَ مَالِكٌ وَأَحْمَدُ وَابْنُ الْمُنْذِرِ
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Cash value does not suffice for fitr in our school. Malik, Ahmad and Ibn al-Mundhir said the same.&rdquo;
-        </p>
-        <p>
-          Al-Nawawi then records the other positions on the same page:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            وقال أبو حنيفة يجوز وحكاه ابْنُ الْمُنْذِرِ عَنْ الْحَسَنِ الْبَصْرِيِّ وَعُمَرَ بْنِ عبد العزيز والثوري قال وقال اسحق وَأَبُو ثَوْرٍ لَا تُجْزِئُ إلَّا عِنْدَ الضَّرُورَةِ
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Abu Hanifa said it is permissible, and Ibn al-Mundhir transmitted it from al-Hasan al-Basri, Umar ibn
-          Abd al-Aziz and al-Thawri. Ishaq and Abu Thawr said it does not suffice except at necessity.&rdquo;
-        </p>
-        <p>
-          So al-Nawawi&apos;s school, with Malik and Ahmad, requires food. Abu Hanifa permits cash value, with the
-          position transmitted from al-Hasan al-Basri, Umar ibn Abd al-Aziz and al-Thawri. Ishaq and Abu Thawr permit
-          it only at necessity. Give according to the school you follow.
+          On the Maliki position followed here, give the recipient food. The school also records a view
+          allowing cash.<Cite n={6} /> You can pay a mosque or charity to buy eligible food and distribute it
+          for you.
         </p>
         <h2>How much is due for a household?</h2>
         <p>
-          Here&apos;s the worked example. The hadith fixes one sa&apos; per person. Suppose a household has four people
-          who must be given for: two adults and two children. One sa&apos; per person times four people equals four
-          sa&apos;. So the household owes four sa&apos; in total. If each person receives a sa&apos; of dates, that&apos;s
-          four sa&apos; of dates. If each receives a sa&apos; of barley, that&apos;s four sa&apos; of barley. Four
-          times one sa&apos; equals four sa&apos;, however you split it between dates and barley. Now suppose the
-          household has five people. Five times one sa&apos; equals five sa&apos;. The arithmetic is deliberately
-          simple because the obligation is per person. Count the people, multiply by one sa&apos;, and that&apos;s
-          your total. If you follow Abu Hanifa&apos;s permission to give value instead, your local scholar or charity
-          will tell you the cash equivalent your school uses in Sheffield. Give the food, or give the value your
-          scholar confirms.
+          If fitr is due for two adults and two children, four people at one saʿ each means four saʿ. Choose
+          an eligible staple commonly eaten where you live. Maliki jurists discuss exceptions for places that
+          rely on a different staple.<Cite n={3} /><Cite n={6} />
         </p>
         <h2>Where should Zakat al-Fitr go?</h2>
         <p>
-          Al-Nawawi states his school&apos;s position on distribution, and records the others beside it. In
-          al-Majmu&apos;, vol. 6, p. 144, he writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            الْمَشْهُورُ فِي مَذْهَبِنَا أَنَّهُ يَجِبُ صَرْفُ الْفِطْرَةِ إلَى الْأَصْنَافِ الَّذِينَ تُصْرَفُ إلَيْهِمْ زَكَاةُ الْمَالِ وَجَوَّزَهَا مَالِكٌ وَأَبُو حَنِيفَةَ وَأَحْمَدُ وَابْنُ الْمُنْذِرِ إلَى وَاحِدٍ فَقَطْ قَالُوا وَيَجُوزُ صَرْفُ فِطْرَةِ جَمَاعَةٍ إلَى مِسْكِينٍ وَاحِدٍ
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;The well-known position in our school is that fitr must be distributed to the same categories to whom
-          zakat al-mal is distributed. Malik, Abu Hanifa, Ahmad and Ibn al-Mundhir permitted giving it to a single
-          person, saying the fitr of a group may be given to one needy person.&rdquo;
+          In the Maliki school, give fitr to an eligible poor Muslim.<Cite n={5} /> One eligible person can
+          receive the fitr due for your whole household.<Cite n={7} />
         </p>
         <p>
-          So on al-Nawawi&apos;s own school&apos;s well-known position, fitr is distributed across the zakat categories,
-          while Malik, Abu Hanifa, Ahmad and Ibn al-Mundhir permit giving to one person. Follow your school&apos;s
-          guidance on distribution and aim to give it before the Eid prayer.
-        </p>
-        <p>Read more: <Link href="/blog/who-does-not-have-to-fast">Who does not have to fast in Ramadan?</Link></p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            ذَكَرْنَا أَنَّ الْأَصَحَّ عِنْدَنَا وُجُوبُ الْفِطْرَةِ مِنْ غَالِبِ قُوتِ الْبَلَدِ وَبِهِ قَالَ مَالِكٌ
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;We mentioned that the soundest position in our school is that fitr is obligatory from the predominant
-          food of the country, and Malik said the same.&rdquo; Al-Nawawi, al-Majmu&apos;, vol. 6, p. 144.
+          Read more: <Link href="/blog/who-does-not-have-to-fast">Who does not have to fast in Ramadan?</Link>
         </p>
         <p>
-          On that view, the right food is the one people around you actually eat. It&apos;s worth buying early, so it can reach someone before the Eid prayer.
+          Check what your collector plans to distribute if you&apos;re appointing a mosque or charity to give
+          fitr for you.
         </p>
         <h2>What should you do next?</h2>
         <p>
-          Count your household before the last ten nights end. If you&apos;re giving food, buy it early. If your mosque
+          Work out who you owe fitr for before Eid. If you&apos;re giving food, buy it early. If your mosque
           collects fitr, ask when its distribution happens. Check your mosque&apos;s Eid arrangements on the{" "}
           <Link href="/mosques">mosques page</Link> and keep the{" "}
           <Link href="/ramadan/timetables">Ramadan timetables</Link> page open for the last days of the month.
@@ -1222,50 +648,48 @@ export const BLOG_ARTICLES: Article[] = [
       </>
     ),
     sources: [
-      abuDawud(1609, 2153),
-      bukhari(1503, 2436),
-      turath("Malik, al-Mudawwana, vol. 1, p. 385", 587, 273),
-      turath("al-Nawawi, al-Majmu', vol. 6, p. 128", 2186, 3034),
-      turath("al-Nawawi, al-Majmu', vol. 6, p. 144", 2186, 3050),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 347 (purpose of Zakat al-Fitr)", 21589, 345),
+      turath("al-Dardir with al-Dasuqi, al-Sharh al-Kabir, vol. 1, p. 505 (means and staples)", 21604, 504),
+      turath("al-Dardir with al-Dasuqi, al-Sharh al-Kabir, vol. 1, p. 506 (eligible foods and dependants)", 21604, 505),
+      turath("Sahnun, al-Mudawwana, vol. 1, p. 385 (payment before or after Eid prayer)", 587, 273),
+      turath("al-Dardir with al-Dasuqi, al-Sharh al-Kabir, vol. 1, p. 508 (timing and recipients)", 21604, 507),
+      turath("Ibn Abi Zayd al-Qayrawani, al-Nawadir wa-l-Ziyadat, vol. 2, p. 303 (the local staple, Malik’s food ruling and a more permissive report from Ibn al-Qasim)", 96257, 960),
+      turath("Sahnun, al-Mudawwana, vol. 1, p. 392 (giving to one recipient)", 587, 280),
     ],
   },
   {
     slug: "adhan-and-iqamah",
     title: "Adhan and iqamah: what's the difference?",
     description:
-      "Adhan marks the start of the prayer time. Iqamah is when the congregation stands to pray. Why mosques list both, which one to aim for, and how far apart they can be.",
+      "The adhan calls people to prayer. The iqamah signals that prayer is about to begin. Learn how to read both times and recognise the pre-dawn Fajr call.",
     published: "2026-12-11",
     body: (
       <>
         <p>
-          Short answer: the <strong>adhan</strong> is the call that marks the start of a prayer&apos;s time. The{" "}
-          <strong>iqamah</strong>, also called jamaat time, is the second call given when the congregation is about to
-          stand and pray. If you&apos;re praying with a congregation, aim for the iqamah. If you&apos;re praying on
-          your own, the adhan is when the prayer time has begun. Everything else in this post is about why mosques
-          publish both times, and why the gap between them changes from mosque to mosque and from prayer to prayer.
+          The <strong>adhan</strong> is the call to prayer, usually made when its time begins. The{" "}
+          <strong>iqamah</strong> signals that prayer is about to start. On a mosque timetable, the iqamah or
+          jamaat time tells you when the congregation will pray.
         </p>
         <h2>What is the adhan?</h2>
         <p>
-          The adhan is the public call to prayer. Hearing it tells you the time for that prayer has started: Fajr at
-          dawn, Dhuhr after midday, Maghrib just after sunset, and so on. Mosque timetables list an adhan time for
-          every prayer, every day of the year. Those times follow the sun, so they drift slowly through the year —
-          Fajr gets earlier in summer and later in winter, while Maghrib does the opposite.
-        </p>        <p>
-          Imam Muslim reported in his Sahih, on the authority of Abdullah ibn Mughaffal, that Prophet Muhammad
-          (peace be upon him) said:
+          The adhan usually announces that the prayer time has begun. The Maliki school allows an early call
+          for Fajr.<Cite n={1} /> If your mosque gives two calls, check which one marks true dawn. Pray Fajr
+          once true dawn has arrived.<Cite n={2} />
+        </p>
+        <p>
+          ʿAbdullah ibn Mughaffal narrated this hadith from the Prophet Muhammad (peace be upon him):
         </p>
         <blockquote>
           <p lang="ar" dir="rtl">
-            &ldquo;بَيْنَ كُلِّ أَذَانَيْنِ صَلَاةٌ لِمَنْ شَاءَ&rdquo;
+            &ldquo;بَيْنَ كُلِّ أَذَانَيْنِ صَلَاةٌ&rdquo;
           </p>
-        </blockquote>        <p>
-          &ldquo;Between every two adhans there is a prayer, for whoever wishes.&rdquo; (Sahih Muslim 838)
+        </blockquote>
+        <p>
+          &ldquo;Between every two calls there is a prayer.&rdquo; (Sahih Muslim 838, excerpt)<Cite n={3} />
         </p>
         <p>
-          Scholars explain that the &ldquo;two adhans&rdquo; here means the adhan and the iqamah — the two calls that
-          bracket the congregational prayer. So the space between the calls isn&apos;t dead time. It&apos;s part of
-          the prayer time, and praying voluntarily inside it is something Prophet Muhammad (peace be upon him)
-          encouraged.
+          The two calls here are the adhan and iqamah. The Maliki commentary treats Maghrib as an exception.
+          For other prayers, the gap can give you time for voluntary prayer when appropriate.<Cite n={3} />
         </p>
         <h2>What is iqamah?</h2>
         <p>
@@ -1291,60 +715,36 @@ export const BLOG_ARTICLES: Article[] = [
           </li>          <li>
             <strong>At Taqwa Masjid:</strong> its published weekday row copies each adhan time into the iqamah column,
             so the gap on that row is zero minutes. Its Friday Jumu&apos;ah time is listed separately that day, at
-            13:45 — a reminder to read the Friday line rather than assuming the weekday pattern carries over.
+            13:45. Check the Friday line for the congregation time that day.
           </li>
         </ul>
         <p>
-          Maghrib works the other way round. Because Maghrib is prayed soon after sunset, its iqamah is usually only
-          a few minutes after the adhan — some mosques publish &ldquo;adhan + 5&rdquo; or simply use the adhan time
-          itself. A mosque may leave a much longer gap between dawn and the Fajr iqamah. The congregation must
-          start before sunrise, when Fajr&apos;s prayer time ends. Check your mosque&apos;s published iqamah for
-          the gap it uses that day.
+          Maghrib is normally prayed soon after sunset. Some mosques publish &ldquo;adhan + 5&rdquo; or list
+          the same time for both calls. A mosque may leave a longer gap between dawn and the Fajr iqamah.
+          Fajr&apos;s window ends at sunrise.<Cite n={4} /> Check your mosque&apos;s published iqamah to see
+          how much time you have.
         </p>
         <h2>Which time should you aim for?</h2>
         <p>
-          If you&apos;re praying in a mosque, aim for the iqamah — and get there before it, so you&apos;re ready when
-          the congregation stands. Arriving exactly at iqamah usually means joining the rows late or missing the
-          opening takbir. If you&apos;re praying alone or at home, any time inside the window that starts at the adhan
-          is the prayer time itself. On Fridays the midday prayer is replaced by Jumu&apos;ah, so mosques publish a
-          separate <Link href="/blog/jummah-prayer-time">Jumu&apos;ah time</Link> instead of a normal Dhuhr iqamah.
+          If you&apos;re praying in a mosque, arrive before the iqamah so you&apos;re ready when the
+          congregation stands. Arriving exactly at iqamah usually means joining the rows late or missing the
+          opening takbir. If you&apos;re praying alone or at home, check that the prayer time has entered. On
+          Fridays, mosques publish a separate <Link href="/blog/jummah-prayer-time">Jumu&apos;ah time</Link>{" "}
+          instead of a normal Dhuhr iqamah.
         </p>
         <h2>Does praying alone still have an iqamah?</h2>
         <p>
-          Not in the same way. The iqamah announces a congregation, so when you&apos;re praying on your own the
-          practical question changes: has the prayer time started, yes or no?           That&apos;s the adhan&apos;s job. The schools discuss whether iqamah is recommended for a lone
-          worshipper, but nobody needs to wait for anybody else&apos;s iqamah to pray at home. What most people actually need from a timetable on a normal day is both
-          pieces of information at once — the adhan, so they know the window has opened, and the iqamah, so they know
-          when their mosque is praying if they want to join it. That&apos;s why mosque pages here show the two side by
-          side instead of picking one.
+          In the Maliki school, the iqamah is recommended even when you pray alone.<Cite n={1} /> You can pray
+          once the prayer time has entered without waiting for the mosque&apos;s scheduled iqamah.
         </p>
         <h2>Why is Maghrib&apos;s iqamah almost the same as its adhan?</h2>
         <p>
-          Because Maghrib&apos;s window is the shortest of the five prayers: it runs from sunset until the twilight
-          fades, and mosques don&apos;t leave much of that window unused. So you&apos;ll often see Maghrib iqamah at
-          the adhan plus a few minutes, or exactly at the adhan. At Fajr, a mosque can give people more time to
-          arrive after dawn. The sunrise entry (shurooq) shows when Fajr&apos;s window closes.
+          In the well-known Maliki position, Maghrib&apos;s preferred time begins at sunset and lasts long
+          enough to prepare and pray. The school distinguishes this from the later window for someone with a
+          valid excuse.<Cite n={5} /> That helps explain why mosques often schedule Maghrib soon after sunset.
         </p>
         <p>
           Read more: <Link href="/blog/why-prayer-times-differ">Why do prayer times differ between mosques and apps?</Link>
-        </p>
-        <p>
-          ʿIzz ibn ʿAbd al-Salam, in <em>al-Ghāya fī Ikhtiṣār al-Nihāya</em>, vol. 2, p. 17, writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;الغرض من الأذان: الإعلام بدخول الوقت، والدعاء إلى الصلاة، ومن الإقامة: إعلام من حضر أو قرب مكانه
-            بقيام الصلاة&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;The purpose of the adhan is to announce the entry of the time and to call to the prayer; and of the
-          iqamah, to inform whoever is present, or nearby, that the prayer is being stood for.&rdquo;
-        </p>
-        <p>          That&apos;s the definition in one line: the adhan announces a time, the iqamah announces a
-          congregation. Once you see it that way, the timetable stops looking like two competing answers and starts
-          looking like two different pieces of information — both of which you need, depending on how you&apos;re
-          praying.
         </p>
         <h2>What should you do next?</h2>
         <p>
@@ -1357,89 +757,83 @@ export const BLOG_ARTICLES: Article[] = [
       </>
     ),
     sources: [
-      turath("Sahih Muslim 838, vol. 1, p. 573", 1727, 1870),
-      turath("al-Sanʿani, al-Tahbir, vol. 5, p. 83 (citing Sahih Muslim 612)", 14309, 2894),
-      turath("ʿIzz ibn ʿAbd al-Salam, al-Ghaya fi Ikhtisar al-Nihaya, vol. 2, p. 17", 127703, 413),
+      turath("Ibn al-Jallab, al-Tafriʿ, vol. 1, p. 60 (the calls to prayer)", 14590, 46),
+      turath("al-Sawi, Hashiyat al-Sharh al-Saghir, vol. 1, p. 84 (true dawn and the Fajr window)", 150969, 83),
+      turath("al-Sawi, Hashiyat al-Sharh al-Saghir, vol. 1, p. 145 (voluntary prayer between the two calls)", 150969, 144),
+      turath("Sharh al-Tafriʿ, vol. 1, p. 496 (Fajr and sunrise)", 30159, 480),
+      turath("al-Sawi, Hashiyat al-Sharh al-Saghir, vol. 1, p. 83 (the preferred time for Maghrib)", 150969, 82),
     ],
   },
   {
     slug: "why-prayer-times-differ",
     title: "Why do prayer times differ between mosques and apps?",
     description:
-      "Calculated apps, mosque timetables and neighbouring mosques often disagree by minutes — sometimes by much more. Here is why, and which time to follow.",
+      "Calculated apps, mosque timetables and neighbouring mosques can differ by minutes or more. Here is why, and which time to follow.",
     published: "2026-12-11",
     body: (
       <>
         <p>
-          Short answer: an app that calculates times from your coordinates is using one set of conventions. A mosque
-          publishes its own timetable, following the conventions its community uses, and then sets its own iqamah
-          (congregation) times on top. Neither is automatically &ldquo;wrong&rdquo; — they&apos;re answering different
-          questions. A calculator estimates when each prayer time begins. A mosque timetable tells you when that
-          mosque is actually praying.
+          Short answer: an app that calculates times from your coordinates is using one set of conventions. A
+          mosque publishes its own timetable, following the conventions its community uses, and then sets its
+          own iqamah (congregation) times on top. The two sources answer different questions. A calculator
+          estimates when each prayer time begins. A mosque timetable tells you when that mosque is actually
+          praying.
         </p>
         <h2>How big is the difference in one city?</h2>
         <p>
-          Take Sheffield on Friday, December 11th, 2026, using timetables published by local mosques. That day, Fajr
-          adhan ranged from 05:53 at At Taqwa Masjid to 06:43 at Firth Park Cultural Centre and Masjid Sunnah. Do the
-          subtraction: 06:43 minus 05:53 equals 50 minutes. Isha adhan ranged from 17:14 at Masjid Sunnah to 18:15 at
-          Wybourn Islamic Centre — 18:15 minus 17:14 equals 61 minutes. And Fajr iqamah ranged from 05:53 at At
-          Taqwa (its published row lists iqamah at the adhan time) to 07:30 at Al Huda Academy: 07:30 minus 05:53 equals 97 minutes.
+          Take Sheffield on Friday, December 11th, 2026, using timetables published by local mosques. That day,
+          Fajr adhan ranged from 05:53 at At Taqwa Masjid to 06:43 at Firth Park Cultural Centre and Masjid
+          Sunnah. Do the subtraction: 06:43 minus 05:53 equals 50 minutes. Isha adhan ranged from 17:14 at
+          Masjid Sunnah to 18:15 at Wybourn Islamic Centre, a gap of 61 minutes (18:15 minus 17:14). And Fajr
+          iqamah ranged from 05:53 at At Taqwa (its published row lists iqamah at the adhan time) to 07:30 at Al
+          Huda Academy: 07:30 minus 05:53 equals 97 minutes.
         </p>
         <p>
           Location can&apos;t explain that. These mosques are a few miles apart, and a few miles of latitude shifts
-          dawn by minutes, not by an hour and a half. The spread comes from choices, not geography.
+          dawn by much less than the spread shown here. To find out why one mosque publishes a particular time,
+          check its timetable notes or ask the mosque.
         </p>
         <h2>Do mosques follow different conventions for the adhan?</h2>
         <p>
-          Yes. Fajr begins at dawn and Isha begins when the twilight disappears, and there&apos;s no single universally used definition of dawn or the end of twilight. Mosques and timetable publishers choose their own conventions, and schools of law
-          differ on some calculations, such as the afternoon Asr time. Two honest timetables for the same city can
-          therefore disagree by tens of minutes at Fajr — exactly what the Sheffield numbers show.
+          In the Maliki school, Fajr begins at true dawn and Isha begins when the red twilight
+          disappears.<Cite n={1} /> The start of Asr is around the point when an object&apos;s shadow has
+          grown by its own length beyond its shadow at solar noon.<Cite n={2} /><Cite n={3} /> Timetable
+          publishers can use different conventions to turn those markers into clock times, and schools differ
+          on some markers, including Asr.
         </p>
         <h2>Is iqamah part of the difference too?</h2>
-        <p>          It&apos;s much of the remaining difference. The adhan gets you into the prayer time; the iqamah is when
-          this congregation stands. Mosques set iqamah around their community: work and school hours, travel in the dark
-          for Fajr, room size, and how many people attend. Many mosques also delay Fajr and Isha a little beyond the
-          earliest possible start of the prayer window, as a precaution. That&apos;s a deliberate choice by the
-          mosque, not an error in anyone&apos;s maths.
+        <p>
+          Yes. The iqamah is when this congregation stands to pray within the prayer time. Mosques set it around
+          local circumstances such as work, school and travel to the mosque.
         </p>
         <h2>So why doesn&apos;t the app just match the mosque?</h2>
         <p>
           Because a calculator knows your coordinates, not your mosque. Many prayer apps calculate times from latitude
           and longitude alone, using one fixed set of conventions for everybody. That&apos;s useful if you&apos;re
           somewhere with no published timetable, but the result won&apos;t match a specific mosque whose congregation
-          prays to its own timetable. If an app and your mosque disagree, the mosque you&apos;re praying at is the one
-          that counts for praying with them.
+          prays to its own timetable. Use the mosque&apos;s posted iqamah to plan when to join its congregation.
         </p>
         <h2>Can a difference ever mean somebody made a mistake?</h2>
         <p>
-          Yes, and it&apos;s worth knowing how to tell. A difference of a few minutes between two mosques is usually
-          conventions and iqamah choices, as the Sheffield example above shows. But if one timetable is wildly out —
-          an hour or more from every mosque around it, or a time that doesn&apos;t move sensibly through the month —
-          that&apos;s when you check it against the mosque&apos;s own published timetable. We don&apos;t calculate our
-          way out of disagreements: if a time looks wrong, we check it against what the mosque publishes and fix it
-          from there. You can do the same check yourself before you rely on any source, including us.
+          Yes, and it&apos;s worth knowing how to tell. A difference of a few minutes between two mosques is
+          usually conventions and iqamah choices, as the Sheffield example above shows. Check the mosque&apos;s
+          own timetable if a time differs by an hour or more from nearby mosques or changes unexpectedly during
+          the month. We don&apos;t calculate our way out of disagreements: if a time looks wrong, we check it
+          against what the mosque publishes and fix it from there. You can do the same check yourself before you
+          rely on any source, including us.
         </p>
         <h2>What does Masjidly do when mosques disagree?</h2>
         <p>
-          Nothing to reconcile — because there&apos;s nothing to reconcile. Each mosque&apos;s page shows that
-          mosque&apos;s published adhan and iqamah, exactly as published, even when the mosque across town differs by
-          50 minutes at Fajr. The <Link href="/compare">compare page</Link> exists precisely so you can see those
-          differences side by side instead of wondering whether your app is broken. Where a mosque hasn&apos;t
-          published a time, we leave the gap empty rather than filling it with a calculation dressed up as a mosque
-          time. An honest gap tells you more than a confident guess.
+          Each mosque&apos;s page shows that mosque&apos;s published adhan and iqamah, exactly as published,
+          even when the mosque across town differs by 50 minutes at Fajr. The <Link href="/compare">compare
+          page</Link> exists precisely so you can see those differences side by side instead of wondering
+          whether your app is broken. Where a mosque hasn&apos;t published a time, we leave the gap empty rather
+          than filling it with a calculation dressed up as a mosque time. An honest gap tells you more than a
+          confident guess.
         </p>
         <p>
-          ʿIzz ibn ʿAbd al-Salam, in <em>al-Ghāya fī Ikhtiṣār al-Nihāya</em>, vol. 2, p. 17, writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;الغرض من الأذان: الإعلام بدخول الوقت، والدعاء إلى الصلاة&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;The purpose of the adhan is to announce the entry of the time and to call to the prayer.&rdquo; An
-          announcement serves the people who hear it. A timetable published by your mosque is that announcement,
-          written down in advance — which is why it beats a generic calculation whenever the two disagree.
+          The Maliki school permits an early adhan for Fajr.<Cite n={4} /> Ask your mosque which time marks
+          true dawn if it gives two calls.
         </p>
         <p>
           Read more: <Link href="/blog/adhan-and-iqamah">Adhan and iqamah: what&apos;s the difference?</Link>
@@ -1447,22 +841,21 @@ export const BLOG_ARTICLES: Article[] = [
         <h2>Does travelling change which times you follow?</h2>
         <p>
           It changes the timetable, not the principle. At home, your mosque&apos;s published iqamah is the
-          congregation time you plan around. Travelling, the mosque nearest wherever you actually are becomes the
-          relevant timetable — and its iqamah is set by that community, not by the one you left. That&apos;s why the
-          directory is organised by mosque rather than by one calculation for a whole city: open the mosque
-          you&apos;ll pray in, read its adhan and iqamah for that day, and plan to the iqamah. If you&apos;re praying
-          alone on the journey, the adhan of that place still marks your window. Either way, you&apos;re following a
-          published timetable for a real place, not an estimate for a pair of coordinates.
+          congregation time you plan around. Travelling, the mosque nearest wherever you actually are becomes
+          the timetable to check for the local iqamah. That&apos;s why the directory is organised by mosque
+          rather than by one calculation for a whole city: open the mosque you&apos;ll pray in, read its adhan
+          and iqamah for that day, and plan to the iqamah. If you&apos;re praying alone on the journey, look up
+          the prayer window for your destination. At Fajr, check whether the local mosque calls adhan before
+          true dawn.
         </p>
         <h2>Which time should you follow?</h2>
         <ul>
           <li>
-            <strong>Praying in a mosque:</strong> follow that mosque&apos;s iqamah. Arrive before it — the khutbah on
-            Fridays and the rows forming up aren&apos;t in a calculator either.
+            <strong>Praying in a mosque:</strong> plan to arrive before the published iqamah. On Fridays, check
+            when the khutbah begins.
           </li>
           <li>
-            <strong>Praying alone:</strong> any time inside the window that starts at the adhan is the prayer time.
-            Use one timetable consistently, whether it&apos;s a mosque&apos;s or a calculator&apos;s.
+            <strong>Praying alone:</strong> check that the prayer&apos;s time has entered and pray within its window.
           </li>
           <li>
             <strong>Comparing mosques:</strong> use published timetables, not estimates. Our{" "}
@@ -1470,16 +863,27 @@ export const BLOG_ARTICLES: Article[] = [
             timetables.
           </li>
         </ul>
+        <p>
+          If you&apos;re unsure whether the prayer time has started, check and wait until you&apos;re sure or
+          reasonably confident that it has.<Cite n={5} />
+        </p>
+        <p>
+          If a listed time surprises you, check it with the mosque before relying on it.
+        </p>
         <h2>What should you do next?</h2>
         <p>
-          Masjidly never calculates prayer times, so there&apos;s nothing to reconcile: every adhan and iqamah here
-          comes from a timetable a mosque publishes, and where a mosque hasn&apos;t published a time we leave it out
-          rather than guess. See our <Link href="/faq">FAQs</Link> for how the times are sourced, or check{" "}
-          <Link href="/mosques">your mosque&apos;s page</Link> before your next prayer.
+          Check the published times on <Link href="/mosques">your mosque&apos;s page</Link>, or use the <Link
+          href="/compare">compare page</Link> to see nearby congregations and their times.
         </p>
       </>
     ),
-    sources: [turath("ʿIzz ibn ʿAbd al-Salam, al-Ghaya fi Ikhtisar al-Nihaya, vol. 2, p. 17", 127703, 413)],
+    sources: [
+      turath("al-Sawi, Hashiyat al-Sharh al-Saghir, vol. 1, p. 84 (true dawn and red twilight)", 150969, 83),
+      turath("al-Sawi, Hashiyat al-Sharh al-Saghir, vol. 1, p. 82 (Dhuhr and Asr)", 150969, 81),
+      turath("al-Sawi, Hashiyat al-Sharh al-Saghir, vol. 1, p. 83 (the Dhuhr and Asr boundary)", 150969, 82),
+      turath("Ibn al-Jallab, al-Tafriʿ, vol. 1, p. 60 (the calls to prayer)", 14590, 46),
+      turath("al-Hattab, Mawahib al-Jalil, vol. 1, p. 405 (prayer time and Jumuʿah)", 569, 404),
+    ],
   },
   {
     slug: "jummah-prayer-time",
@@ -1490,15 +894,14 @@ export const BLOG_ARTICLES: Article[] = [
     body: (
       <>
         <p>
-          Short answer: Jumu&apos;ah time is set by each mosque, not calculated like the weekday prayers. In Sheffield
-          on Friday, December 11th, 2026, published Jumu&apos;ah iqamah times ranged from 12:15 at Al Rahman Mosque to
-          14:00 at Darululoom Siddiqia Masjid and Jamia Masjid Ghausia. Subtract the earliest from the latest: 14:00
-          minus 12:15 equals 105 minutes. Some mosques hold more than one sitting — Baitul Mukarram Sheffield listed
-          two that day, at 12:45 and 13:30, which is 45 minutes apart. So if you&apos;re asking &ldquo;what time is
-          Jumu&apos;ah?&rdquo;, the honest answer is: at your mosque, whenever your mosque says so.
+          Short answer: Each mosque schedules Jumu&apos;ah within the prayer&apos;s legal window. In Sheffield
+          on Friday, December 11th, 2026, published Jumu&apos;ah iqamah times ranged from 12:15 at Al Rahman
+          Mosque to 14:00 at Darululoom Siddiqia Masjid and Jamia Masjid Ghausia. Subtract the earliest from the
+          latest: 14:00 minus 12:15 equals 105 minutes. Some mosques hold more than one sitting. Baitul Mukarram
+          Sheffield listed two that day, at 12:45 and 13:30, which is 45 minutes apart. Check the schedule for
+          the mosque and sitting you plan to attend.
         </p>
         <h2>What does the Qur&apos;an say about Friday?</h2>
-        <p>Allah تبارك وتعالى says:</p>
         <blockquote>
           <p lang="ar" dir="rtl">
             &ldquo;يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا نُودِيَ لِلصَّلَاةِ مِن يَوْمِ الْجُمُعَةِ فَاسْعَوْا إِلَىٰ ذِكْرِ
@@ -1507,17 +910,19 @@ export const BLOG_ARTICLES: Article[] = [
         </blockquote>
         <p>
           &ldquo;O you who believe, when the call to prayer is made on Friday, hasten to the remembrance of Allah
-          تبارك وتعالى and leave commerce.&rdquo; (Qur&apos;an 62:9) Notice what the verse fixes and what it
-          doesn&apos;t: it fixes that there&apos;s a call, a gathering, and a remembrance to hasten to on Friday. It          doesn&apos;t fix a clock time — so mosques set the hour themselves, within the legal window for
-          Jumu&apos;ah (which schools define differently, including on starting before midday), around their
-          communities.
+          تبارك وتعالى and leave commerce.&rdquo; (Qur&apos;an 62:9)<Cite n={1} /><Cite n={2} />
+        </p>
+        <p>
+          In the Maliki school, Jumuʿah begins after the sun passes its highest point. Praying early in that
+          window is preferred.<Cite n={3} />
         </p>
         <h2>Is the listed time the khutbah or the prayer?</h2>
         <p>
-          The khutbah (sermon) comes first, then the congregation prays. A published Jumu&apos;ah time may be the
-          start of the khutbah or the start of the prayer (jamaat). East London Mosque lists both times separately.
-          Zakariya Masjid&apos;s winter schedule from October 30th, 2026 gives the khutbah starts as 12:20 and 13:15.
-          Check how your mosque labels its time and aim to be seated before the khutbah begins.
+          In the Maliki school, two sermons, or khutbahs, come before the Friday prayer.<Cite n={4} /> A
+          published Jumuʿah time may mean the start of the sermon or the start of the prayer. East London
+          Mosque lists both separately. Zakariya Masjid&apos;s winter schedule from October 30th, 2026 gives
+          sermon starts of 12:20 and 13:15. Check how your mosque labels its time and aim to arrive before
+          the first sermon begins.
         </p>
         <h2>Why do mosques start at different times?</h2>
         <p>
@@ -1535,36 +940,19 @@ export const BLOG_ARTICLES: Article[] = [
           </li>
           <li>Open its page and look for the Jumu&apos;ah time shown with that week&apos;s timetable.</li>
           <li>
-            Travelling and need any mosque for Friday prayer? The directory lists mosques by city — pick the nearest
+            Travelling and need any mosque for Friday prayer? The directory lists mosques by city. Pick the nearest
             one and check its time before you set off.
           </li>
         </ol>
         <h2>Can you rely on last week&apos;s Jumu&apos;ah time?</h2>
         <p>
-          Usually, but check anyway — it costs a minute. Mosques adjust Friday times seasonally and for Ramadan, and
-          a time that worked in December may not be the time kept in spring or during the fasting month, when the
-          whole timetable shifts. The Jumu&apos;ah time sits inside the mosque&apos;s weekly timetable, so the habit
-          to build is simple: when you check the week&apos;s times, check Friday&apos;s Jumu&apos;ah line with them
-          rather than carrying last week&apos;s number in your head. Thursday night is soon enough, and it turns
-          Friday morning into an ordinary journey instead of a negotiation with a clock you half-remember.
-        </p>
-        <p>          Al-Shirazi&apos;s text in <em>al-Majmūʿ</em>, vol. 4, p. 513 — which al-Nawawi endorses for his school —
-          states that Jumu&apos;ah is not valid until two khutbahs precede it. Al-Nawawi immediately records that Abu
-          Hanifa held one khutbah sufficient, so the count itself is a school matter:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;ولا تصح الجمعة حتى يتقدمها خطبتان&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Jumu&apos;ah does not stand valid until two khutbahs have preceded it.&rdquo; Al-Nawawi also records
-          the distinction his school draws: the khutbah of Jumu&apos;ah comes before its prayer, while the khutbah of
-          Eid comes after its prayer.
-        </p>
-        <p>
-          If your mosque lists the prayer time alone, ask when the khutbah starts so you can hear it from the
-          beginning.
+          Usually, but it takes just a minute to check. Mosques adjust Friday times seasonally and for Ramadan,
+          and a time that worked in December may not be the time kept in spring or during the fasting month,
+          when the whole timetable shifts. The Jumu&apos;ah time sits inside the mosque&apos;s weekly timetable,
+          so the habit to build is simple: when you check the week&apos;s times, check Friday&apos;s
+          Jumu&apos;ah line with them rather than carrying last week&apos;s number in your head. Thursday night
+          is soon enough, and it turns Friday morning into an ordinary journey instead of a negotiation with a
+          clock you half-remember.
         </p>
         <h2>How early should you actually arrive?</h2>
         <p>
@@ -1573,26 +961,30 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <h2>What if you&apos;re travelling on a Friday?</h2>
         <p>
-          Then your mosque&apos;s time doesn&apos;t travel with you — the destination mosque&apos;s time does. Search
-          the directory for mosques in the city you&apos;ll be in, open one near where you&apos;ll be at lunchtime,
-          and check its Jumu&apos;ah time before you set off, not when you arrive. Remember the Sheffield spread:
-          12:15 in one place, 14:00 in another, two sittings at a third. A traveller who assumes the first time they
-          heard that morning still has an hour and three-quarters between those extremes to get wrong. Two minutes in
-          the directory on Thursday night removes the guesswork entirely.
+          In the Maliki school, a traveller who qualifies for the travel exemption can pray Dhuhr instead of
+          attending Jumuʿah. If you join a valid Jumuʿah, it fulfils your Dhuhr obligation.<Cite n={5} /> If
+          you&apos;re planning to attend, check the destination mosque&apos;s time before you set off.
         </p>
         <p>
           Read more: <Link href="/blog/adhan-and-iqamah">Adhan and iqamah: what&apos;s the difference?</Link>
         </p>
+        <p>
+          If the mosque lists just one time, ask whether it marks the start of the khutbah or the prayer.
+        </p>
         <h2>What should you do next?</h2>
-        <p>          For those obliged to attend, Jumu&apos;ah replaces the weekday Dhuhr prayer on Fridays, so don&apos;t rely
-          on the ordinary Dhuhr iqamah that day. Check <Link href="/mosques">your mosque&apos;s timetable</Link> on Thursday night, set off early
+        <p>
+          Check <Link href="/mosques">your mosque&apos;s timetable</Link> on Thursday night, set off early
           enough to hear the khutbah, and see <Link href="/compare">how mosque times compare in your city</Link> if
           you&apos;re choosing between mosques.
         </p>
       </>
-    ),    sources: [
-      quran("62:9"),
-      turath("al-Nawawi, al-Majmuʿ, vol. 4, pp. 513-514", 2186, 2170),
+    ),
+    sources: [
+      turath("Ibn al-ʿArabi, Ahkam al-Qurʾan, vol. 4, p. 245 (Qurʾan 62:9)", 1464, 2133),
+      turath("Ibn al-ʿArabi, Ahkam al-Qurʾan, vol. 4, pp. 251 to 252 (responding to the call and leaving trade)", 1464, 2139),
+      turath("al-Hattab, Mawahib al-Jalil, vol. 1, p. 405 (prayer time and Jumuʿah)", 569, 404),
+      turath("al-Sawi, Hashiyat al-Sharh al-Saghir, vol. 1, p. 178 (the two khutbahs)", 150969, 177),
+      turath("al-Sawi, Hashiyat al-Sharh al-Saghir, vol. 1, p. 177 (travellers and the Dhuhr obligation)", 150969, 176),
       {
         label: "East London Mosque, prayer times (khutbah and jamaat listed separately)",
         href: "https://www.eastlondonmosque.org.uk/prayers",
@@ -1613,40 +1005,42 @@ export const BLOG_ARTICLES: Article[] = [
     body: (
       <>
         <p>
-          Short answer: Ramadan 2027 is expected to begin on the evening of Sunday, February 7th, 2027, with the first
-          day of fasting on Monday, February 8th, 2027. It will run for 29 or 30 days, so the last fast falls around
-          March 8th or March 9th, 2027, and Eid al-Fitr is expected on Tuesday, March 9th or Wednesday, March 10th,
-          2027. All of these dates are subject to the sighting of the moon — your mosque&apos;s announcement is what
-          counts, not any calendar, including this one.
+          Short answer: Ramadan 2027 is expected to begin on the evening of Sunday, February 7th, 2027, with the
+          first day of fasting on Monday, February 8th, 2027. It will run for 29 or 30 days, so the last fast
+          falls around March 8th or March 9th, 2027, and Eid al-Fitr is expected on Tuesday, March 9th or
+          Wednesday, March 10th, 2027. These dates depend on the moon sighting. Check your mosque&apos;s
+          announcement for the confirmed dates.
         </p>
         <h2>How do we work out the expected ending?</h2>
         <p>
-          With the count itself. If the first fast is Monday, February 8th, 2027, then February has 28 days in 2027,
-          so February 8th to February 28th inclusive is 21 days (28 minus 8, plus 1, equals 21). A 29-day Ramadan
-          would end 8 days into March: day 22 is March 1st, so day 29 is March 8th. Eid would follow on March 9th.
-          A 30-day Ramadan ends one day later, on March 9th, with Eid on March 10th. That single day of difference —
-          29 or 30 — is the whole reason two Eid dates circulate every year.
+          With the count itself. If the first fast is Monday, February 8th, 2027, then February has 28 days in
+          2027, so February 8th to February 28th inclusive is 21 days (28 minus 8, plus 1, equals 21). A 29-day
+          Ramadan would end 8 days into March: day 22 is March 1st, so day 29 is March 8th. Eid would follow on
+          March 9th. A 30-day Ramadan ends one day later, on March 9th, with Eid on March 10th. The two possible
+          month lengths account for the two expected Eid dates.
         </p>
         <h2>Why &ldquo;expected&rdquo;?</h2>
         <p>
           Islamic months begin with the new crescent moon. Calendar predictions can tell us when the crescent is
-          likely to be visible, but communities that wait for sighting — and mosques that announce the start locally —
-          may begin a day later than a calculated calendar. The practical rule is the one in{" "}
+          likely to be visible, but communities that wait for a sighting may begin a day later than a calculated
+          calendar. The practical rule is the one in{" "}
           <Link href="/blog/how-to-prepare-for-ramadan">preparing for Ramadan</Link>: find out where your mosque
           announces the start, and follow that.
         </p>
         <p>
-          Imam al-Bukhari reported in his Sahih, on the authority of Abu Huraira, that Prophet Muhammad (peace be upon him) said:
+          A hadith on moon sighting gives the rule for when the crescent isn&apos;t seen:
         </p>
         <blockquote>
           <p lang="ar" dir="rtl">
-            &ldquo;صُومُوا لِرُؤْيَتِهِ وَأَفْطِرُوا لِرُؤْيَتِهِ، فَإِنْ غُبِّيَ عَلَيْكُمْ فَأَكْمِلُوا عِدَّةَ شَعْبَانَ
-            ثَلَاثِينَ&rdquo;
+            &ldquo;صُومُوا لِرُؤْيَتِهِ ... فَإِنْ غُمَّ عَلَيْكُمْ فَأَكْمِلُوا الْعِدَّةَ ثَلَاثِينَ&rdquo;
           </p>
         </blockquote>
         <p>
-          &ldquo;Fast when you see it and break the fast when you see it. If it isn&apos;t clear to you, complete the
-          count of Sha&apos;ban at thirty.&rdquo; (Sahih al-Bukhari 1909)
+          &ldquo;Fast when you see it … If it is obscured from you, complete the count at thirty.&rdquo;<Cite n={1} />
+        </p>
+        <p>
+          This is the report recorded in Sahih al-Bukhari and Sahih Muslim. The dates below are for planning
+          until the month is confirmed.
         </p>
         <h2>What are the expected key dates?</h2>
         <ul>
@@ -1666,71 +1060,63 @@ export const BLOG_ARTICLES: Article[] = [
           </li>          <li>
             <strong>The last ten nights:</strong> expected to begin around the evening of February 27th, 2027. If the
             first fast is February 8th, Ramadan day 21 is February 28th (8 plus 20 days), and its night begins at
-            sunset on February 27th — so the last ten nights start that evening.
+            sunset on February 27th, so the last ten nights start that evening.
           </li>
         </ul>
         <h2>What if your mosque starts a day later than the calendar?</h2>
         <p>
-          Then every date in this post shifts by one, and that&apos;s normal. Work the count from your mosque&apos;s
-          announcement instead: if your first fast is Tuesday, February 9th, 2027 rather than Monday, February 8th,
-          then a 29-day month ends on March 9th (February 9th to February 28th inclusive is 20 days, so day 29 is
-          March 9th), and Eid follows on March 10th. A 30-day month pushes both by one more day. The method
-          doesn&apos;t change — only the starting day does. That&apos;s why we publish timetables mosque by mosque
-          rather than one national Ramadan calendar: the announcement your community actually follows is the one that
-          counts.
+          Then every date in this post shifts by one, and that&apos;s normal. Work the count from your
+          mosque&apos;s announcement instead: if your first fast is Tuesday, February 9th, 2027 rather than
+          Monday, February 8th, then a 29-day month ends on March 9th (February 9th to February 28th inclusive
+          is 20 days, so day 29 is March 9th), and Eid follows on March 10th. A 30-day month pushes both by one
+          more day. Use the same count from the new starting day. That&apos;s why we publish timetables mosque
+          by mosque rather than one national Ramadan calendar: the announcement your community actually follows
+          is the one that counts.
         </p>
         <h2>How do the expected dates affect makeup fasts?</h2>
         <p>
-          They set your deadline. Suppose you missed five days last Ramadan and still owe five makeup fasts. Shaʿban
-          ends when Ramadan begins, so if the first fast is February 8th, 2027, your makeup days have to fit before
-          then. The days immediately before are the worst time to discover that: by February 6th you&apos;d have
-          February 6th and February 7th left — two days for five fasts, which doesn&apos;t work. Count what you owe
-          in December or January instead, while the arithmetic still has room in it, and pace the makeup days through
-          Shaʿban. <Link href="/blog/how-to-prepare-for-ramadan">How to prepare for Ramadan</Link> works through a
-          full example with a real Sheffield timetable.
+          If you can make up your missed fasts before Ramadan, plan from the expected first day. In the Maliki
+          school, neglecting to make them up when able until the next Ramadan adds fidya, and the fasts remain
+          due.<Cite n={2} /> Suppose you missed five days last Ramadan and still owe five makeup fasts. Shaʿban
+          ends when Ramadan begins, so if the first fast is February 8th, 2027, your makeup days have to fit
+          before then. The days immediately before are the worst time to discover that: by February 6th
+          you&apos;d have February 6th and February 7th left, which leaves room for only two of the five fasts.
+          Count what you owe in December or January instead, while the arithmetic still has room in it, and pace
+          the makeup days through Shaʿban. <Link href="/blog/how-to-prepare-for-ramadan">How to prepare for
+          Ramadan</Link> works through a full example with a real Sheffield timetable.
         </p>
         <h2>When will Ramadan timetables be published?</h2>
         <p>
-          Mosque by mosque, in the weeks before the month begins — and not all at once. Some mosques publish a full
-          Ramadan timetable months ahead; others confirm their arrangements closer to Shaʿban, once the month&apos;s
-          congregational times are settled. That&apos;s why this page gives you expected dates to plan around, while
-          the actual suhoor and iftar times come from your mosque&apos;s own Ramadan file. As mosques publish theirs
-          for 2027, they&apos;ll appear on the <Link href="/ramadan/timetables">Ramadan timetables page</Link>. If
-          your mosque publishes a timetable we don&apos;t have yet, sending it to us through the contact page gets it
-          listed for everyone else in your city too.
-        </p>
-        <p>          Al-Babarti, commenting on al-Marghinani&apos;s <em>al-Hidāya</em> in <em>al-ʿInāya ʿalā al-Hidāya</em>,
-          vol. 2, p. 313, states the ruling for the doubtful case:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;وينبغي للناس أن يلتمسوا الهلال في اليوم التاسع والعشرين من شعبان، فإن رأوه صاموا، وإن غم عليهم أكملوا
-            عدة شعبان ثلاثين يومًا ثم صاموا&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;People should seek the crescent on the twenty-ninth day of Shaʿban. If they see it, they fast. If it
-          is obscured from them, they complete the count of Shaʿban at thirty days, then fast.&rdquo; His reason is
-          worth holding onto: the original state is that the month continues, and it isn&apos;t left except on
-          evidence.
+          Mosques publish their timetables at different points in the weeks before Ramadan. Some mosques publish
+          a full Ramadan timetable months ahead; others confirm their arrangements closer to Shaʿban, once the
+          month&apos;s congregational times are settled. That&apos;s why this page gives you expected dates to
+          plan around, while the actual suhoor and iftar times come from your mosque&apos;s own Ramadan file. As
+          mosques publish theirs for 2027, they&apos;ll appear on the <Link href="/ramadan/timetables">Ramadan
+          timetables page</Link>. If your mosque publishes a timetable we don&apos;t have yet, sending it to us
+          through the contact page gets it listed for everyone else in your city too.
         </p>
         <p>
           Read more: <Link href="/blog/how-to-prepare-for-ramadan">How to prepare for Ramadan</Link>
         </p>
+        <p>
+          That&apos;s why a date that looks likely on a calendar can still move by a day.
+        </p>
         <h2>What should you do next?</h2>
         <p>
-          Ramadan timetables are published mosque by mosque, and suhoor and iftar times depend on the adhan times your
-          mosque uses. When mosques publish their Ramadan 2027 timetables, we list them on the{" "}
+          Ramadan timetables are published mosque by mosque, and suhoor and iftar times depend on the adhan
+          times your mosque uses. When mosques publish their Ramadan 2027 timetables, we list them on the{" "}
           <Link href="/ramadan/timetables">Ramadan timetables page</Link>. Until then, read{" "}
           <Link href="/blog/suhoor-and-iftar">what is suhoor and iftar?</Link> and check your{" "}
           <Link href="/mosques">local mosque&apos;s page</Link>. Still owe makeup fasts from Ramadan 2026? Count them
-          now, while Sha&apos;ban still has room — <Link href="/blog/how-to-prepare-for-ramadan">preparing for
-          Ramadan</Link> works through the maths with a real timetable.
+          now, while Sha&apos;ban still has room. The guide to <Link
+          href="/blog/how-to-prepare-for-ramadan">preparing for Ramadan</Link> works through the maths with a
+          real timetable.
         </p>
       </>
-    ),    sources: [
-      bukhari(1909, 3062),
-      turath("al-Babarti, al-ʿInaya ʿala al-Hidaya (commenting on al-Marghinani), vol. 2, p. 313", 9403, 831),
+    ),
+    sources: [
+      turath("al-Lakhmi, al-Tabsira, vol. 2, p. 724 (establishing Ramadan and Eid)", 14591, 822),
+      turath("Meyara, al-Durr al-Thamin, vol. 1, p. 481 (feeding and delayed makeup fasts)", 14249, 475),
       {
         label: "Human Appeal UK, “When is Ramadan 2027?”",
         href: "https://humanappeal.org.uk/news/blogs/when-is-ramadan-2027",
@@ -1762,54 +1148,31 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <h2>Why are there two possible dates?</h2>
         <p>
-          Do the count from the expected start. If the first fast is Monday, February 8th, 2027, and February 2027
-          has 28 days, then February 8th to February 28th inclusive is 21 days (28 minus 8, plus 1, equals 21). The
-          29th day of Ramadan is therefore March 8th: day 22 is March 1st, so day 29 is March 8th. If the crescent is
-          sighted that evening, Eid is March 9th. If Ramadan completes thirty days, its last day is March 9th and Eid
-          is March 10th. Calculation-based calendars (such as Umm al-Qura) place Eid on Tuesday, March 9th,
-          2027. Communities that wait for the sighting of the Shawwal crescent may complete the month and celebrate on
-          Wednesday, March 10th, 2027. Both dates circulate because they come from different, well-established methods
-          — not because one side has made a mistake.
+          Do the count from the expected start. If the first fast is Monday, February 8th, 2027, and February
+          2027 has 28 days, then February 8th to February 28th inclusive is 21 days (28 minus 8, plus 1, equals
+          21). The 29th day of Ramadan is therefore March 8th: day 22 is March 1st, so day 29 is March 8th. If
+          the crescent is sighted that evening, Eid is March 9th. If Ramadan completes thirty days, its last day
+          is March 9th and Eid is March 10th. Calculation-based calendars (such as Umm al-Qura) place Eid on
+          Tuesday, March 9th, 2027. Communities that wait for the sighting of the Shawwal crescent may complete
+          the month and celebrate on Wednesday, March 10th, 2027. The two dates reflect the different ways
+          communities establish the start of Shawwal.
         </p>
         <h2>When is it confirmed?</h2>
         <p>
-          The crescent check is on the evening of the 29th day of Ramadan. That&apos;s Monday, March 8th, 2027 if
-          your community&apos;s first fast is February 8th. Allah تبارك وتعالى describes the end of the fasting
-          prescription in these words:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;وَلِتُكْمِلُوا الْعِدَّةَ وَلِتُكَبِّرُوا اللَّهَ عَلَىٰ مَا هَدَاكُمْ&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;…so that you complete the count, and magnify Allah تبارك وتعالى for having guided you.&rdquo;
-          (Qur&apos;an 2:185)
+          The crescent check is on the evening of the 29th of Ramadan. That&apos;s March 8th, 2027 if your
+          first fast is February 8th. In the Maliki school, a sighting of the Shawwal crescent can be
+          confirmed in person or by reliable testimony. Without a confirmed sighting, Ramadan completes
+          thirty days.<Cite n={1} />
         </p>
         <p>
-          Imam Muslim reported in his Sahih, on the authority of Abu Huraira, that the Prophet Muhammad (peace be
-          upon him) said:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;صوموا لرؤيته وأفطروا لرؤيته. فإن غمي عليكم الشَّهْرُ فَعُدُّوا ثَلَاثِينَ&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Fast when you see it and break the fast when you see it. If the month is obscured from you, count
-          thirty days.&rdquo; (Sahih Muslim 1081)
-        </p>
-        <p>
-          If the crescent is sighted, Eid is the next day. If the crescent isn&apos;t sighted, Ramadan completes
-          thirty days and Eid follows. In that case, the date can be known two evenings before Eid. Check your
-          mosque&apos;s announcement after the crescent check.
+          If that evening&apos;s sighting is confirmed, Eid is the following day. Otherwise, Ramadan completes
+          thirty days and Eid follows. Check your mosque&apos;s announcement after the crescent check.
         </p>
         <h2>What time is Eid prayer?</h2>
         <p>
-          Eid prayer is prayed in the morning, after sunrise, and the time is set by the mosque or prayer ground
-          hosting it. Many mosques hold more than one sitting on Eid morning because of numbers. There&apos;s no
-          reliable national &ldquo;Eid prayer time&rdquo; to look up — the time for you is the time at the mosque
-          you&apos;ll attend:
+          Eid prayer is held in the morning, once the sun has risen far enough for voluntary prayer. The mosque
+          or prayer ground announces its start time. Many mosques hold more than one sitting on Eid morning
+          because of numbers. Check the announcement for the mosque you&apos;ll attend:
         </p>
         <ol>
           <li>
@@ -1822,26 +1185,11 @@ export const BLOG_ARTICLES: Article[] = [
           </li>
           <li>Arrive early: Eid sittings fill up, and parking near large mosques is tightest on Eid morning.</li>
         </ol>
+        <h2>When does the Eid prayer window open?</h2>
         <p>
-          Ibn Hajar al-Haytami, in <em>al-Minhāj al-Qawīm</em>, vol. 1, p. 190, writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;ووقتها بعد طلوع الشمس إلى الزوال، ويسن تأخيرها إلى الارتفاع&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Its time is after the rising of the sun until the sun passes its meridian, and it is recommended to
-          delay it until the sun has risen [a spear&apos;s length].&rdquo;
-        </p>        <h2>What does &ldquo;after sunrise&rdquo; mean in clock time?</h2>
-        <p>
-          It means the window opens at sunrise. Ibn Hajar al-Haytami&apos;s text (quoted near the end of this post)
-          opens Eid prayer&apos;s time at sunrise and recommends delaying it until the sun has risen further — a
-          spear&apos;s length, in the classical description — while recording stricter views that don&apos;t reopen
-          it until that rise. No minute conversion is given in the text, and none should be invented: a spear&apos;s
-          length isn&apos;t fifteen minutes in any source we&apos;re citing. What you can do with a timetable is find
-          shurooq (sunrise) — Muslim Welfare House Sheffield lists it at 08:08 on December 11th, 2026 — and know the
-          window opens there. The actual Eid time is your mosque&apos;s announcement, closer to the date.
+          In the Maliki school, the window opens once the sun has risen far enough for voluntary prayer, and
+          closes when the sun passes its highest point.<Cite n={2} /> Shurooq on a timetable gives sunrise
+          itself. Check the mosque&apos;s announcement for its prayer time.
         </p>
         <h2>What if your mosque announces the other date?</h2>
         <p>
@@ -1852,13 +1200,17 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <h2>What should you sort out before Eid morning?</h2>
         <p>
-          Aim to give Zakat al-Fitr before the Eid prayer. If your mosque collects it, check when it needs your
-          contribution. Malik allows payment after the prayer in <em>al-Mudawwana</em>, and al-Nawawi explains in{" "}
-          <em>al-Majmu&apos;</em> that payment throughout Eid day is valid in the Shafiʿi school, with payment before
-          prayer preferred. Check which Eid sitting you&apos;ll attend and how you&apos;ll get there.
+          Aim to give Zakat al-Fitr after dawn and before leaving for the Eid prayer. You can also give it
+          one or two days early. Maliki sources give two views on when the obligation begins: sunset at the
+          start of Eid night, or dawn on Eid day.<Cite n={3} /> If you give after the prayer, it still
+          counts.<Cite n={4} /> Deliberately delaying past Eid day when you could have paid is sinful, and you
+          still owe it.<Cite n={5} />
         </p>
         <p>
           Read more: <Link href="/blog/zakat-al-fitr">What is Zakat al-Fitr?</Link>
+        </p>
+        <p>
+          If you&apos;re giving through a collector, ask when the food will reach the recipient.
         </p>
         <h2>What should you do next?</h2>
         <p>
@@ -1869,13 +1221,11 @@ export const BLOG_ARTICLES: Article[] = [
       </>
     ),
     sources: [
-      quran("2:185"),
-      muslim(1081, 2448),
-      bukhari(1503, 2436),
-      turath("Malik, al-Mudawwana, vol. 1, p. 385", 587, 273),
-      turath("al-Nawawi, al-Majmu', vol. 6, p. 128", 2186, 3034),
-      turath("Ibn Hajar al-Haytami, al-Minhaj al-Qawim, vol. 1, p. 190", 9973, 193),
-      turath("al-Nawawi, al-Majmuʿ, vol. 4, p. 513", 2186, 2170),
+      turath("al-Lakhmi, al-Tabsira, vol. 2, p. 724 (establishing Ramadan and Eid)", 14591, 822),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 271 (the Eid prayer window)", 21589, 269),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 349 (preferred timing and early payment)", 21589, 347),
+      turath("Sahnun, al-Mudawwana, vol. 1, p. 385 (payment after Eid prayer)", 587, 273),
+      turath("al-Dardir with al-Dasuqi, al-Sharh al-Kabir, vol. 1, p. 508 (the obligation after Eid day)", 21604, 507),
       {
         label: "Human Appeal UK, “When is Ramadan 2027?”",
         href: "https://humanappeal.org.uk/news/blogs/when-is-ramadan-2027",
@@ -1890,7 +1240,7 @@ export const BLOG_ARTICLES: Article[] = [
     slug: "hijri-date-today",
     title: "What is the Hijri date today?",
     description:
-      "Websites disagree by a day because Hijri calendars use different methods — and your Islamic date changes at sunset, not midnight. How to convert, with December 11th, 2026 worked through.",
+      "Hijri calendars can differ by a day. Learn why the date changes at sunset and how to convert dates using December 11th, 2026 as an example.",
     published: "2026-12-11",
     body: (
       <>
@@ -1903,8 +1253,7 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <h2>What is the Hijri calendar?</h2>
         <p>
-          It&apos;s a lunar calendar: months of 29 or 30 days counted from the new moon, twelve months in a year of
-          about 354 days. Allah تبارك وتعالى says:
+          It&apos;s a lunar calendar with twelve months of 29 or 30 days: about 354 days in a usual year.
         </p>
         <blockquote>
           <p lang="ar" dir="rtl">
@@ -1915,7 +1264,10 @@ export const BLOG_ARTICLES: Article[] = [
         <p>
           &ldquo;Indeed, the number of months with Allah تبارك وتعالى is twelve, in the register of Allah تبارك
           وتعالى on the day He تبارك وتعالى created the heavens and the earth; of them, four are sacred.&rdquo;
-          (Qur&apos;an 9:36) Because a lunar year is about eleven days shorter than the solar year, Hijri months work
+          (Qur&apos;an 9:36)<Cite n={1} />
+        </p>
+        <p>
+          Because a lunar year is about eleven days shorter than the solar year, Hijri months work
           their way through the seasons: Ramadan falls in February in 2027, then keeps drifting earlier year by year.
         </p>
         <h2>Why do websites disagree by a day?</h2>
@@ -1927,11 +1279,11 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <h2>When does your Hijri date change?</h2>
         <p>
-          The Islamic day begins at sunset, which is why the first Taraweeh of Ramadan is prayed on the night
-          before the first fast. On December 11th, 2026, sunset began <strong>1 Rajab</strong> under UK-only
-          sighting, <strong>2 Rajab</strong> if you follow the civil tabular dates and apply the sunset rule, and{" "}
-          <strong>3 Rajab</strong> if you do the same with Umm al-Qura. A converter that takes a Gregorian date
-          will normally give you the Hijri date for that date&apos;s daylight hours.
+          The Hijri date changes at sunset. For example, the first night of Eid begins at sunset on the last
+          day of Ramadan.<Cite n={2} /> On December 11th, 2026, sunset began <strong>1 Rajab</strong> under
+          UK-only sighting, <strong>2 Rajab</strong> if you follow the civil tabular dates and apply the
+          sunset rule, and <strong>3 Rajab</strong> if you do the same with Umm al-Qura. A converter normally
+          shows the Hijri date for the daylight hours of the date you enter.
         </p>
         <h2>How do you convert a date?</h2>
         <p>
@@ -1945,21 +1297,21 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <h2>Which Hijri months should you know?</h2>
         <p>
-          Twelve, in order: Muharram, Safar, Rabiʿ al-Awwal, Rabiʿ al-Thani, Jumada al-Ula, Jumada al-Akhirah, Rajab,
-          Shaʿban, Ramadan, Shawwal, Dhul Qaʿdah, Dhul Hijjah. Count Rajab&apos;s position: it&apos;s the 7th month,
-          which is why Rajab dates are written 1448/7 — month 7 of year 1448. The three months people check most are
-          Shaʿban, because its end decides Ramadan; Ramadan itself, the fasting month; and Dhul Hijjah, whose 9th day
-          is Arafah and whose 10th is Eid al-Adha. Rajab comes two months before Ramadan, so it&apos;s a good time
-          to <Link href="/blog/how-to-prepare-for-ramadan">start preparing for Ramadan</Link>.
+          Twelve, in order: Muharram, Safar, Rabiʿ al-Awwal, Rabiʿ al-Thani, Jumada al-Ula, Jumada al-Akhirah,
+          Rajab, Shaʿban, Ramadan, Shawwal, Dhul Qaʿdah, Dhul Hijjah. Count Rajab&apos;s position: it&apos;s the
+          7th month, which is why Rajab dates are written 1448/7 (month 7 of year 1448). The three months people
+          check most are Shaʿban, because its end decides Ramadan; Ramadan itself, the fasting month; and Dhul
+          Hijjah, whose 9th day is Arafah and whose 10th is Eid al-Adha. Rajab comes two months before Ramadan,
+          so it&apos;s a good time to <Link href="/blog/how-to-prepare-for-ramadan">start preparing for
+          Ramadan</Link>.
         </p>
         <h2>Which calendar does your mosque use?</h2>
         <p>
-          The one it announces. Some UK mosques follow sighting reports, some follow Umm al-Qura, some follow the
-          calendar of a home country — and their Ramadan and Eid announcements differ by a day accordingly, as the{" "}
-          <Link href="/blog/when-is-ramadan-2027">Ramadan 2027</Link> dates show. Masjidly displays the Umm al-Qura
-          Hijri date on the home page because it&apos;s the calculated calendar most converters use; it&apos;s a
-          display aid, not a ruling. When a date has consequences — the start of a fast, Eid morning — your
-          mosque&apos;s announcement outranks every website, including ours.
+          Some UK mosques follow sighting reports, and some follow calculated calendars. Their Ramadan and
+          Eid announcements can differ by a day. In the Maliki school, Ramadan and Eid are confirmed by
+          sighting, reliable testimony or completing thirty days if there&apos;s no confirmed
+          sighting.<Cite n={3} /> Masjidly shows the calculated Umm al-Qura date on its home page. Check your
+          mosque&apos;s announcement for the dates your community observes.
         </p>
         <p>
           Check which calendar an app uses before you compare it with your mosque&apos;s date. Even a day&apos;s
@@ -1967,38 +1319,26 @@ export const BLOG_ARTICLES: Article[] = [
           for those dates.
         </p>
         <p>
-          Al-Baji, explaining the hadith wording about estimating the month, writes — quoted in the journal of the
-          International Islamic Fiqh Academy, vol. 3, p. 1214:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;قدروا الشهر وتقديره إتمام الشهر الذي أنت فيه ثلاثين، لأن الشهر إنما يكون تسعة وعشرين يومًا
-            بالرؤية، فأما بالتقدير فلا يكون إلا ثلاثين&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;Estimate the month — and estimating it means completing the month you are in at thirty, because the
-          month is twenty-nine only by sighting; by estimation it can only be thirty.&rdquo;
-        </p>
-        <p>          When the crescent can&apos;t be seen, the month you&apos;re in is completed to thirty — which is why
-          counted calendars and sighted months can sit a day apart while each follows its own rule.
-        </p>
-        <p>
           Read more: <Link href="/blog/when-is-ramadan-2027">When is Ramadan 2027?</Link>
         </p>
+        <p>
+          If you&apos;re using a converter on the evening before Eid, check which day the converter is
+          displaying.
+        </p>
         <h2>What should you do next?</h2>
-        <p>          Masjidly shows the Hijri date alongside the Gregorian date on the <Link href="/">home page</Link>, using
-          the Umm al-Qura calendar for that Gregorian date — so if a converter somewhere disagrees with us by a day,
-          now you know why. (Our home display ticks over at midnight on the Gregorian date; Islamically, your date
-          changes at sunset.) For anything that
-          actually depends on the date — fasting, Eid, appointments at the mosque — follow your mosque&apos;s
-          announcement, and check today&apos;s adhan and iqamah on <Link href="/mosques">your mosque&apos;s page</Link>.
+        <p>
+          Masjidly shows the Hijri date alongside the Gregorian date on the <Link href="/">home page</Link>,
+          using the Umm al-Qura calendar for that Gregorian date. Other calendars can show a different date.
+          (Our home display ticks over at midnight on the Gregorian date; Islamically, your date changes at
+          sunset.) For fasting, Eid and mosque appointments, follow your mosque&apos;s announcement and check
+          today&apos;s adhan and iqamah on <Link href="/mosques">your mosque&apos;s page</Link>.
         </p>
       </>
     ),
     sources: [
-      quran("9:36"),
-      turath("Majallat Majmaʿ al-Fiqh al-Islami, vol. 3, p. 1214 (quoting al-Baji)", 8356, 2438),
+      turath("Ibn al-ʿArabi, Ahkam al-Qurʾan, vol. 2, p. 496 (Qurʾan 9:36)", 1464, 1146),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 349 (start of Eid night)", 21589, 347),
+      turath("al-Lakhmi, al-Tabsira, vol. 2, p. 724 (establishing Ramadan and Eid)", 14591, 822),
       {
         label: "Moon Sighting UK, observation report and announcement for Rajab 1448 AH",
         href: "https://www.moonsighting.org.uk/moon/sighting-reports/report-1448-07.html",
@@ -2026,98 +1366,102 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <h2>What is Eid al-Adha?</h2>
         <p>
-          It&apos;s the festival on the 10th of Dhul Hijjah, the last month of the Hijri year, marking the season of
-          Hajj. Allah تبارك وتعالى says:
+          Eid al-Adha falls on the 10th of Dhul Hijjah, the last month of the Hijri year, during
+          Hajj.<Cite n={1} />
         </p>
         <blockquote>
           <p lang="ar" dir="rtl">&ldquo;فَصَلِّ لِرَبِّكَ وَانْحَرْ&rdquo;</p>
         </blockquote>
         <p>
-          &ldquo;So pray to your Lord تبارك وتعالى and sacrifice.&rdquo; (Qur&apos;an 108:2) The prayer and the
-          sacrifice are the two acts the verse pairs together — which is why Eid al-Adha, unlike Eid al-Fitr, is
-          bound up with the qurbani (sacrifice) arranged around it.
+          &ldquo;So pray to your Lord تبارك وتعالى and sacrifice.&rdquo; (Qur&apos;an 108:2)<Cite n={2} />
+        </p>
+        <p>
+          One interpretation connects this verse with the Eid prayer and qurbani, the Eid
+          sacrifice.<Cite n={2} />
         </p>
         <h2>How do the two possible dates arise?</h2>
         <p>
-          Count forward from Ramadan. If the first fast of Ramadan 1448 AH is Monday, February 8th, 2027, then three
-          lunar months follow: Ramadan, Shawwal, and Dhul Qaʿdah. Shortest case: 29 + 29 + 29 = 87 days, putting 1
-          Dhul Hijjah on May 6th (February 8th + 87 days), and Eid — the 10th — nine days later, on May 15th.
-          Longest case: 30 + 30 + 30 = 90 days, putting 1 Dhul Hijjah on May 9th and Eid on May 18th. Calculated calendars settle inside that range: the Umm al-Qura calculation lands on Sunday, May 16th, 2027 as 10 Dhul
-          Hijjah, while the ICU arithmetic (civil) calendar puts 10 Dhul Hijjah on May 17th — the same date Moon
-          Sighting UK forecasts from a projected May 8th start to the month. Same festival, same
-          method question as Eid al-Fitr — the date your mosque announces is the one that counts for you.
+          Count forward from Ramadan. If the first fast of Ramadan 1448 AH is Monday, February 8th, 2027, then
+          three lunar months follow: Ramadan, Shawwal, and Dhul Qaʿdah. Shortest case: 29 + 29 + 29 = 87 days,
+          putting 1 Dhul Hijjah on May 6th (February 8th + 87 days), and Eid, on the 10th of Dhul Hijjah, nine
+          days later on May 15th. Longest case: 30 + 30 + 30 = 90 days, putting 1 Dhul Hijjah on May 9th and Eid
+          on May 18th. Calculated calendars settle inside that range: the Umm al-Qura calculation lands on
+          Sunday, May 16th, 2027 as 10 Dhul Hijjah, while the ICU arithmetic (civil) calendar puts 10 Dhul
+          Hijjah on May 17th, the same date Moon Sighting UK forecasts from a projected May 8th start to the
+          month. As with Eid al-Fitr, check which date your mosque announces.
         </p>
         <h2>When is the Day of Arafah?</h2>
         <p>
-          The 9th of Dhul Hijjah, the day before Eid: Saturday, May 15th, 2027 on the calculated calendar, or Sunday,
-          May 16th if the month runs a day later.           Pilgrims gather on the plain of Arafat that day — that wuquf is fixed by the Hajj calendar — and the fast
-          of Arafah is kept by many Muslims at home on their own community&apos;s date for the 9th, which may differ
-          by a day. If you plan to fast it, confirm the date with your mosque in the
-          week itself — it moves with the same sighting decision as Eid.
+          The Day of Arafah is the 9th of Dhul Hijjah, the day before Eid: Saturday, May 15th, 2027 on the
+          calculated calendar, or Sunday, May 16th if the month starts a day later. Pilgrims gather at Arafat
+          that day. In the Maliki school, fasting on Arafah is recommended for people who aren&apos;t
+          performing Hajj.<Cite n={3} /> If you plan to fast, check the date with your mosque.
         </p>
         <h2>What time is Eid al-Adha prayer?</h2>
         <p>
-          In the morning, after sunrise, at a time your mosque announces — often with more than one sitting at large
-          mosques, and sometimes at an Eid prayer ground. One ordering point matters if you&apos;re used to Friday:
-          at Jumu&apos;ah the khutbah comes before the prayer, but at Eid the khutbah comes after it.
+          Your mosque announces the time. In the Maliki school, the prayer window opens once the sun has
+          risen far enough for voluntary prayer and closes when it passes its highest point.<Cite n={4} /> At
+          Eid, the sermons follow the prayer.<Cite n={5} />
         </p>
         <h2>Who goes to Eid al-Adha prayer?</h2>
         <p>
-          In practice, whole households: men, women and children, in numbers big enough that many mosques overflow
-          into halls and grounds and run repeat sittings. That scale is the Eid al-Adha difference from an ordinary
-          Friday — and it affects your morning. Arrive early enough to park, expect the prayer area to fill, and
-          agree a meeting point with family in case you get separated in the crowd. If your mosque asks people to
-          bring their own prayer mat for an outdoor Eid ground, that instruction will be in its announcement — check
-          the mosque&apos;s page that week rather than discovering it in the car park.
+          In practice, whole households: men, women and children, in numbers big enough that many mosques
+          overflow into halls and grounds and run repeat sittings. That scale is the Eid al-Adha difference from
+          an ordinary Friday and affects your morning. Arrive early enough to park, expect the prayer area to
+          fill, and agree a meeting point with family in case you get separated in the crowd. If your mosque
+          asks people to bring their own prayer mat for an outdoor Eid ground, its announcement will say so.
+          Check the mosque&apos;s page that week.
         </p>
         <p>
-          Al-Nawawi, reporting the distinction drawn in his school in <em>al-Majmūʿ</em>, vol. 4, p. 513, writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;وفرقوا بين الجمعة والعيد حيث كانت خطبة الجمعة قبلها والعيد بعدها&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;And they distinguished between Jumu&apos;ah and Eid, since the khutbah of Jumu&apos;ah comes before
-          it [the prayer], and that of Eid after it.&rdquo; Practical upshot: on Eid morning the prayer itself is the
-          first thing — arrive for the prayer time, not expecting a sermon first.
+          Two sermons after the prayer are recommended in the Maliki school.<Cite n={5} /> Check the
+          announced prayer time so you can join from the start.
         </p>
         <h2>What happens on Eid al-Adha morning?</h2>
         <p>
-          The prayer comes after sunrise, at the time your mosque announces — and because the khutbah follows the
-          prayer at Eid, there&apos;s no sermon to arrive early for in the Jumu&apos;ah sense. Large mosques often
-          run several sittings, so check whether yours needs booking or an early arrival. After the prayer, the
-          qurbani arrangements begin: animals slaughtered on behalf of households, meat shared with family, friends
-          and people in need. If you booked through a charity, distribution may happen the same day or over the
-          following days — the charity confirms the details when you book, so read that confirmation rather than
-          assuming a time.
+          The prayer comes after sunrise, at the time your mosque announces. The khutbah follows the prayer.
+          Large mosques often run several sittings, so check whether yours needs booking or an early arrival.
+          After the prayer, the qurbani arrangements begin: animals slaughtered on behalf of households, meat
+          shared with family, friends and people in need. If you booked through a charity, distribution may
+          happen the same day or over the following days. Check your booking confirmation for the details.
         </p>
         <h2>How long does Eid al-Adha last?</h2>
-        <p>          The festival sits on the 10th of Dhul Hijjah, and the following days — the 11th to the 13th, the days of
-          Tashriq — are part of the Eid period, with visiting and qurbani shared across them. Schools differ on the
-          final day by which qurbani can be offered, so follow your mosque&apos;s or charity&apos;s stated window.
-          In the UK that makes it a short working-week disruption rather than a single morning: if Eid falls on
-          Sunday, May 16th or Monday, May 17th, 2027, expect family and mosque plans to spread across the weekend
-          and into the first days of the week. If you need time off work, ask early and give both possible dates —
-          employers understand a sighting-confirmed festival better when they&apos;ve heard about it in advance.
+        <p>
+          Eid falls on the 10th of Dhul Hijjah. The 11th to the 13th are the days of Tashriq, which are part of
+          the Eid period.<Cite n={6} /> In the Maliki school, the sacrifice can be made during daylight on the
+          10th, 11th and 12th, ending at sunset on the 12th.<Cite n={7} /> On Eid day, those following the imam
+          wait until after the imam&apos;s sacrifice, or allow time for it if it cannot be confirmed.<Cite n={8}
+          /> Check how your mosque or charity schedules this. In the UK that makes it a short working-week
+          disruption rather than a single morning: if Eid falls on Sunday, May 16th or Monday, May 17th, 2027,
+          expect family and mosque plans to spread across the weekend and into the first days of the week. If
+          you need time off work, ask early and give both possible dates. Explain that the moon sighting will
+          confirm the date.
         </p>
         <p>
-          Read more: <Link href="/blog/eid-al-fitr-2027">Eid al-Fitr 2027: expected date and Eid prayer time</Link>
+          Read more: <Link href="/blog/eid-al-fitr-2027">Eid al-Fitr 2027: expected date and Eid prayer
+          time</Link>
+        </p>
+        <p>
+          Check when your collector expects the sacrifice to take place.
         </p>
         <h2>What should you do next?</h2>
         <p>
-          If you&apos;re arranging qurbani, book it with your mosque or charity once the expected dates are published
-          — the sacrifice follows the Eid prayer, so the confirmed date that week drives the logistics. Find your
-          mosque in the <Link href="/mosques">mosque directory</Link> and check its Eid arrangements in the days
-          before, and see <Link href="/blog/hijri-date-today">what the Hijri date today is</Link> if the Dhul Hijjah
-          dates on different calendars are confusing you.
+          If you&apos;re arranging qurbani, book it with your mosque or charity once the expected dates are
+          published. The sacrifice follows the Eid prayer, so the confirmed date determines the schedule. Find
+          your mosque in the <Link href="/mosques">mosque directory</Link> and check its Eid arrangements in the
+          days before, and see <Link href="/blog/hijri-date-today">what the Hijri date today is</Link> if the
+          Dhul Hijjah dates on different calendars are confusing you.
         </p>
       </>
     ),
     sources: [
-      quran("108:2"),
-      turath("al-Nawawi, al-Majmuʿ, vol. 4, p. 513", 2186, 2170),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 270 (the two Eids)", 21589, 268),
+      turath("Ibn al-ʿArabi, Ahkam al-Qurʾan, vol. 4, p. 457 (interpretations of Qurʾan 108:2)", 1464, 2345),
+      turath("al-Sawi, Hashiyat al-Sharh al-Saghir, vol. 1, p. 243 (fasting on Arafah)", 150969, 242),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 271 (the Eid prayer window)", 21589, 269),
+      turath("al-Sawi, Hashiyat al-Sharh al-Saghir, vol. 1, p. 189 (the Eid khutbahs)", 150969, 188),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 273 (Days of Tashriq)", 21589, 271),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 381 (the end of the sacrifice window)", 21589, 379),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 380 (the start of the sacrifice window)", 21589, 378),
       {
         label: "Muslim Aid UK, “Celebrating Eid ul Adha 2027 in the UK” (17 May)",
         href: "https://www.muslimaid.org/media-centre/blog/celebrating-eid-ul-adha-2027-in-the-uk/",
@@ -2132,127 +1476,99 @@ export const BLOG_ARTICLES: Article[] = [
     slug: "how-many-rakats-in-each-prayer",
     title: "How many rak'ahs in each prayer?",
     description:
-      "Fajr 2, Dhuhr 4, Asr 4, Maghrib 3, Isha 4 — 17 obligatory rak'ahs a day, plus 12 sunnah rawatib. The counts, the maths, and where schools differ.",
+      "Fajr 2, Dhuhr 4, Asr 4, Maghrib 3, Isha 4. That makes 17 obligatory rak'ahs a day. See how Friday and travel affect the count and which voluntary prayers the Maliki school emphasises.",
     published: "2026-12-11",
     body: (
       <>
-        <p>          Short answer: the five obligatory (fard) prayers total 17 rakʿahs on an ordinary day — Fajr 2, Dhuhr 4,
-          Asr 4, Maghrib 3, Isha 4. Add the sunnah prayers attached to them (the rawatib) in the commonly taught
-          pattern and there are 12 more: 2 before Fajr, 4 before and 2 after Dhuhr, 2 after Maghrib, 2 after Isha.
-          That&apos;s 17 + 12 = 29 rakʿahs across the day for someone who keeps them all. Schools differ on which
-          sunnahs are emphasised, so treat the second tally as the common teaching, not a universal checklist.
+        <p>
+          On an ordinary day as a resident, the five obligatory prayers add up to 17 rakʿahs. The Maliki
+          school also gives special emphasis to two rakʿahs before Fajr and to voluntary prayer around several
+          other daily prayers.
         </p>
         <h2>What are the obligatory counts?</h2>
         <p>
-          They&apos;re fixed and agreed: Fajr is 2 rakʿahs, Dhuhr 4, Asr 4, Maghrib 3, and Isha 4. One rakʿah is one
-          unit: standing recitation, bowing, and two prostrations. Add them up as the worked example: 2 + 4 + 4 + 3 +
-          4 = 17. No school disputes the fard counts for an ordinary resident day — the differences between schools sit in
-          the sunnah prayers around them, and in details of how each unit is performed. (Maghrib shows how counts
-          get muddled: its 3 fard rakʿahs plus the 2 sunnah afterwards make 5 prayed in sequence, 3 + 2 = 5 — so
-          anyone quoting you a different Maghrib total is counting something else as well.) Two qualifications belong
-          here: on Fridays Jumu&apos;ah&apos;s 2 replace Dhuhr&apos;s 4 for those attending, and travel shortening
-          changes the applicable counts — the Friday and travel cases get their own sections below.
+          A rakʿah is one unit of prayer that includes standing, bowing and two prostrations. Fajr has 2
+          obligatory rakʿahs,<Cite n={1} /> Dhuhr, Asr and Isha have 4 each,<Cite n={2} /> and Maghrib has
+          3.<Cite n={3} /> That adds up to 2 + 4 + 4 + 3 + 4 = 17. Eligible travellers can shorten Dhuhr, Asr
+          and Isha to two each.<Cite n={4} />
         </p>
-        <h2>What are the sunnah prayers attached to each fard?</h2>
+        <h2>Which voluntary prayers does the Maliki school emphasise?</h2>
         <p>
-          The rawatib are the regular sunnah prayers the Prophet (peace be upon him) was reported to pray alongside
-          the obligatory ones. The twelve most commonly taught are: 2 before Fajr; 4 before Dhuhr and 2 after it; 2
-          after Maghrib; and 2 after Isha. Count those: 2 + 4 + 2 + 2 + 2 = 12. There are also well-known reports of
-          extra voluntary prayers — 4 before Asr being the famous one — which is why some counts you&apos;ll see go
-          higher than twelve. On Asr specifically, al-Nawawi notes there&apos;s no mention in the two Sahih
-          collections, while reports in Abu Dawud and al-Tirmidhi encourage praying before it.
+          The Maliki school gives special emphasis to the two voluntary rakʿahs before the obligatory Fajr.
+          This practice is called <em>raghība</em>.<Cite n={5} /> Pray them after true dawn.<Cite n={6} /> Some
+          mosques give an early adhan before you can pray them.<Cite n={7} />
         </p>
-        <h2>Do all schools count the sunnahs the same way?</h2>
         <p>
-          No — and this is where honest confusion starts. A summary of the disagreement records counts of sixteen
-          (adding 4 before Asr), eighteen (adding 2 more after Dhuhr), or fourteen, depending on which reports each
-          school emphasises. The Maliki school is noted for restricting the regular rawatib mainly to Fajr, treating
-          the rest as voluntary rather than fixed sunnahs. None of this touches the 17 obligatory rakʿahs: it&apos;s
-          disagreement about the voluntary frame around them, taught differently in different mosques.
+          The Maliki school also emphasises voluntary prayer before and after Dhuhr, before Asr, and after
+          Maghrib and Isha. The number at those times is flexible.<Cite n={8} />
+        </p>
+        <h2>Where does the twelve-rakʿah pattern come from?</h2>
+        <p>
+          A hadith encourages praying twelve voluntary rakʿahs a day. One reported pattern is two before
+          Fajr, four before and two after Dhuhr, two after Maghrib and two after Isha.<Cite n={9} /> In the
+          Maliki school, the recommended voluntary prayers around Dhuhr, Asr, Maghrib and Isha can be prayed
+          in flexible numbers.<Cite n={8} />
         </p>
         <h2>What changes on Fridays?</h2>
         <p>
-          For those attending Jumuʿah, its two obligatory rakʿahs replace the four of Dhuhr. That gives a Friday
-          total of Fajr 2 + Jumuʿah 2 + Asr 4 + Maghrib 3 + Isha 4 = 15 obligatory rakʿahs. The sunnah prayers
-          around Jumuʿah vary by school. In the Hanafi manual <em>Tuhfat al-Muluk</em>, al-Razi lists four
-          rakʿahs before Jumuʿah and four afterwards. In his commentary on Sahih Muslim, al-Nawawi gives two
-          rakʿahs as the minimum sunnah after Jumuʿah and four as the fuller practice. Our{" "}
-          <Link href="/blog/jummah-prayer-time">Jumu&apos;ah time post</Link> explains how to check your mosque&apos;s
-          Friday time.
-        </p>
-        <h2>Can you count the sunnahs at home?</h2>
-        <p>
-          Yes — and many people keep the rawatib at home rather than at the mosque, especially the ones before and
-          after work. The think-through is practical: the two before Fajr fit after the Fajr adhan at home before you
-          leave; the Dhuhr ones fit around lunch; Maghrib and Isha ones take minutes once you&apos;re home. If your
-          commute makes some of them unrealistic on weekdays, keep the ones you can keep consistently rather than
-          attempting all twelve and abandoning the habit by Wednesday. Consistency, in the reports about the sunnahs,
-          is the point of calling them rawatib — regular, attached, kept.
+          Jumuʿah is two rakʿahs<Cite n={10} /> and fulfils the Dhuhr obligation.<Cite n={11} /> That makes
+          2 + 2 + 4 + 3 + 4 = 15 obligatory rakʿahs on a Friday when you pray Jumuʿah. See the{" "}
+          <Link href="/blog/jummah-prayer-time">Jumuʿah time guide</Link> to check when to arrive.
         </p>
         <h2>How do you remember the counts?</h2>
         <p>
-          By the shape of the day. Read the obligatory numbers in order — 2, 4, 4, 3, 4 — and notice the symmetry:
-          a short dawn prayer, two long midday-and-afternoon prayers, the odd three at sunset, and four to close the
-          day. The sunnah frame hangs off the same pegs: two before the dawn pair, the big block around midday, two
-          after sunset&apos;s three, two after the night&apos;s four. Learn the usual fard pattern first, then add
-          the sunnahs one at a time as habit allows. Knowing the count helps when you join a congregation
-          mid-prayer and need to work out how many rakʿahs you still owe.
-        </p>
-        <p>
-          Al-Fayumi, summarising al-Nawawi&apos;s commentary on Sahih Muslim (vol. 6, p. 8), in{" "}
-          <em>Fatḥ al-Qarīb al-Mujīb</em>, vol. 4, p. 123, writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;وهي اثنتا عشرة ركعة، وقد وردت مبينة… وليس للعصر ذكر في الصحيحين&rdquo;
-          </p>
-        </blockquote>
-        <p>          &ldquo;They are twelve rakʿahs, set out in detail… and [in that discussion of the regular sunnahs] Asr has
-          no mention in the two Sahih collections.&rdquo;
+          Keep the obligatory sequence in mind as 2, 4, 4, 3, 4. At Maghrib, for example, three rakʿahs are
+          obligatory. If you then pray a voluntary pair, you&apos;ve prayed five in total.
         </p>
         <p>
           Read more: <Link href="/blog/adhan-and-iqamah">Adhan and iqamah: what&apos;s the difference?</Link>
         </p>
         <h2>How does this connect to the timetable?</h2>
         <p>
-          The sunnah before Fajr is prayed after the Fajr adhan; the sunnah before Dhuhr sits between the Dhuhr adhan
-          and its iqamah — which is why that gap exists at many mosques. So the counts above aren&apos;t abstract: they&apos;re
-          what fills the adhan-to-iqamah window you see on a mosque timetable. If you arrive at the mosque just
-          before iqamah, you&apos;re likely walking past people finishing the rawatib.
+          Pray the two before Fajr after true dawn. A pre-dawn call can come before their time. If you pray
+          voluntary rakʿahs before Dhuhr, the gap between its adhan and iqamah gives you time to pray them.
+        </p>
+        <p>
+          Two rakʿahs suffice for the recommended voluntary prayers around Dhuhr, Asr, Maghrib and
+          Isha.<Cite n={8} />
         </p>
         <h2>What should you do next?</h2>
         <p>
-          Pray the obligatory rakʿahs on time first. Then add sunnahs as you&apos;re able, following your
-          school&apos;s teaching. Find the times on <Link href="/mosques">your mosque&apos;s page</Link>, and see{" "}
-          <Link href="/how-to/find-your-mosques-iqamah-times">how to find your mosque&apos;s iqamah times</Link> if you&apos;re
-          still getting your bearings.
+          Find the daily prayer times on <Link href="/mosques">your mosque&apos;s page</Link>. If you plan to
+          pray with the congregation, check its <Link href="/how-to/find-your-mosques-iqamah-times">published
+          iqamah times</Link> as well.
         </p>
       </>
-    ),    sources: [
-      turath("Sahih Muslim 728 (twelve rakʿahs)", 1727, 1649),
-      turath("al-Tirmidhi 430 (voluntary prayer before Asr)", 7895, 751),
-      turath("Zayn al-Din al-Razi, Tuhfat al-Muluk, vol. 1, p. 78", 6173, 57),
-      turath("al-Nawawi, Sharh Sahih Muslim, vol. 6, p. 169", 1711, 1345),
-      turath("al-Fayumi, Fath al-Qarib al-Mujib, vol. 4, p. 123 (summarising al-Nawawi, Sharh Muslim 6/8)", 660, 2277),
-      turath("Ibn Taymiyya, in al-Durra fi-l-Hajj wa-l-ʿUmra, vol. 1, p. 43 (17 fard rakʿahs)", 30133, 39),
+    ),
+    sources: [
+      turath("Ibn ʿAbd al-Barr, al-Kafi fi Fiqh Ahl al-Madina, vol. 1, p. 202 (two rakʿahs of obligatory Fajr)", 7367, 76),
+      turath("Ibn Rushd al-Jadd, al-Bayan wa-l-Tahsil, vol. 16, p. 437 (four-rakʿah prayers)", 21751, 7865),
+      turath("Sharh al-Tafriʿ, vol. 1, p. 505 (three rakʿahs of Maghrib)", 30159, 489),
+      turath("Ibn al-Jallab, al-Tafriʿ, vol. 1, p. 112 (shortening on journeys)", 14590, 98),
+      turath("al-Zurqani, Sharh Mukhtasar Khalil, vol. 1, p. 490 (the Fajr raghība)", 14297, 490),
+      turath("Khalil, Mukhtasar Khalil, p. 39 (the start of Fajr raghība)", 11355, 50),
+      turath("Ibn al-Jallab, al-Tafriʿ, vol. 1, p. 60 (the calls to prayer)", 14590, 46),
+      turath("al-Sawi, Hashiyat al-Sharh al-Saghir, vol. 1, p. 145 (emphasised voluntary prayers)", 150969, 144),
+      turath("al-Hattab, Mawahib al-Jalil, vol. 2, p. 67 (reports on voluntary prayers)", 569, 617),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 261 (the two rakʿahs of Jumuʿah)", 21589, 259),
+      turath("al-Sawi, Hashiyat al-Sharh al-Saghir, vol. 1, p. 177 (Jumuʿah fulfils Dhuhr)", 150969, 176),
     ],
   },
   {
     slug: "wudu-steps",
     title: "How to perform wudu, step by step",
     description:
-      "Wudu in order: hands, mouth, nose, face, arms to the elbows, head, feet to the ankles. What the Qur'an specifies, what scholars agree on, and where schools differ.",
+      "A step-by-step guide to wudu, including the Maliki obligations, what breaks wudu and when you can wipe over leather footwear.",
     published: "2026-12-11",
     body: (
       <>
         <p>
-          Short answer: wash your hands, rinse your mouth and nose, wash your face, wash each arm up to the elbows,
-          wipe your head, then wash each foot up to the ankles — in that order, before prayer. The Qur&apos;an lists
-          the limbs; the step-by-step order is how mosques teach it. This post walks through the sequence, flags
-          where schools differ, and keeps the obligatory core separate from the recommended extras.
+          To perform wudu, form your intention, wash your hands, rinse your mouth and nose, wash your face and arms,
+          wipe your head and wash your feet. This is the usual teaching sequence. In the Maliki school, the order of
+          the obligatory limbs is sunnah. Rubbing the washed limbs and keeping the acts of wudu close together are
+          part of the obligatory core.<Cite n={1} />
         </p>
         <h2>What does the Qur&apos;an specify?</h2>
-        <p>Allah تبارك وتعالى says:</p>
         <blockquote>
           <p lang="ar" dir="rtl">
             &ldquo;يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ
@@ -2261,234 +1577,587 @@ export const BLOG_ARTICLES: Article[] = [
         </blockquote>
         <p>
           &ldquo;O you who believe, when you stand for prayer, wash your faces and your hands to the elbows, wipe your
-          heads, and wash your feet to the ankles.&rdquo; (Qur&apos;an 5:6) Four categories in one verse: face, arms,
-          head (wiped, not washed), feet. Count them: 4 — and every step-by-step list you&apos;ll ever see is those
-          four, in Qur&apos;anic order, with preliminaries added.
+          heads, and wash your feet to the ankles.&rdquo; (Qur&apos;an 5:6)<Cite n={2} />
         </p>
         <h2>What are the steps, in order?</h2>
         <ol>
           <li>
-            <strong>Intention.</strong> Form the intention for wudu in your heart as you begin. There&apos;s no set
-            verbal formula you have to pronounce.
+            <strong>Form the intention</strong> as you begin washing the face, or at the start of the preceding
+            sunnah acts. Intention is obligatory in the Maliki school.
           </li>
+          <li><strong>Wash both hands first.</strong> This preliminary wash is sunnah.</li>
+          <li><strong>Rinse the mouth and nose.</strong> Both are sunnah in the Maliki school.</li>
+          <li><strong>Wash the entire face.</strong> This is obligatory.<Cite n={3} /></li>
+          <li><strong>Wash both arms, including the elbows.</strong> This is obligatory.</li>
           <li>
-            <strong>Wash both hands</strong> three times, interlacing the fingers — this is also the hand-washing
-            taught for waking up.
+            <strong>Wipe the whole head once with wet hands.</strong> Covering the whole head is obligatory in the
+            Maliki school. Returning your hands to the front and wiping the ears are sunnah.<Cite n={4} />
           </li>
-          <li>
-            <strong>Rinse the mouth</strong> three times, then <strong>sniff water into the nose</strong> and blow it
-            out, three times.
-          </li>
-          <li>
-            <strong>Wash the face</strong> three times, from forehead to chin and ear to ear, making sure water
-            reaches the whole face.
-          </li>
-          <li>
-            <strong>Wash the right arm to the elbow</strong> three times, then the left — run the water over the
-            elbow as well, don&apos;t stop short of it.
-          </li>
-          <li>
-            <strong>Wipe the head</strong> once with wet hands, front to back — and, in the teaching of many schools,
-            wipe the ears too.
-          </li>
-          <li>
-            <strong>Wash the right foot to the ankles</strong> three times, working between the toes, then the left
-            foot the same way.
-          </li>
-        </ol>        <p>
-          Count the acts: hands, mouth, nose, face, two arms, head, two feet — nine steps, covering the four Qur&apos;anic
-          categories. On repetitions, schools differ: the washing of each limb is the obligatory core, and rinsing
-          the mouth and nose is itself required in the Hanbali school — so the “short” version that skips them is
-          only short if your school treats them as sunnah. When in doubt, follow your school&apos;s teaching, as
-          taught at your mosque.
-        </p>
-        <h2>Do schools differ on any of this?</h2>
+          <li><strong>Wash both feet, including the ankles.</strong> This is obligatory.<Cite n={5} /></li>
+        </ol>
         <p>
-          On the limbs, barely: the scholars record consensus that washing the face, the hands to the elbows, the
-          feet to the ankles, and wiping the head are obligatory, citing this very verse. Where schools differ is in
-          the details around the edges — how many repetitions are sunnah versus required, whether the ears are wiped
-          with the head, and related points. The practical rule: learn wudu the way your mosque teaches it, and
-          don&apos;t copy a checklist from a different school&apos;s poster and panic that you&apos;ve done it wrong.
+          One complete wash of each required limb is enough. A second and third wash are recommended. Rub the
+          limbs you wash and do the steps in succession when you remember and are able to.<Cite n={1} />
         </p>
         <h2>What breaks wudu?</h2>
         <p>
-          Common examples include passing urine or stool, passing wind, deep sleep in which control is lost,
-          fainting and intoxication. In the Hanafi school, blood breaks wudu if it flows beyond the wound to an
-          area that must be washed. A spot of blood that stays at the wound doesn&apos;t break wudu on that basis.
-          The schools also differ on some details about sleep, such as a light doze while sitting up.
+          Urinating, passing stool or wind, fainting and intoxication all break wudu. In the Maliki school,
+          heavy sleep breaks wudu and light sleep leaves it intact. Sitting up alone doesn&apos;t tell you
+          whether sleep was heavy or light.<Cite n={6} /> Blood or pus from a wound doesn&apos;t itself break
+          wudu.<Cite n={7} />
         </p>
-        <h2>What if you&apos;re out and about?</h2>
+        <h2>Can you wipe over socks?</h2>
         <p>
-          Wudu travels well: a sink, a bottle of water, and a few minutes is all it takes, and most mosques have
-          ablution facilities for exactly this reason. Two practical notes. First, roll your sleeves up properly
-          before you start — wet sleeves pushed only halfway are how elbows get missed. Second, if you&apos;re
-          wearing socks and your school permits wiping over them, that ruling has conditions (put on in a state of
-          wudu, kept clean, time limits) — check your school&apos;s conditions rather than copying a viral video.
-          When in doubt, the ablution area at your mosque, with people who do this daily, is the fastest teacher.
+          The Maliki school allows wiping over qualifying leather footwear, including cloth socks covered
+          with leather above and below, if you put them on in complete ritual purity.<Cite n={8} /> The school
+          sets no fixed time limit for residents or travellers. You can continue until you remove the
+          footwear or need ghusl, a full ritual wash.<Cite n={9} />
         </p>
         <h2>Do you need fresh wudu for every prayer?</h2>
-        <p>          The schools differ on the emphasis here. That one wudu can carry you through several prayers is not a
-          one-school peculiarity: Muslim reported that Prophet Muhammad (peace be upon him) prayed several prayers
-          with a single wudu on the day of the conquest of Makkah (Sahih Muslim 277). Other schools teach renewal
-          before each obligatory prayer more strictly. Both positions are taught openly in UK mosques, so
-          the reliable move is to follow what your mosque teaches rather than policing other worshippers whose
-          ablution routine looks different from yours. If you&apos;re unsure where you stand, renewing your wudu
-          costs two minutes and settles the question for your own prayer.
-        </p>
         <p>
-          Ibn ʿAbd al-Barr, in <em>al-Tamhīd</em>, vol. 4, p. 31 — quoted in{" "}
-          <em>Mawsūʿat Aḥkām al-Ṭahāra</em>, vol. 2, p. 397 — writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">          &ldquo;أجمعوا على أن غسل الوجه واليدين إلى المرفقين والرجلين إلى الكعبين ومسح الرأس فرضٌ ذلك كله، لا خلاف
-          علمته في شيء من ذلك إلا في مسح الرجلين وغسلهما&rdquo;
-          </p>
-        </blockquote>
-        <p>          &ldquo;They agree that washing the face, the hands to the elbows and the feet to the ankles, and wiping the
-          head, are all obligatory — I know of no disagreement in any of that, except over wiping the feet versus
-          washing them.&rdquo;
-        </p>
-        <p>
-          Note the qualification in his own sentence: the agreement covers the limbs and the head-wipe, with the
-          feet as the recorded exception — which is why the step list above flags school differences rather than
-          pretending there are none. Bukhari&apos;s collection also preserves Humran&apos;s report describing
-          ʿUthman&apos;s wudu step by step, the narration behind the sequence mosques teach.
+          You can pray several prayers with one valid wudu.<Cite n={10} /> Renewing it for a later prayer is
+          recommended once you&apos;ve prayed with the earlier wudu.<Cite n={11} /> If you were sure you had
+          wudu and genuinely doubt whether it broke, renew it. If the doubt keeps recurring and is intrusive,
+          disregard it.<Cite n={12} />
         </p>
         <p>
           Read more: <Link href="/blog/adhan-and-iqamah">Adhan and iqamah: what&apos;s the difference?</Link>
         </p>
         <h2>What should you do next?</h2>
         <p>
-          If your wudu has lapsed, renew it before you set out — arriving at the mosque already in wudu saves the
-          scramble. Check today&apos;s prayer times on <Link href="/mosques">your mosque&apos;s page</Link>, and if
-          you&apos;re learning the rope, ask about wudu at the mosque itself: the ablution area is where it&apos;s
-          taught best.
+          If your wudu has lapsed, renew it before you set out so you&apos;re ready to pray when you arrive.
+          Check today&apos;s prayer times on <Link href="/mosques">your mosque&apos;s page</Link>, and if
+          you&apos;re learning the rope, ask about wudu at the mosque itself: the ablution area is where
+          it&apos;s taught best.
         </p>
       </>
-    ),    sources: [
-      quran("5:6"),
-      turath("Sahih Muslim 277 (several prayers with one wudu)", 1727, 586),
-      turath("Sahih al-Bukhari (Humran's report of ʿUthman's wudu)", 735, 3100),
-      turath("al-Babarti, al-ʿInaya Sharh al-Hidaya, vol. 1, p. 39", 9403, 35),
-      turath("al-Dubian, Mawsuʿat Ahkam al-Tahara, vol. 2, p. 397 (quoting Ibn ʿAbd al-Barr, al-Tamhid 4/31)", 157, 859),
+    ),
+    sources: [
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 135 (the obligations and recommended acts of wudu)", 21589, 133),
+      turath("Ibn al-ʿArabi, Ahkam al-Qurʾan, vol. 2, p. 46 (Qurʾan 5:6)", 1464, 696),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 138 (washing the face)", 21589, 136),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 141 (wiping the head and ears)", 21589, 139),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 142 (washing the feet)", 21589, 140),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 114 (heavy and light sleep)", 21589, 112),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 111 (bleeding)", 21589, 109),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 161 (qualifying leather footwear)", 21589, 159),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 162 (conditions and duration of wiping)", 21589, 160),
+      turath("al-Qurtubi, al-Jamiʿ li-Ahkam al-Qurʾan, vol. 6, p. 81 (several prayers with one wudu)", 20855, 2178),
+      turath("al-Mawwaq, al-Taj wa-l-Iklil, vol. 1, p. 440 (renewing after prayer and ʿIyad’s objection to renewing before an obligatory prayer)", 21611, 229),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 116 (doubt about wudu)", 21589, 114),
     ],
   },
   {
     slug: "tahajjud-time",
     title: "What time is Tahajjud prayer?",
     description:
-      "Tahajjud is prayed in the last third of the night, ending at Fajr. How to work it out from your mosque's Maghrib and Fajr times, with a Sheffield example.",
+      "Tahajjud is voluntary night prayer after Isha and before Fajr. Learn why the last third is preferred and when to pray witr.",
     published: "2026-12-11",
     body: (
-      <>        <p>
-          Short answer: Tahajjud has no fixed clock time of its own. It&apos;s voluntary night prayer — prayed after
-          Isha, some scholars reserving the name for prayer after sleeping — and it ends when Fajr begins. The last
-          third of the night is its most distinguished part, promised in the hadith below, so people often aim for
-          that window and work it out from their mosque&apos;s timetable: night start to Fajr adhan, divided into
-          thirds. The worked example below does it with real Sheffield times for the night of December 11th–12th,
-          2026.
+      <>
+        <p>
+          Tahajjud is voluntary night prayer after Isha and before true dawn. The last third of the night is
+          the preferred time.<Cite n={1} /> Check when Fajr begins so you know how much time you have.
         </p>
         <h2>What does the hadith say?</h2>
         <p>
-          Imam al-Bukhari reported in his Sahih, on the authority of Abu Huraira, that the Prophet (peace be upon
-          him) said:
+          Abu Huraira narrated this hadith from the Prophet Muhammad (peace be upon him):
         </p>
         <blockquote>
           <p lang="ar" dir="rtl">
-            &ldquo;يَنْزِلُ رَبُّنَا كُلَّ لَيْلَةٍ إِلَى السَّمَاءِ الدُّنْيَا حِينَ يَبْقَى ثُلُثُ اللَّيْلِ الآخِرُ،
+            &ldquo;يَنْزِلُ رَبُّنَا كُلَّ لَيْلَةٍ إِلَى سَمَاءِ الدُّنْيَا حَيْثُ يَبْقَى ثُلُثُ اللَّيْلِ الْأَخِيرُ،
             فَيَقُولُ: مَنْ يَدْعُونِي فَأَسْتَجِيبَ لَهُ، مَنْ يَسْأَلُنِي فَأُعْطِيَهُ، مَنْ يَسْتَغْفِرُنِي فَأَغْفِرَ
             لَهُ&rdquo;
           </p>
-        </blockquote>        <p>
+        </blockquote>
+        <p>
           &ldquo;Our Lord تبارك وتعالى descends every night to the lowest heaven when the last third of the night
           remains, and says: Who calls on Me, that I may answer him? Who asks Me, that I may give him? Who seeks My
-          forgiveness, that I may forgive him?&rdquo; (Sahih al-Bukhari 1145; Sahih Muslim 758)
+          forgiveness, that I may forgive him?&rdquo; (Sahih al-Bukhari 1145; Sahih Muslim 758)<Cite n={2} />
         </p>
         <p>
-          Tahajjud is praying into exactly that window — the last third, before Fajr closes it.
+          One Maliki commentary understands the descent in this hadith as that of Allah&apos;s command and
+          mercy.<Cite n={2} /> You can also pray earlier in the night, after Isha.
         </p>
         <h2>How do you work out the last third?</h2>
-        <p>          Here&apos;s the worked example, using Muslim Welfare House Sheffield&apos;s published timetable for the
-          night of Friday, December 11th, 2026: Maghrib adhan 15:50 and Isha adhan 17:57 that evening, Fajr adhan
-          06:02 the next morning (Saturday, December 12th).
-        </p>
-        <ul>          <li>
-            <strong>Counting the night from Maghrib:</strong> 15:50 to 06:02 is 14 hours 12 minutes. Divide by 3:
-            14h12m ÷ 3 = 4h44m per third. Two thirds after 15:50 is 15:50 + 9h28m = 01:18. So the last third runs
-            from 01:18 until Fajr at 06:02.
-          </li>
-          <li>
-            <strong>Counting from Isha instead:</strong> 17:57 to 06:02 is 12 hours 5 minutes. A third is ≈ 4h02m.
-            Two thirds after 17:57 ≈ 02:00. Last third: about 02:00 to 06:02.
-          </li>
-        </ul>        <p>
-          Two conventions, two start times about 42 minutes apart (01:18 versus 02:00) — and both end at the same
-          Fajr adhan on your mosque&apos;s timetable. Scholars discuss how the night is measured for this purpose;
-          what doesn&apos;t change is the endpoint. Witr is commonly prayed with or just before Tahajjud by those who
-          keep it for the end of the night — and prayer earlier in the night, after Isha and before Fajr, is still
-          night prayer even if it isn&apos;t the last third.
-        </p>        <h2>What about Ishraq and Duha?</h2>
         <p>
-          They are daytime voluntary prayers, not night prayer. Ishraq is prayed shortly after sunrise — your
-          mosque timetable lists shurooq (sunrise) every day, so count a short delay after that time rather than
-          praying straight at sunrise. Duha extends through the morning until close to Dhuhr. Both are voluntary;
-          neither needs a special timetable, because they hang off the shurooq and Dhuhr times you already have.
+          For a planning estimate, split the span from sunset to the following true dawn into thirds. Muslim
+          Welfare House Sheffield listed Maghrib at 15:50 on December 11th, 2026 and Fajr at 06:02 the next
+          morning. The span is 14 hours 12 minutes. Divide it by three to get 4 hours 44 minutes, then
+          subtract that from 06:02. The last third in this example starts at 01:18. If there is a separate
+          pre-dawn adhan, use the time for true dawn.<Cite n={3} />
         </p>
         <h2>How many rakʿahs is Tahajjud?</h2>
-        <p>          There&apos;s no fixed number — but there is a famous pattern. ʿAʾisha reported that Prophet Muhammad
-          (peace be upon him) used to pray eleven rakʿahs at night, including witr, as recorded in the night-prayer
-          compilations cited below. Two rakʿahs prayed sincerely in the last third carry the point of the practice:
-          standing in the window the hadith describes, asking. If you&apos;re starting out, don&apos;t aim for
-          eleven and fail; aim for two and witr, and let the habit grow. Length of recitation counts for more than
-          racing through units, and nobody&apos;s last-third prayer is graded on quantity.
+        <p>
+          Tahajjud has no fixed maximum.<Cite n={1} /> If you&apos;re starting out, you can pray two rakʿahs.
+          You can add more in pairs.<Cite n={2} />
         </p>
         <h2>What if you can&apos;t trust yourself to wake?</h2>
         <p>
-          Then pray witr before you sleep, and don&apos;t lose sleep over it — literally. The scholars&apos; own
-          framing, in the quotation below, makes the same point: advance witr is better than missing it entirely.
-          Practical steps help too: a regular sleep time after Isha, an alarm set inside the last-third window you
-          calculated, and wudu done before bed so the only step between you and prayer is standing up. And if you
-          wake in the last third having slept through your alarm, you haven&apos;t missed a fixed appointment —
-          the window runs until Fajr, and a prayer at 04:30 with Fajr at 06:01 is still inside it.
+          If you usually sleep through the night, pray witr before bed. If you expect to wake, you can leave
+          it until later. If you prayed witr early and then wake up, you can pray more voluntary rakʿahs in
+          pairs without repeating witr.<Cite n={2} />
         </p>
         <h2>Do you need adhan or iqamah for Tahajjud?</h2>
-        <p>          No call is needed. Tahajjud is voluntary night prayer: usually prayed alone at home, though night prayer
-          in company is also reported — Ibn ʿAbbas joined Prophet Muhammad (peace be upon him) in night prayer, as
-          the same compilations record. You don&apos;t need to announce it or wait for anybody&apos;s iqamah — you
-          wake, you pray, you make duʿaʾ in the window your calculation gave you. That&apos;s also why the timetable arithmetic matters: there&apos;s
-          no muezzin coming to your house at the start of the last third. Your mosque&apos;s Maghrib, Isha and Fajr
-          times are your starting gun.
-        </p>
         <p>
-          Al-Nawawi, in his commentary on Sahih Muslim (vol. 6, p. 281) — quoted in{" "}
-          <em>Ṣalāt al-Muʾmin</em>, vol. 1, p. 430 — writes:
-        </p>
-        <blockquote>
-          <p lang="ar" dir="rtl">
-            &ldquo;فيه دليل صريح على أن تأخير الوتر إلى آخر الليل أفضل، لمن وثق بالاستيقاظ آخر الليل، وأن من لا يثق
-            بذلك فالتقديم له أفضل&rdquo;
-          </p>
-        </blockquote>
-        <p>
-          &ldquo;In it is explicit evidence that delaying witr to the end of the night is better for the one who
-          trusts he will wake at the night&apos;s end; and for the one who doesn&apos;t trust that, bringing it
-          forward is better.&rdquo;
+          You can pray Tahajjud on your own without an adhan or iqamah.<Cite n={4} /><Cite n={5} />
         </p>
         <p>
           Read more: <Link href="/blog/what-is-tarawih">How are Tarawih prayers performed?</Link>
         </p>
+        <p>
+          If you&apos;ll be able to wake, give yourself time to pray before Fajr.
+        </p>
         <h2>What should you do next?</h2>
         <p>
-          Open <Link href="/mosques">your mosque&apos;s timetable</Link>, take today&apos;s Maghrib or Isha and
-          tomorrow&apos;s Fajr, and do the division above for your city — it takes a minute, and then the last third
-          is a time you can set an alarm for. If you&apos;d rather not trust your own waking, pray witr before bed;
-          al-Nawawi&apos;s point is that bringing it forward beats missing it altogether.
+          Open <Link href="/mosques">your mosque&apos;s timetable</Link>, take today&apos;s Maghrib and
+          tomorrow&apos;s true-dawn Fajr time, and do the division above for your city to work out when to set
+          your alarm. If you expect to sleep through, you can pray witr before bed.
         </p>
       </>
-    ),    sources: [
-      turath("al-Qahtani, Salat al-Muʾmin, vol. 1, p. 430 (quoting al-Nawawi, Sharh Muslim 6/281; hadith: al-Bukhari 1145, Muslim 758)", 96550, 429),
-      turath("Sahih Muslim 758, vol. 1 (last third of the night)", 1727, 1703),
-      turath("Ibn ʿUthaymin on measuring the night, in Ahkam al-ʿIbadat, vol. 1", 2300, 2544),
+    ),
+    sources: [
+      turath("al-Sawi, Hashiyat al-Sharh al-Saghir, vol. 1, p. 146 (preferred time and number of rakʿahs)", 150969, 145),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 201 (night prayer, the last third and witr)", 21589, 199),
+      turath("al-Nafrawi, al-Fawakih al-Dawani, vol. 1, p. 381 (sunset and dawn as the boundaries of the night)", 21589, 379),
+      turath("Ibn al-Jallab, al-Tafriʿ, vol. 1, p. 60 (the calls to prayer)", 14590, 46),
+      turath("Qadi ʿAbd al-Wahhab, al-Talqin, vol. 1, p. 41 (adhan for obligatory prayer)", 7262, 34),
+    ],
+  },
+  {
+    slug: "masjidly-vs-muslim-pro",
+    title: "Masjidly vs Muslim Pro for mosque prayer times",
+    description:
+      "Muslim Pro works out prayer start times. Masjidly shows the times your mosque sets, including when the group prays. See the gap in Sheffield.",
+    published: "2026-12-12",
+    body: (
+      <>
+        <p>
+          Say Muslim Pro gives you 17:25 for Isha. What time do you need to be at the mosque? In our
+          Sheffield example, jamaat was at 19:30. That&apos;s the time the people at the mosque set for the group
+          to pray. Masjidly shows that time beside the adhan, the call to prayer.
+        </p>
+        <h2>Why might the times differ in the same city?</h2>
+        <p>
+          Muslim Pro works out prayer times from where you are and the rules you pick. For Fajr, one set of
+          rules may count dawn while the sky is still darker than another set does. Your mosque can follow a
+          different rule. For Asr, the afternoon prayer, the Standard and Hanafi settings can give you
+          different times too.
+        </p>
+        <p>
+          Muslim Pro calls some city times &ldquo;Verified&rdquo;. It says a mosque or a local religious group
+          supplies those times. The app also lets you shift its times by a few minutes to match a local
+          timetable. A city start time can help you plan when to pray on your own. In London, for example,
+          some mosques share the same start times but each sets its own jamaat.
+        </p>
+        <h2>What do you see when you look up a mosque?</h2>
+        <p>
+          Muslim Pro has a map to help you find a mosque. We found no list of jamaat times by mosque in the{" "}
+          <a href="https://apps.apple.com/gb/app/muslim-pro-quran-athan/id388389451">App Store listing</a> or
+          its help pages. In Masjidly, open your mosque&apos;s page and you&apos;ll see the adhan and jamaat side
+          by side. Those are the times on the mosque&apos;s own timetable. There&apos;s no method to pick and
+          no minutes to add.
+        </p>
+        <h2>How far apart were the times in Sheffield?</h2>
+        <p>
+          On December 12th, 2026, Fajr began at 06:02 on the Muslim Welfare House Sheffield timetable. Muslim
+          Pro&apos;s <a href="https://app.muslimpro.com/prayer-times/united-kingdom/prayer-times-sheffield/2638077">
+            Sheffield page
+          </a>{" "}
+          gave 06:10. That&apos;s eight minutes later (06:10 − 06:02 = 0:08). The mosque listed Fajr jamaat
+          at 07:00.
+        </p>
+        <p>
+          For Asr, Muslim Pro gave 14:03. The mosque put the adhan at 13:32. That&apos;s a gap of 31 minutes
+          (14:03 − 13:32 = 0:31).
+        </p>
+        <p>
+          At night, Muslim Pro gave 17:25 for Isha. The mosque gave 17:57 for its adhan, 32 minutes later
+          (17:57 − 17:25 = 0:32). The same mosque set jamaat for 19:30. If you went for the time on Muslim
+          Pro&apos;s Sheffield page, you&apos;d be there 2 hours and 5 minutes before the group prayed
+          (19:30 − 17:25 = 2:05).
+        </p>
+        <h2>What else is in each app?</h2>
+        <p>
+          Muslim Pro has the Qur&apos;an with audio and tools to track your prayers and fasts. It also has
+          a compass that shows which way to face when you pray.
+          The free app has ads. The paid plan removes ads. It lets you see the full set of times on your
+          home screen and pick which adhan to hear. On December 12th, 2026, the App Store listed it at $12.99
+          a month or $34.99 a year in US dollars. Check your store for the price where you live.
+        </p>
+        <p>
+          Masjidly is built around prayer times. Open it to see your mosque&apos;s times and how long you
+          have until the next prayer. You can <Link href="/compare">compare mosques in the same city</Link>{" "}
+          or <Link href="/how-to/add-prayer-times-to-your-calendar">put your mosque&apos;s times in your calendar</Link>.
+          It&apos;s free on the web, iPhone and Android, with no ads or sign-up.
+        </p>
+        <p>
+          Read more: <Link href="/blog/adhan-and-iqamah">What is the difference between adhan and iqamah?</Link>
+        </p>
+        <h2>Which one is better for you?</h2>
+        <p>
+          If you want Qur&apos;an audio, a prayer tracker and times that follow you as you travel, use
+          Muslim Pro.
+        </p>
+        <p>
+          If you want a simple screen with the adhan and jamaat your mosque actually sets,{" "}
+          <Link href="/mosques">choose Masjidly</Link>. You can check when to leave for prayer at a glance,
+          with no ads or sign-up.
+        </p>
+        <p>
+          If your mosque is missing, <Link href="/#request-a-mosque">ask us to add your mosque</Link> and
+          share a link to its timetable.
+        </p>
+      </>
+    ),
+    sources: [
+      {
+        label: "Muslim Pro App Store page and US prices, checked December 12th, 2026",
+        href: "https://apps.apple.com/gb/app/muslim-pro-quran-athan/id388389451",
+      },
+      {
+        label: "Muslim Pro prayer times for Sheffield on December 12th, 2026",
+        href: "https://app.muslimpro.com/prayer-times/united-kingdom/prayer-times-sheffield/2638077",
+      },
+      {
+        label: "Muslim Pro help page on verified city prayer times",
+        href: "https://support.muslimpro.com/help/en/articles/verified-prayer-times-in-muslim-pro",
+      },
+      {
+        label: "Muslim Pro help page on how to change prayer times",
+        href: "https://support.muslimpro.com/help/en/articles/manual-adjustment-of-prayer-times-for-more-accurate-times-using-advanced-settings",
+      },
+      {
+        label: "Muslim Pro help page on Standard and Hanafi Asr times",
+        href: "https://support.muslimpro.com/help/en/articles/setting-prayer-times-using-different-asr-calculation-method",
+      },
+      {
+        label: "Muslim Welfare House Sheffield timetable for December 2026",
+        href: "/mosques/muslim-welfare-house",
+      },
+      {
+        label: "IslamicFinder lists the rules apps use for Fajr and Isha",
+        href: "https://www.islamicfinder.org/prayer-times/",
+      },
+      {
+        label: "East London Mosque explains its start times and jamaat",
+        href: "https://www.eastlondonmosque.org.uk/prayer-times-and-calendar-explained",
+      },
+      {
+        label: "How Masjidly shows prayer times",
+        href: "https://masjidly.com/about",
+      },
+    ],
+  },
+  {
+    slug: "masjidly-vs-pillars",
+    title: "Masjidly vs Pillars for mosque prayer times",
+    description:
+      "Pillars and Masjidly both show times from mosques. See what each app shows for your mosque and how to check today's jamaat.",
+    published: "2026-12-12",
+    body: (
+      <>
+        <p>
+          Both apps can tell you when a mosque prays as a group. That time is called jamaat or iqamah.
+          With Pillars, you select a mosque that shares its times with the app. In Masjidly, open your
+          mosque&apos;s page to see the times it has put on its own timetable.
+        </p>
+        <h2>What happens if your mosque uses different times?</h2>
+        <p>
+          Pillars works out start times based on where you are. In the UK, it starts with one set of rules
+          called the Moonsighting Committee method. Its help page says the time can change if your mosque
+          uses different rules or is in a different part of town. You can choose a method or adjust the times.
+        </p>
+        <p>
+          Open the <a href="https://thepillarsapp.com/mosque-prayer-times">Pillars mosque list</a> and look for
+          your mosque. If it&apos;s there, you can follow its adhan and jamaat in Pillars. The adhan is the call
+          to prayer. The jamaat tells you when to join the group.
+        </p>
+        <h2>How do you check the next jamaat?</h2>
+        <p>
+          In Masjidly, the timetable puts the adhan and jamaat side by side for each prayer. You can check
+          the next time or open the full month on the web. To pray at a different mosque,{" "}
+          <Link href="/compare">compare the jamaat times for mosques in one city</Link>.
+          You can look them up on the web with no app or account.
+        </p>
+        <h2>How far apart were the times in Sheffield?</h2>
+        <p>
+          The <a href="https://thepillarsapp.com/prayer-times/uk/sheffield/">Pillars Sheffield page</a> gave
+          06:30 for Fajr on December 12th, 2026. The adhan at Muslim Welfare House Sheffield was 06:02.
+          That&apos;s a gap of 28 minutes (06:30 − 06:02 = 0:28). The mosque listed Fajr jamaat at 07:00.
+        </p>
+        <p>
+          For Isha, Pillars gave 17:24. The mosque&apos;s Isha adhan was 17:57, a gap of 33 minutes
+          (17:57 − 17:24 = 0:33). The mosque listed jamaat at 19:30. That&apos;s 2 hours and 6 minutes after the
+          time Pillars worked out (19:30 − 17:24 = 2:06).
+        </p>
+        <p>
+          Pillars listed seven local mosques on that page. Muslim Welfare House Sheffield was outside that
+          list on that date. Masjidly had the mosque&apos;s own times, so you could look up 19:30 on its{" "}
+          <Link href="/mosques/muslim-welfare-house">timetable page</Link>.
+        </p>
+        <h2>What do you get for free?</h2>
+        <p>
+          The free Pillars app has no ads and needs no account. It has prayer alerts and shows the times on
+          your home screen. It also shows which way to face when you pray. The paid iPhone plan adds the
+          Apple Watch app, a smart Fajr alarm and a full adhan that can play in silent mode. Pillars listed
+          UK prices of £9.99 a month and from £39.99 a year in October 2026.
+          Check the app for the price today.
+        </p>
+        <p>
+          Masjidly puts today&apos;s mosque times on the main screen. Its iPhone and Android apps are free
+          and have no ads or sign-up. To plan ahead,{" "}
+          <Link href="/how-to/add-prayer-times-to-your-calendar">add your mosque to your calendar</Link>.
+          It can show the mosque&apos;s new times when Ramadan starts.
+        </p>
+        <p>
+          Read more: <Link href="/blog/adhan-and-iqamah">What is the difference between adhan and iqamah?</Link>
+        </p>
+        <h2>Which one is better for you?</h2>
+        <p>
+          If you want prayer times based on where you are and a choice of settings, use Pillars. You can
+          also follow your mosque in Pillars if it takes part. The paid plan adds an Apple Watch app.
+        </p>
+        <p>
+          If you want a clear view of your mosque&apos;s own adhan and jamaat,{" "}
+          <Link href="/mosques">choose Masjidly</Link>. See both times on one screen, check the full month
+          on the web, or add the times to your calendar. It&apos;s free and has no ads or sign-up.
+        </p>
+        <p>
+          If your mosque is missing, <Link href="/#request-a-mosque">ask us to add your mosque</Link> and
+          share a link to its timetable.
+        </p>
+      </>
+    ),
+    sources: [
+      {
+        label: "Pillars prayer times and mosque list for Sheffield on December 12th, 2026",
+        href: "https://thepillarsapp.com/prayer-times/uk/sheffield/",
+      },
+      {
+        label: "Pillars map of mosques that share their times",
+        href: "https://thepillarsapp.com/mosque-prayer-times",
+      },
+      {
+        label: "Pillars help page on prayer settings and paid plans",
+        href: "https://thepillarsapp.com/faqs",
+      },
+      {
+        label: "Pillars Apple Watch app and prayer alerts",
+        href: "https://thepillarsapp.com/apple-watch-prayer-app",
+      },
+      {
+        label: "Muslim Welfare House Sheffield timetable for December 2026",
+        href: "/mosques/muslim-welfare-house",
+      },
+      {
+        label: "How Masjidly shows prayer times",
+        href: "https://masjidly.com/about",
+      },
+    ],
+  },
+  {
+    slug: "masjidly-vs-athan",
+    title: "Masjidly vs Athan for mosque prayer times",
+    description:
+      "Athan gives you a prayer alert based on where you are. Masjidly shows what time your mosque has set for Friday prayer and daily jamaat.",
+    published: "2026-12-12",
+    body: (
+      <>
+        <p>
+          Athan by IslamicFinder can tell you when prayer time starts where you are. If you want to join
+          Friday prayer, the number you need is the time your mosque has set. Masjidly puts Friday jamaat
+          and the daily prayer times on your mosque&apos;s page. Jamaat, also called iqamah, is when the
+          group prays.
+        </p>
+        <h2>Why can Athan and your mosque show different times?</h2>
+        <p>
+          <a href="https://www.islamicfinder.org/prayer-times/">IslamicFinder</a> uses your location and your
+          settings to work out when prayer starts. Some methods use a darker sky to mark the start of Isha
+          than others. In parts of the UK, the sky can stay light all night in summer. A method that expects
+          a darker sky needs a different way to set the time on those nights.
+        </p>
+        <p>
+          An Athan alert follows the start time the app works out. The people at the mosque choose when
+          the group will pray. Some London mosques even share the same start times and set their own
+          jamaat times. We found no list of jamaat times by mosque in the Athan pages we checked.
+        </p>
+        <h2>Where can you see when the mosque prays?</h2>
+        <p>
+          Open your mosque in Masjidly. The adhan and jamaat sit next to each other on the same row. You
+          can see how long you have before the next prayer or check the full month. If you need a different
+          mosque on a Friday, you can <Link href="/compare">compare mosques in one city</Link>. Do it on
+          the web or in the free iPhone and Android app, with no ads or sign-up.
+        </p>
+        <h2>What time was Friday prayer in Sheffield?</h2>
+        <p>
+          On December 11th, 2026, Muslim Welfare House Sheffield listed Dhuhr at 11:59 and set Friday
+          jamaat for 12:45. That&apos;s a gap of 46 minutes (12:45 − 11:59 = 0:46). The time the mosque
+          set for the group is the one to check when you make plans for Friday.
+          If you want to hear the sermon, check its start time with the mosque too.
+        </p>
+        <p>
+          On Saturday, the mosque listed Fajr adhan at 06:02 and jamaat at 07:00. That&apos;s 58 minutes
+          apart (07:00 − 06:02 = 0:58). It listed Isha adhan at 17:57 and jamaat at 19:30, a gap of 93
+          minutes (19:30 − 17:57 = 1:33). Check the time for the day you plan to go.
+        </p>
+        <h2>What do you see day to day?</h2>
+        <p>
+          Athan has the Qur&apos;an, duas, a calendar and prayer alerts. The free app has ads. On December
+          12th, 2026, the UK App Store showed £2.99 a month or £17.99 a year for Premium. It also listed
+          a £3.99 option to remove ads.
+        </p>
+        <p>
+          Masjidly keeps the focus on when and where you pray. You can{" "}
+          <Link href="/how-to/add-prayer-times-to-your-calendar">add your mosque&apos;s times to your calendar</Link>{" "}
+          and see when jamaat moves in Ramadan. An Athan alert can help when you&apos;re out of town.
+          When you plan to pray with others, check the mosque&apos;s list in Masjidly so you know when to go.
+        </p>
+        <p>
+          Read more: <Link href="/blog/jummah-prayer-time">What time is Jumu&apos;ah prayer?</Link>
+        </p>
+        <h2>Which one is better for you?</h2>
+        <p>
+          If you want prayer alerts as you travel, plus the Qur&apos;an, duas and an Islamic calendar in one
+          app, use Athan.
+        </p>
+        <p>
+          If you want a simple screen with the daily jamaat and Friday prayer times set by your mosque,{" "}
+          <Link href="/mosques">choose Masjidly</Link>. You can look up the time and share the link with
+          someone who plans to join you. There are no ads and you don&apos;t need an account.
+        </p>
+        <p>
+          If your mosque is missing, <Link href="/#request-a-mosque">ask us to add your mosque</Link> and
+          share a link to its timetable.
+        </p>
+      </>
+    ),
+    sources: [
+      {
+        label: "IslamicFinder prayer times and how it works them out, checked December 12th, 2026",
+        href: "https://www.islamicfinder.org/prayer-times/",
+      },
+      {
+        label: "Athan app page on IslamicFinder",
+        href: "https://www.islamicfinder.org/athan/",
+      },
+      {
+        label: "Athan App Store page and UK prices, checked December 12th, 2026",
+        href: "https://apps.apple.com/gb/app/athan-prayer-times-dua-azkar/id505858403",
+      },
+      {
+        label: "Muslim Welfare House Sheffield timetable for December 2026, including Friday jamaat",
+        href: "/mosques/muslim-welfare-house",
+      },
+      {
+        label: "Moon Sighting UK explains Fajr and Isha on light summer nights",
+        href: "https://www.moonsighting.org.uk/prayer/definitons.html",
+      },
+      {
+        label: "East London Mosque explains its start times and jamaat",
+        href: "https://www.eastlondonmosque.org.uk/prayer-times-and-calendar-explained",
+      },
+      {
+        label: "How Masjidly shows prayer times",
+        href: "https://masjidly.com/about",
+      },
+    ],
+  },
+  {
+    slug: "masjidly-vs-muslim-helper",
+    title: "Masjidly vs Muslim Helper for mosque prayer times",
+    description:
+      "Muslim Helper Pro has prayer alerts, Qur’an audio and more. Masjidly puts your mosque’s adhan and jamaat times on one screen.",
+    published: "2026-12-12",
+    body: (
+      <>
+        <p>
+          Muslim Helper Pro gives you prayer alerts, Qur&apos;an audio and a halal food scanner. Masjidly is
+          for the moment you need one thing: the time to leave for the mosque. It shows the adhan, the call
+          to prayer, and the jamaat, when the group prays.
+        </p>
+        <h2>Will a prayer alert match your mosque?</h2>
+        <p>
+          Muslim Helper Pro uses your phone&apos;s location and the rules you choose. Two ways of working
+          out Fajr can give different times for the same place. The app can tell you when it expects
+          prayer time to start. Its map helps you find a mosque. We found no list of times set by each
+          mosque for its daily jamaat or Friday prayer in the app pages we checked.
+        </p>
+        <h2>What do you see when you need to leave?</h2>
+        <p>
+          On Masjidly, choose your mosque and you&apos;ll see the adhan and jamaat next to each other.
+          You can see which prayer is next and how much time you have. The phone widget can show the
+          next prayer without opening the app. You can also check the mosque&apos;s timetable on the web
+          or in the free app, with no ads or account.
+        </p>
+        <h2>How far apart were the times in Sheffield?</h2>
+        <p>
+          On December 12th, 2026, Muslim Welfare House Sheffield listed Fajr adhan at 06:02 and Fajr jamaat
+          at 07:00. That&apos;s a gap of 58 minutes (07:00 − 06:02 = 0:58). Isha adhan was at 17:57. Isha
+          jamaat was set for 19:30, or 93 minutes later (19:30 − 17:57 = 1:33).
+        </p>
+        <p>
+          These were two times on the mosque&apos;s own timetable. Even an alert that matched its Isha adhan
+          would have gone off more than an hour before jamaat. For Friday, look up the time for that day.
+          The mosque listed Friday jamaat at 12:45 on December 11th, 2026.
+        </p>
+        <h2>What tools do you want on your phone?</h2>
+        <p>
+          The <a href="https://apps.apple.com/gb/app/muslim-helper-pro/id6759055840">Muslim Helper Pro listing</a>{" "}
+          we checked was for iPhone. It offers Qur&apos;an audio, a halal food scanner and an AI helper.
+          The free app has ads. The paid plan removes ads and the limits on the scanner and AI helper.
+          On December 12th, 2026, the UK App Store showed £4.99 a month or £29.99 a year.
+        </p>
+        <p>
+          With Masjidly, you can <Link href="/compare">compare nearby mosques</Link> or{" "}
+          <Link href="/how-to/add-prayer-times-to-your-calendar">put the times in your calendar</Link>. On
+          iPhone, Prayer Focus can pause the apps you pick at prayer time. If you just need a mosque&apos;s
+          timetable, the main screen takes you straight to it.
+        </p>
+        <p>
+          Read more: <Link href="/blog/adhan-and-iqamah">What is the difference between adhan and iqamah?</Link>
+        </p>
+        <h2>Which one is better for you?</h2>
+        <p>
+          If you want prayer alerts, Qur&apos;an audio and a halal food scanner in one iPhone app,
+          use Muslim Helper Pro.
+        </p>
+        <p>
+          If you want the prayer times from your local mosque in a simple view,{" "}
+          <Link href="/mosques">choose Masjidly</Link>. The main screen shows the adhan, the time the group
+          prays and how long you have until the next prayer. There are no ads or extra tools to sort through.
+        </p>
+        <p>
+          If your mosque is missing, <Link href="/#request-a-mosque">ask us to add your mosque</Link> and
+          share a link to its timetable.
+        </p>
+      </>
+    ),
+    sources: [
+      {
+        label: "Muslim Helper Pro terms on prayer times and map data, checked December 12th, 2026",
+        href: "https://muslimhelper.pro/terms",
+      },
+      {
+        label: "Muslim Helper Pro site and its prayer alerts",
+        href: "https://www.muslimhelper.pro/",
+      },
+      {
+        label: "Muslim Helper Pro App Store page and UK prices, checked December 12th, 2026",
+        href: "https://apps.apple.com/gb/app/muslim-helper-pro/id6759055840",
+      },
+      {
+        label: "Muslim Welfare House Sheffield timetable for December 2026, including Friday jamaat",
+        href: "/mosques/muslim-welfare-house",
+      },
+      {
+        label: "IslamicFinder lists the rules apps use for Fajr and Isha",
+        href: "https://www.islamicfinder.org/prayer-times/",
+      },
+      {
+        label: "Masjidly shows adhan, jamaat, widgets and Prayer Focus",
+        href: "https://masjidly.com/",
+      },
     ],
   },
 ];

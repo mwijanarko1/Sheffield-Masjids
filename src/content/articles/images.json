@@ -196,5 +196,41 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shalat_Malam_Menjemput_Lailatul_Qadar.jpg",
     "width": 1280,
     "height": 960
+  },
+  "masjidly-vs-muslim-pro": {
+    "src": "/images/articles/masjidly-vs-muslim-pro.jpg",
+    "alt": "A row of men prostrating in prayer on a patterned prayer carpet inside a mosque.",
+    "creator": "Pharouqenr",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muslims_Praying_in_a_Mosque_During_Ramadan.jpg",
+    "width": 1280,
+    "height": 846
+  },
+  "masjidly-vs-pillars": {
+    "src": "/images/articles/masjidly-vs-pillars.jpg",
+    "alt": "A mosque minaret against a cloudy sky at dawn, with the sun breaking through.",
+    "creator": "Wajahat Mahmood",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dawn_breaks_(7413248088).jpg",
+    "width": 1280,
+    "height": 849
+  },
+  "masjidly-vs-athan": {
+    "src": "/images/articles/masjidly-vs-athan.jpg",
+    "alt": "A large illuminated mosque with a tall minaret against a deep blue dawn sky.",
+    "creator": "Sheba_Also",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tanjong_Bungah_Mosque_at_Dawn-1_(5305503689).jpg",
+    "width": 1280,
+    "height": 936
+  },
+  "masjidly-vs-muslim-helper": {
+    "src": "/images/articles/masjidly-vs-muslim-helper.jpg",
+    "alt": "Worshippers gathered for prayer inside a large mosque hall with a red carpet and hanging lamps.",
+    "creator": "Mors et Vita",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muslims_praying_at_Fatih_Mosque.jpg",
+    "width": 1280,
+    "height": 1042
   }
 }
