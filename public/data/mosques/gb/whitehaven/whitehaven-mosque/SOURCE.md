@@ -12,14 +12,14 @@ The site keeps one sticky `congregation` object. Homepage JS
 - Isha: API may show a late primary time plus `secondTime`; this repo stores the
   supported single Isha iqamah from `secondTime` (`20:30`)
 
-Last seen `congregation.updatedAt`: `2026-11-23T06:40:21.050Z` (Europe/London start date for
-forward-apply: **2026-11-23**).
+Last seen `congregation.updatedAt`: `2026-12-13T07:14:49.552Z` (Europe/London start date for
+forward-apply: **2026-12-13**).
 
 Current sticky values applied forward from that date through published months:
 
 | Prayer | Rule |
 | --- | --- |
-| Fajr | `07:00` |
+| Fajr | `07:15` |
 | Dhuhr | `13:00` |
 | Asr | `14:00` |
 | Maghrib | adhan + 1 |
