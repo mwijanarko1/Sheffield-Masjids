@@ -32,3 +32,18 @@ export const upsert = mutation({
     }
   },
 });
+
+/** Admin-only removal, for articles deleted from src/content/articles. */
+export const remove = mutation({
+  args: { adminSecret: v.string(), section: articleSection, slug: v.string() },
+  handler: async (ctx, { adminSecret, section, slug }) => {
+    requireAdmin(adminSecret);
+    const existing = await ctx.db
+      .query("articles")
+      .withIndex("by_section_slug", (q) => q.eq("section", section).eq("slug", slug))
+      .unique();
+    if (!existing) return { deleted: false, reason: "not_found" };
+    await ctx.db.delete(existing._id);
+    return { deleted: true };
+  },
+});

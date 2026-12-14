@@ -62,31 +62,6 @@ export const HOW_TO_ARTICLES: Article[] = [
     ),
   },
   {
-    slug: "find-the-qibla",
-    title: "How to find the qibla direction",
-    description: "Get your qibla bearing from your location, then line it up with a compass.",
-    published: "2026-12-11",
-    body: (
-      <>
-        <p>The qibla is the direction of the Kaabah in Makkah, which Muslims face in prayer.</p>
-        <ol>
-          <li>
-            Open the <Link href="/qibla">qibla finder</Link>.
-          </li>
-          <li>
-            Select <strong>Use my location</strong> and allow your browser to share it. It stays in your browser.
-          </li>
-          <li>Note the bearing, given in degrees from true north.</li>
-          <li>Open a compass, set it to true north if it has that option, and turn until it reads that bearing.</li>
-        </ol>
-        <p>
-          Metal and electronics can throw a phone compass off. If the reading jumps around, move away from them and
-          try again. In a mosque, follow the direction the mosque prays.
-        </p>
-      </>
-    ),
-  },
-  {
     slug: "report-a-wrong-prayer-time",
     title: "How to report a wrong prayer time",
     description: "What to send us so we can check a time against the mosque's own timetable and fix it.",
