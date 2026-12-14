@@ -2,6 +2,7 @@ import { MonthlyPrayerTimes, DailyPrayerTimes, DailyIqamahTimes, IqamahTimeRange
 import {
   getMosqueDataFsDir,
   getMosqueMonthlyJsonUrl,
+  mosqueMonthlyFsCandidates,
   getMosqueRamadanJsonUrl,
   resolveMosqueLocationForSlug,
   type MosqueLocation,
@@ -517,9 +518,28 @@ export async function loadMonthlyPrayerTimesWithSource(
 
       if (typeof window === 'undefined') {
         assertStaticYearCovered(year);
-        const path = await import('path');
+        const fs = await import('fs');
         const { readRepoFile } = await import('@/lib/read-repo-file');
-        const filePath = path.join(getMosqueDataFsDir(process.cwd(), safeSlug, mosqueLocation), `${monthFile}.json`);
+        const directory = getMosqueDataFsDir(process.cwd(), safeSlug, mosqueLocation);
+        const yearlessYears = Array.isArray((timetableCoverage as { yearlessYears?: number[] }).yearlessYears)
+          ? new Set((timetableCoverage as { yearlessYears?: number[] }).yearlessYears)
+          : new Set([2026]);
+        const candidates = mosqueMonthlyFsCandidates(
+          directory,
+          monthFile,
+          year,
+          yearlessYears.has(year),
+        );
+        let filePath: string | null = null;
+        for (const candidate of candidates) {
+          if (fs.existsSync(candidate)) {
+            filePath = candidate;
+            break;
+          }
+        }
+        if (!filePath) {
+          throw new Error(`Prayer times for ${monthFile} ${year} are not published.`);
+        }
         const data = parseTrustedJson<MonthlyPrayerTimes>(await readRepoFile(filePath));
         return cacheResult({ data, source: 'static-fallback' });
       }
@@ -545,11 +565,25 @@ export async function loadMonthlyPrayerTimesWithSource(
         throw new Error(`Prayer times for ${monthFile} ${year} are not available.`);
       }
       assertStaticYearCovered(year);
-      const publicUrl = getMosqueMonthlyJsonUrl(mosqueLocation, safeSlug, monthFile);
-      const response = await fetchWithRetry(publicUrl);
-
-      if (!response.ok) {
-        throw new Error(`Failed to load prayer times for ${monthFile}. Status: ${response.status}`);
+      const yearlessYears = Array.isArray((timetableCoverage as { yearlessYears?: number[] }).yearlessYears)
+        ? new Set((timetableCoverage as { yearlessYears?: number[] }).yearlessYears)
+        : new Set([2026]);
+      const publicCandidates = [
+        getMosqueMonthlyJsonUrl(mosqueLocation, safeSlug, monthFile, year),
+        ...(yearlessYears.has(year)
+          ? [getMosqueMonthlyJsonUrl(mosqueLocation, safeSlug, monthFile)]
+          : []),
+      ];
+      let response: Response | null = null;
+      for (const publicUrl of publicCandidates) {
+        const attempt = await fetchWithRetry(publicUrl);
+        if (attempt.ok) {
+          response = attempt;
+          break;
+        }
+      }
+      if (!response) {
+        throw new Error(`Failed to load prayer times for ${monthFile} ${year}.`);
       }
 
       return cacheResult({

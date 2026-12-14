@@ -31,7 +31,7 @@ import { getServerConvex } from "@/lib/convex-server";
 import { readRepoFile } from "@/lib/read-repo-file";
 import mosquesData from "../../public/data/mosques.json";
 import timetableCoverage from "../../public/data/timetable-coverage.json";
-import { getMosqueDataFsDir } from "@/lib/mosque-data-path";
+import { getMosqueDataFsDir, mosqueMonthlyFsCandidates } from "@/lib/mosque-data-path";
 import { getBaseUrl } from "@/lib/site";
 import type {
   DailyIqamahTimes,
@@ -250,14 +250,32 @@ function isMissingFile(error: NodeJS.ErrnoException): boolean {
   return error.code === "ENOENT";
 }
 
-async function readStaticMonth(directory: string, month: number): Promise<MonthlyPrayerTimes | null> {
-  try {
-    return await readJson<MonthlyPrayerTimes>(join(directory, `${MONTH_FILES[month - 1]}.json`));
-  } catch (error) {
-    // SAFETY: Node fs errors are ErrnoException; ENOENT means the month file is missing.
-    if (error instanceof Error && isMissingFile(error as NodeJS.ErrnoException)) return null;
-    throw error;
+function yearlessStaticYears(): Set<number> {
+  const configured = (timetableCoverage as { yearlessYears?: number[] }).yearlessYears;
+  if (Array.isArray(configured) && configured.length > 0) {
+    return new Set(configured.filter((year) => Number.isInteger(year)));
   }
+  // Legacy coverage files only listed years; those yearless month files are 2026.
+  return new Set([2026]);
+}
+
+async function readStaticMonth(
+  directory: string,
+  month: number,
+  year: number,
+): Promise<MonthlyPrayerTimes | null> {
+  const monthFile = MONTH_FILES[month - 1];
+  const allowYearless = yearlessStaticYears().has(year);
+  for (const filePath of mosqueMonthlyFsCandidates(directory, monthFile, year, allowYearless)) {
+    try {
+      return await readJson<MonthlyPrayerTimes>(filePath);
+    } catch (error) {
+      // SAFETY: Node fs errors are ErrnoException; ENOENT means try the next candidate.
+      if (error instanceof Error && isMissingFile(error as NodeJS.ErrnoException)) continue;
+      throw error;
+    }
+  }
+  return null;
 }
 
 export async function readStaticRamadan(directory: string): Promise<RamadanData | null> {
@@ -327,8 +345,10 @@ async function loadFromRepoJson(
 ): Promise<DayTimetable> {
   const [ramadan, monthly] = await Promise.all([
     readStaticRamadan(directory),
-    // The repo JSON month files are not year-stamped; only serve them for covered years.
-    publishedMonthlyYears().has(date.year) ? readStaticMonth(directory, date.month) : Promise.resolve(null),
+    // Prefer `{year}/{month}.json`; yearless month files only for yearlessYears.
+    publishedMonthlyYears().has(date.year)
+      ? readStaticMonth(directory, date.month, date.year)
+      : Promise.resolve(null),
   ]);
   return { monthly, ramadan };
 }

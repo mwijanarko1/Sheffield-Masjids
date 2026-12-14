@@ -1,4 +1,5 @@
 {
-  "years": [2026],
-  "notes": "Gregorian years covered by the published monthly timetable JSON under public/data/mosques. Update when annual month files are refreshed. Ramadan ranges can additionally cover years for mosques that ship ramadan.json."
+  "years": [2026, 2027],
+  "yearlessYears": [2026],
+  "notes": "Gregorian years covered by published monthly timetable JSON under public/data/mosques. Prefer `{year}/{month}.json` when present. Yearless `{month}.json` files represent yearlessYears only (currently 2026) and must not be seeded or served as a later year. Ramadan ranges can additionally cover years for mosques that ship ramadan.json."
 }
