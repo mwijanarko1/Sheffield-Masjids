@@ -154,7 +154,7 @@
 
 .navLinks {
   display: none;
-  gap: 32px;
+  gap: clamp(20px, 6vw - 34px, 32px);
 }
 
 .navLinks a {
