@@ -17,7 +17,6 @@ test("error responses point agents to the feedback channel without changing the 
   assert.ok(body.error.length > 0);
   assert.deepEqual(body.report, {
     endpoint: "/api/feedback",
-    form: "/report-api-issue",
     docs: "/llms.txt",
   });
 });

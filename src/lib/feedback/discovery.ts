@@ -5,7 +5,6 @@ import { REPORTABLE_PATHS, REPORT_SCHEMA_VERSION } from "./report-schema";
 /** Additive metadata attached to API error bodies so agents can find the channel. */
 export const REPORTING_HINT = {
   endpoint: "/api/feedback",
-  form: "/report-api-issue",
   docs: "/llms.txt",
 } as const;
 
@@ -23,7 +22,6 @@ export function feedbackContract() {
       path: "/api/feedback",
       contentTypes: ["application/json", "application/x-www-form-urlencoded"],
       maxBodyBytes: MAX_BODY_BYTES,
-      form: "/report-api-issue",
     },
     schemaVersion: REPORT_SCHEMA_VERSION,
     fields: {

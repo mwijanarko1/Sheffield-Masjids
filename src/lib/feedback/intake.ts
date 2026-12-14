@@ -59,7 +59,7 @@ function escapeHtml(value: string): string {
 function htmlPage(title: string, lines: string[], status: number, headers: Headers): Response {
   const body = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>${escapeHtml(title)}</title><main style="font-family:system-ui;max-width:40rem;margin:3rem auto;padding:0 1rem"><h1>${escapeHtml(title)}</h1>${lines
     .map((line) => `<p>${escapeHtml(line)}</p>`)
-    .join("")}<p><a href="/report-api-issue">Back to the reporting form</a></p></main></html>`;
+    .join("")}</main></html>`;
   headers.set("Content-Type", "text/html; charset=utf-8");
   return new Response(body, { status, headers });
 }

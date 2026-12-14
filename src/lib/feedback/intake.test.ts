@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { GET } from "@/app/api/feedback/route";
 import {
   consumeAttempt,
   readIntakeConfig,
@@ -9,7 +10,6 @@ import {
   type StoredFeedbackReport,
 } from "../../../convex/lib/feedbackIntake";
 import { normalizeClientIp } from "./client-identity";
-import { feedbackContract } from "./discovery";
 import { handleFeedbackSubmission, type FeedbackStore } from "./intake";
 import { redactText } from "./redact";
 import type { JsonValue } from "./report-schema";
@@ -440,7 +440,7 @@ test("expired reports are pruned and stop deduplicating", async () => {
   assert.equal(harness.repo.reports.size, 1);
 });
 
-test("the fallback form shares validation and the same budget as the API", async () => {
+test("URL-encoded submissions share validation and the same budget as JSON", async () => {
   const harness = createHarness();
   const form = new URLSearchParams({
     schemaVersion: "1",
@@ -463,7 +463,8 @@ test("the fallback form shares validation and the same budget as the API", async
   const ok = await post(harness, form.toString(), options);
   assert.equal(ok.status, 202);
   assert.match(ok.headers.get("content-type") ?? "", /text\/html/);
-  assert.match(await ok.text(), /Report received/);
+  const receiptHtml = await ok.text();
+  assert.match(receiptHtml, /Report received/);
   assert.equal([...harness.repo.reports.values()][0].reproduction.length, 2);
 
   assert.equal((await postJson(harness, report(), { ip: "203.0.113.90" })).status, 202);
@@ -473,6 +474,8 @@ test("the fallback form shares validation and the same budget as the API", async
 
   const invalid = await post(harness, "category=bogus", { ...options, ip: "203.0.113.91" });
   assert.equal(invalid.status, 422);
+  assert.doesNotMatch(receiptHtml, /\/report-api-issue/);
+  assert.doesNotMatch(await invalid.text(), /\/report-api-issue/);
 });
 
 test("report text is inert data: no URL is fetched and secrets are redacted", async () => {
@@ -514,9 +517,17 @@ test("redaction keeps readable mosque slugs and strips opaque tokens", () => {
   assert.match(redactText("from 192.0.2.44 and 2001:db8::1:2:3:4").text, /\[redacted-ip\].*\[redacted-ip\]/);
 });
 
-test("GET /api/feedback contract documents limits and the receipt", () => {
-  const contract = feedbackContract();
-  assert.equal(contract.submit.maxBodyBytes, 8192);
+test("GET /api/feedback contract documents submission and limits", async () => {
+  const response = await GET();
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /application\/json/);
+  const contract = await response.json();
+  assert.deepEqual(contract.submit, {
+    method: "POST",
+    path: "/api/feedback",
+    contentTypes: ["application/json", "application/x-www-form-urlencoded"],
+    maxBodyBytes: 8192,
+  });
   assert.equal(contract.schemaVersion, 1);
   assert.ok(contract.limits.perClient.includes("2 submissions per hour"));
 });

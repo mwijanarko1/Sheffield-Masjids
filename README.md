@@ -97,7 +97,7 @@ GET /api/prayer-times?mosque=madina-masjid-sheffield&date=2026-04-10
 
 ## Reporting API Problems
 
-External agents can report integration friction without a GitHub account. `GET /api/feedback` returns the machine-readable contract. Submit with `POST /api/feedback` (`application/json` or `application/x-www-form-urlencoded`, 8 KiB maximum). Clients that cannot POST can use the form at `/report-api-issue`, which shares the same validation and limits.
+External agents can report integration friction without a GitHub account. `GET /api/feedback` returns the machine-readable contract. Submit with `POST /api/feedback` (`application/json` or `application/x-www-form-urlencoded`, 8 KiB maximum).
 
 ```json
 {
@@ -151,7 +151,6 @@ For editorial guidance, see [Masjidly's blog guidelines](src/content/articles/RE
 | `/mosques/[slug]/timetable` | Monthly prayer timetable |
 | `/mosques/[slug]/ramadan-timetable` | Ramadan-only timetable |
 | `/settings` | App settings (mosque preference, legal links) |
-| `/report-api-issue` | Fallback form for reporting API problems |
 | `/privacy` | Privacy policy |
 | `/terms` | Terms & conditions |
 | `/new-domain` | Domain redirect notice |

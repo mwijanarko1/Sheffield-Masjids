@@ -36,7 +36,7 @@ test("error responses point agents to the feedback channel without changing the 
 
   assert.equal(response.status, 400);
   assert.equal(body.error, "Date must be a valid YYYY-MM-DD value.");
-  assert.deepEqual(body.report, { endpoint: "/api/feedback", form: "/report-api-issue", docs: "/llms.txt" });
+  assert.deepEqual(body.report, { endpoint: "/api/feedback", docs: "/llms.txt" });
 });
 
 async function getApi(query: string) {
