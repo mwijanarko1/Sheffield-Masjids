@@ -30,8 +30,6 @@ export default async function CompareCitiesPage() {
     <SkyPage>
       <PageHead
         title="Compare mosque prayer times"
-        backHref="/mosques"
-        backLabel="All cities and mosques"
         below={<p className={styles.lead}>Choose a city to compare iqamah and Jumu&apos;ah prayer times across its mosques.</p>}
       />
       <div data-sky="sunrise">
