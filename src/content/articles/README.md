@@ -31,8 +31,38 @@ writing standards apply to prose and the code defines the publishing mechanics.
 - **A link to a related post in each post**, reading `Read more: [title]`.
 - Real hyperlinks throughout, to live routes (`/mosques`, `/ramadan`,
   `/blog/<slug>`, `/how-to/<slug>` and mosque pages).
-- Answer the reader's actual question before any product content. The honest
-  call to action comes last (see §5).
+- Answer the question in the title in the first paragraph. Use the next
+  paragraphs to set up the example and explain the terms. The final
+  recommendation comes before the download links (see §5).
+
+### Writing an app comparison
+
+Give the reader the short answer in the first paragraph, using the difference
+that matters for that app. That might be a gap we found on a dated timetable,
+whether both apps list the same mosque, or what a prayer alert can tell you on
+a Friday. Use the next paragraph to explain any terms or give the reader a way
+to check their own mosque.
+
+- Put the relevant Masjidly feature next to each competitor feature and explain
+  why it matters for the reader's task. For example, a calculated time answers
+  when prayer starts where you are. A mosque's published jamaat tells you when
+  its group prays. Leave out extras that don't help readers decide which time
+  or app they need. [Zapier's Zendesk and Intercom comparison](https://zapier.com/blog/zendesk-vs-intercom/)
+- Name the date, place and source next to the figures. Say which page or app
+  screen we checked. Claim hands-on testing only when we actually did it. Keep
+  verified city times and mosque timetables distinct, and say that we make
+  Masjidly. [Google's review-writing guidance](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews)
+- Let the prose explain the difference first. Give each section a heading a
+  reader could use to find the answer. Put the table after the setup and use it
+  for details worth looking up again. Put a screenshot next to the paragraph
+  that tells the reader what to look for. [NN/g on writing for the web](https://www.nngroup.com/articles/concise-scannable-and-objective-how-to-write-for-the-web/)
+- Recommend Masjidly for the use case the evidence supports. Say when the
+  recommendation depends on coverage and link to the mosque search. Put the
+  Masjidly store buttons beside the verdict.
+- Read the introduction and verdict out loud. Ask what the reader learns here
+  that they couldn't get from either store listing. Keep the example that
+  answers that question and cut repeated feature lists.
+  [r/Blogging discussion on why people read comparisons](https://www.reddit.com/r/Blogging/comments/10jexeb/why_do_people_visit_blogs_to_know_which_products/)
 
 ## 3. Qur'an and Hadith
 
@@ -103,6 +133,9 @@ writing standards apply to prose and the code defines the publishing mechanics.
   publishing a photo.
 - Images are optional in code (templates handle a missing cover), but new
   posts should have one.
+- Use the credited cover photo for the article, its blog thumbnail and link
+  previews. In app comparisons, place captioned app screenshots alongside the
+  paragraphs that explain what to look at.
 
 ## 7. How publishing works (mechanics)
 
@@ -114,9 +147,9 @@ writing standards apply to prose and the code defines the publishing mechanics.
   `slug` (lowercase, hyphens), `title`, `description`, `published`
   (`YYYY-MM-DD`), optional `ramadan: true` (also lists on `/ramadan`),
   optional `sources`, and `body` (JSX, `next/link` for internal links).
-- Only plain article markup survives seeding: `p, h2, h3, ul, ol, li, a,
-  blockquote, strong, em, span, br` with limited attributes. The
-  `assertPublishable` check in `convex/lib/articleChecks.ts` enforces this.
+- Article markup is validated on seed. For tables, screenshots and buttons, use
+  the components in `comparison.tsx`. The `assertPublishable` check in
+  `convex/lib/articleChecks.ts` enforces the supported markup.
 - Seed (user-run; agents don't run package commands unless asked to seed):
 
   ```bash

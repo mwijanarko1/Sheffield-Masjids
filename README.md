@@ -137,6 +137,8 @@ Before exposing the endpoint publicly, add a Vercel Firewall rate-limit rule for
 - Dynamic `sitemap.xml` in `src/app/sitemap.ts` (includes home, compare, timetable, and indexable masjid pages)
 - JSON-LD structured data for mosques and the website
 
+For editorial guidance, see [Masjidly's blog guidelines](src/content/articles/README.md), including how to write an app comparison.
+
 ## Routes
 
 | Route | Description |
