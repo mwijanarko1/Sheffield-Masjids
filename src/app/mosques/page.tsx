@@ -62,10 +62,9 @@ export default async function MosqueDirectoryPage({ searchParams }: MosqueDirect
         below={
           <>
             <p className={styles.lead}>
-              Browse {describeEntries(mosques)} across {cities.length} cities, including Sheffield.
-              Choose a city, then a mosque to see its prayer times, iqamah schedule and address.
-              Some places publish one calendar per city rather than per mosque; those are labelled as city prayer times.
-              Congregation times vary between mosques, so check the timetable for the mosque you plan to visit.
+              Across {cities.length} cities in {countries.length} countries, the directory lists {describeEntries(mosques)}.
+              Search for a mosque by name or city to see its timetable and address.
+              City calendars show prayer start times for the area. Open an individual mosque to check its jamaat times.
             </p>
             <MosqueSearch key={query} defaultValue={query} />
           </>

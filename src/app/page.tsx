@@ -240,26 +240,17 @@ export default async function HomePage() {
           <p className={story.reach}>
             Plus {cityCalendars.length} city calendars where one official timetable covers the whole city.
           </p>
-          <dl className={story.counts}>
-            <div>
-              <dt>mosques</dt>
-              <dd>
-                <CountUp value={realMosques.length} />
-              </dd>
-            </div>
-            <div>
-              <dt>cities</dt>
-              <dd>
-                <CountUp value={cities.length} />
-              </dd>
-            </div>
-            <div>
-              <dt>countries</dt>
-              <dd>
-                <CountUp value={countries.length} />
-              </dd>
-            </div>
-          </dl>
+          <ul className={story.counts}>
+            <li>
+              <strong><CountUp value={realMosques.length} /></strong> mosques
+            </li>
+            <li>
+              <strong><CountUp value={cities.length} /></strong> cities covered
+            </li>
+            <li>
+              <strong><CountUp value={countries.length} /></strong> countries
+            </li>
+          </ul>
           <div className={story.ticker} aria-hidden>
             {nameRows.map((row, index) => (
               <div key={index}>
@@ -341,7 +332,7 @@ export default async function HomePage() {
           </section>
         ) : null}
 
-        <section data-sky="maghrib" className={`${story.section} ${story.focus}`}>
+        <section id="prayer-focus" data-sky="maghrib" className={`${story.section} ${story.focus}`}>
           <div>
             <h2>
               <span>Pray first.</span> <span>Scroll later.</span>
@@ -360,7 +351,7 @@ export default async function HomePage() {
         <section data-sky="maghrib" className={`${story.section} ${story.find}`}>
           <h2>Mosque prayer times around the world</h2>
           <p className={story.reach}>
-            {entryCounts} in {cities.length} cities across {countries.length} countries.
+            Across {cities.length} cities in {countries.length} countries, the directory lists {entryCounts}.
           </p>
           <ol className={story.steps}>
             <li>

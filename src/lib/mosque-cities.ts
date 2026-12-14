@@ -20,15 +20,17 @@ export function splitByKind(mosques: Mosque[]): KindSplit {
   return { mosques: mosqueList, cityCalendars: cityCalendarList };
 }
 
-/** "0 mosques" / "326 mosques" / "15 cities" / "478 mosques · 10 cities": honest count for mixed sets. */
+/** Describe the directory entries, including any standalone city timetables. */
 export function describeEntries(mosques: Mosque[]): string {
   const { mosques: real, cityCalendars } = splitByKind(mosques);
   const parts: string[] = [];
   if (real.length > 0 || cityCalendars.length === 0) {
     parts.push(`${real.length} ${real.length === 1 ? "mosque" : "mosques"}`);
   }
-  if (cityCalendars.length > 0) parts.push(`${cityCalendars.length} ${cityCalendars.length === 1 ? "city" : "cities"}`);
-  return parts.join(" · ");
+  if (cityCalendars.length > 0) {
+    parts.push(`${cityCalendars.length} city ${cityCalendars.length === 1 ? "calendar" : "calendars"}`);
+  }
+  return parts.join(" and ");
 }
 
 export function getMosqueCities(mosques: Mosque[]) {

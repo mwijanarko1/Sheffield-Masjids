@@ -50,12 +50,17 @@ export default function AboutPage() {
       <section data-sky="maghrib" className={styles.split}>
         <h2>Accuracy and corrections</h2>
         <p>
+          We check timetables against the mosque&apos;s published schedule when we add or revise them. We review
+          changes as new schedules and correction reports reach us. The timing varies by mosque, so an announcement
+          from your mosque may reach you before it appears here.
+        </p>
+        <p>
           A mosque&apos;s own announcements come first. Times can change at short notice for Ramadan, Eid, weather or
           building access, so confirm with the mosque before an important journey.
         </p>
         <p>
-          If a time, address or link looks wrong, <Link href="/contact">send us the published source</Link> and we will
-          check it.
+          If a time, address or link looks wrong, <Link href="/contact">send us the published source</Link>.
+          We check the report against the source and correct the listing if it differs.
         </p>
       </section>
       <nav data-sky="isha" className={`${styles.section} ${styles.links}`} aria-label="Related information">
