@@ -4,7 +4,7 @@ import RamadanTimetable from "@/components/RamadanTimetable";
 import { MosqueSheet } from "@/components/marketing/PageShells";
 import { getMosqueBySlug } from "@/lib/mosques";
 import { getPublishedRamadan } from "@/lib/published-ramadan";
-import { SITE_NAME } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-metadata";
 
 interface RamadanTimetablePageProps {
   params: Promise<{
@@ -33,23 +33,9 @@ export async function generateMetadata({
   const { mosque } = data;
 
   const title = `${mosque.name} Ramadan Timetable in ${mosque.cityName}`;
-  const fullTitle = `${title} | ${SITE_NAME}`;
   const description = `Ramadan adhan and iqamah times for ${mosque.name} in ${mosque.cityName}.`;
 
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/mosques/${mosque.slug}/ramadan-timetable`,
-    },
-    openGraph: {
-      title: fullTitle,
-      description,
-      url: `/mosques/${mosque.slug}/ramadan-timetable`,
-      type: "website",
-    },
-    robots: { index: true, follow: true },
-  };
+  return pageMetadata(title, description, `/mosques/${mosque.slug}/ramadan-timetable`);
 }
 
 export default async function RamadanTimetablePage({ params }: RamadanTimetablePageProps) {

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { ContentPage } from "@/components/marketing/PageShells";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Terms of Use",
-  description: "Terms of use for the Masjidly app.",
-  alternates: { canonical: "/masjidly/terms" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Masjidly App Terms of Use",
+  "The terms that apply when you use the Masjidly prayer times app on Apple and Android devices.",
+  "/masjidly/terms",
+);
 
 export default function MasjidlyTermsPage() {
   return (

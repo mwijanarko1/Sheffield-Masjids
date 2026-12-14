@@ -17,8 +17,8 @@ import {
   getPrayerTimesForDate,
   loadMonthlyPrayerTimes,
 } from '@/lib/prayer-times';
-import { SITE_NAME } from '@/lib/site';
 import type { DailyIqamahTimes, DailyPrayerTimes, Mosque } from '@/types/prayer-times';
+import { pageMetadata } from "@/lib/page-metadata";
 
 interface MosquePageProps {
   params: Promise<{
@@ -85,30 +85,11 @@ export async function generateMetadata({
       ? mosque.name
       : `${mosque.name} · ${mosque.cityName} Prayer Times`
     : `${mosque.name} Prayer Times in ${mosque.cityName}`;
-  const fullTitle = `${title} | ${SITE_NAME}`;
   const description = cityCalendar
     ? `Adhan prayer times for ${mosque.cityName}, ${mosque.countryName}, from the official city timetable, with monthly schedules.`
     : `Adhan and iqamah times for ${mosque.name} in ${mosque.cityName}: today's adhan, monthly timetable, and address.`;
 
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/mosques/${mosque.slug}`,
-    },
-    openGraph: {
-      title: fullTitle,
-      description,
-      url: `/mosques/${mosque.slug}`,
-      type: "website",
-      siteName: SITE_NAME,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: fullTitle,
-      description,
-    },
-  };
+  return pageMetadata(title, description, `/mosques/${mosque.slug}`);
 }
 
 export default async function MosquePage({ params }: MosquePageProps) {

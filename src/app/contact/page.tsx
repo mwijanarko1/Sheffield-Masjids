@@ -4,17 +4,12 @@ import { PageHead, SkyPage } from "@/components/marketing/PageShells";
 import styles from "@/components/marketing/pages.module.css";
 import { TURNSTILE_SITE_KEY } from "@/lib/site";
 import ContactForm from "./ContactForm";
+import { pageMetadata } from "@/lib/page-metadata";
 
 const title = "Contact Masjidly";
 const description = "Report a wrong prayer time, ask us to add your mosque, or tell us about a problem with Masjidly.";
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: "/contact" },
-  openGraph: { title, description, url: "/contact", siteName: "Masjidly", type: "website" },
-  twitter: { card: "summary_large_image", title, description },
-};
+export const metadata: Metadata = pageMetadata(title, description, "/contact");
 
 export default function ContactPage() {
   return (

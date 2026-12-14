@@ -34,16 +34,11 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_NAME }],
   openGraph: {
     type: "website",
-    url: "/",
     siteName: SITE_NAME,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
     locale: "en_GB",
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
   },
   robots: {
     index: true,

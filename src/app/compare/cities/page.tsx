@@ -4,19 +4,14 @@ import { PageHead, SkyPage } from "@/components/marketing/PageShells";
 import styles from "@/components/marketing/pages.module.css";
 import { getCompareCities } from "@/lib/mosque-cities";
 import { getMosques } from "@/lib/mosques";
+import { pageMetadata } from "@/lib/page-metadata";
 
 // Served at masjidly.com/compare (see src/proxy.ts). The web host keeps the app screen there.
 const title = "Compare Iqamah and Jummah Prayer Times by City";
 const description =
   "Compare daily iqamah times and Jumu'ah (Jummah) prayer times across the mosques in your city, from each mosque's published timetable.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/compare" },
-  openGraph: { title, description, url: "/compare", type: "website" },
-  twitter: { card: "summary_large_image", title, description },
-};
+export const metadata: Metadata = pageMetadata(title, description, "/compare");
 
 export const dynamic = "force-dynamic";
 

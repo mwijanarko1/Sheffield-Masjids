@@ -18,6 +18,7 @@ import StatusBar from "./StatusBar";
 import { SKY_NAMES, SKY_ORDER, skyTone, type SkyName } from "./skies";
 import type { DemoMosque } from "./PrayerDemo";
 import styles from "./story.module.css";
+import { MASJIDLY_WEB_APP_URL } from "@/lib/site";
 
 /*
  * The app's home screen (`HomeView` + `MinimalistPrayerPage` + `QiblaPrayerIcon`
@@ -405,7 +406,7 @@ export default function HomeScreen({
           </span>
           {dayButton("next")}
         </div>
-        {chromeLink("/settings", "Settings", settingsIcon)}
+        {chromeLink(`${MASJIDLY_WEB_APP_URL}/settings`, "Settings", settingsIcon)}
       </div>
 
       {orb}

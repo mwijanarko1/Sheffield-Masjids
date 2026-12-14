@@ -5,19 +5,15 @@ import { PageHead, SkyPage } from "@/components/marketing/PageShells";
 import styles from "@/components/marketing/pages.module.css";
 import { getMosques } from "@/lib/mosques";
 import { describeEntries, getMosqueCities, isCityCalendar } from "@/lib/mosque-cities";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export const dynamic = "force-dynamic";
 
-const directoryMetadata: Metadata = {
-  title: "Mosque Directory: Prayer Times by City",
-  description: "Browse mosques by city and country. Find local mosque prayer times, adhan and iqamah schedules, monthly timetables and addresses.",
-  alternates: { canonical: "/mosques" },
-  openGraph: {
-    title: "Mosque Directory: Prayer Times by City",
-    description: "Find local mosques and their prayer timetables by city and country.",
-    url: "/mosques",
-  },
-};
+const directoryMetadata = pageMetadata(
+  "Mosque Directory: Prayer Times by City",
+  "Browse mosques by city and country. Find local mosque prayer times, adhan and iqamah schedules, monthly timetables and addresses.",
+  "/mosques",
+);
 
 interface MosqueDirectoryProps {
   searchParams: Promise<{ q?: string | string[] }>;

@@ -8,17 +8,14 @@ import { IMAGES } from "@/content/articles";
 import { getArticles } from "@/lib/articles";
 import { getDateInSheffield } from "@/lib/prayer-times";
 import { getRamadan } from "@/lib/ramadan-date";
+import { pageMetadata } from "@/lib/page-metadata";
+import { MASJIDLY_WEB_APP_URL } from "@/lib/site";
 
 const title = "Ramadan: When It Starts and What It Is";
 const description =
   "Countdown to Ramadan, what the month of fasting is, who fasts, and articles to help you prepare.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/ramadan" },
-  openGraph: { title, description, url: "/ramadan", type: "website" },
-};
+export const metadata: Metadata = pageMetadata(title, description, "/ramadan");
 
 export const dynamic = "force-dynamic";
 
@@ -94,7 +91,7 @@ export default async function RamadanPage() {
       ) : null}
       <nav data-sky="isha" className={`${styles.section} ${styles.links}`} aria-label="Ramadan tools">
         <Link href="/ramadan/timetables">Mosque Ramadan timetables</Link>
-        <Link href="/prayer-times">Today&apos;s prayer times</Link>
+        <Link href={MASJIDLY_WEB_APP_URL}>Today&apos;s prayer times</Link>
       </nav>
     </SkyPage>
   );

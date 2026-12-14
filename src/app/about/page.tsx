@@ -2,18 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead, SkyPage } from "@/components/marketing/PageShells";
 import styles from "@/components/marketing/pages.module.css";
+import { pageMetadata } from "@/lib/page-metadata";
+import { MASJIDLY_WEB_APP_URL } from "@/lib/site";
 
 const title = "About Masjidly";
 const description =
   "Masjidly shows the adhan and iqamah times your mosque publishes, on the web and in a free app for iPhone and Android.";
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: "/about" },
-  openGraph: { title, description, url: "/about", siteName: "Masjidly", type: "website" },
-  twitter: { card: "summary_large_image", title, description },
-};
+export const metadata: Metadata = pageMetadata(title, description, "/about");
 
 export default function AboutPage() {
   return (
@@ -36,7 +32,7 @@ export default function AboutPage() {
       <section data-sky="dhuhr" className={styles.split}>
         <h2>On the web and on your phone</h2>
         <p>
-          You can read <Link href="/prayer-times">today&apos;s prayer times</Link> without installing anything or signing
+          You can read <Link href={MASJIDLY_WEB_APP_URL}>today&apos;s prayer times</Link> without installing anything or signing
           in. The free app for iPhone and Android adds reminders, widgets and offline access, with no ads and no account.
         </p>
       </section>

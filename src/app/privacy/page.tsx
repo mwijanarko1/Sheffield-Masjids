@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import { ContentPage } from "@/components/marketing/PageShells";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, MASJIDLY_WEB_APP_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: `How ${SITE_NAME} handles website and API data, browser storage, and privacy requests.`,
-  alternates: { canonical: "/privacy" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Website Privacy Policy",
+  `How ${SITE_NAME} handles website and API data, browser storage, and privacy requests.`,
+  "/privacy",
+);
 
 export default function PrivacyPage() {
   return (
     <ContentPage
         title="Privacy Policy"
-        backHref="/settings"
+        backHref={`${MASJIDLY_WEB_APP_URL}/settings`}
         backLabel="Back to settings"
       >
         <p>
@@ -49,8 +50,7 @@ export default function PrivacyPage() {
         <section>
           <h2>API Problem Reports</h2>
           <p>
-            If you or an assistant submits an API problem report through the API or the{" "}
-            <a href="/report-api-issue">reporting form</a>, we store the report and its timestamp along with a
+            If you or an assistant submits an API problem report through the API, we store the report and its timestamp along with a
             hashed network identifier used for rate limits. We do not store raw IP addresses with reports.
             We redact suspected credentials and personal data before storage, but please do not submit sensitive
             information or full transcripts. Reports are private and a maintainer can review them. They expire after

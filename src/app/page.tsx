@@ -35,15 +35,10 @@ import {
   getPrayerTimesForDate,
 } from "@/lib/prayer-times";
 import type { Mosque } from "@/types/prayer-times";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/site";
+import { MASJIDLY_WEB_APP_URL, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: { absolute: SITE_TITLE },
-  description: SITE_DESCRIPTION,
-  alternates: { canonical: "/" },
-  openGraph: { title: SITE_TITLE, description: SITE_DESCRIPTION, url: "/", type: "website", siteName: SITE_NAME },
-  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
-};
+export const metadata: Metadata = pageMetadata(SITE_TITLE, SITE_DESCRIPTION, "/");
 
 export const revalidate = 3600;
 
@@ -404,7 +399,7 @@ export default async function HomePage() {
           </p>
           <StoreLinks variant="solid" />
           <p className={styles.webLink}>
-            Or <Link href="/prayer-times">keep using prayer times on the web</Link>
+            Or <Link href={MASJIDLY_WEB_APP_URL}>keep using prayer times on the web</Link>
           </p>
           {today && demo.length > 0 ? (
             <div className={`${story.fan} ${story.rise}`} aria-hidden>

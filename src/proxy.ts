@@ -43,9 +43,9 @@ function buildContentSecurityPolicy(frameAncestors: string): string {
 
 const PROD_CONTENT_SECURITY_POLICY = buildContentSecurityPolicy("'none'");
 const EMBEDDABLE_PROD_CONTENT_SECURITY_POLICY = buildContentSecurityPolicy(PORTFOLIO_FRAME_ANCESTORS);
-const HOME_MARKDOWN = `# Sheffield Masjids
+const HOME_MARKDOWN = `# Masjidly
 
-Sheffield Masjids provides prayer times for mosques in Sheffield, other UK cities and locations beyond the UK. The site separates adhan times from iqamah or congregation times and displays dates in the Europe/London timezone.
+Masjidly, formerly Sheffield Masjids, provides prayer times for mosques in Sheffield, other UK cities and locations beyond the UK. The site separates adhan times from iqamah or congregation times and displays dates in the Europe/London timezone.
 
 ## Available information
 
@@ -63,9 +63,9 @@ If WebMCP is unavailable, resolve a slug from \`GET /data/mosques.json\`, then c
 
 Ask the user to name their mosque when they request an iqamah time without specifying one, because congregation times vary by mosque.
 
-- [Today's prayer times](https://masjidly.com/prayer-times)
+- [Today's prayer times](https://web.masjidly.com/)
 - [Mosques by city](https://masjidly.com/mosques)
-- [All timetables](https://masjidly.com/timetable)
+- [All timetables](https://web.masjidly.com/timetable)
 - [Compare mosques](https://masjidly.com/compare)
 - [Agent instructions](https://masjidly.com/llms.txt)
 - [Sitemap](https://masjidly.com/sitemap.xml)

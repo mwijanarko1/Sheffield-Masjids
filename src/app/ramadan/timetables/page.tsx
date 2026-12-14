@@ -3,17 +3,14 @@ import Link from "next/link";
 import { PageHead, SkyPage } from "@/components/marketing/PageShells";
 import styles from "@/components/marketing/pages.module.css";
 import { listPublishedRamadanTimetables } from "@/lib/published-ramadan";
+import { pageMetadata } from "@/lib/page-metadata";
+import { MASJIDLY_WEB_APP_URL } from "@/lib/site";
 
 const title = "Ramadan Timetables from Local Mosques";
 const description =
   "Browse published Ramadan timetables by mosque and year, with daily prayer times for suhoor and iftar.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/ramadan/timetables" },
-  openGraph: { title, description, url: "/ramadan/timetables", type: "website" },
-};
+export const metadata: Metadata = pageMetadata(title, description, "/ramadan/timetables");
 
 // Rendered per request so the list matches the timetable pages and the sitemap.
 export const dynamic = "force-dynamic";
@@ -31,7 +28,7 @@ export default async function RamadanTimetablesPage() {
         below={
           <p className={styles.lead}>
             These are the Ramadan timetables mosques have published so far, labelled by year. New ones appear here when
-            a mosque releases them. For other days, see <Link href="/prayer-times" className="font-semibold">today&apos;s prayer times</Link>.
+            a mosque releases them. For other days, see <Link href={MASJIDLY_WEB_APP_URL} className="font-semibold">today&apos;s prayer times</Link>.
           </p>
         }
       />

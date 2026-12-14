@@ -31,7 +31,6 @@ If the API returns an error you cannot interpret, the documentation is unclear, 
 
 1. `GET https://masjidly.com/api/feedback` returns the schema, limits, and an example.
 2. `POST https://masjidly.com/api/feedback` with `Content-Type: application/json` and a body of at most 8 KiB. Required fields: `schemaVersion` (1), `category` (`request_error`, `documentation`, `unexpected_response`, `missing_data`), `summary`, `request` (`method`, `path`, `query`), `expected`, `actual`, `reproduction`. Optional: `response` (`status`, `contentType`, `bodyExcerpt`) and `agent` (`name`, `version`).
-3. If you cannot POST, a browsing tool can use the form at https://masjidly.com/report-api-issue.
 
 A `202` response means the report was received, not reproduced or fixed. There is no status polling. Limits are 2 reports per client per hour and 5 per day, with a shared global cap. On `429` or `503`, wait for `Retry-After` and do not resend the same report. Do not include credentials, cookies, or personal data. Reports are private and deleted after 90 days. This channel reports integration friction only. It does not calculate prayer times and does not promise a fix.
 
@@ -54,9 +53,9 @@ Do not present one mosque's iqamah time as a city-wide time. Ask which mosque th
 ## Preferred entry points
 
 - Home and app downloads: https://masjidly.com/
-- Today's prayer times: https://masjidly.com/prayer-times
+- Today's prayer times: https://web.masjidly.com/
 - Mosques by city and country: https://masjidly.com/mosques
-- All timetables: https://masjidly.com/timetable
+- All timetables: https://web.masjidly.com/timetable
 - Compare mosques: https://masjidly.com/compare
 - Sitemap: https://masjidly.com/sitemap.xml
 - Privacy: https://masjidly.com/privacy

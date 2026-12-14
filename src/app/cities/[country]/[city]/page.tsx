@@ -6,6 +6,7 @@ import { PageHead, SkyPage } from "@/components/marketing/PageShells";
 import styles from "@/components/marketing/pages.module.css";
 import { getMosques } from "@/lib/mosques";
 import { describeEntries, getCompareCities, getMosqueCities, isCityCalendar } from "@/lib/mosque-cities";
+import { pageMetadata } from "@/lib/page-metadata";
 
 interface CityPageProps {
   params: Promise<{ country: string; city: string }>;
@@ -23,17 +24,13 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
   const city = await getCity(params);
   if (!city) return { title: "City Not Found", robots: { index: false, follow: false } };
   const cityOnly = city.mosques.every(isCityCalendar);
-  const title = cityOnly ? `${city.name} Prayer Times` : `${city.name} Mosques & Prayer Times`;
+  // A bare city name is ambiguous abroad (Nottingham is in two countries) and repeats a city calendar's title.
+  const place = city.href.startsWith("/cities/gb/") ? city.name : `${city.name}, ${city.countryName}`;
+  const title = cityOnly ? `${place} Prayer Times` : `${place} Mosques & Prayer Times`;
   const description = cityOnly
     ? `Find adhan prayer times for ${city.name}, ${city.countryName}, from the official city timetable, with monthly schedules.`
     : `Find mosque prayer times in ${city.name}, ${city.countryName}. Browse adhan and iqamah times, monthly timetables and addresses for local mosques.`;
-  return {
-    title,
-    description,
-    alternates: { canonical: city.href },
-    openGraph: { title, description, url: city.href, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata(title, description, city.href);
 }
 
 export default async function CityPage({ params }: CityPageProps) {

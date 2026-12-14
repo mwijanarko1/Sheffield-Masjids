@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { ContentPage } from "@/components/marketing/PageShells";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "How the Masjidly app handles location, Prayer Focus, reminders, and support requests.",
-  alternates: { canonical: "/masjidly/privacy" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Masjidly App Privacy Policy",
+  "How the Masjidly app handles location, Prayer Focus, reminders, and support requests.",
+  "/masjidly/privacy",
+);
 
 export default function MasjidlyPrivacyPage() {
   return (

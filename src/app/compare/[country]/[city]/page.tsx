@@ -14,6 +14,7 @@ import { getMosques } from "@/lib/mosques";
 import { splitIqamahTimes } from "@/lib/prayer-extras";
 import { dateWithin, formatDay, fridayFrom, localTimeNote, todayKey } from "@/lib/published-date";
 import coverage from "../../../../../public/data/timetable-coverage.json";
+import { pageMetadata } from "@/lib/page-metadata";
 
 interface ComparePageProps {
   params: Promise<{ country: string; city: string }>;
@@ -38,13 +39,7 @@ export async function generateMetadata({ params }: ComparePageProps): Promise<Me
   if (!city) return { title: "City Not Found", robots: { index: false, follow: false } };
   const title = `Compare Prayer Times in ${city.place}: Iqamah and Jummah`;
   const description = `Compare today's iqamah times and Jumu'ah prayer times at ${city.mosques.length} mosques in ${city.place}, from each mosque's published timetable.`;
-  return {
-    title,
-    description,
-    alternates: { canonical: city.href },
-    openGraph: { title, description, url: city.href, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata(title, description, city.href);
 }
 
 export default async function CompareCityPage({ params, searchParams }: ComparePageProps) {

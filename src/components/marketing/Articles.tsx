@@ -11,6 +11,7 @@ import ArticleIndex, { type IndexGroup, type IndexRow } from "./ArticleIndex";
 import BlogArticleBody from "./BlogArticleBody";
 import { PageHead, SkyPage } from "./PageShells";
 import styles from "./pages.module.css";
+import { pageMetadata, SHARE_IMAGE } from "@/lib/page-metadata";
 
 const monthName = new Intl.DateTimeFormat("en-GB", { month: "long", timeZone: "UTC" });
 const ordinal = new Intl.PluralRules("en-GB", { type: "ordinal" });
@@ -105,12 +106,7 @@ export function ArticleRows({ section, articles }: { section: SectionName; artic
 
 export function sectionMetadata(section: SectionName): Metadata {
   const { path, title, description } = SECTIONS[section];
-  return {
-    title,
-    description,
-    alternates: { canonical: path },
-    openGraph: { title, description, url: path, type: "website" },
-  };
+  return pageMetadata(title, description, path);
 }
 
 /** The section's posts under its topics, with any post no topic claims last under "More". */
@@ -168,7 +164,7 @@ export async function articleMetadata(section: SectionName, slug: string): Promi
       url,
       type: "article",
       publishedTime: published,
-      images: image ? [{ url: image.src, width: image.width, height: image.height, alt: image.alt }] : undefined,
+      images: image ? [{ url: image.src, width: image.width, height: image.height, alt: image.alt }] : [SHARE_IMAGE],
     },
   };
 }

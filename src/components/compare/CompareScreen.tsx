@@ -83,7 +83,7 @@ export default function CompareScreen({ mosques }: { mosques: Mosque[] }) {
           formatTime: (time) => (uses24HourTime ? time : formatTo12Hour(time)),
           onOpen: (mosque) => {
             rememberSelectedMosque(mosque);
-            router.push("/prayer-times");
+            router.push("/");
           },
         }
       : null;
@@ -91,7 +91,7 @@ export default function CompareScreen({ mosques }: { mosques: Mosque[] }) {
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-var(--nav-space,0px))] w-full max-w-5xl flex-col px-4 pb-8 pt-3 sm:px-6" style={{ color }}>
       <div className="relative flex h-12 items-center justify-center sm:h-14">
-        <Link href="/prayer-times" aria-label="Close compare" className="liquid-glass absolute left-0 flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11">
+        <Link href="/" aria-label="Close compare" className="liquid-glass absolute left-0 flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11">
           <X size={18} aria-hidden />
         </Link>
         <h1 className="font-heading text-3xl font-bold sm:text-4xl">Compare</h1>

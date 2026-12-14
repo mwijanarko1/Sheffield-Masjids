@@ -6,32 +6,14 @@ import { getPublishedDays } from "@/lib/city-day-times";
 import { isCityCalendar } from "@/lib/mosque-cities";
 import { getMosques } from "@/lib/mosques";
 import { localTimeNote, todayKey } from "@/lib/published-date";
-import { MASJIDLY_WEB_APP_URL, SITE_NAME } from "@/lib/site";
+import { MASJIDLY_WEB_APP_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-metadata";
 
 const title = "Compare Mosque Prayer Times";
-const shareTitle = `${title} | ${SITE_NAME}`;
 const description =
   "Compare published adhan and iqamah times side by side for mosques in the Masjidly directory.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: `${MASJIDLY_WEB_APP_URL}/compare`,
-  },
-  openGraph: {
-    title: shareTitle,
-    description,
-    url: `${MASJIDLY_WEB_APP_URL}/compare`,
-    type: "website",
-    siteName: SITE_NAME,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: shareTitle,
-    description,
-  },
-};
+export const metadata: Metadata = pageMetadata(title, description, `${MASJIDLY_WEB_APP_URL}/compare`);
 
 // The table prints today's date, so it must not come from an earlier day's build.
 export const dynamic = "force-dynamic";

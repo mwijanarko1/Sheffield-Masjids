@@ -238,7 +238,7 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
           Settings
         </h1>
         <Link
-          href="/prayer-times"
+          href="/"
           aria-label="Close settings"
           className="inline-flex h-9 w-9 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
           style={{ background: `${fg}1A`, color: fg }}
@@ -434,13 +434,13 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
           <SectionCaption title="Legal & Privacy" color={fg} />
           <SettingsCard lightFg={lightFg}>
             <nav>
-              <RowLink href="/privacy" label="Privacy Policy" fg={fg} />
+              <RowLink href={`${MASJIDLY_SITE_LINK}/privacy`} label="Privacy Policy" fg={fg} />
               <Divider fg={fg} />
-              <RowLink href="/terms" label="Terms & Conditions" fg={fg} />
+              <RowLink href={`${MASJIDLY_SITE_LINK}/terms`} label="Terms & Conditions" fg={fg} />
               <Divider fg={fg} />
-              <RowLink href="/about" label="About" fg={fg} />
+              <RowLink href={`${MASJIDLY_SITE_LINK}/about`} label="About" fg={fg} />
               <Divider fg={fg} />
-              <RowLink href="/contact" label="Contact page" fg={fg} />
+              <RowLink href={`${MASJIDLY_SITE_LINK}/contact`} label="Contact page" fg={fg} />
               <Divider fg={fg} />
               <RowLink
                 href={`${MASJIDLY_SITE_LINK}/#get-app`}

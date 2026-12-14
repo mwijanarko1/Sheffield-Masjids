@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Plus } from "lucide-react";
+import { MASJIDLY_WEB_APP_URL } from "@/lib/site";
 
 /** Shown on the home page and on /faq. */
 export const FAQS: { question: string; answer: ReactNode }[] = [
@@ -32,7 +33,7 @@ export const FAQS: { question: string; answer: ReactNode }[] = [
     question: "Do I need the app?",
     answer: (
       <>
-        No. You can read <Link href="/prayer-times">today&apos;s prayer times</Link> on the web without installing
+        No. You can read <Link href={MASJIDLY_WEB_APP_URL}>today&apos;s prayer times</Link> on the web without installing
         anything or signing in. The app adds reminders, widgets and offline access.
       </>
     ),

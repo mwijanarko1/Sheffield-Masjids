@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import { ContentPage } from "@/components/marketing/PageShells";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, MASJIDLY_WEB_APP_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Terms of Use",
-  description: `Terms for using the ${SITE_NAME} website and public API.`,
-  alternates: { canonical: "/terms" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Website Terms of Use",
+  `Terms for using the ${SITE_NAME} website and public API.`,
+  "/terms",
+);
 
 export default function TermsPage() {
   return (
     <ContentPage
         title="Terms of Use"
-        backHref="/settings"
+        backHref={`${MASJIDLY_WEB_APP_URL}/settings`}
         backLabel="Back to settings"
       >
         <p>
