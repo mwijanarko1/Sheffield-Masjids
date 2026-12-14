@@ -5,7 +5,7 @@ import { FAQS } from "@/components/marketing/faqs";
 
 const title = "Prayer Times and Masjidly App FAQs";
 const description =
-  "Where Masjidly gets mosque prayer times, what iqamah means, why jamaat times differ between mosques, and how to report a wrong time.";
+  "Where Masjidly gets mosque prayer times, what iqamah means, why iqamah times differ between mosques, and how to report a wrong time.";
 
 export const metadata: Metadata = {
   title,

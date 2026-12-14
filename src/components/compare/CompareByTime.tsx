@@ -65,7 +65,7 @@ function Tabs<T extends string>({
   );
 }
 
-/** "Which mosque in this city has a jamaat after 7pm?" */
+/** "Which mosque in this city has an iqamah after 7pm?" */
 export default function CompareByTime({ mosques, home, date, isToday, isFriday, formatTime, onOpen }: CompareViewProps) {
   const { asrPreference } = useMasjidlyTheme();
   const [cityKey, setCityKey] = useState(() => cityKeyOf(home));

@@ -139,6 +139,13 @@ function routeByHost(request: NextRequest, host: string): NextResponse | null {
   if (!isWebApp && !local && !MAIN_SITE_HOSTS.has(host)) return null;
 
   if (!isWebApp) {
+    // The main site has its own public comparison. The app screen stays on the web host.
+    if (pathname === '/compare') {
+      const url = request.nextUrl.clone();
+      url.pathname = '/compare/cities';
+      return NextResponse.rewrite(url);
+    }
+    if (pathname === '/compare/cities') return redirect(`${siteOrigin}/compare${search}`);
     const appPath = WEB_APP_PATHS.get(pathname);
     return appPath ? redirect(`${webOrigin}${appPath}${search}`) : null;
   }

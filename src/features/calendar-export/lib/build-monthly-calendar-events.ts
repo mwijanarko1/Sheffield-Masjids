@@ -80,11 +80,11 @@ function buildEvent(
 }
 
 /** One row per calendar day in the monthly JSON, using the published adhān and iqāmah for that same date. */
-export async function buildMonthlyTimetableRowsAsync({
+export function buildMonthlyTimetableRows({
   monthlyData,
   selectedMonth,
   today,
-}: BuildMonthlyTimetableRowsOptions): Promise<MonthlyTimetableRow[]> {
+}: BuildMonthlyTimetableRowsOptions): MonthlyTimetableRow[] {
   const uniqueDays = [...new Set(monthlyData.prayer_times.map((p) => p.date))].sort((a, b) => a - b);
   const rows: MonthlyTimetableRow[] = [];
 
@@ -129,6 +129,12 @@ export async function buildMonthlyTimetableRowsAsync({
   }
 
   return rows;
+}
+
+export async function buildMonthlyTimetableRowsAsync(
+  options: BuildMonthlyTimetableRowsOptions,
+): Promise<MonthlyTimetableRow[]> {
+  return buildMonthlyTimetableRows(options);
 }
 
 export async function buildMonthlyCalendarEvents(

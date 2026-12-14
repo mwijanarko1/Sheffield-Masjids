@@ -11,7 +11,7 @@ export const HOW_TO_ARTICLES: Article[] = [
     body: (
       <>
         <p>
-          Iqamah, also called jamaat time, is when the congregation stands to pray. Each mosque sets its own, so you
+          Iqamah is when the congregation stands to pray. Each mosque sets its own, so you
           need the timetable of the mosque you are going to.
         </p>
         <h2>Search for the mosque</h2>

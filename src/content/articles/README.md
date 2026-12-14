@@ -45,7 +45,7 @@ to check their own mosque.
 
 - Put the relevant Masjidly feature next to each competitor feature and explain
   why it matters for the reader's task. For example, a calculated time answers
-  when prayer starts where you are. A mosque's published jamaat tells you when
+  when prayer starts where you are. A mosque's published iqamah tells you when
   its group prays. Leave out extras that don't help readers decide which time
   or app they need. [Zapier's Zendesk and Intercom comparison](https://zapier.com/blog/zendesk-vs-intercom/)
 - Name the date, place and source next to the figures. Say which page or app

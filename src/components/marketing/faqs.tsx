@@ -17,7 +17,7 @@ export const FAQS: { question: string; answer: ReactNode }[] = [
   {
     question: "What is the difference between adhan and iqamah?",
     answer:
-      "Adhan marks the start of the prayer time. Iqamah, also called jamaat time, is when the congregation stands to pray.",
+      "Adhan marks the start of the prayer time. Iqamah is when the congregation stands to pray.",
   },
   {
     question: "Why do two mosques in the same city show different times?",

@@ -74,7 +74,7 @@ function Screen({ mode, date, children }: { mode: "Masjids" | "By time"; date: s
   );
 }
 
-/** Mosques in rows, prayers in columns, each jamaat measured against the first mosque. */
+/** Mosques in rows, prayers in columns, each iqamah measured against the first mosque. */
 function MasjidsScreen({ mosques, date }: { mosques: DemoMosque[]; date: string }) {
   const yours = mosques[0];
 
@@ -119,7 +119,7 @@ function MasjidsScreen({ mosques, date }: { mosques: DemoMosque[]; date: string 
   );
 }
 
-/** Every jamaat after a chosen time, earliest first. */
+/** Every iqamah after a chosen time, earliest first. */
 function ByTimeScreen({ mosques, date }: { mosques: DemoMosque[]; date: string }) {
   const from = parseMinutes(SEARCH) ?? 0;
   const now = parseMinutes(`${NOW}pm`) ?? 0;
@@ -197,11 +197,11 @@ function ByTimeScreen({ mosques, date }: { mosques: DemoMosque[]; date: string }
 export default function CompareSection({ mosques, date }: { mosques: DemoMosque[]; date: string }) {
   return (
     <section data-sky="asr" className={`${styles.section} ${styles.compare}`}>
-      <h2>Find the jamaat you can make.</h2>
+      <h2>Find the iqamah you can make.</h2>
       <div className={styles.compareModes}>
         <div>
           <h3>Compare masjids</h3>
-          <p>See up to 10 masjids side by side, and how many minutes earlier or later each jamaat is than yours.</p>
+          <p>See up to 10 masjids side by side, and how many minutes earlier or later each iqamah is than yours.</p>
           <div className={styles.rise}>
             <Phone label="Masjidly Compare screen showing iqamah times for several Sheffield mosques side by side">
               <MasjidsScreen mosques={mosques} date={date} />
@@ -210,9 +210,9 @@ export default function CompareSection({ mosques, date }: { mosques: DemoMosque[
         </div>
         <div>
           <h3>Compare by time</h3>
-          <p>Missed your jamaat? Pick a time and see which masjids in your city pray after it.</p>
+          <p>Missed your iqamah? Pick a time and see which masjids in your city pray after it.</p>
           <div className={styles.rise}>
-            <Phone label="Masjidly Compare screen listing Sheffield jamaat times after 12:30 PM">
+            <Phone label="Masjidly Compare screen listing Sheffield iqamah times after 12:30 PM">
               <ByTimeScreen mosques={mosques} date={date} />
             </Phone>
           </div>

@@ -65,8 +65,8 @@ function parseOptionalDate(date?: string): Date | null {
  * so these can switch to requireReadSecret once the apps read through a server
  * endpoint instead.
  *
- * LOCKED (readSecret required): getUkDstDates, listRamadanStarts. No external
- * client calls them.
+ * LOCKED (readSecret required): getUkDstDates, listRamadanStarts, getCityMonth.
+ * No external client calls them.
  */
 
 /**
@@ -256,5 +256,70 @@ export const getUkDstDates = query({
     }
 
     return { uk_dst_dates: doc.ukDstDates };
+  },
+});
+
+/**
+ * One month for several mosques in a single call, with every Ramadan calendar
+ * that overlaps it, for the city comparison pages. A Worker on the free plan may
+ * make only 50 outside requests per page, so it cannot ask one mosque at a time.
+ */
+export const getCityMonth = query({
+  args: {
+    mosqueSlugs: v.array(v.string()),
+    month: v.string(),
+    year: v.number(),
+    includeRamadan: v.boolean(),
+    readSecret: v.optional(v.string()),
+  },
+  handler: async (ctx, args) => {
+    requireReadSecret(args.readSecret);
+    if (args.mosqueSlugs.length > 100) throw new Error("Too many mosques");
+    const month = validateMonth(args.month);
+    const year = validateYear(args.year);
+    const monthIndex = Array.from(VALID_MONTHS).indexOf(month);
+    const prefix = `${year}-${String(monthIndex + 1).padStart(2, "0")}`;
+    // A Ramadan lasts about 30 days, so an overlapping one starts no earlier than this.
+    const earliestStart = new Date(Date.UTC(year, monthIndex - 2, 1)).toISOString().slice(0, 10);
+
+    return Promise.all(
+      args.mosqueSlugs.map(async (slug) => {
+        const mosqueSlug = validateMosqueSlug(slug);
+        const doc = await ctx.db
+          .query("monthlyPrayerTimes")
+          .withIndex("by_mosque_month_year", (q) =>
+            q.eq("mosqueSlug", mosqueSlug).eq("month", month).eq("year", year),
+          )
+          .unique();
+        const calendars = args.includeRamadan
+          ? await ctx.db
+              .query("ramadanTimetables")
+              .withIndex("by_mosque_and_start", (q) =>
+                q.eq("mosqueSlug", mosqueSlug).gte("gregorianStart", earliestStart).lte("gregorianStart", `${prefix}-31`),
+              )
+              .collect()
+          : [];
+
+        return {
+          mosqueSlug,
+          monthly: doc && {
+            month: doc.monthDisplay,
+            prayer_times: doc.prayerTimes,
+            iqamah_times: doc.iqamahTimes,
+            jummah_iqamah: doc.jummahIqamah,
+          },
+          ramadan: calendars
+            .filter((item) => item.gregorianEnd >= `${prefix}-01`)
+            .map((item) => ({
+              month: item.month,
+              gregorian_start: item.gregorianStart,
+              gregorian_end: item.gregorianEnd,
+              prayer_times: item.prayerTimes,
+              iqamah_times: item.iqamahTimes,
+              jummah_iqamah: item.jummahIqamah,
+            })),
+        };
+      }),
+    );
   },
 });

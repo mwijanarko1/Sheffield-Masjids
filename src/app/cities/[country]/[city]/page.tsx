@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import CityMosques from "@/components/marketing/CityMosques";
 import { PageHead, SkyPage } from "@/components/marketing/PageShells";
 import styles from "@/components/marketing/pages.module.css";
 import { getMosques } from "@/lib/mosques";
-import { describeEntries, getMosqueCities, isCityCalendar } from "@/lib/mosque-cities";
+import { describeEntries, getCompareCities, getMosqueCities, isCityCalendar } from "@/lib/mosque-cities";
 
 interface CityPageProps {
   params: Promise<{ country: string; city: string }>;
@@ -39,6 +40,7 @@ export default async function CityPage({ params }: CityPageProps) {
   const city = await getCity(params);
   if (!city) notFound();
   const cityOnly = city.mosques.every(isCityCalendar);
+  const compare = getCompareCities(city.mosques)[0];
   return (
     <SkyPage>
       <PageHead
@@ -52,10 +54,19 @@ export default async function CityPage({ params }: CityPageProps) {
               Below are the daily adhan times for {city.name}, with monthly timetables.
             </p>
           ) : (
-            <p className={styles.lead}>
-              Find adhan and iqamah schedules for {describeEntries(city.mosques)} in {city.name}, {city.countryName}.
-              Choose below for daily adhan times, monthly timetables and, for mosques, congregation times and location.
-            </p>
+            <>
+              <p className={styles.lead}>
+                Find adhan and iqamah schedules for {describeEntries(city.mosques)} in {city.name}, {city.countryName}.
+                Choose below for daily adhan times, monthly timetables and, for mosques, congregation times and location.
+              </p>
+              {compare ? (
+                <p className={styles.lead}>
+                  <Link href={compare.href} className="underline">
+                    Compare iqamah and Jumu&apos;ah prayer times in {city.name}
+                  </Link>
+                </p>
+              ) : null}
+            </>
           )
         }
       />

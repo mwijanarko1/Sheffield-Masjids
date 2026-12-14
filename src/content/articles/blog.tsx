@@ -671,7 +671,7 @@ export const BLOG_ARTICLES: Article[] = [
         <p>
           The <strong>adhan</strong> is the call to prayer, usually made when its time begins. The{" "}
           <strong>iqamah</strong> signals that prayer is about to start. On a mosque timetable, the iqamah or
-          jamaat time tells you when the congregation will pray.
+          iqamah time tells you when the congregation will pray.
         </p>
         <h2>What is the adhan?</h2>
         <p>
@@ -989,7 +989,7 @@ export const BLOG_ARTICLES: Article[] = [
       turath("al-Sawi, Hashiyat al-Sharh al-Saghir, vol. 1, p. 178 (the two khutbahs)", 150969, 177),
       turath("al-Sawi, Hashiyat al-Sharh al-Saghir, vol. 1, p. 177 (travellers and the Dhuhr obligation)", 150969, 176),
       {
-        label: "East London Mosque, prayer times (khutbah and jamaat listed separately)",
+        label: "East London Mosque, prayer times (khutbah and iqamah listed separately)",
         href: "https://www.eastlondonmosque.org.uk/prayers",
       },
       {
@@ -1739,7 +1739,7 @@ export const BLOG_ARTICLES: Article[] = [
           On December 12th, 2026, the Isha start time on Muslim Pro&apos;s Sheffield page was more than two
           hours before the group prayed at Muslim Welfare House. Muslim Pro usually
           calculates when prayer starts based on where you are. In Masjidly, you can see the mosque&apos;s
-          own adhan, or call to prayer, next to its jamaat, when the group prays. That&apos;s the time
+          own adhan, or call to prayer, next to its iqamah, when the group prays. That&apos;s the time
           you need if you&apos;re meeting someone at the mosque.
         </p>
         <p>
@@ -1770,23 +1770,23 @@ export const BLOG_ARTICLES: Article[] = [
         <p>
           The city page gave 17:25 for Isha. The mosque put its adhan at 17:57, which was 32 minutes later.
           Then there was another wait before the group prayed at 19:30. If you&apos;d turned up at 17:25, you
-          would have been 2 hours and 5 minutes early for jamaat (19:30 minus 17:25).
+          would have been 2 hours and 5 minutes early for iqamah (19:30 minus 17:25).
         </p>
         <p>
           The gap went the other way for Asr. The city page gave 14:03, 31 minutes after the mosque&apos;s
-          13:32 adhan. For Fajr, the city page gave 06:10 and the mosque listed 06:02, with jamaat at 07:00.
+          13:32 adhan. For Fajr, the city page gave 06:10 and the mosque listed 06:02, with iqamah at 07:00.
           A fixed adjustment would have moved some of those times further away from the mosque&apos;s timetable.
         </p>
         <p>
           How long you wait after the call can also vary by mosque. On that same Saturday,{" "}
-          <Link href="/mosques/east-london-mosque">East London Mosque</Link> listed Fajr at 06:12 and jamaat
+          <Link href="/mosques/east-london-mosque">East London Mosque</Link> listed Fajr at 06:12 and iqamah
           at 06:32. That was a 20-minute gap. At Muslim Welfare House, it was 58 minutes.
         </p>
         <h2>Where can you look up the time the mosque prays?</h2>
         <p>
           Muslim Pro&apos;s map can help you find a mosque. Masjidly gives you the mosque&apos;s address
-          and lets you check its adhan and jamaat on the same page. On December 12th, 2026, we looked for
-          individual mosque jamaat schedules in Muslim Pro&apos;s <a href="https://apps.apple.com/gb/app/id388389451">UK App Store listing</a>{" "}
+          and lets you check its adhan and iqamah on the same page. On December 12th, 2026, we looked for
+          individual mosque iqamah schedules in Muslim Pro&apos;s <a href="https://apps.apple.com/gb/app/id388389451">UK App Store listing</a>{" "}
           and its help pages on verified times and{" "}
           <a href="https://support.muslimpro.com/help/en/articles/manual-adjustment-of-prayer-times-for-more-accurate-times-using-advanced-settings">manual adjustments</a>.
           We didn&apos;t find one in those sources. If you&apos;ve found a schedule we missed,{" "}
@@ -1802,7 +1802,7 @@ export const BLOG_ARTICLES: Article[] = [
         <TimetableScreenshot />
         <ComparisonTable competitor="Muslim Pro" rows={[
           ["Start times", "Usually calculated from your location, with verified times in some cities", "Published by the mosque you follow"],
-          ["Group prayer", "We didn’t find individual mosque schedules in the sources above", "Jamaat beside the adhan on the same row"],
+          ["Group prayer", "We didn’t find individual mosque schedules in the sources above", "Iqamah beside the adhan on the same row"],
           ["Cost", "Free with ads, or paid Premium", "Free without ads or an account"],
         ]} />
         <h2>What do you get with Masjidly for free?</h2>
@@ -1863,7 +1863,7 @@ export const BLOG_ARTICLES: Article[] = [
     body: (
       <>
         <p>
-          Pillars and Masjidly can both show the time a mosque prays together, known as jamaat or iqamah.
+          Pillars and Masjidly can both show the time a mosque prays together, known as iqamah.
           The first thing to check is whether they have the timetable for the mosque you go to.
           On December 12th, 2026, we could open the Muslim Welfare House Sheffield timetable in Masjidly.
           Pillars&apos; Sheffield page showed a start time for the city and listed several other mosques.
@@ -1872,13 +1872,13 @@ export const BLOG_ARTICLES: Article[] = [
           If you&apos;re making plans for next week,{" "}
           <Link href="/mosques">look up your mosque in Masjidly</Link>. You can open the full month in your
           browser and send the page to whoever&apos;s coming. The iPhone and Android apps also show the
-          mosque&apos;s adhan, or call to prayer, beside its jamaat.
+          mosque&apos;s adhan, or call to prayer, beside its iqamah.
         </p>
         <h2>Which timetable are you looking at in Pillars?</h2>
         <p>
           Pillars can work out start times from your location. Its UK city timetable uses the Moonsighting
           Committee method. A mosque can use a different method, so the start times can differ. In Masjidly,
-          you open the mosque&apos;s own schedule, with the start and the jamaat on the same row. There&apos;s
+          you open the mosque&apos;s own schedule, with the start and the iqamah on the same row. There&apos;s
           no method to set to match that mosque.
         </p>
         <p>
@@ -1896,9 +1896,9 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <p>
           For the same evening, <Link href="/mosques/muslim-welfare-house">Muslim Welfare House</Link> put
-          Isha adhan at 17:57 and jamaat at 19:30. The wait from the Pillars city time to the group prayer was
+          Isha adhan at 17:57 and iqamah at 19:30. The wait from the Pillars city time to the group prayer was
           2 hours and 6 minutes (19:30 minus 17:24). In the morning, the city page had Fajr at 06:30. The
-          mosque had adhan at 06:02 and jamaat at 07:00. The first two times were 28 minutes apart.
+          mosque had adhan at 06:02 and iqamah at 07:00. The first two times were 28 minutes apart.
         </p>
         <p>
           That was a check of the public Sheffield page on one day. The page can show both times for
@@ -1910,7 +1910,7 @@ export const BLOG_ARTICLES: Article[] = [
         <p>
           It&apos;s also worth checking the mosque itself when you go somewhere new. Over in London on
           December 12th, <Link href="/mosques/east-london-mosque">East London Mosque</Link> listed Fajr at
-          06:12 and jamaat at 06:32, just 20 minutes later. That morning at Muslim Welfare House, the gap
+          06:12 and iqamah at 06:32, just 20 minutes later. That morning at Muslim Welfare House, the gap
           was 58 minutes.
         </p>
         <h2>What do you see in Masjidly?</h2>
@@ -1924,7 +1924,7 @@ export const BLOG_ARTICLES: Article[] = [
         <TimetableScreenshot />
         <ComparisonTable competitor="Pillars" rows={[
           ["Local prayer starts", "Calculated for your location or shown for a participating mosque", "Published by the mosque you follow"],
-          ["Group prayer", "Shown for participating mosques in the iPhone beta", "Daily jamaat and Friday times on the web, iPhone and Android where published"],
+          ["Group prayer", "Shown for participating mosques in the iPhone beta", "Daily iqamah and Friday times on the web, iPhone and Android where published"],
           ["Cost", "Free without ads, with optional Premium", "Free without ads or an account"],
         ]} />
         <h2>Is Masjidly worth trying if you already use Pillars?</h2>
@@ -1996,7 +1996,7 @@ export const BLOG_ARTICLES: Article[] = [
         <p>
           Take Muslim Welfare House Sheffield on Friday, December 11th, 2026. Its{" "}
           <Link href="/mosques/muslim-welfare-house">December timetable</Link> gave 11:59 for Dhuhr and
-          12:45 for Friday jamaat. Jamaat, also called iqamah, is when the group prays. The group prayer
+          12:45 for Friday iqamah. Iqamah is when the group prays. The group prayer
           was 46 minutes after the first time on the timetable (12:45 minus 11:59).
         </p>
         <p>
@@ -2008,19 +2008,19 @@ export const BLOG_ARTICLES: Article[] = [
         <h2>What does an alert in Athan tell you?</h2>
         <p>
           Athan bases its alert on the start time it works out for your location and settings. Masjidly can
-          remind you before the adhan or the jamaat using the mosque&apos;s timetable. Pick the jamaat
+          remind you before the adhan or the iqamah using the mosque&apos;s timetable. Pick the iqamah
           reminder if you want time to get to the mosque for the group prayer.
         </p>
         <p>
           A mosque&apos;s timetable adds the time its group actually prays. In Sheffield the next day, Saturday,
-          December 12th, Muslim Welfare House listed adhan at 17:57 for Isha and jamaat at 19:30. Adhan is
+          December 12th, Muslim Welfare House listed adhan at 17:57 for Isha and iqamah at 19:30. Adhan is
           the call to prayer. An alert that happened to match that adhan would still have come 1 hour and
           33 minutes before the group prayed.
         </p>
         <p>
           We checked <a href="https://www.islamicfinder.org/athan/">IslamicFinder&apos;s Athan page</a> and
           the <a href="https://apps.apple.com/gb/app/id505858403">UK App Store listing</a> on December 12th,
-          2026. We didn&apos;t find individual mosque jamaat times in those sources. In Masjidly, you can
+          2026. We didn&apos;t find individual mosque iqamah times in those sources. In Masjidly, you can
           look up that time for each mosque that publishes it.
         </p>
         <h2>Where should you look when you&apos;re going to the mosque?</h2>
@@ -2038,8 +2038,8 @@ export const BLOG_ARTICLES: Article[] = [
         </p>
         <TimetableScreenshot />
         <ComparisonTable competitor="Athan" rows={[
-          ["Prayer reminders", "Calculated start times for your location and settings", "Reminders before the mosque’s adhan or jamaat"],
-          ["Going to a mosque", "We didn’t find mosque-by-mosque jamaat schedules in the sources above", "Daily and Friday times when the mosque publishes them"],
+          ["Prayer reminders", "Calculated start times for your location and settings", "Reminders before the mosque’s adhan or iqamah"],
+          ["Going to a mosque", "We didn’t find mosque-by-mosque iqamah schedules in the sources above", "Daily and Friday times when the mosque publishes them"],
           ["Cost", "Free with ads, or paid Premium and remove-ads options", "Free without ads or an account"],
         ]} />
         <h2>Do you need to pay to check mosque times?</h2>
@@ -2074,7 +2074,7 @@ export const BLOG_ARTICLES: Article[] = [
       },
       eastLondonSource,
       {
-        label: "Muslim Welfare House Sheffield timetable for December 2026, including Friday jamaat",
+        label: "Muslim Welfare House Sheffield timetable for December 2026, including Friday iqamah",
         href: "/mosques/muslim-welfare-house",
       },
       {
@@ -2094,7 +2094,7 @@ export const BLOG_ARTICLES: Article[] = [
         <p>
           If you&apos;re trying to catch the group prayer at a mosque you haven&apos;t visited, you need
           its address and the time the group prays. Muslim Helper Pro can show nearby mosques and calculate
-          local prayer start times. Masjidly puts a listed mosque&apos;s address and its published jamaat
+          local prayer start times. Masjidly puts a listed mosque&apos;s address and its published iqamah
           on the same page, so you can see if you have time to get there.
         </p>
         <p>
@@ -2109,26 +2109,26 @@ export const BLOG_ARTICLES: Article[] = [
           it for before the time the group prays to give yourself a chance to get there.
         </p>
         <p>
-          Once you pick a mosque, look for its jamaat time. That&apos;s also called iqamah, and it tells you
+          Once you pick a mosque, look for its iqamah time. It tells you
           when people will pray together. The time for adhan, the call to prayer, usually appears beside it on
           the mosque&apos;s timetable. On December 12th, 2026, we looked for mosque-by-mosque schedules on
           the <a href="https://www.muslimhelper.pro/">Muslim Helper Pro site</a> and in its UK App Store
-          listing. We didn&apos;t find a daily or Friday jamaat list in either source. Masjidly shows these
+          listing. We didn&apos;t find a daily or Friday iqamah list in either source. Masjidly shows these
           times on the mosque&apos;s own page when it publishes them.
         </p>
         <h2>How much difference can the two times make?</h2>
         <p>
           On December 12th, 2026, <Link href="/mosques/muslim-welfare-house">Muslim Welfare House Sheffield</Link>{" "}
-          put the Isha adhan at 17:57 and jamaat at 19:30. If your alert matched the adhan and you left right
+          put the Isha adhan at 17:57 and iqamah at 19:30. If your alert matched the adhan and you left right
           away, there would still be 1 hour and 33 minutes until the group prayer (19:30 minus 17:57).
           We didn&apos;t find a time from Muslim Helper Pro for that mosque and date. Both figures are
           from the mosque&apos;s timetable.
         </p>
         <p>
-          In the morning, that mosque put Fajr adhan at 06:02 and jamaat at 07:00, 58 minutes later. On the
+          In the morning, that mosque put Fajr adhan at 06:02 and iqamah at 07:00, 58 minutes later. On the
           same day, <Link href="/mosques/east-london-mosque">East London Mosque</Link> listed 06:12 and 06:32
           for Fajr, a gap of 20 minutes. With either mosque, the time you need for praying with the group is
-          the mosque&apos;s jamaat time. For Friday, look for the Jumu&apos;ah entry, which is the Friday
+          the mosque&apos;s iqamah time. For Friday, look for the Jumu&apos;ah entry, which is the Friday
           congregational prayer. Muslim Welfare House listed it at 12:45 on December 11th, 2026.
         </p>
         <h2>What does it look like to check in Masjidly?</h2>
@@ -2147,7 +2147,7 @@ export const BLOG_ARTICLES: Article[] = [
         <WidgetScreenshot />
         <ComparisonTable competitor="Muslim Helper Pro" rows={[
           ["Local prayer starts", "Calculated from location and settings", "Published by the mosque you follow"],
-          ["Going to a mosque", "Nearby mosque map. We didn’t find jamaat schedules in the sources above", "The mosque address and published group prayer times on one page"],
+          ["Going to a mosque", "Nearby mosque map. We didn’t find iqamah schedules in the sources above", "The mosque address and published group prayer times on one page"],
           ["Cost", "Free with ads on iPhone, or paid Premium", "Free without ads or an account"],
         ]} />
         <h2>Why put Masjidly on your phone?</h2>
@@ -2156,7 +2156,7 @@ export const BLOG_ARTICLES: Article[] = [
           <a href="https://apps.apple.com/gb/app/id6759055840">UK App Store listing</a> showed Premium at
           £4.99 a month or £29.99 a year when we checked on December 13th, 2026. Masjidly&apos;s widgets
           and reminders are free without ads. If your mosque is listed, you can put its next prayer time
-          on your Home Screen or get a reminder before jamaat.
+          on your Home Screen or get a reminder before iqamah.
         </p>
         <p>
           Start on the web and check that Masjidly has the dates you need. If you find yourself opening
@@ -2179,7 +2179,7 @@ export const BLOG_ARTICLES: Article[] = [
       },
       eastLondonSource,
       {
-        label: "Muslim Welfare House Sheffield timetable for December 2026, including Friday jamaat",
+        label: "Muslim Welfare House Sheffield timetable for December 2026, including Friday iqamah",
         href: "/mosques/muslim-welfare-house",
       },
       {

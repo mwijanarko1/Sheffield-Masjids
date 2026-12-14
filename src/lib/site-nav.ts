@@ -19,6 +19,7 @@ export const FOOTER_NAV = [
     title: "Prayer times",
     links: [
       { href: "/mosques", label: "Find a mosque" },
+      { href: "/compare", label: "Compare mosques" },
       { href: "/ramadan", label: "Ramadan" },
       { href: "/ramadan/timetables", label: "Ramadan timetables" },
     ],

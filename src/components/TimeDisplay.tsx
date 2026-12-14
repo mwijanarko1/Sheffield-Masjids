@@ -18,3 +18,11 @@ export function TimeDisplay({ time, className }: TimeDisplayProps) {
   }
   return <span className={className}>{formatTo12Hour(time)}</span>;
 }
+
+/** A published time, or a plain label where the mosque published none. */
+export function PublishedTime({ time, className }: TimeDisplayProps) {
+  if (!time || time === "-") {
+    return <span className="font-sans text-[10px] whitespace-normal opacity-70">Not published</span>;
+  }
+  return <TimeDisplay time={time} className={className} />;
+}

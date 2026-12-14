@@ -363,7 +363,7 @@ export default async function HomePage() {
               <p>Open its page for the timetable it publishes.</p>
             </li>
             <li>
-              <h3>Arrive for the jamaat</h3>
+              <h3>Arrive for the iqamah</h3>
               <p>Check today&apos;s adhan and iqamah before you leave.</p>
             </li>
           </ol>
@@ -398,7 +398,7 @@ export default async function HomePage() {
         </section>
 
         <section id="get-app" data-sky="isha" className={story.closing}>
-          <h2>Be there for the jamaat.</h2>
+          <h2>Be there for the iqamah.</h2>
           <p>
             Download Masjidly. It is free, with no ads and no account, and includes a countdown, reminders and a qibla pointer.
           </p>

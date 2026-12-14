@@ -43,3 +43,16 @@ export function getMosqueCities(mosques: Mosque[]) {
   }
   return Array.from(cities.values()).sort((a, b) => a.countryName.localeCompare(b.countryName) || a.name.localeCompare(b.name));
 }
+
+/** False when one city slug covers places far apart, such as Newark in California and New Jersey. */
+function isOnePlace(mosques: Mosque[]): boolean {
+  const [first] = mosques;
+  return mosques.every((mosque) => Math.abs(mosque.lat - first.lat) < 3 && Math.abs(mosque.lng - first.lng) < 3);
+}
+
+/** Cities with something to compare: two or more mosques, city calendars left out. */
+export function getCompareCities(mosques: Mosque[]) {
+  return getMosqueCities(mosques.filter((mosque) => !isCityCalendar(mosque)))
+    .filter((city) => city.mosques.length > 1 && isOnePlace(city.mosques))
+    .map((city) => ({ ...city, cityHref: city.href, href: city.href.replace("/cities/", "/compare/") }));
+}

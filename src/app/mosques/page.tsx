@@ -64,7 +64,7 @@ export default async function MosqueDirectoryPage({ searchParams }: MosqueDirect
             <p className={styles.lead}>
               Across {cities.length} cities in {countries.length} countries, the directory lists {describeEntries(mosques)}.
               Search for a mosque by name or city to see its timetable and address.
-              City calendars show prayer start times for the area. Open an individual mosque to check its jamaat times.
+              City calendars show prayer start times for the area. Open an individual mosque to check its iqamah times.
             </p>
             <MosqueSearch key={query} defaultValue={query} />
           </>

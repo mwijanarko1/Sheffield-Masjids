@@ -4,10 +4,9 @@ import { notFound } from 'next/navigation';
 import PrayerTimesEnhancer from '@/components/PrayerTimesEnhancer';
 import StaticPrayerTimesWidget from '@/components/StaticPrayerTimesWidget';
 import MosqueMap from '@/components/MosqueMap';
-import MonthlyTimetable from '@/components/MonthlyTimetable';
+import MonthlyTimetable, { type LoadedMonth } from '@/components/MonthlyTimetable';
 import MosqueJsonLd from '@/components/MosqueJsonLd';
 import SkipPageCache from '@/components/SkipPageCache';
-import Link from 'next/link';
 import { MosqueSheet } from '@/components/marketing/PageShells';
 import styles from '@/components/marketing/pages.module.css';
 import { getMosqueBySlug } from '@/lib/mosques';
@@ -16,6 +15,7 @@ import {
   getDateInSheffield,
   getIqamahTimesForSpecificDate,
   getPrayerTimesForDate,
+  loadMonthlyPrayerTimes,
 } from '@/lib/prayer-times';
 import { SITE_NAME } from '@/lib/site';
 import type { DailyIqamahTimes, DailyPrayerTimes, Mosque } from '@/types/prayer-times';
@@ -49,6 +49,15 @@ async function getInitialPrayerWidgetData(mosque: Mosque): Promise<{
   } catch (error) {
     console.error(`Could not prepare initial prayer widget data for ${mosque.slug}:`, error);
     return null;
+  }
+}
+
+async function getInitialMonth(mosque: Mosque, { year, month }: { year: number; month: number }): Promise<LoadedMonth> {
+  try {
+    return { month, data: await loadMonthlyPrayerTimes(mosque.slug, month, year) };
+  } catch {
+    // loadMonthlyPrayerTimes already logged it; the table says the month is not available.
+    return { month, data: null };
   }
 }
 
@@ -110,7 +119,12 @@ export default async function MosquePage({ params }: MosquePageProps) {
     notFound();
   }
 
-  const initialPrayerWidgetData = await getInitialPrayerWidgetData(mosque);
+  const today = getDateInSheffield(new Date());
+  // Together, so both share one in-flight month read even when it is unpublished.
+  const [initialPrayerWidgetData, initialMonth] = await Promise.all([
+    getInitialPrayerWidgetData(mosque),
+    getInitialMonth(mosque, today),
+  ]);
 
   const cityCalendar = isCityCalendar(mosque);
   return (
@@ -188,7 +202,7 @@ export default async function MosquePage({ params }: MosquePageProps) {
       </div>
       <section id="timetable" className="mt-14 scroll-mt-24">
         <h2 className="mb-4 text-3xl">Full monthly timetable</h2>
-        <MonthlyTimetable mosque={mosque} />
+        <MonthlyTimetable mosque={mosque} initialMonth={initialMonth} today={today} />
       </section>
     </MosqueSheet>
   );

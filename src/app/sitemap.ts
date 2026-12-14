@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getMosques } from "@/lib/mosques";
 import { getBaseUrl, MASJIDLY_WEB_APP_URL } from "@/lib/site";
-import { getMosqueCities } from "@/lib/mosque-cities";
+import { getCompareCities, getMosqueCities } from "@/lib/mosque-cities";
 import { getCrawlOrigin } from "@/lib/crawl-origin";
 import { listPublishedRamadanTimetables } from "@/lib/published-ramadan";
 import { SECTIONS } from "@/content/articles";
@@ -119,5 +119,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, { url: `${baseUrl}/mosques`, changeFrequency: "weekly", priority: 0.9 }, ...cityRoutes, ...mosqueRoutes, ...ramadanRoutes];
+  const compareRoutes: MetadataRoute.Sitemap = ["/compare", ...getCompareCities(mosques).map((city) => city.href)].map(
+    (href) => ({ url: `${baseUrl}${href}`, changeFrequency: "daily", priority: 0.8 }),
+  );
+
+  return [...staticRoutes, ...compareRoutes, { url: `${baseUrl}/mosques`, changeFrequency: "weekly", priority: 0.9 }, ...cityRoutes, ...mosqueRoutes, ...ramadanRoutes];
 }

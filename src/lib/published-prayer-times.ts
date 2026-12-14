@@ -41,7 +41,7 @@ import type {
 } from "@/types/prayer-times";
 import { resolveRelativeIqamah } from "@/lib/prayer-times";
 
-const MONTH_FILES = [
+export const MONTH_FILES = [
   "january",
   "february",
   "march",
@@ -339,7 +339,7 @@ async function loadFromConvex(
   return { monthly, ramadan };
 }
 
-async function loadFromRepoJson(
+export async function loadFromRepoJson(
   directory: string,
   date: { year: number; month: number },
 ): Promise<DayTimetable> {
