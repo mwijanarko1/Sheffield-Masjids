@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ArticleJsonLd from "@/components/ArticleJsonLd";
 import { SECTIONS, type ArticleImage, type ArticleTopic, type SectionName } from "@/content/articles";
 import { ArticleSources } from "@/content/articles/source-reference";
 import { getArticle, getArticles, type PublishedArticle } from "@/lib/articles";
@@ -198,6 +199,15 @@ export async function ArticlePage({ section, slug }: { section: SectionName; slu
       <p>
         Published <time dateTime={article.published}>{articleDate(article.published)}</time>
       </p>
+      {section === "blog" ? (
+        <ArticleJsonLd
+          path={`${path}/${slug}`}
+          title={article.title}
+          description={article.description}
+          published={article.published}
+          imageSrc={article.image?.src}
+        />
+      ) : null}
     </ArticleLayout>
   );
 }

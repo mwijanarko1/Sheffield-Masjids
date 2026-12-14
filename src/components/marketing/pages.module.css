@@ -477,6 +477,76 @@
   text-underline-offset: 0.16em;
 }
 
+.article :global(.article-action) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.article :global(.article-action):hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.article :global(.article-action[href="/mosques"]) {
+  border-color: currentColor;
+  margin-inline-end: 4px;
+}
+
+.blogBody :global(.article-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.blogBody :global(.article-comparison) {
+  width: min(100%, 65ch);
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: start;
+  line-height: 1.4;
+}
+
+.blogBody :global(.article-comparison) caption {
+  padding-block-end: 8px;
+  font-weight: 600;
+  text-align: start;
+}
+
+.blogBody :global(.article-comparison) :is(th, td) {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--hairline);
+  overflow-wrap: anywhere;
+  text-align: start;
+  vertical-align: top;
+}
+
+.blogBody :global(.article-comparison) th:first-child {
+  width: 24%;
+}
+
+.blogBody :global(.article-screenshot) {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.blogBody :global(.article-screenshot) img {
+  width: min(100%, 300px);
+  height: auto;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+}
+
+.blogBody :global(.article-screenshot) figcaption {
+  max-width: 45ch;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
 .body a[href^="#article-source-"] {
   margin-inline-start: 0.2em;
   font-size: 0.75em;

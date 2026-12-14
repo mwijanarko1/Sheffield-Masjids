@@ -6,9 +6,10 @@ export const MASJIDLY_APP_STORE_URL =
 const isDev = process.env.NODE_ENV === "development";
 /** Dev uses localhost and web.localhost, so links stay local. */
 export const MASJIDLY_SITE_LINK = isDev ? `http://localhost:${process.env.PORT || 3000}` : "https://masjidly.com";
+export const MASJIDLY_PUBLIC_WEB_APP_URL = "https://web.masjidly.com";
 export const MASJIDLY_WEB_APP_URL = isDev
   ? `http://web.localhost:${process.env.PORT || 3000}`
-  : "https://web.masjidly.com";
+  : MASJIDLY_PUBLIC_WEB_APP_URL;
 export const MASJIDLY_PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly";
 /** Public Turnstile site key for forms that post to /api/contact. */
