@@ -1,4 +1,7 @@
 import Link from "next/link";
+import {
+  ComparisonActions, ComparisonTable, eastLondonSource, TimetableScreenshot, WidgetScreenshot,
+} from "./comparison";
 import { Cite } from "./source-reference";
 import type { Article } from "./types";
 
@@ -1728,92 +1731,101 @@ export const BLOG_ARTICLES: Article[] = [
     slug: "masjidly-vs-muslim-pro",
     title: "Masjidly vs Muslim Pro for mosque prayer times",
     description:
-      "Muslim Pro works out prayer start times. Masjidly shows the times your mosque sets, including when the group prays. See the gap in Sheffield.",
+      "Muslim Pro usually calculates prayer start times. Masjidly shows the times your mosque publishes, including when the congregation prays.",
     published: "2026-12-12",
     body: (
       <>
         <p>
-          Say Muslim Pro gives you 17:25 for Isha. What time do you need to be at the mosque? In our
-          Sheffield example, jamaat was at 19:30. That&apos;s the time the people at the mosque set for the group
-          to pray. Masjidly shows that time beside the adhan, the call to prayer.
-        </p>
-        <h2>Why might the times differ in the same city?</h2>
-        <p>
-          Muslim Pro works out prayer times from where you are and the rules you pick. For Fajr, one set of
-          rules may count dawn while the sky is still darker than another set does. Your mosque can follow a
-          different rule. For Asr, the afternoon prayer, the Standard and Hanafi settings can give you
-          different times too.
+          On December 12th, 2026, the Isha start time on Muslim Pro&apos;s Sheffield page was more than two
+          hours before the group prayed at Muslim Welfare House. Muslim Pro usually
+          calculates when prayer starts based on where you are. In Masjidly, you can see the mosque&apos;s
+          own adhan, or call to prayer, next to its jamaat, when the group prays. That&apos;s the time
+          you need if you&apos;re meeting someone at the mosque.
         </p>
         <p>
-          Muslim Pro calls some city times &ldquo;Verified&rdquo;. It says a mosque or a local religious group
-          supplies those times. The app also lets you shift its times by a few minutes to match a local
-          timetable. A city start time can help you plan when to pray on your own. In London, for example,
-          some mosques share the same start times but each sets its own jamaat.
+          We started Masjidly in Sheffield and we&apos;re adding mosque timetables in more countries as we
+          get their published schedules. You can <Link href="/mosques">look up your mosque</Link> by name
+          or city and check which dates it has published.
         </p>
-        <h2>What do you see when you look up a mosque?</h2>
+        <h2>Why might Muslim Pro give you a different time?</h2>
         <p>
-          Muslim Pro has a map to help you find a mosque. We found no list of jamaat times by mosque in the{" "}
-          <a href="https://apps.apple.com/gb/app/muslim-pro-quran-athan/id388389451">App Store listing</a> or
-          its help pages. In Masjidly, open your mosque&apos;s page and you&apos;ll see the adhan and jamaat side
-          by side. Those are the times on the mosque&apos;s own timetable. There&apos;s no method to pick and
-          no minutes to add.
-        </p>
-        <h2>How far apart were the times in Sheffield?</h2>
-        <p>
-          On December 12th, 2026, Fajr began at 06:02 on the Muslim Welfare House Sheffield timetable. Muslim
-          Pro&apos;s <a href="https://app.muslimpro.com/prayer-times/united-kingdom/prayer-times-sheffield/2638077">
-            Sheffield page
-          </a>{" "}
-          gave 06:10. That&apos;s eight minutes later (06:10 − 06:02 = 0:08). The mosque listed Fajr jamaat
-          at 07:00.
+          Muslim Pro can work out a start time wherever you are. Its calculation settings can change the
+          result. Fajr, for instance, can move if you pick a different point before sunrise to mark dawn.
+          In Masjidly, you pick the mosque and date. You get the time the mosque follows without having to
+          work out which settings it uses or adjust each prayer time yourself.
         </p>
         <p>
-          For Asr, Muslim Pro gave 14:03. The mosque put the adhan at 13:32. That&apos;s a gap of 31 minutes
-          (14:03 − 13:32 = 0:31).
+          Muslim Pro gives some city times a <a href="https://support.muslimpro.com/help/en/articles/verified-prayer-times-in-muslim-pro">Verified</a>{" "}
+          badge. It says those times are checked with local mosques or religious authorities. Masjidly shows
+          the timetable for the individual mosque, so you can see when its group prays even when several
+          mosques in the city use the same start time.
+        </p>
+        <h2>What happened when we checked Sheffield?</h2>
+        <p>
+          We looked at <a href="https://app.muslimpro.com/prayer-times/united-kingdom/prayer-times-sheffield/2638077">Muslim Pro&apos;s Sheffield page</a>{" "}
+          and the <Link href="/mosques/muslim-welfare-house">Muslim Welfare House Sheffield timetable</Link> for
+          December 12th, 2026. We used the public city page, so the times below are the ones we saw there. They
+          can differ from what you see with your own settings.
         </p>
         <p>
-          At night, Muslim Pro gave 17:25 for Isha. The mosque gave 17:57 for its adhan, 32 minutes later
-          (17:57 − 17:25 = 0:32). The same mosque set jamaat for 19:30. If you went for the time on Muslim
-          Pro&apos;s Sheffield page, you&apos;d be there 2 hours and 5 minutes before the group prayed
-          (19:30 − 17:25 = 2:05).
-        </p>
-        <h2>What else is in each app?</h2>
-        <p>
-          Muslim Pro has the Qur&apos;an with audio and tools to track your prayers and fasts. It also has
-          a compass that shows which way to face when you pray.
-          The free app has ads. The paid plan removes ads. It lets you see the full set of times on your
-          home screen and pick which adhan to hear. On December 12th, 2026, the App Store listed it at $12.99
-          a month or $34.99 a year in US dollars. Check your store for the price where you live.
+          The city page gave 17:25 for Isha. The mosque put its adhan at 17:57, which was 32 minutes later.
+          Then there was another wait before the group prayed at 19:30. If you&apos;d turned up at 17:25, you
+          would have been 2 hours and 5 minutes early for jamaat (19:30 minus 17:25).
         </p>
         <p>
-          Masjidly is built around prayer times. Open it to see your mosque&apos;s times and how long you
-          have until the next prayer. You can <Link href="/compare">compare mosques in the same city</Link>{" "}
-          or <Link href="/how-to/add-prayer-times-to-your-calendar">put your mosque&apos;s times in your calendar</Link>.
-          It&apos;s free on the web, iPhone and Android, with no ads or sign-up.
+          The gap went the other way for Asr. The city page gave 14:03, 31 minutes after the mosque&apos;s
+          13:32 adhan. For Fajr, the city page gave 06:10 and the mosque listed 06:02, with jamaat at 07:00.
+          A fixed adjustment would have moved some of those times further away from the mosque&apos;s timetable.
+        </p>
+        <p>
+          How long you wait after the call can also vary by mosque. On that same Saturday,{" "}
+          <Link href="/mosques/east-london-mosque">East London Mosque</Link> listed Fajr at 06:12 and jamaat
+          at 06:32. That was a 20-minute gap. At Muslim Welfare House, it was 58 minutes.
+        </p>
+        <h2>Where can you look up the time the mosque prays?</h2>
+        <p>
+          Muslim Pro&apos;s map can help you find a mosque. Masjidly gives you the mosque&apos;s address
+          and lets you check its adhan and jamaat on the same page. On December 12th, 2026, we looked for
+          individual mosque jamaat schedules in Muslim Pro&apos;s <a href="https://apps.apple.com/gb/app/id388389451">UK App Store listing</a>{" "}
+          and its help pages on verified times and{" "}
+          <a href="https://support.muslimpro.com/help/en/articles/manual-adjustment-of-prayer-times-for-more-accurate-times-using-advanced-settings">manual adjustments</a>.
+          We didn&apos;t find one in those sources. If you&apos;ve found a schedule we missed,{" "}
+          <Link href="/contact">send it to us</Link>.
+        </p>
+        <p>
+          When you open Muslim Welfare House in Masjidly, the two times are on the same row. Look at the
+          Iqamah column in the screenshot if you&apos;re working out when to leave. We compare the entries
+          against the mosque&apos;s published schedule when we add or update it. If the mosque posts a
+          last-minute change, follow its announcement. Here&apos;s{" "}
+          <Link href="/about">how we check timetables and handle corrections</Link>.
+        </p>
+        <TimetableScreenshot />
+        <ComparisonTable competitor="Muslim Pro" rows={[
+          ["Start times", "Usually calculated from your location, with verified times in some cities", "Published by the mosque you follow"],
+          ["Group prayer", "We didn’t find individual mosque schedules in the sources above", "Jamaat beside the adhan on the same row"],
+          ["Cost", "Free with ads, or paid Premium", "Free without ads or an account"],
+        ]} />
+        <h2>What do you get with Masjidly for free?</h2>
+        <p>
+          Masjidly gives you the full month on the web and reminders in the app, free without ads or an
+          account. Muslim Pro&apos;s free app has ads and its Premium plan removes them. The{" "}
+          <a href="https://apps.apple.com/gb/app/id388389451">UK App Store listing</a> showed several legacy
+          subscriptions when we checked on December 13th, 2026.
+        </p>
+        <p>
+          If you&apos;re going to pray with the group, start with your mosque&apos;s page in Masjidly.
+          Save it for next time or send the link to the friend you&apos;re meeting.
         </p>
         <p>
           Read more: <Link href="/blog/adhan-and-iqamah">What is the difference between adhan and iqamah?</Link>
         </p>
-        <h2>Which one is better for you?</h2>
-        <p>
-          If you want Qur&apos;an audio, a prayer tracker and times that follow you as you travel, use
-          Muslim Pro.
-        </p>
-        <p>
-          If you want a simple screen with the adhan and jamaat your mosque actually sets,{" "}
-          <Link href="/mosques">choose Masjidly</Link>. You can check when to leave for prayer at a glance,
-          with no ads or sign-up.
-        </p>
-        <p>
-          If your mosque is missing, <Link href="/#request-a-mosque">ask us to add your mosque</Link> and
-          share a link to its timetable.
-        </p>
+        <ComparisonActions />
       </>
     ),
     sources: [
       {
-        label: "Muslim Pro App Store page and US prices, checked December 12th, 2026",
-        href: "https://apps.apple.com/gb/app/muslim-pro-quran-athan/id388389451",
+        label: "Muslim Pro UK App Store listing, pricing checked December 13th, 2026",
+        href: "https://apps.apple.com/gb/app/id388389451",
       },
       {
         label: "Muslim Pro prayer times for Sheffield on December 12th, 2026",
@@ -1828,10 +1840,6 @@ export const BLOG_ARTICLES: Article[] = [
         href: "https://support.muslimpro.com/help/en/articles/manual-adjustment-of-prayer-times-for-more-accurate-times-using-advanced-settings",
       },
       {
-        label: "Muslim Pro help page on Standard and Hanafi Asr times",
-        href: "https://support.muslimpro.com/help/en/articles/setting-prayer-times-using-different-asr-calculation-method",
-      },
-      {
         label: "Muslim Welfare House Sheffield timetable for December 2026",
         href: "/mosques/muslim-welfare-house",
       },
@@ -1839,10 +1847,7 @@ export const BLOG_ARTICLES: Article[] = [
         label: "IslamicFinder lists the rules apps use for Fajr and Isha",
         href: "https://www.islamicfinder.org/prayer-times/",
       },
-      {
-        label: "East London Mosque explains its start times and jamaat",
-        href: "https://www.eastlondonmosque.org.uk/prayer-times-and-calendar-explained",
-      },
+      eastLondonSource,
       {
         label: "How Masjidly shows prayer times",
         href: "https://masjidly.com/about",
@@ -1853,85 +1858,96 @@ export const BLOG_ARTICLES: Article[] = [
     slug: "masjidly-vs-pillars",
     title: "Masjidly vs Pillars for mosque prayer times",
     description:
-      "Pillars and Masjidly both show times from mosques. See what each app shows for your mosque and how to check today's jamaat.",
+      "Both apps show mosque timetables. Masjidly makes it easy to check the full month on the web, iPhone or Android and share it with someone who's going with you.",
     published: "2026-12-12",
     body: (
       <>
         <p>
-          Both apps can tell you when a mosque prays as a group. That time is called jamaat or iqamah.
-          With Pillars, you select a mosque that shares its times with the app. In Masjidly, open your
-          mosque&apos;s page to see the times it has put on its own timetable.
-        </p>
-        <h2>What happens if your mosque uses different times?</h2>
-        <p>
-          Pillars works out start times based on where you are. In the UK, it starts with one set of rules
-          called the Moonsighting Committee method. Its help page says the time can change if your mosque
-          uses different rules or is in a different part of town. You can choose a method or adjust the times.
+          Pillars and Masjidly can both show the time a mosque prays together, known as jamaat or iqamah.
+          The first thing to check is whether they have the timetable for the mosque you go to.
+          On December 12th, 2026, we could open the Muslim Welfare House Sheffield timetable in Masjidly.
+          Pillars&apos; Sheffield page showed a start time for the city and listed several other mosques.
         </p>
         <p>
-          Open the <a href="https://thepillarsapp.com/mosque-prayer-times">Pillars mosque list</a> and look for
-          your mosque. If it&apos;s there, you can follow its adhan and jamaat in Pillars. The adhan is the call
-          to prayer. The jamaat tells you when to join the group.
+          If you&apos;re making plans for next week,{" "}
+          <Link href="/mosques">look up your mosque in Masjidly</Link>. You can open the full month in your
+          browser and send the page to whoever&apos;s coming. The iPhone and Android apps also show the
+          mosque&apos;s adhan, or call to prayer, beside its jamaat.
         </p>
-        <h2>How do you check the next jamaat?</h2>
+        <h2>Which timetable are you looking at in Pillars?</h2>
         <p>
-          In Masjidly, the timetable puts the adhan and jamaat side by side for each prayer. You can check
-          the next time or open the full month on the web. To pray at a different mosque,{" "}
-          <Link href="/compare">compare the jamaat times for mosques in one city</Link>.
-          You can look them up on the web with no app or account.
-        </p>
-        <h2>How far apart were the times in Sheffield?</h2>
-        <p>
-          The <a href="https://thepillarsapp.com/prayer-times/uk/sheffield/">Pillars Sheffield page</a> gave
-          06:30 for Fajr on December 12th, 2026. The adhan at Muslim Welfare House Sheffield was 06:02.
-          That&apos;s a gap of 28 minutes (06:30 − 06:02 = 0:28). The mosque listed Fajr jamaat at 07:00.
+          Pillars can work out start times from your location. Its UK city timetable uses the Moonsighting
+          Committee method. A mosque can use a different method, so the start times can differ. In Masjidly,
+          you open the mosque&apos;s own schedule, with the start and the jamaat on the same row. There&apos;s
+          no method to set to match that mosque.
         </p>
         <p>
-          For Isha, Pillars gave 17:24. The mosque&apos;s Isha adhan was 17:57, a gap of 33 minutes
-          (17:57 − 17:24 = 0:33). The mosque listed jamaat at 19:30. That&apos;s 2 hours and 6 minutes after the
-          time Pillars worked out (19:30 − 17:24 = 2:06).
+          Pillars can also show the published timetable for a mosque that takes part. Its{" "}
+          <a href="https://thepillarsapp.com/mosque-prayer-times">mosque feature page</a> described that
+          as an iPhone beta on December 13th, 2026. In Masjidly, you can check a listed mosque&apos;s timetable
+          in your browser too. That&apos;s useful when someone sends you a link and you just need the time.
+        </p>
+        <h2>What if your mosque is missing from the list?</h2>
+        <p>
+          On December 12th, 2026, the <a href="https://thepillarsapp.com/prayer-times/uk/sheffield/">Pillars Sheffield page</a>{" "}
+          listed seven local mosques. Muslim Welfare House Sheffield was outside that list when we checked.
+          The public page still gave a start time for Isha in the city, 17:24. That tells you when you can
+          pray using the city timetable.
         </p>
         <p>
-          Pillars listed seven local mosques on that page. Muslim Welfare House Sheffield was outside that
-          list on that date. Masjidly had the mosque&apos;s own times, so you could look up 19:30 on its{" "}
-          <Link href="/mosques/muslim-welfare-house">timetable page</Link>.
-        </p>
-        <h2>What do you get for free?</h2>
-        <p>
-          The free Pillars app has no ads and needs no account. It has prayer alerts and shows the times on
-          your home screen. It also shows which way to face when you pray. The paid iPhone plan adds the
-          Apple Watch app, a smart Fajr alarm and a full adhan that can play in silent mode. Pillars listed
-          UK prices of £9.99 a month and from £39.99 a year in October 2026.
-          Check the app for the price today.
+          For the same evening, <Link href="/mosques/muslim-welfare-house">Muslim Welfare House</Link> put
+          Isha adhan at 17:57 and jamaat at 19:30. The wait from the Pillars city time to the group prayer was
+          2 hours and 6 minutes (19:30 minus 17:24). In the morning, the city page had Fajr at 06:30. The
+          mosque had adhan at 06:02 and jamaat at 07:00. The first two times were 28 minutes apart.
         </p>
         <p>
-          Masjidly puts today&apos;s mosque times on the main screen. Its iPhone and Android apps are free
-          and have no ads or sign-up. To plan ahead,{" "}
-          <Link href="/how-to/add-prayer-times-to-your-calendar">add your mosque to your calendar</Link>.
-          It can show the mosque&apos;s new times when Ramadan starts.
+          That was a check of the public Sheffield page on one day. The page can show both times for
+          participating mosques, and the{" "}
+          <a href="https://thepillarsapp.com/prayer-times/uk/sheffield/">current list</a> can change. For Muslim
+          Welfare House that Saturday, Masjidly had the two times together, so you could see when the
+          group would pray.
+        </p>
+        <p>
+          It&apos;s also worth checking the mosque itself when you go somewhere new. Over in London on
+          December 12th, <Link href="/mosques/east-london-mosque">East London Mosque</Link> listed Fajr at
+          06:12 and jamaat at 06:32, just 20 minutes later. That morning at Muslim Welfare House, the gap
+          was 58 minutes.
+        </p>
+        <h2>What do you see in Masjidly?</h2>
+        <p>
+          Open a mosque and pick the day you plan to go. The Adhan and Iqamah columns give you the two times
+          on one row. On the web you can open the full month, which comes in handy if you&apos;re making
+          plans for the following week. We check the mosque&apos;s schedule when we add or revise a timetable.
+          If the mosque announces a change, its announcement is the one to follow. See{" "}
+          <Link href="/about">how we check and correct timetables</Link>.
+        </p>
+        <TimetableScreenshot />
+        <ComparisonTable competitor="Pillars" rows={[
+          ["Local prayer starts", "Calculated for your location or shown for a participating mosque", "Published by the mosque you follow"],
+          ["Group prayer", "Shown for participating mosques in the iPhone beta", "Daily jamaat and Friday times on the web, iPhone and Android where published"],
+          ["Cost", "Free without ads, with optional Premium", "Free without ads or an account"],
+        ]} />
+        <h2>Is Masjidly worth trying if you already use Pillars?</h2>
+        <p>
+          Yes, if you want to look up the full month, compare two mosques in town, or share a link that
+          opens in a browser. Pillars has a free app and an optional Premium plan. Its{" "}
+          <a href="https://apps.apple.com/gb/app/id1559086853">UK App Store listing</a> on December 13th, 2026
+          showed Premium at £9.99 a month, with annual plans from £39.99. Masjidly&apos;s mosque timetables,{" "}
+          <Link href="/compare">mosque comparison</Link> and mobile reminders are free.
+        </p>
+        <p>
+          Start with the mosque you&apos;re visiting next. Open it on the web and check the date you need.
+          Get the app if you want to keep its timetable on your phone.
         </p>
         <p>
           Read more: <Link href="/blog/adhan-and-iqamah">What is the difference between adhan and iqamah?</Link>
         </p>
-        <h2>Which one is better for you?</h2>
-        <p>
-          If you want prayer times based on where you are and a choice of settings, use Pillars. You can
-          also follow your mosque in Pillars if it takes part. The paid plan adds an Apple Watch app.
-        </p>
-        <p>
-          If you want a clear view of your mosque&apos;s own adhan and jamaat,{" "}
-          <Link href="/mosques">choose Masjidly</Link>. See both times on one screen, check the full month
-          on the web, or add the times to your calendar. It&apos;s free and has no ads or sign-up.
-        </p>
-        <p>
-          If your mosque is missing, <Link href="/#request-a-mosque">ask us to add your mosque</Link> and
-          share a link to its timetable.
-        </p>
+        <ComparisonActions />
       </>
     ),
     sources: [
       {
-        label: "Pillars prayer times and mosque list for Sheffield on December 12th, 2026",
+        label: "Pillars Sheffield city timetable and mosque listings for December 2026",
         href: "https://thepillarsapp.com/prayer-times/uk/sheffield/",
       },
       {
@@ -1943,9 +1959,10 @@ export const BLOG_ARTICLES: Article[] = [
         href: "https://thepillarsapp.com/faqs",
       },
       {
-        label: "Pillars Apple Watch app and prayer alerts",
-        href: "https://thepillarsapp.com/apple-watch-prayer-app",
+        label: "Pillars UK App Store prices, checked December 13th, 2026",
+        href: "https://apps.apple.com/gb/app/id1559086853",
       },
+      eastLondonSource,
       {
         label: "Muslim Welfare House Sheffield timetable for December 2026",
         href: "/mosques/muslim-welfare-house",
@@ -1960,76 +1977,86 @@ export const BLOG_ARTICLES: Article[] = [
     slug: "masjidly-vs-athan",
     title: "Masjidly vs Athan for mosque prayer times",
     description:
-      "Athan gives you a prayer alert based on where you are. Masjidly shows what time your mosque has set for Friday prayer and daily jamaat.",
+      "Athan calculates prayer start times for your location. Masjidly shows your mosque's published daily and Friday prayer times so you know when to arrive.",
     published: "2026-12-12",
     body: (
       <>
         <p>
-          Athan by IslamicFinder can tell you when prayer time starts where you are. If you want to join
-          Friday prayer, the number you need is the time your mosque has set. Masjidly puts Friday jamaat
-          and the daily prayer times on your mosque&apos;s page. Jamaat, also called iqamah, is when the
-          group prays.
-        </p>
-        <h2>Why can Athan and your mosque show different times?</h2>
-        <p>
-          <a href="https://www.islamicfinder.org/prayer-times/">IslamicFinder</a> uses your location and your
-          settings to work out when prayer starts. Some methods use a darker sky to mark the start of Isha
-          than others. In parts of the UK, the sky can stay light all night in summer. A method that expects
-          a darker sky needs a different way to set the time on those nights.
+          Athan can remind you when Dhuhr, the midday prayer, starts. If you&apos;re meeting someone for
+          Friday prayer, the time to share is the Jumu&apos;ah time your mosque has published. You&apos;ll
+          find that on its timetable in Masjidly if the mosque is listed. At Muslim Welfare House Sheffield
+          on December 11th, 2026, the group prayed 46 minutes after Dhuhr began.
         </p>
         <p>
-          An Athan alert follows the start time the app works out. The people at the mosque choose when
-          the group will pray. Some London mosques even share the same start times and set their own
-          jamaat times. We found no list of jamaat times by mosque in the Athan pages we checked.
+          There may be another time to check if you want to hear the khutbah, or sermon.{" "}
+          <Link href="/mosques">Find your mosque in Masjidly</Link> and open its Friday timetable.
+          If the mosque gives a separate time for the sermon, use that to plan when to arrive.
         </p>
-        <h2>Where can you see when the mosque prays?</h2>
+        <h2>Which time do you need on a Friday?</h2>
         <p>
-          Open your mosque in Masjidly. The adhan and jamaat sit next to each other on the same row. You
-          can see how long you have before the next prayer or check the full month. If you need a different
-          mosque on a Friday, you can <Link href="/compare">compare mosques in one city</Link>. Do it on
-          the web or in the free iPhone and Android app, with no ads or sign-up.
-        </p>
-        <h2>What time was Friday prayer in Sheffield?</h2>
-        <p>
-          On December 11th, 2026, Muslim Welfare House Sheffield listed Dhuhr at 11:59 and set Friday
-          jamaat for 12:45. That&apos;s a gap of 46 minutes (12:45 − 11:59 = 0:46). The time the mosque
-          set for the group is the one to check when you make plans for Friday.
-          If you want to hear the sermon, check its start time with the mosque too.
+          Take Muslim Welfare House Sheffield on Friday, December 11th, 2026. Its{" "}
+          <Link href="/mosques/muslim-welfare-house">December timetable</Link> gave 11:59 for Dhuhr and
+          12:45 for Friday jamaat. Jamaat, also called iqamah, is when the group prays. The group prayer
+          was 46 minutes after the first time on the timetable (12:45 minus 11:59).
         </p>
         <p>
-          On Saturday, the mosque listed Fajr adhan at 06:02 and jamaat at 07:00. That&apos;s 58 minutes
-          apart (07:00 − 06:02 = 0:58). It listed Isha adhan at 17:57 and jamaat at 19:30, a gap of 93
-          minutes (19:30 − 17:57 = 1:33). Check the time for the day you plan to go.
+          If you want to hear the sermon, plan to arrive before the prayer time. Ask the mosque for the sermon
+          time if it&apos;s missing from the schedule. <a href="https://www.eastlondonmosque.org.uk/prayer-times">East London Mosque</a>,
+          for example, showed Friday prayer at 13:00 that day. Its timetable page says the khutbah starts about
+          half an hour before the prayer. Check what the mosque you&apos;re going to says about its own schedule.
         </p>
-        <h2>What do you see day to day?</h2>
+        <h2>What does an alert in Athan tell you?</h2>
         <p>
-          Athan has the Qur&apos;an, duas, a calendar and prayer alerts. The free app has ads. On December
-          12th, 2026, the UK App Store showed £2.99 a month or £17.99 a year for Premium. It also listed
-          a £3.99 option to remove ads.
+          Athan bases its alert on the start time it works out for your location and settings. Masjidly can
+          remind you before the adhan or the jamaat using the mosque&apos;s timetable. Pick the jamaat
+          reminder if you want time to get to the mosque for the group prayer.
         </p>
         <p>
-          Masjidly keeps the focus on when and where you pray. You can{" "}
-          <Link href="/how-to/add-prayer-times-to-your-calendar">add your mosque&apos;s times to your calendar</Link>{" "}
-          and see when jamaat moves in Ramadan. An Athan alert can help when you&apos;re out of town.
-          When you plan to pray with others, check the mosque&apos;s list in Masjidly so you know when to go.
+          A mosque&apos;s timetable adds the time its group actually prays. In Sheffield the next day, Saturday,
+          December 12th, Muslim Welfare House listed adhan at 17:57 for Isha and jamaat at 19:30. Adhan is
+          the call to prayer. An alert that happened to match that adhan would still have come 1 hour and
+          33 minutes before the group prayed.
+        </p>
+        <p>
+          We checked <a href="https://www.islamicfinder.org/athan/">IslamicFinder&apos;s Athan page</a> and
+          the <a href="https://apps.apple.com/gb/app/id505858403">UK App Store listing</a> on December 12th,
+          2026. We didn&apos;t find individual mosque jamaat times in those sources. In Masjidly, you can
+          look up that time for each mosque that publishes it.
+        </p>
+        <h2>Where should you look when you&apos;re going to the mosque?</h2>
+        <p>
+          In Masjidly, open the mosque and pick the day. The daily prayer row shows the start time beside the
+          time the congregation prays. Look for the mosque&apos;s Friday entry if you&apos;re going to
+          Jumu&apos;ah. If you have a choice of places, you can{" "}
+          <Link href="/compare">compare mosques in the same city</Link>.
+        </p>
+        <p>
+          Masjidly uses the times the mosque publishes. We check the source when we add or revise a timetable,
+          and review reports when readers send them. If you&apos;re going to a mosque for Friday prayer, check
+          its own announcements for last-minute changes. More on{" "}
+          <Link href="/about">how we maintain mosque timetables</Link>.
+        </p>
+        <TimetableScreenshot />
+        <ComparisonTable competitor="Athan" rows={[
+          ["Prayer reminders", "Calculated start times for your location and settings", "Reminders before the mosque’s adhan or jamaat"],
+          ["Going to a mosque", "We didn’t find mosque-by-mosque jamaat schedules in the sources above", "Daily and Friday times when the mosque publishes them"],
+          ["Cost", "Free with ads, or paid Premium and remove-ads options", "Free without ads or an account"],
+        ]} />
+        <h2>Do you need to pay to check mosque times?</h2>
+        <p>
+          Masjidly includes mosque times and reminders for free and without ads. Athan&apos;s free app has ads.
+          Its <a href="https://apps.apple.com/gb/app/id505858403">UK App Store listing</a>{" "}
+          showed Premium at £2.99 a month or £17.99 a year and a £3.99 option to remove ads when we checked
+          on December 13th, 2026.
+        </p>
+        <p>
+          If you&apos;re meeting someone for Friday prayer, send them the mosque page from Masjidly. They can
+          open it without an account or an app. Check what the mosque has announced if you need the sermon time.
         </p>
         <p>
           Read more: <Link href="/blog/jummah-prayer-time">What time is Jumu&apos;ah prayer?</Link>
         </p>
-        <h2>Which one is better for you?</h2>
-        <p>
-          If you want prayer alerts as you travel, plus the Qur&apos;an, duas and an Islamic calendar in one
-          app, use Athan.
-        </p>
-        <p>
-          If you want a simple screen with the daily jamaat and Friday prayer times set by your mosque,{" "}
-          <Link href="/mosques">choose Masjidly</Link>. You can look up the time and share the link with
-          someone who plans to join you. There are no ads and you don&apos;t need an account.
-        </p>
-        <p>
-          If your mosque is missing, <Link href="/#request-a-mosque">ask us to add your mosque</Link> and
-          share a link to its timetable.
-        </p>
+        <ComparisonActions />
       </>
     ),
     sources: [
@@ -2042,20 +2069,13 @@ export const BLOG_ARTICLES: Article[] = [
         href: "https://www.islamicfinder.org/athan/",
       },
       {
-        label: "Athan App Store page and UK prices, checked December 12th, 2026",
-        href: "https://apps.apple.com/gb/app/athan-prayer-times-dua-azkar/id505858403",
+        label: "Athan UK App Store listing, pricing checked December 13th, 2026",
+        href: "https://apps.apple.com/gb/app/id505858403",
       },
+      eastLondonSource,
       {
         label: "Muslim Welfare House Sheffield timetable for December 2026, including Friday jamaat",
         href: "/mosques/muslim-welfare-house",
-      },
-      {
-        label: "Moon Sighting UK explains Fajr and Isha on light summer nights",
-        href: "https://www.moonsighting.org.uk/prayer/definitons.html",
-      },
-      {
-        label: "East London Mosque explains its start times and jamaat",
-        href: "https://www.eastlondonmosque.org.uk/prayer-times-and-calendar-explained",
       },
       {
         label: "How Masjidly shows prayer times",
@@ -2067,96 +2087,108 @@ export const BLOG_ARTICLES: Article[] = [
     slug: "masjidly-vs-muslim-helper",
     title: "Masjidly vs Muslim Helper for mosque prayer times",
     description:
-      "Muslim Helper Pro has prayer alerts, Qur’an audio and more. Masjidly puts your mosque’s adhan and jamaat times on one screen.",
+      "Muslim Helper Pro can help you find nearby mosques. Masjidly puts a listed mosque's address and the times it publishes on the same page.",
     published: "2026-12-12",
     body: (
       <>
         <p>
-          Muslim Helper Pro gives you prayer alerts, Qur&apos;an audio and a halal food scanner. Masjidly is
-          for the moment you need one thing: the time to leave for the mosque. It shows the adhan, the call
-          to prayer, and the jamaat, when the group prays.
-        </p>
-        <h2>Will a prayer alert match your mosque?</h2>
-        <p>
-          Muslim Helper Pro uses your phone&apos;s location and the rules you choose. Two ways of working
-          out Fajr can give different times for the same place. The app can tell you when it expects
-          prayer time to start. Its map helps you find a mosque. We found no list of times set by each
-          mosque for its daily jamaat or Friday prayer in the app pages we checked.
-        </p>
-        <h2>What do you see when you need to leave?</h2>
-        <p>
-          On Masjidly, choose your mosque and you&apos;ll see the adhan and jamaat next to each other.
-          You can see which prayer is next and how much time you have. The phone widget can show the
-          next prayer without opening the app. You can also check the mosque&apos;s timetable on the web
-          or in the free app, with no ads or account.
-        </p>
-        <h2>How far apart were the times in Sheffield?</h2>
-        <p>
-          On December 12th, 2026, Muslim Welfare House Sheffield listed Fajr adhan at 06:02 and Fajr jamaat
-          at 07:00. That&apos;s a gap of 58 minutes (07:00 − 06:02 = 0:58). Isha adhan was at 17:57. Isha
-          jamaat was set for 19:30, or 93 minutes later (19:30 − 17:57 = 1:33).
+          If you&apos;re trying to catch the group prayer at a mosque you haven&apos;t visited, you need
+          its address and the time the group prays. Muslim Helper Pro can show nearby mosques and calculate
+          local prayer start times. Masjidly puts a listed mosque&apos;s address and its published jamaat
+          on the same page, so you can see if you have time to get there.
         </p>
         <p>
-          These were two times on the mosque&apos;s own timetable. Even an alert that matched its Isha adhan
-          would have gone off more than an hour before jamaat. For Friday, look up the time for that day.
-          The mosque listed Friday jamaat at 12:45 on December 11th, 2026.
+          We used the <a href="https://apps.apple.com/gb/app/id6759055840">UK iPhone listing for Muslim Helper Pro</a>{" "}
+          for this comparison. You can <Link href="/mosques">look up a mosque in Masjidly</Link> by name
+          or city, then check the date you&apos;re planning to go.
         </p>
-        <h2>What tools do you want on your phone?</h2>
+        <h2>Can you go by the time in your prayer alert?</h2>
         <p>
-          The <a href="https://apps.apple.com/gb/app/muslim-helper-pro/id6759055840">Muslim Helper Pro listing</a>{" "}
-          we checked was for iPhone. It offers Qur&apos;an audio, a halal food scanner and an AI helper.
-          The free app has ads. The paid plan removes ads and the limits on the scanner and AI helper.
-          On December 12th, 2026, the UK App Store showed £4.99 a month or £29.99 a year.
+          Muslim Helper Pro can work out the start of prayer from your phone&apos;s location and the method
+          you pick. In Masjidly, the reminder follows the timetable of the mosque you choose. You can set
+          it for before the time the group prays to give yourself a chance to get there.
         </p>
         <p>
-          With Masjidly, you can <Link href="/compare">compare nearby mosques</Link> or{" "}
-          <Link href="/how-to/add-prayer-times-to-your-calendar">put the times in your calendar</Link>. On
-          iPhone, Prayer Focus can pause the apps you pick at prayer time. If you just need a mosque&apos;s
-          timetable, the main screen takes you straight to it.
+          Once you pick a mosque, look for its jamaat time. That&apos;s also called iqamah, and it tells you
+          when people will pray together. The time for adhan, the call to prayer, usually appears beside it on
+          the mosque&apos;s timetable. On December 12th, 2026, we looked for mosque-by-mosque schedules on
+          the <a href="https://www.muslimhelper.pro/">Muslim Helper Pro site</a> and in its UK App Store
+          listing. We didn&apos;t find a daily or Friday jamaat list in either source. Masjidly shows these
+          times on the mosque&apos;s own page when it publishes them.
+        </p>
+        <h2>How much difference can the two times make?</h2>
+        <p>
+          On December 12th, 2026, <Link href="/mosques/muslim-welfare-house">Muslim Welfare House Sheffield</Link>{" "}
+          put the Isha adhan at 17:57 and jamaat at 19:30. If your alert matched the adhan and you left right
+          away, there would still be 1 hour and 33 minutes until the group prayer (19:30 minus 17:57).
+          We didn&apos;t find a time from Muslim Helper Pro for that mosque and date. Both figures are
+          from the mosque&apos;s timetable.
+        </p>
+        <p>
+          In the morning, that mosque put Fajr adhan at 06:02 and jamaat at 07:00, 58 minutes later. On the
+          same day, <Link href="/mosques/east-london-mosque">East London Mosque</Link> listed 06:12 and 06:32
+          for Fajr, a gap of 20 minutes. With either mosque, the time you need for praying with the group is
+          the mosque&apos;s jamaat time. For Friday, look for the Jumu&apos;ah entry, which is the Friday
+          congregational prayer. Muslim Welfare House listed it at 12:45 on December 11th, 2026.
+        </p>
+        <h2>What does it look like to check in Masjidly?</h2>
+        <p>
+          Open your mosque and look across the row for the prayer you&apos;re going to. On the screenshot,
+          the Iqamah column is on the right. We check the published timetable when we add or revise the
+          schedule. If something looks off, you can{" "}
+          <Link href="/about">see how we check updates and send us a correction</Link>.
+        </p>
+        <TimetableScreenshot />
+        <p>
+          If you check the time often, you can put a Masjidly widget on your Home Screen on iPhone or Android.
+          Here&apos;s what that looks like on iPhone. On iPhone there&apos;s also{" "}
+          <Link href="/#prayer-focus">Prayer Focus</Link>, which can pause the apps you pick around prayer time.
+        </p>
+        <WidgetScreenshot />
+        <ComparisonTable competitor="Muslim Helper Pro" rows={[
+          ["Local prayer starts", "Calculated from location and settings", "Published by the mosque you follow"],
+          ["Going to a mosque", "Nearby mosque map. We didn’t find jamaat schedules in the sources above", "The mosque address and published group prayer times on one page"],
+          ["Cost", "Free with ads on iPhone, or paid Premium", "Free without ads or an account"],
+        ]} />
+        <h2>Why put Masjidly on your phone?</h2>
+        <p>
+          Muslim Helper Pro has ads in its free iPhone app. The{" "}
+          <a href="https://apps.apple.com/gb/app/id6759055840">UK App Store listing</a> showed Premium at
+          £4.99 a month or £29.99 a year when we checked on December 13th, 2026. Masjidly&apos;s widgets
+          and reminders are free without ads. If your mosque is listed, you can put its next prayer time
+          on your Home Screen or get a reminder before jamaat.
+        </p>
+        <p>
+          Start on the web and check that Masjidly has the dates you need. If you find yourself opening
+          the same timetable every day, add the mosque to the app for the reminders and Home Screen widget.
         </p>
         <p>
           Read more: <Link href="/blog/adhan-and-iqamah">What is the difference between adhan and iqamah?</Link>
         </p>
-        <h2>Which one is better for you?</h2>
-        <p>
-          If you want prayer alerts, Qur&apos;an audio and a halal food scanner in one iPhone app,
-          use Muslim Helper Pro.
-        </p>
-        <p>
-          If you want the prayer times from your local mosque in a simple view,{" "}
-          <Link href="/mosques">choose Masjidly</Link>. The main screen shows the adhan, the time the group
-          prays and how long you have until the next prayer. There are no ads or extra tools to sort through.
-        </p>
-        <p>
-          If your mosque is missing, <Link href="/#request-a-mosque">ask us to add your mosque</Link> and
-          share a link to its timetable.
-        </p>
+        <ComparisonActions />
       </>
     ),
     sources: [
-      {
-        label: "Muslim Helper Pro terms on prayer times and map data, checked December 12th, 2026",
-        href: "https://muslimhelper.pro/terms",
-      },
       {
         label: "Muslim Helper Pro site and its prayer alerts",
         href: "https://www.muslimhelper.pro/",
       },
       {
-        label: "Muslim Helper Pro App Store page and UK prices, checked December 12th, 2026",
-        href: "https://apps.apple.com/gb/app/muslim-helper-pro/id6759055840",
+        label: "Muslim Helper Pro UK iPhone listing, pricing checked December 13th, 2026",
+        href: "https://apps.apple.com/gb/app/id6759055840",
       },
+      eastLondonSource,
       {
         label: "Muslim Welfare House Sheffield timetable for December 2026, including Friday jamaat",
         href: "/mosques/muslim-welfare-house",
       },
       {
-        label: "IslamicFinder lists the rules apps use for Fajr and Isha",
-        href: "https://www.islamicfinder.org/prayer-times/",
+        label: "Masjidly for iPhone, including widget and Prayer Focus release notes",
+        href: "https://apps.apple.com/gb/app/masjidly-masjid-prayer-times/id6767841833?platform=ipad",
       },
       {
-        label: "Masjidly shows adhan, jamaat, widgets and Prayer Focus",
-        href: "https://masjidly.com/",
+        label: "Masjidly for Android, including Home Screen widgets",
+        href: "https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly",
       },
     ],
   },
