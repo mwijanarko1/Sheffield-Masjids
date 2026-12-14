@@ -20,6 +20,18 @@ test("getMosqueMonthlyJsonUrl appends month file", () => {
   );
 });
 
+test("getMosqueMonthlyJsonUrl can include a year segment", () => {
+  assert.equal(
+    getMosqueMonthlyJsonUrl(
+      { countryCode: "my", citySlug: "kajang" },
+      "kajang-mosques",
+      "january",
+      2027,
+    ),
+    "/data/mosques/my/kajang/kajang-mosques/2027/january.json",
+  );
+});
+
 test("resolveMosqueLocationForSlug returns Leeds for leeds-grand-mosque", () => {
   assert.deepEqual(resolveMosqueLocationForSlug("leeds-grand-mosque"), {
     countryCode: "GB",

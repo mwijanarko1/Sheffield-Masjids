@@ -52,8 +52,30 @@ export function getMosqueMonthlyJsonUrl(
   location: MosqueLocation,
   slug: string,
   monthFile: string,
+  year?: number,
 ): string {
-  return `${getMosqueDataPublicBasePath(location, slug)}/${monthFile}.json`;
+  const base = getMosqueDataPublicBasePath(location, slug);
+  if (year !== undefined) {
+    return `${base}/${year}/${monthFile}.json`;
+  }
+  return `${base}/${monthFile}.json`;
+}
+
+/**
+ * Candidate monthly JSON paths for a year, preferred first.
+ * Callers that can touch the filesystem should try these in order.
+ * Yearless `{month}.json` is only valid for years in timetable-coverage yearlessYears.
+ */
+export function mosqueMonthlyFsCandidates(
+  directory: string,
+  monthFile: string,
+  year: number,
+  allowYearless: boolean,
+): string[] {
+  const base = directory.replace(/[\\/]+$/, "");
+  const candidates = [`${base}/${year}/${monthFile}.json`];
+  if (allowYearless) candidates.push(`${base}/${monthFile}.json`);
+  return candidates;
 }
 
 export function getMosqueRamadanJsonUrl(location: MosqueLocation, slug: string): string {
