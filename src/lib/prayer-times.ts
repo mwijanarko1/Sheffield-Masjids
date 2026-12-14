@@ -7,6 +7,7 @@ import {
   resolveMosqueLocationForSlug,
   type MosqueLocation,
 } from '@/lib/mosque-data-path';
+import { inFlightReads } from '@/lib/in-flight';
 import timetableCoverage from '../../public/data/timetable-coverage.json';
 
 // Data path
@@ -204,7 +205,7 @@ export type MonthlyDataSource = 'convex' | 'static-fallback';
 export type MonthlyLoadResult = { data: MonthlyPrayerTimes; source: MonthlyDataSource };
 
 const monthlyPrayerTimesCache = new Map<string, TimedCacheEntry<MonthlyLoadResult>>();
-const monthlyPrayerTimesInFlight = new Map<string, Promise<MonthlyLoadResult>>();
+const monthlyPrayerTimesInFlight = inFlightReads<MonthlyLoadResult>();
 
 function assertStaticYearCovered(year: number): void {
   if (!timetableCoverage.years.includes(year)) {
@@ -223,7 +224,7 @@ interface RamadanData {
 }
 
 const ramadanDataCache = new Map<string, TimedCacheEntry<RamadanData | null>>();
-const ramadanDataInFlight = new Map<string, Promise<RamadanData | null>>();
+const ramadanDataInFlight = inFlightReads<RamadanData | null>();
 
 type RamadanLoadResult =
   | { data: RamadanData; inRange: true }
@@ -243,7 +244,8 @@ export async function loadRamadanCalendar(slug: string): Promise<RamadanData | n
     return cachedEntry.value;
   }
 
-  const inFlight = ramadanDataInFlight.get(safeSlug);
+  const pending = ramadanDataInFlight();
+  const inFlight = pending.get(safeSlug);
   if (inFlight) {
     return inFlight;
   }
@@ -330,12 +332,12 @@ export async function loadRamadanCalendar(slug: string): Promise<RamadanData | n
     }
   })();
 
-  ramadanDataInFlight.set(safeSlug, loadPromise);
+  pending.set(safeSlug, loadPromise);
 
   try {
     return await loadPromise;
   } finally {
-    ramadanDataInFlight.delete(safeSlug);
+    pending.delete(safeSlug);
   }
 }
 
@@ -475,7 +477,8 @@ export async function loadMonthlyPrayerTimesWithSource(
     return cachedEntry.value;
   }
 
-  const inFlight = monthlyPrayerTimesInFlight.get(cacheKey);
+  const pending = monthlyPrayerTimesInFlight();
+  const inFlight = pending.get(cacheKey);
   if (inFlight) {
     return inFlight;
   }
@@ -596,12 +599,12 @@ export async function loadMonthlyPrayerTimesWithSource(
     }
   })();
 
-  monthlyPrayerTimesInFlight.set(cacheKey, loadPromise);
+  pending.set(cacheKey, loadPromise);
 
   try {
     return await loadPromise;
   } finally {
-    monthlyPrayerTimesInFlight.delete(cacheKey);
+    pending.delete(cacheKey);
   }
 }
 

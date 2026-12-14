@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import { getServerConvex } from "@/lib/convex-server";
 import { makeFunctionReference } from "convex/server";
 import mosquesData from "../../public/data/mosques.json";
@@ -22,7 +23,6 @@ type TimedCacheEntry<T> = {
 };
 
 let mosquesCache: TimedCacheEntry<Mosque[]> | null = null;
-let mosquesInFlight: Promise<Mosque[]> | null = null;
 const listMosquesQuery = makeFunctionReference<"query">("mosques:list");
 
 function createTimedEntry<T>(value: T): TimedCacheEntry<T> {
@@ -125,27 +125,17 @@ async function loadAllMosques(): Promise<Mosque[]> {
   });
 }
 
-async function getAllMosquesCached(): Promise<Mosque[]> {
+// `cache` shares a pending read within one request. Across requests only the settled list is kept:
+// a Worker request that is killed never settles its promises.
+const getAllMosquesCached = cache(async (): Promise<Mosque[]> => {
   if (mosquesCache && mosquesCache.expiresAt > Date.now()) {
     return mosquesCache.value;
   }
 
-  if (mosquesInFlight) {
-    return mosquesInFlight;
-  }
-
-  mosquesInFlight = (async () => {
-    const mosques = await loadAllMosques();
-    mosquesCache = createTimedEntry(mosques);
-    return mosques;
-  })();
-
-  try {
-    return await mosquesInFlight;
-  } finally {
-    mosquesInFlight = null;
-  }
-}
+  const mosques = await loadAllMosques();
+  mosquesCache = createTimedEntry(mosques);
+  return mosques;
+});
 
 export async function getMosques({
   includeHidden = false,
