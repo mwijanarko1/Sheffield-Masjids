@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 import PrayerTimesWidget from "@/components/PrayerTimesWidget";
 import { DailyIqamahTimes, DailyPrayerTimes, Mosque } from "@/types/prayer-times";
@@ -37,7 +37,8 @@ export default function PrayerTimesEnhancer({
     setCanEnhance(supportsModernTailwindColor);
   }, []);
 
-  useEffect(() => {
+  // Before paint, so the live card and the static one are never on screen together.
+  useLayoutEffect(() => {
     if (!canEnhance || !hasStaticFallback) return;
 
     let cancelled = false;

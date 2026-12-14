@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useMemo, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import JummahWidget from './JummahWidget';
+import CountdownSpace from './CountdownSpace';
 import { CustomSelect } from './ui/custom-select';
 import { getTodaysPrayerTimes, getTodaysIqamahTimes, formatDateForDisplay, getPrayerTimesForDate, getIqamahTimesForSpecificDate, getDateInSheffield, isDateInRamadanPeriod, formatTo12Hour, isValidTimeForMarkup } from '@/lib/prayer-times';
 import { DailyPrayerTimes, DailyIqamahTimes, Mosque } from '@/types/prayer-times';
@@ -447,14 +448,23 @@ export default function PrayerTimesWidget({
               </div>
             </>
           ) : (
-            <div className="flex justify-center items-center gap-2 sm:gap-4 mb-3 sm:mb-4">
-              <button onClick={goToPreviousDay} className="liquid-glass rounded-full p-2 min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" aria-label="Previous day">
-                <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M15 19l-7-7 7-7" /></svg>
-              </button>
-              <h2 className="flex-1 min-w-0 text-center text-sm font-bold sm:text-base md:text-lg xl:text-xl">Prayer Times for {formatDateForDisplay(selectedDate)}</h2>
-              <button onClick={goToNextDay} className="liquid-glass rounded-full p-2 min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" aria-label="Next day">
-                <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 5l7 7-7 7" /></svg>
-              </button>
+            // Today's countdown arrives after the first paint, so its height is held from the start.
+            <div className="grid">
+              {isToday && (
+                <div className="invisible [grid-area:1/1]">
+                  <p className="mb-3 text-sm font-bold leading-tight sm:mb-4 sm:text-base md:text-lg xl:text-xl">&nbsp;</p>
+                  <CountdownSpace />
+                </div>
+              )}
+              <div className="flex justify-center items-center gap-2 sm:gap-4 mb-3 sm:mb-4 self-center [grid-area:1/1]">
+                <button onClick={goToPreviousDay} className="liquid-glass rounded-full p-2 min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" aria-label="Previous day">
+                  <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <h2 className="flex-1 min-w-0 text-center text-sm font-bold sm:text-base md:text-lg xl:text-xl">Prayer Times for {formatDateForDisplay(selectedDate)}</h2>
+                <button onClick={goToNextDay} className="liquid-glass rounded-full p-2 min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" aria-label="Next day">
+                  <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 5l7 7-7 7" /></svg>
+                </button>
+              </div>
             </div>
           )}
         </div>
