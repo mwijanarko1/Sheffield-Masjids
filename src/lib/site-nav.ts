@@ -1,5 +1,11 @@
+/** The "About" dropdown, first in the bar. */
+export const ABOUT_NAV = [
+  { href: "/about", label: "About Masjidly" },
+  { href: "/whats-new", label: "What's new" },
+] as const;
+
+/** Sits between the "About" and "Resources" dropdowns. */
 export const PRIMARY_NAV = [
-  { href: "/about", label: "About" },
   { href: "/mosques", label: "Mosques" },
   { href: "/compare", label: "Compare" },
   { href: "/ramadan", label: "Ramadan" },

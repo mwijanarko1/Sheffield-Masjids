@@ -2408,23 +2408,8 @@ button.orb {
   gap: 40px;
 }
 
-.faq details {
+.faq .faqItem {
   border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent);
-}
-
-.faq summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 72px;
-  padding: 14px 0;
-  list-style: none;
-  cursor: pointer;
-}
-
-.faq summary::-webkit-details-marker {
-  display: none;
 }
 
 .stage .faq h3 {
@@ -2433,7 +2418,26 @@ button.orb {
   line-height: 1.25;
 }
 
-.faq summary span {
+/* Sets aside the accordion's small text and underline: the question is the heading. */
+.faqTrigger {
+  align-items: center;
+  min-height: 72px;
+  padding: 14px 0;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.faqTrigger:hover {
+  text-decoration: none;
+}
+
+/* The accordion's own chevron. The plus in the glass circle takes its place. */
+.faqTrigger > svg {
+  display: none;
+}
+
+.faqTrigger span {
   display: grid;
   flex-shrink: 0;
   place-items: center;
@@ -2442,21 +2446,47 @@ button.orb {
   border-radius: 50%;
 }
 
-.faq summary svg {
-  transition: rotate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+.faqTrigger span svg {
+  transition: rotate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.faq details[open] svg {
+.faqTrigger[data-state="open"] span svg {
   rotate: 45deg;
 }
 
-.faq details p {
+/* The answer grows from no height to its own. The transition sits on this inner box because the
+   accordion stops transitions on its own box while it measures it. */
+.faqAnswer {
+  display: grid;
+  grid-template-rows: 0fr;
   max-width: 34em;
-  padding: 0 56px 24px 0;
+  /* Clears the accordion's own padding, which would show as a gap while closed. */
+  padding: 0;
   font-size: 1.125rem;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease,
+    visibility 0.35s;
 }
 
-.faq details p a {
+[data-state="open"] > .faqAnswer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.faqAnswer > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faqAnswer p {
+  padding: 0 56px 24px 0;
+}
+
+.faqAnswer a {
   font-weight: 600;
 }
 
@@ -2474,7 +2504,8 @@ button.orb {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .faq summary svg {
+  .faqTrigger span svg,
+  .faqAnswer {
     transition: none;
   }
 

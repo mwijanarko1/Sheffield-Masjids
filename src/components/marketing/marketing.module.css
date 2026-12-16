@@ -211,12 +211,13 @@
   opacity: 0;
   translate: 0 -12px;
   scale: 0.92;
+  /* The closing timings: quicker than opening, so the menu does not linger. */
   transition:
-    opacity 0.2s ease,
-    translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    scale 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    display 0.3s allow-discrete,
-    overlay 0.3s allow-discrete;
+    opacity 0.12s ease,
+    translate 0.12s ease,
+    scale 0.12s ease,
+    display 0.12s allow-discrete,
+    overlay 0.12s allow-discrete;
 }
 
 .navBar[data-scrolled] .getMenu {
@@ -229,6 +230,12 @@
   opacity: 1;
   translate: 0 0;
   scale: 1;
+  transition:
+    opacity 0.2s ease,
+    translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
 }
 
 @starting-style {
@@ -372,11 +379,32 @@
   font-weight: 600;
   white-space: nowrap;
   anchor-name: --resources;
-  transition: opacity 0.2s ease;
+  /* Room for the hover pill, taken back by the margin so the bar does not move. */
+  margin: 0 -12px;
+  padding: 0 12px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
 }
 
-.resourcesButton:hover {
-  opacity: 0.7;
+/* The buttons that open a menu: the pill fills and the arrow flips, and both stay while it is open. */
+.resourcesButton:hover,
+.resourcesButton:focus-visible,
+.resourcesButton:has(+ .getMenu:popover-open) {
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.resourcesButton svg,
+.getButton svg:last-child {
+  transition: rotate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.resourcesButton:hover svg,
+.resourcesButton:focus-visible svg,
+.resourcesButton:has(+ .getMenu:popover-open) svg,
+.getButton:hover svg:last-child,
+.getButton:focus-visible svg:last-child,
+.getButton:has(+ .getMenu:popover-open) svg:last-child {
+  rotate: 180deg;
 }
 
 /* Centred on the screen where anchor positioning is not supported. */
@@ -394,6 +422,17 @@
     position-area: bottom;
     inset: auto;
     margin: 16px 0 0;
+  }
+}
+
+/* The "About" dropdown is the same control, anchored to its own button. */
+.resourcesButton.aboutButton {
+  anchor-name: --about;
+}
+
+@supports (position-area: bottom) {
+  .navBar .getMenu.resourcesMenu.aboutMenu {
+    position-anchor: --about;
   }
 }
 
@@ -416,7 +455,10 @@
   .navBar,
   .navLinks a,
   .resourcesButton,
-  .getMenu {
+  .resourcesButton svg,
+  .getButton svg:last-child,
+  .getMenu,
+  .getMenu:popover-open {
     transition: none;
   }
 }

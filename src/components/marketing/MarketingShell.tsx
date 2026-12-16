@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ChevronDown, Globe, Menu } from "lucide-react";
 import { MASJIDLY_MODERN_SKIES } from "@/lib/masjidly-theme";
 import { MASJIDLY_WEB_APP_URL } from "@/lib/site";
-import { FOOTER_NAV, PRIMARY_NAV, RESOURCES_NAV, TRAILING_NAV } from "@/lib/site-nav";
+import { ABOUT_NAV, FOOTER_NAV, PRIMARY_NAV, RESOURCES_NAV, TRAILING_NAV } from "@/lib/site-nav";
 import styles from "./marketing.module.css";
 import NavBar from "./NavBar";
 import StoreLinks from "./StoreLinks";
@@ -29,6 +29,7 @@ export function SiteNav() {
       {item.label}
     </Link>
   );
+  const aboutLinks = ABOUT_NAV.map(toLink);
   const links = PRIMARY_NAV.map(toLink);
   const resourceLinks = RESOURCES_NAV.map(toLink);
   const trailingLinks = TRAILING_NAV.map(toLink);
@@ -38,6 +39,13 @@ export function SiteNav() {
       <Brand />
 
       <nav className={styles.navLinks} aria-label="Main navigation">
+        <button type="button" className={`${styles.resourcesButton} ${styles.aboutButton}`} popoverTarget="about-menu">
+          About
+          <ChevronDown size={16} aria-hidden />
+        </button>
+        <div id="about-menu" popover="auto" className={`${styles.getMenu} ${styles.resourcesMenu} ${styles.aboutMenu}`}>
+          {aboutLinks}
+        </div>
         {links}
         <button type="button" className={styles.resourcesButton} popoverTarget="resources-menu">
           Resources
@@ -70,6 +78,7 @@ export function SiteNav() {
             <Menu size={22} aria-hidden />
           </summary>
           <nav aria-label="Main navigation">
+            {aboutLinks}
             {links}
             <p>Resources</p>
             {resourceLinks}

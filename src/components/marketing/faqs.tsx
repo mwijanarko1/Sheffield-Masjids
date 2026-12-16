@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Plus } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { MASJIDLY_WEB_APP_URL } from "@/lib/site";
+import story from "./story.module.css";
 
 /** Shown on the home page and on /faq. */
 export const FAQS: { question: string; answer: ReactNode }[] = [
@@ -66,21 +68,26 @@ export const FAQS: { question: string; answer: ReactNode }[] = [
   },
 ];
 
-/** The open accordion. Style it with story.module.css `.faq` on an ancestor. */
+/** The questions that open one at a time. */
 export function FaqList() {
   return (
-    <div>
+    <Accordion type="single" collapsible>
       {FAQS.map(({ question, answer }) => (
-        <details key={question} name="faq">
-          <summary>
-            <h3>{question}</h3>
+        <AccordionItem key={question} value={question} className={story.faqItem}>
+          <AccordionTrigger className={story.faqTrigger}>
+            {question}
             <span className="liquid-glass" aria-hidden>
               <Plus size={20} />
             </span>
-          </summary>
-          <p>{answer}</p>
-        </details>
+          </AccordionTrigger>
+          {/* Kept in the page while closed, so search engines can read every answer. */}
+          <AccordionContent forceMount className={story.faqAnswer}>
+            <div>
+              <p>{answer}</p>
+            </div>
+          </AccordionContent>
+        </AccordionItem>
       ))}
-    </div>
+    </Accordion>
   );
 }
