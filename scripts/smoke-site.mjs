@@ -66,18 +66,22 @@ function decodeEntities(text) {
   });
 }
 
-function visibleText(html) {
+function visibleContent(html) {
   // Read server-rendered body only. Ignore scripts, metadata, SVG, templates,
   // hidden and aria-hidden subtrees so hydration payloads cannot satisfy checks.
   const body = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1] || '';
   const tokens = body.match(/<!--[\s\S]*?-->|<(?:"[^"]*"|'[^']*'|[^'">])*>|[^<]+/g) || [];
   const stack = [];
   const text = [];
+  const headings = [];
   const voidTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
   for (const token of tokens) {
     if (token.startsWith('<!--')) continue;
     if (!token.startsWith('<')) {
-      if (!stack.some((entry) => entry.hidden)) text.push(token);
+      if (!stack.some((entry) => entry.hidden)) {
+        text.push(token);
+        stack.findLast((entry) => entry.heading)?.heading.parts.push(token);
+      }
       continue;
     }
     const tag = token.match(/^<\/?([\w-]+)/)?.[1]?.toLowerCase();
@@ -91,10 +95,18 @@ function visibleText(html) {
         || /\saria-hidden\s*=\s*(?:"true"|'true'|true)(?=\s|\/?>)/i.test(token)
         || /\shidden(?:\s|=|\/?>)/i.test(token)
         || classes.includes('sr-only') || classes.includes('hidden');
-      stack.push({ tag, hidden });
+      const heading = /^h[1-6]$/.test(tag) && !hidden && !stack.some((entry) => entry.hidden)
+        ? { tag, parts: [] }
+        : undefined;
+      if (heading) headings.push(heading);
+      stack.push({ tag, hidden, heading });
     }
   }
-  return decodeEntities(text.join(' ')).replace(/\s+/g, ' ').trim();
+  const normalize = (value) => decodeEntities(value).replace(/\s+/g, ' ').trim();
+  return {
+    text: normalize(text.join(' ')),
+    headings: headings.map(({ tag, parts }) => ({ tag, text: normalize(parts.join('')) })),
+  };
 }
 
 async function check(name, run) {
@@ -160,7 +172,7 @@ for (const [path, texts] of [
     expect(cookie.response.status === normal.response.status, `Cookie changed HTTP ${normal.response.status} to ${cookie.response.status}`);
     for (const result of [normal, cookie]) {
       expect(result.contentType.includes('text/html'), 'expected text/html');
-      const text = visibleText(result.body);
+      const { text } = visibleContent(result.body);
       for (const expected of texts) expect(text.includes(expected), `missing visible text: ${expected}`);
       security(result, path === '/' || path === '/masjidly');
     }
@@ -168,6 +180,43 @@ for (const [path, texts] of [
       expect(normal.response.headers.get('vary')?.toLowerCase().includes('accept'), 'home must Vary on Accept');
     }
     return 'HTTP 200 with and without Cookie';
+  });
+}
+
+for (const { name, path, heading, tag, texts, absent } of [
+  {
+    name: "What's new release notes",
+    path: '/whats-new',
+    heading: "What's new",
+    tag: 'h1',
+    texts: [/\b1\.5\.3\b/, /\b23 November 2026\b/, 'Iqamah Change Alerts', /\b1\.5\.4\b/, /\b7 November 2026\b/, 'Reorder Masjid Tabs'],
+    absent: 'Share Prayer Times',
+  },
+  {
+    name: 'Home reviews',
+    path: '/',
+    heading: 'What people say',
+    texts: ['Nothing is better than this.', 'Exactly what I needed', 'My phone was cluttered with website bookmarks'],
+  },
+  {
+    name: 'Mosque year overview',
+    path: `/mosques/${slug}`,
+    texts: ['Through the year'],
+  },
+]) {
+  await check(name, async () => {
+    const result = await request(path, { headers: { Accept: 'text/html' } });
+    status(result, 200);
+    expect(result.contentType.includes('text/html'), 'expected text/html');
+    const { text, headings } = visibleContent(result.body);
+    if (heading) {
+      expect(headings.some((item) => (!tag || item.tag === tag) && item.text === heading), `missing visible ${tag || 'heading'}: ${heading}`);
+    }
+    for (const expected of texts) {
+      expect(expected instanceof RegExp ? expected.test(text) : text.includes(expected), `missing visible text: ${expected}`);
+    }
+    if (absent) expect(!text.includes(absent), `unexpected visible text: ${absent}`);
+    return 'HTTP 200';
   });
 }
 
@@ -210,7 +259,7 @@ await check('sitemap.xml', async () => {
   status(result, 200);
   expect(result.contentType.includes('xml'), 'expected XML');
   expect(result.body.includes('http://www.sitemaps.org/schemas/sitemap/0.9'), 'missing sitemap namespace');
-  for (const path of ['/about', '/mosques', `/mosques/${slug}`, '/cities/gb/sheffield']) {
+  for (const path of ['/about', '/mosques', `/mosques/${slug}`, '/cities/gb/sheffield', '/whats-new']) {
     expect(result.body.includes(`${path}</loc>`), `missing sitemap URL ${path}`);
   }
   return 'HTTP 200';
@@ -328,7 +377,7 @@ if ([legacy, `www.${legacy}`].includes(base.hostname)) {
   await check('legacy host rewrite', async () => {
     const result = await request('/about', { headers: { Accept: 'text/html' } });
     status(result, 200);
-    expect(visibleText(result.body).includes('Sheffield Masjids has moved to a more permanent home.'), 'legacy host did not rewrite to new-domain');
+    expect(visibleContent(result.body).text.includes('Sheffield Masjids has moved to a more permanent home.'), 'legacy host did not rewrite to new-domain');
     security(result);
     return 'HTTP 200, New Domain';
   });
