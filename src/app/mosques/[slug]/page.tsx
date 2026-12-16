@@ -1,11 +1,11 @@
 import React from 'react';
 import type { Metadata } from "next";
 import { notFound } from 'next/navigation';
-import PrayerTimesEnhancer from '@/components/PrayerTimesEnhancer';
-import StaticPrayerTimesWidget from '@/components/StaticPrayerTimesWidget';
+import AppHomePage from '@/components/AppHomePage';
 import MosqueMap from '@/components/MosqueMap';
 import MonthlyTimetable, { type LoadedMonth } from '@/components/MonthlyTimetable';
 import MosqueJsonLd from '@/components/MosqueJsonLd';
+import MosqueYearChart from '@/components/MosqueYearChart';
 import SkipPageCache from '@/components/SkipPageCache';
 import { MosqueSheet } from '@/components/marketing/PageShells';
 import styles from '@/components/marketing/pages.module.css';
@@ -143,33 +143,16 @@ export default async function MosquePage({ params }: MosquePageProps) {
       <MosqueJsonLd mosque={mosque} />
       <div className={styles.mosque}>
         <section>
-          <h2 className="mb-3 text-3xl">Prayer times</h2>
-          <p className="mb-6 max-w-[52ch]">
-            {cityCalendar
-              ? `Adhan times for ${mosque.cityName} from the official city timetable.`
-              : `Adhan and iqamah times for ${mosque.name} in ${mosque.cityName}.`}
-          </p>
-          {initialPrayerWidgetData ? (
-            <div id={`mosque-prayer-times-static-${mosque.id}`}>
-              <StaticPrayerTimesWidget
-                mosque={mosque}
-                prayerTimes={initialPrayerWidgetData.prayerTimes}
-                iqamahTimes={initialPrayerWidgetData.iqamahTimes}
-                selectedDate={new Date(initialPrayerWidgetData.selectedDate)}
-              />
-            </div>
-          ) : (
-            <SkipPageCache />
-          )}
-          <PrayerTimesEnhancer
-            staticFallbackId={`mosque-prayer-times-static-${mosque.id}`}
-            hasStaticFallback={Boolean(initialPrayerWidgetData)}
-            initialMosque={mosque}
-            showDropdown={false}
-            initialPrayerTimes={initialPrayerWidgetData?.prayerTimes}
-            initialIqamahTimes={initialPrayerWidgetData?.iqamahTimes}
-            initialSelectedDate={initialPrayerWidgetData?.selectedDate}
-          />
+          <h2 className="mb-4 text-3xl">Prayer times</h2>
+          {initialPrayerWidgetData ? null : <SkipPageCache />}
+          {/* The id tells the cache check that the page was built with times in it. */}
+          <div id={initialPrayerWidgetData ? `mosque-prayer-times-static-${mosque.id}` : undefined}>
+            <AppHomePage
+              embedded
+              mosques={[mosque]}
+              initialPrayerWidgetData={initialPrayerWidgetData ? { mosque, ...initialPrayerWidgetData } : null}
+            />
+          </div>
         </section>
 
         {cityCalendar ? null : (
@@ -185,6 +168,7 @@ export default async function MosquePage({ params }: MosquePageProps) {
         <h2 className="mb-4 text-3xl">Full monthly timetable</h2>
         <MonthlyTimetable mosque={mosque} initialMonth={initialMonth} today={today} />
       </section>
+      <MosqueYearChart mosque={mosque} today={today} />
     </MosqueSheet>
   );
 }

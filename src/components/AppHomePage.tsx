@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useMemo, useRef } from "react";
+import Link from "next/link";
 import moment from "moment-hijri";
 import { Mosque } from "@/types/prayer-times";
 import { usePersistedMosque } from "@/hooks/use-persisted-mosque";
@@ -12,6 +13,7 @@ import {
     getNextPrayerAndCountdown,
     formatDateForDisplay,
     formatTo12Hour,
+    isDateInRamadanPeriod,
 } from "@/lib/prayer-times";
 import { DailyPrayerTimes, DailyIqamahTimes } from "@/types/prayer-times";
 import MasjidlyHomeHero, { type HeroPrayerItem } from "@/components/MasjidlyHomeHero";
@@ -32,17 +34,19 @@ import {
 interface AppHomePageProps {
     mosques: Mosque[];
     initialPrayerWidgetData?: InitialHomePrayerWidgetData | null;
+    /** The card on a mosque page: that one mosque, and nothing saved or re-themed. */
+    embedded?: boolean;
 }
 
-export default function AppHomePage({ mosques, initialPrayerWidgetData = null }: AppHomePageProps) {
+export default function AppHomePage({ mosques, initialPrayerWidgetData = null, embedded = false }: AppHomePageProps) {
     const {
         selectedMosque,
         setSelectedMosque,
         isHydrated,
-    } = usePersistedMosque(mosques, initialPrayerWidgetData?.mosque);
+    } = usePersistedMosque(mosques, initialPrayerWidgetData?.mosque ?? (embedded ? mosques[0] : null), !embedded);
     const { theme, setTheme, uses24HourTime, showIqamahTime, showDuhaTime, showQibla, asrPreference } = useMasjidlyTheme();
     const mosque = selectedMosque;
-    const compass = useCompassHeading(showQibla);
+    const compass = useCompassHeading(showQibla && !embedded);
     const [isUnavailable, setIsUnavailable] = useState(false);
     const formatTime = (hhmm: string) => (uses24HourTime ? hhmm : formatTo12Hour(hhmm));
     const latestFetchRequestRef = useRef(0);
@@ -269,11 +273,23 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
     );
 
     useEffect(() => {
-        setTheme(skyTheme);
-    }, [skyTheme, setTheme]);
+        if (!embedded) setTheme(skyTheme);
+    }, [embedded, skyTheme, setTheme]);
 
-    const fg = textColorForTheme(theme);
-    const fgMuted = mutedTextForTheme(theme);
+    // A card paints its own sky; the home screen follows the app-wide theme.
+    const shownTheme = embedded ? skyTheme : theme;
+    const fg = textColorForTheme(shownTheme);
+    const fgMuted = mutedTextForTheme(shownTheme);
+
+    const [isRamadan, setIsRamadan] = useState(false);
+    useEffect(() => {
+        if (!embedded || !mosque) return;
+        let isActive = true;
+        isDateInRamadanPeriod(mosque.slug, selectedDate)
+            .then((value) => { if (isActive) setIsRamadan(value); })
+            .catch(() => { if (isActive) setIsRamadan(false); });
+        return () => { isActive = false; };
+    }, [embedded, mosque, selectedDate]);
     const countdownClock = useMemo(() => {
         if (!countdown) return null;
         const pad = (n: number) => n.toString().padStart(2, "0");
@@ -314,14 +330,20 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
     };
 
     return (
-        <div className="relative isolate min-h-[calc(100dvh-var(--nav-space,0px))] w-full">
-            <h1 className="sr-only">
-                UK mosque prayer times - adhan and iqamah in Sheffield and other cities
-            </h1>
+        <div
+            className={`relative isolate w-full ${embedded ? "overflow-hidden rounded-[2rem]" : "min-h-[calc(100dvh-var(--nav-space,0px))]"}`}
+            style={embedded ? { background: MASJIDLY_MODERN_SKIES[shownTheme].sky } : undefined}
+        >
+            {embedded ? null : (
+                <h1 className="sr-only">
+                    UK mosque prayer times - adhan and iqamah in Sheffield and other cities
+                </h1>
+            )}
             <MasjidlyHomeHero
                 fg={fg}
                 fgMuted={fgMuted}
-                skyTheme={theme}
+                skyTheme={shownTheme}
+                embedded={embedded}
                 gregorianDate={formatDateForDisplay(selectedDate)}
                 hijriDate={hijriDate || getHijriDateCompact(selectedDate)}
                 onPrevDay={handlePrevDay}
@@ -374,13 +396,28 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null }:
                     ) : null
                 }
                 tabs={
-                    isHydrated ? (
+                    embedded ? (
+                        <div className="flex w-full flex-col items-center gap-3 text-center">
+                            {/* On Fridays the J letter already shows Jumu'ah. */}
+                            {jummahSummaryTime && !isFridaySelected ? (
+                                <p>Jumu&apos;ah {splitIqamahTimes(jummahSummaryTime).map(formatTime).join(" and ")}</p>
+                            ) : null}
+                            {isRamadan ? (
+                                <Link
+                                    href={`/mosques/${mosque.slug}/ramadan-timetable`}
+                                    className="liquid-glass inline-flex min-h-11 items-center rounded-full px-5"
+                                >
+                                    View Ramadan timetable
+                                </Link>
+                            ) : null}
+                        </div>
+                    ) : isHydrated ? (
                         <MosqueTabs
                             mosques={mosques}
                             selected={mosque}
                             onSelect={setSelectedMosque}
                             color={fg}
-                            inverse={MASJIDLY_MODERN_SKIES[theme].lightForeground ? "#111111" : "#FFFFFF"}
+                            inverse={MASJIDLY_MODERN_SKIES[shownTheme].lightForeground ? "#111111" : "#FFFFFF"}
                         />
                     ) : null
                 }

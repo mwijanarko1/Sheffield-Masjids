@@ -68,7 +68,8 @@ function mosquesInCity(mosques: Mosque[], citySlug: string): Mosque[] {
   return mosques.filter((m) => m.citySlug === citySlug);
 }
 
-export function usePersistedMosque(mosques: Mosque[], initialMosque?: Mosque | null) {
+/** `persist: false` shows a mosque without making it the visitor's saved one. */
+export function usePersistedMosque(mosques: Mosque[], initialMosque?: Mosque | null, persist = true) {
   const [selectedCitySlug, setSelectedCitySlugState] = useState(
     () => initialMosque?.citySlug ?? mosques[0]?.citySlug ?? DEFAULT_CITY_SLUG,
   );
@@ -149,14 +150,14 @@ export function usePersistedMosque(mosques: Mosque[], initialMosque?: Mosque | n
   }, [mosques]);
 
   useEffect(() => {
-    if (!isHydrated || !selectedMosque) return;
+    if (!persist || !isHydrated || !selectedMosque) return;
     writeStoredMosqueId(selectedMosque.id);
-  }, [isHydrated, selectedMosque]);
+  }, [persist, isHydrated, selectedMosque]);
 
   useEffect(() => {
-    if (!isHydrated) return;
+    if (!persist || !isHydrated) return;
     writeStoredCitySlug(selectedCitySlug);
-  }, [isHydrated, selectedCitySlug]);
+  }, [persist, isHydrated, selectedCitySlug]);
 
   return {
     selectedMosque,

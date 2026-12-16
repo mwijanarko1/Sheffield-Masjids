@@ -46,6 +46,8 @@ interface MasjidlyHomeHeroProps {
   notice?: ReactNode;
   /** Saved mosque tabs, pinned to the bottom. */
   tabs?: ReactNode;
+  /** A card inside another page: no app links, and only as tall as its content. */
+  embedded?: boolean;
 }
 
 export default function MasjidlyHomeHero({
@@ -73,6 +75,7 @@ export default function MasjidlyHomeHero({
   onEnableQibla,
   notice,
   tabs,
+  embedded = false,
 }: MasjidlyHomeHeroProps) {
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const selected = prayers[selectedIndex] ?? prayers[0];
@@ -84,31 +87,33 @@ export default function MasjidlyHomeHero({
 
   return (
     <div
-      className="relative flex min-h-[calc(100dvh-var(--nav-space,0px))] w-full flex-col font-sans"
+      className={`relative flex w-full flex-col font-sans ${embedded ? "" : "min-h-[calc(100dvh-var(--nav-space,0px))]"}`}
       style={{ color: fg }}
     >
       {/* Top chrome: calendar | date | settings (Masjidly HomeTopChrome) */}
       <div className="relative z-20 flex items-start justify-between gap-2 px-4 pt-3 sm:px-6">
-        <div className="flex shrink-0 flex-col gap-2">
-          <Link
-            href="/timetable"
-            aria-label="Open timetable"
-            className="liquid-glass inline-flex h-11 w-11 items-center justify-center rounded-full"
-          >
-            <CalendarRange size={20} strokeWidth={1.8} aria-hidden />
-          </Link>
-          <Link
-            href="/compare"
-            aria-label="Compare masjids"
-            className="liquid-glass inline-flex h-11 w-11 items-center justify-center rounded-full"
-          >
-            {/* Matches the app's `clock.badge.checkmark`. */}
-            <span className="relative inline-flex">
-              <Clock size={20} strokeWidth={1.8} aria-hidden />
-              <Check size={10} strokeWidth={3.5} className="absolute -bottom-1 -right-1" aria-hidden />
-            </span>
-          </Link>
-        </div>
+        {embedded ? null : (
+          <div className="flex shrink-0 flex-col gap-2">
+            <Link
+              href="/timetable"
+              aria-label="Open timetable"
+              className="liquid-glass inline-flex h-11 w-11 items-center justify-center rounded-full"
+            >
+              <CalendarRange size={20} strokeWidth={1.8} aria-hidden />
+            </Link>
+            <Link
+              href="/compare"
+              aria-label="Compare masjids"
+              className="liquid-glass inline-flex h-11 w-11 items-center justify-center rounded-full"
+            >
+              {/* Matches the app's `clock.badge.checkmark`. */}
+              <span className="relative inline-flex">
+                <Clock size={20} strokeWidth={1.8} aria-hidden />
+                <Check size={10} strokeWidth={3.5} className="absolute -bottom-1 -right-1" aria-hidden />
+              </span>
+            </Link>
+          </div>
+        )}
 
         <div className="flex min-w-0 flex-1 items-center justify-center gap-2 sm:gap-3">
           <button
@@ -144,18 +149,20 @@ export default function MasjidlyHomeHero({
           </button>
         </div>
 
-        <Link
-          href="/settings"
-          aria-label="Open settings"
-          className="liquid-glass inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
-        >
-          <Settings size={20} strokeWidth={1.8} aria-hidden />
-        </Link>
+        {embedded ? null : (
+          <Link
+            href="/settings"
+            aria-label="Open settings"
+            className="liquid-glass inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
+          >
+            <Settings size={20} strokeWidth={1.8} aria-hidden />
+          </Link>
+        )}
       </div>
 
       {/* Hero (Masjidly MinimalistPrayerPage) */}
       <div
-        className="relative z-10 flex flex-1 touch-pan-y flex-col items-center px-5 pb-6 pt-10 sm:pt-14"
+        className={`relative z-10 flex flex-1 touch-pan-y flex-col items-center px-5 pb-6 ${embedded ? "pt-8" : "pt-10 sm:pt-14"}`}
         onTouchStart={(event) => {
           const touch = event.touches[0];
           touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
@@ -243,7 +250,7 @@ export default function MasjidlyHomeHero({
           {notice}
         </div>
 
-        <div className="mt-auto flex w-full flex-col items-center gap-6 pb-2 pt-16">
+        <div className={`mt-auto flex w-full flex-col items-center gap-6 pb-2 ${embedded ? "pt-8" : "pt-16"}`}>
           <div className="font-heading text-[clamp(1.75rem,6vw,2.25rem)] font-bold">
             {selected?.label ?? ""}
           </div>
