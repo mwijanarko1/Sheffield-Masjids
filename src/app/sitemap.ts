@@ -65,6 +65,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
     ]),
     {
+      url: `${baseUrl}/whats-new`,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
       url: `${baseUrl}/faq`,
       changeFrequency: "monthly",
       priority: 0.5,

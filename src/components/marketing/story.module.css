@@ -2492,3 +2492,70 @@ button.orb {
   }
 
 }
+
+/* Reviews: a wall of quotes, every one in view. Columns, so short and long ones pack together.
+   Phones show one at a time instead, in the carousel. */
+.review {
+  padding-top: 20px;
+  border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.reviewControls {
+  display: none;
+}
+
+/* Below the width where the wall has two columns. Keep in step with ReviewCarousel. */
+@media (max-width: 631px) {
+  .reviewControls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 32px 0 20px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Top-aligned, so the carousel can take the height of the review on screen. */
+  .reviewTrack {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 631px) and (prefers-reduced-motion: no-preference) {
+  .reviewTrack {
+    transition: height 0.3s ease;
+  }
+}
+
+/* These override the carousel's row layout, which is for one slide at a time. */
+@media (min-width: 632px) {
+  .reviewTrack {
+    display: block;
+    columns: 3 280px;
+    column-gap: 40px;
+    margin-top: 56px;
+    margin-left: 0;
+  }
+
+  .reviewSlide {
+    margin-bottom: 40px;
+    padding-left: 0;
+    break-inside: avoid;
+  }
+}
+
+.reviews blockquote {
+  margin-top: 12px;
+  font-size: 1.25rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.reviews strong {
+  display: block;
+}
+
+.reviews footer {
+  margin-top: 12px;
+  font-size: 1rem;
+}

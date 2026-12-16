@@ -16,6 +16,7 @@ import Phone from "@/components/marketing/Phone";
 import PrayerDemo, { type DemoMosque } from "@/components/marketing/PrayerDemo";
 import SkipPageCache from "@/components/SkipPageCache";
 import RequestMosqueButton from "@/components/marketing/RequestMosqueButton";
+import Reviews from "@/components/marketing/Reviews";
 import { SkyLayers } from "@/components/marketing/skies";
 import SkyStage from "@/components/marketing/SkyStage";
 import StoreLinks from "@/components/marketing/StoreLinks";
@@ -386,6 +387,8 @@ export default async function HomePage() {
             Browse all {entryCounts}
           </Link>
         </section>
+
+        <Reviews />
 
         <section data-sky="isha" className={`${story.section} ${story.faq}`}>
           <h2>Frequently asked questions</h2>

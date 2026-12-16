@@ -757,3 +757,36 @@
     top: 96px;
   }
 }
+
+/* What's new: the version on the left, its notes on the right. */
+.releases {
+  margin-top: 24px;
+}
+
+.releases > li {
+  display: grid;
+  gap: 8px 48px;
+  padding-block: 24px;
+  border-top: 1px solid var(--hairline);
+}
+
+.page .releases h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.15;
+}
+
+.releases ul {
+  max-width: 65ch;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.releases ul li + li {
+  margin-top: 8px;
+}
+
+@media (min-width: 760px) {
+  .releases > li {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}

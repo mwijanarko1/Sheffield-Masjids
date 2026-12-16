@@ -1,0 +1,369 @@
+{
+  "asOf": "2026-12-15",
+  "ios": {
+    "rating": {
+      "average": 4.913,
+      "count": 92
+    },
+    "releases": [
+      {
+        "version": "1.5.3",
+        "date": "2026-11-23",
+        "notes": [
+          "UI Improvements: Small visual improvements.",
+          "Iqamah Change Alerts: Get notified the day before your selected masjid's iqamah times change.",
+          "Timetable Updates: See old and new times in the app after a timetable update."
+        ]
+      },
+      {
+        "version": "1.5.2",
+        "date": "2026-11-07",
+        "notes": [
+          "Compare Masjids: Compare adhan and iqamah times across masjids, or find a masjid by time.",
+          "Home Screen Widgets: Three new designs showing your next prayer with a live countdown.",
+          "Lock Screen Widgets: Six new designs to check your next prayer from the Lock Screen.",
+          "Reorder Masjid Tabs: Press and hold a masjid tab, then drag it to reorder."
+        ]
+      },
+      {
+        "version": "1.5.1",
+        "date": "2026-10-21",
+        "notes": [
+          "Fixed bugs relating to Daylight Saving Time."
+        ]
+      },
+      {
+        "version": "1.5",
+        "date": "2026-10-04",
+        "notes": [
+          "Prayer Focus: Pause the apps you choose around prayer times.",
+          "New logos: Four fresh looks for Masjidly: Dawn, Sky, Afternoon, and Rose.",
+          "App icon picker: Choose your favourite logo anytime in Settings."
+        ]
+      },
+      {
+        "version": "1.4",
+        "date": "2026-09-27",
+        "notes": [
+          "Mosque tabs: see prayer times for more than one mosque",
+          "Open, switch, or close mosque tabs anytime",
+          "Notifications and widgets still follow your active mosque"
+        ]
+      },
+      {
+        "version": "1.3.3",
+        "date": "2026-09-22",
+        "notes": [
+          "Nearest mosque prompt when another mosque is closer, with one-tap switch",
+          "Reset-to-today control in the home date area when browsing other days",
+          "Selected mosque name included in prayer notification bodies",
+          "Home layout and reliability fixes"
+        ]
+      },
+      {
+        "version": "1.3.2",
+        "date": "2026-08-11",
+        "notes": [
+          "Directions to your nearest mosque",
+          "Choose your preferred maps app for directions in Settings"
+        ]
+      },
+      {
+        "version": "1.3.1",
+        "date": "2026-06-30",
+        "notes": [
+          "Bug fixes to make the app experience smoother"
+        ]
+      },
+      {
+        "version": "1.3",
+        "date": "2026-06-26",
+        "notes": [
+          "Redesigned widgets: Home and lock screen widgets now show live prayer countdowns and full prayer times at a glance.",
+          "New prayer gradients: Choose Original, Modern, or Custom sky colors for each prayer in Settings → Theme."
+        ]
+      },
+      {
+        "version": "1.2.3",
+        "date": "2026-06-19",
+        "notes": [
+          "Bug fixes to make the app smoother"
+        ]
+      },
+      {
+        "version": "1.2.2",
+        "date": "2026-06-16",
+        "notes": [
+          "Fixed a bug where widgets didn't change to current prayer time"
+        ]
+      },
+      {
+        "version": "1.2.1",
+        "date": "2026-06-14",
+        "notes": [
+          "The timetable now shows Midnight and Last Third of the Night times.",
+          "Various localization, build, and UI fixes across both platforms."
+        ]
+      },
+      {
+        "version": "1.2",
+        "date": "2026-06-02",
+        "notes": [
+          "Country, City & Mosque Selection: We are planning to move worldwide so country support has been added",
+          "Language Selection: Pick your preferred language (English, العربية, اردو, Bahasa Indonesia) as the first step of the tutorial.",
+          "Asr Iqamah Preference: If your mosque has two Asr adhan times, choose between First Asr and Second Asr in Settings. Your choice syncs across the home screen, timetable, widgets, and notifications.",
+          "Multiple Jummah Times: Mosques with multiple Jummah iqamah times now show numbered rows in the timetable and widgets.",
+          "Closest Mosque Locator: Settings now shows your nearest mosque based on your current location."
+        ]
+      },
+      {
+        "version": "1.1.2",
+        "date": "2026-05-29",
+        "notes": [
+          "Bug fix: Fixed a bug where the timetable showed incorrect Isha iqamah times for some mosques. Home, timetable, and widgets now use the same iqamah logic."
+        ]
+      },
+      {
+        "version": "1.1.1",
+        "date": "2026-05-26",
+        "notes": [
+          "Bug fixes and stability improvements"
+        ]
+      },
+      {
+        "version": "1.1",
+        "date": "2026-05-22",
+        "notes": [
+          "Added live Adhan and Iqamah countdowns for the next prayer",
+          "Added prayer time themes, including dynamic and fixed theme options",
+          "Improved Qibla experience and home screen interactions",
+          "Improved localization support across the app",
+          "Refined prayer timetable and mosque selection experience",
+          "Bug fixes and performance improvements for a smoother experience"
+        ]
+      },
+      {
+        "version": "1.0",
+        "date": "2026-05-13",
+        "notes": [
+          "First release."
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Invi09",
+        "date": "2026-10-21",
+        "stars": 5,
+        "title": "Amazing",
+        "text": "This is one of the best apps that you can get for prayer times. A beautiful and simple app. Alhamdulillah the developer is very quick to respond to add the prayer times of the mosques."
+      },
+      {
+        "author": "Mo27472",
+        "date": "2026-10-07",
+        "stars": 5,
+        "title": "Nothing is better than this.",
+        "text": "The accuracy and convenience, the widgets it offers and the fact it tell you when your local mosque times is allowing you to pray in congregation. Genuinely the best app would recommend."
+      },
+      {
+        "author": "HassanWaseem",
+        "date": "2026-10-06",
+        "stars": 5,
+        "title": "What an Amazing Prayer App",
+        "text": "How did Muslims survive without this app? I wouldn’t have a clue when to pray if I didn’t own such a great app. Would recommend, already told my neighbours about it!!"
+      },
+      {
+        "author": "Abdiii!",
+        "date": "2026-08-25",
+        "stars": 5,
+        "title": "AMAZING APP ALLAHUMABARIK!!",
+        "text": "This app has all the mosques you can think of in your area and  even might have your local one!I requested a mosque local to me and I received a response with the mosque and timetable added by the NEXT DAY!!This highlights this app is different from the other apps and deserves more attention.May Allah continue to bless this group if people who have dedicated time and effort to create this app with success and grant then jannatul firdaus!AMEEN."
+      },
+      {
+        "author": "Thulaya",
+        "date": "2026-08-13",
+        "stars": 5,
+        "title": "Finally",
+        "text": "My phone was cluttered with website bookmarks for all the mosques in my city. Now this is the only app I need and use to check prayer times for any mosque. It also has a qibla compass integrated nicely- useful when I’m travelling."
+      },
+      {
+        "author": "ethan nathan cat 101",
+        "date": "2026-06-07",
+        "stars": 5,
+        "title": "AMAZING FOR TRAVELLERS",
+        "text": "Works so well when in a different city, can see the local masjid times. Entry, jamaat etc. The interface is impeccable. Genuinely can’t fault the app. Highly recommend!!"
+      },
+      {
+        "author": "mr 4hm3d",
+        "date": "2026-06-06",
+        "stars": 5,
+        "title": "great app",
+        "text": "what I love is the widgets feature that allows u to add ur local masjid timings to ur lock screen\n\neven if ur local mosque only has a website that requires internet access, u can see accurate local prayer times without even unlocking ur phone"
+      },
+      {
+        "author": "Eso2005",
+        "date": "2026-06-03",
+        "stars": 5,
+        "title": "The developer is genius he is one of cofounder of MEI Technology LTD UK.",
+        "text": "I use the app in daily basis. The app is perfect and I recommend to everyone in Sheffield city UK."
+      },
+      {
+        "author": "Yahyá",
+        "date": "2026-05-22",
+        "stars": 5,
+        "title": "Game changer",
+        "text": "Very underrated app, incorporates all the features to make sure I don’t miss any salah times.\n\nWould recommend!!"
+      }
+    ]
+  },
+  "android": {
+    "rating": {
+      "average": 4.957,
+      "count": 23
+    },
+    "releases": [
+      {
+        "version": "1.5.4",
+        "date": "2026-11-07",
+        "notes": [
+          "Compare Masjids: Compare adhan and iqamah times across masjids, or find a masjid by time.",
+          "Home Screen Widgets: Three new designs showing your next prayer with a live countdown.",
+          "Lock Screen Widgets: Six new designs to check your next prayer from the Lock Screen.",
+          "Reorder Masjid Tabs: Press and hold a masjid tab, then drag it to reorder."
+        ]
+      },
+      {
+        "version": "1.5.3",
+        "date": "2026-10-27",
+        "notes": [
+          "Bug Fixes: Minor bug fixes and improvements."
+        ]
+      },
+      {
+        "version": "1.5.2",
+        "date": "2026-10-21",
+        "notes": [
+          "Bug Fix: Fixed bugs relating to Daylight Saving Time."
+        ]
+      },
+      {
+        "version": "1.5.1",
+        "date": "2026-10-08",
+        "notes": [
+          "Prayer Focus: Pause the apps you choose around prayer times.",
+          "New logos: Four fresh looks for Masjidly: Dawn, Sky, Afternoon, and Rose.",
+          "App icon picker: Choose your favourite logo anytime in Settings."
+        ]
+      },
+      {
+        "version": "1.5",
+        "date": "2026-10-04",
+        "notes": [
+          "New logos: Four fresh looks for Masjidly: Dawn, Sky, Afternoon, and Rose.",
+          "App icon picker: Choose your favourite logo anytime in Settings."
+        ]
+      },
+      {
+        "version": "1.4.1",
+        "date": "2026-09-26",
+        "notes": [
+          "Smoother Qibla compass that stays steady when you hold your phone upright",
+          "Mosque tabs load faster",
+          "Bug fixes and performance improvements"
+        ]
+      },
+      {
+        "version": "1.4",
+        "date": "2026-09-26",
+        "notes": [
+          "Mosque tabs: open, switch, and close mosques; the active mosque drives notifications and the widget",
+          "Tap the home date to jump to any day",
+          "Home layout polished to match iOS",
+          "Widgets and notifications stay in sync when you change mosque",
+          "Website and Directions links under your selected mosque in Settings",
+          "Nearest-mosque prompt when a closer mosque is nearby",
+          "Simpler onboarding"
+        ]
+      },
+      {
+        "version": "1.3.2",
+        "date": "2026-08-11",
+        "notes": [
+          "Get directions to your nearest mosque using your preferred maps app."
+        ]
+      },
+      {
+        "version": "1.3.1",
+        "date": "2026-07-16",
+        "notes": [
+          "More bug fixes and improvements: fixed issues and improved app stability"
+        ]
+      },
+      {
+        "version": "1.3",
+        "date": "2026-07-11",
+        "notes": [
+          "More bug fixes and improvements: fixed issues and improved app stability"
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Jim H",
+        "date": "2026-12-10",
+        "stars": 5,
+        "text": "amazing app. the developer is really quick to make improvements and the app works flawlessly"
+      },
+      {
+        "author": "Lulu Alnabo",
+        "date": "2026-10-28",
+        "stars": 5,
+        "text": "Great 👍"
+      },
+      {
+        "author": "Aaliyan Rajput",
+        "date": "2026-10-25",
+        "stars": 5,
+        "text": "Exactly what I needed, really. Local prayer times, a clean UI, and easy to use."
+      },
+      {
+        "author": "Malik Abdalla",
+        "date": "2026-10-05",
+        "stars": 5,
+        "text": "beautiful ui"
+      },
+      {
+        "author": "Affan Khan",
+        "date": "2026-10-02",
+        "stars": 5,
+        "text": "One of the best apps I have used for Salah times, I can check the Adhan and Iqamah times for multiple masajid simultaneously by switching through tabs because the dev recently added a new feature that allows it. Plays the Adhan if you let it, sends silent notifs too, beautiful UI (so tranquil), ai can track Salah times for masajid all across the UK. May Allah bless the developer and all who benefit from the app. Ameen."
+      },
+      {
+        "author": "pixel",
+        "date": "2026-09-24",
+        "stars": 5,
+        "text": "very good app Allahumma Barik"
+      },
+      {
+        "author": "Google Play user",
+        "date": "2026-09-23",
+        "stars": 5,
+        "text": "It's good but it doesn't have all the mosques in the app"
+      },
+      {
+        "author": "The Vagabond O",
+        "date": "2026-09-18",
+        "stars": 5,
+        "text": "very usefull app"
+      },
+      {
+        "author": "محمد علي",
+        "date": "2026-09-09",
+        "stars": 5,
+        "text": "جزاكم الله كل خير",
+        "lang": "ar",
+        "translation": "May God reward you all with goodness"
+      }
+    ]
+  }
+}

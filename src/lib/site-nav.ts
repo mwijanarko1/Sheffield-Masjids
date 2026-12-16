@@ -37,6 +37,7 @@ export const FOOTER_NAV = [
     title: "Masjidly",
     links: [
       { href: "/about", label: "About" },
+      { href: "/whats-new", label: "What's new" },
       { href: "/contact", label: "Contact" },
     ],
   },
