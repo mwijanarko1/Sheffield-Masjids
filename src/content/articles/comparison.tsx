@@ -55,6 +55,35 @@ export function ComparisonTable({ competitor, rows }: {
   );
 }
 
+/** A plain data table (worked examples, counts, dates) in the comparison table style. */
+export function ArticleTable({ headers, rows }: {
+  headers: readonly string[];
+  rows: readonly (readonly string[])[];
+}) {
+  return (
+    <table className="article-comparison">
+      <thead>
+        <tr>
+          {headers.map((header, index) => (
+            <th scope="col" key={index}>{header}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, rowIndex) => (
+          <tr key={rowIndex}>
+            {row.map((cell, cellIndex) => (
+              cellIndex === 0
+                ? <th scope="row" key={cellIndex}>{cell}</th>
+                : <td key={cellIndex}>{cell}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 export function TimetableScreenshot() {
   return (
     <figure className="article-screenshot">
@@ -81,5 +110,52 @@ export function WidgetScreenshot() {
         Masjidly&apos;s iPhone Home Screen widget shows the next prayer and keeps the day&apos;s timetable in view.
       </figcaption>
     </figure>
+  );
+}
+
+function WidgetShot({ src, alt, width, height, caption }: {
+  src: string; alt: string; width: number; height: number; caption: string;
+}) {
+  return (
+    <figure className="article-screenshot">
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+export function WidgetLargeScreenshot() {
+  return (
+    <WidgetShot
+      src="/masjidly/widget-large.png"
+      alt="Large Masjidly home screen widget counting down to Isha iqamah, with all five prayers, adhan and iqamah"
+      width={1062}
+      height={1095}
+      caption="The countdown is for Isha iqamah. The day's prayer times appear underneath."
+    />
+  );
+}
+
+export function WidgetMediumSmallScreenshot() {
+  return (
+    <WidgetShot
+      src="/masjidly/widget-medium-small.png"
+      alt="Masjidly widgets: all five prayers in a strip with Isha picked out, above a small square widget showing the next prayer"
+      width={1062}
+      height={1016}
+      caption="The strip version puts the five prayers in a row. The small square shows just the next prayer and its two times."
+    />
+  );
+}
+
+export function WidgetLockListsScreenshot() {
+  return (
+    <WidgetShot
+      src="/masjidly/widget-lock-lists.png"
+      alt="Masjidly lock screen lists splitting the day: Fajr, Sunrise and Dhuhr, then Asr, Maghrib and Isha, with adhan and iqamah"
+      width={1040}
+      height={234}
+      caption="The day split in two: morning prayers on one, evening prayers on the other. A filled dot means that prayer has passed."
+    />
   );
 }

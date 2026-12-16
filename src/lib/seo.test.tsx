@@ -73,7 +73,7 @@ test("directory summaries distinguish city calendars from geographic coverage", 
 
 test("comparison articles can be published with their links, tables and screenshots", () => {
   const articles = BLOG_ARTICLES.filter(({ slug }) => slug.startsWith("masjidly-vs-"));
-  assert.equal(articles.length, 4);
+  assert.equal(articles.length, 5);
 
   for (const { slug, body, published } of articles) {
     const html = renderToStaticMarkup(body);
