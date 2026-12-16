@@ -27,6 +27,7 @@ values to 24-hour time.
 | 12 December | 12:00 | 12:45 | 15:55 | 18:45 |
 | 14 December | 12:01 | 12:45 | 15:55 | 18:45 |
 | 15 December | 12:01 | 12:45 | 15:55 | 18:45 |
+| 16 December | 12:01 | 12:45 | 15:55 | 18:45 |
 
 The 17 November correction was merged in PR #209. The 18 November page was
 fetched at 07:04 UTC on that date. Its Fajr, Asr and Maghrib begins also match
