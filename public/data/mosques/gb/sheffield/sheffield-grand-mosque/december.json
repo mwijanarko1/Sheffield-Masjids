@@ -363,44 +363,84 @@
       "date_range": "12-16"
     },
     {
-      "date_range": "17-19",
       "fajr": "07:00",
       "dhuhr": "12:30",
-      "asr": "14:00",
+      "asr": "14:15",
       "maghrib": "15:56",
-      "isha": "18:15"
+      "isha": "18:15",
+      "date_range": "17"
     },
     {
-      "date_range": "20-21",
       "fajr": "07:00",
       "dhuhr": "12:30",
-      "asr": "14:00",
+      "asr": "14:15",
+      "maghrib": "15:56",
+      "isha": "18:15",
+      "date_range": "18"
+    },
+    {
+      "fajr": "07:00",
+      "dhuhr": "12:30",
+      "asr": "14:15",
+      "maghrib": "15:56",
+      "isha": "18:15",
+      "date_range": "19"
+    },
+    {
+      "fajr": "07:00",
+      "dhuhr": "12:30",
+      "asr": "14:15",
       "maghrib": "15:57",
-      "isha": "18:15"
+      "isha": "18:15",
+      "date_range": "20"
     },
     {
-      "date_range": "22-23",
       "fajr": "07:00",
       "dhuhr": "12:30",
-      "asr": "14:00",
+      "asr": "14:15",
+      "maghrib": "15:57",
+      "isha": "18:15",
+      "date_range": "21"
+    },
+    {
+      "fajr": "07:00",
+      "dhuhr": "12:30",
+      "asr": "14:15",
       "maghrib": "15:58",
-      "isha": "18:15"
+      "isha": "18:15",
+      "date_range": "22"
+    },
+    {
+      "fajr": "07:00",
+      "dhuhr": "12:30",
+      "asr": "14:15",
+      "maghrib": "15:58",
+      "isha": "18:15",
+      "date_range": "23"
     },
     {
       "date_range": "24",
       "fajr": "07:00",
       "dhuhr": "12:30",
-      "asr": "14:00",
+      "asr": "14:15",
       "maghrib": "15:59",
       "isha": "18:15"
     },
     {
-      "date_range": "25-26",
+      "fajr": "07:00",
+      "dhuhr": "12:30",
+      "asr": "14:15",
+      "maghrib": "16:00",
+      "isha": "18:15",
+      "date_range": "25"
+    },
+    {
       "fajr": "07:00",
       "dhuhr": "12:30",
       "asr": "14:00",
       "maghrib": "16:00",
-      "isha": "18:15"
+      "isha": "18:15",
+      "date_range": "26"
     },
     {
       "date_range": "27",
