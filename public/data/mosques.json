@@ -3225,6 +3225,34 @@
       "website": "https://www.thelingfieldcentre.org.uk"
     },
     {
+      "id": "leeds-islamic-centre",
+      "name": "Leeds Islamic Centre",
+      "address": "48 Spencer Place, Leeds LS7 4BR, United Kingdom",
+      "lat": 53.8132578,
+      "lng": -1.5254645,
+      "slug": "leeds-islamic-centre",
+      "citySlug": "leeds",
+      "cityName": "Leeds",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "isHidden": false,
+      "website": "https://leedsic.com"
+    },
+    {
+      "id": "makkah-masjid-leeds",
+      "name": "Makkah Masjid",
+      "address": "36 Thornville Road, Leeds LS6 1JY, United Kingdom",
+      "lat": 53.8091487,
+      "lng": -1.5734766,
+      "slug": "makkah-masjid-leeds",
+      "citySlug": "leeds",
+      "cityName": "Leeds",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "isHidden": false,
+      "website": "https://makkahmosque.co.uk"
+    },
+    {
       "id": "darul-arqam-educational-trust",
       "name": "Darul Arqam Educational Trust",
       "address": "16 Thurmaston Lane, Leicester LE5 0TE, United Kingdom",
