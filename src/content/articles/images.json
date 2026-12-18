@@ -268,5 +268,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dar_Al-Hijrah_Mosque.jpg",
     "width": 1280,
     "height": 720
+  },
+  "masjidly-vs-masjidly-gta": {
+    "src": "/images/articles/masjidly-vs-masjidly-gta.jpg",
+    "alt": "Exterior of the Islamic Foundation of Toronto mosque.",
+    "creator": "BZS123 (resized)",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Islamic_Foundation_of_Toronto.jpg",
+    "width": 1280,
+    "height": 960
   }
 }

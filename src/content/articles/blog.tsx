@@ -1350,4 +1350,49 @@ export const BLOG_ARTICLES: Article[] = [
       { label: "East London Mosque, official prayer timetable for December 17th, 2026", href: "https://www.eastlondonmosque.org.uk/prayer-times" },
     ],
   },
+  {
+    slug: "masjidly-vs-masjidly-gta",
+    title: "Masjidly vs Masjidly GTA: which app is for Toronto?",
+    description: "Masjidly GTA is a Greater Toronto Area iPhone app. Masjidly.com shows mosque-published timetables, including some in the GTA. Learn which listing to open.",
+    published: "2026-12-18",
+    body: (
+      <>
+        <p><strong>Short answer:</strong> If you’re looking for a Greater Toronto Area iPhone app with local mosque announcements and jamaat times, open <a href="https://apps.apple.com/ca/app/masjidly-gta/id6822102144">Masjidly GTA by Yawar Ali Butt</a>. For a mosque’s published timetable on the web or in our iPhone or Android app, look for <Link href="/">Masjidly.com</Link>, by Mikhail Wijanarko. Our directory has some Toronto-area mosques too, so check your mosque rather than choosing by city or name alone. <Cite n={1} /> <Cite n={2} /> <Cite n={3} /></p>
+        <p>We make Masjidly.com. We used public App Store listings and timetable pages for this comparison. We didn’t install Masjidly GTA or test a private announcement channel.</p>
+        <h2>What is Masjidly GTA, and which area does it serve?</h2>
+        <p>GTA stands for the Greater Toronto Area. The app’s Canadian App Store listing says it serves mosques in that area and nearby cities. It lists local jamaat and Jumu’ah times, mosque news and upcoming events, plus optional reminders. Its description also says some announcement channels can be joined with a code from the mosque. <Cite n={1} /></p>
+        <p>If your mosque uses an announcement channel, its organisers can tell you whether they share a code and what notices they post there. The app describes itself as an independent Toronto-area community project. <Cite n={1} /></p>
+        <h2>How do you tell the two apps apart in the App Store?</h2>
+        <p>Look just below the title on the store page, or check the developer in the app’s information. The GTA app is <strong>Masjidly GTA</strong> by <strong>Yawar Ali Butt</strong>. Ours is <strong>Masjidly - Masjid Prayer Times</strong> by <strong>Mikhail Wijanarko</strong>. If someone sends you a link, check those names before you install it. <Cite n={1} /> <Cite n={2} /></p>
+        <ArticleTable
+          headers={["Look for", "Masjidly GTA", "Masjidly.com"]}
+          rows={[
+            ["App Store developer", "Yawar Ali Butt", "Mikhail Wijanarko"],
+            ["App Store ID", "6822102144", "6767841833"],
+            ["Useful starting point", "Greater Toronto Area mosque news and jamaat", "A supported mosque’s published timetable"],
+          ]}
+        />
+        <h2>What is Masjidly.com, and how is it different from Masjidly GTA?</h2>
+        <p>Masjidly.com is a public directory where you can read a mosque’s published prayer timetable. It started in Sheffield and now has listings in other cities, including Toronto. You can see the website’s timetables without downloading an app or signing in. <Cite n={3} /> <Cite n={4} /></p>
+        <p>Masjidly GTA is built around mosques in one region and adds features for following their community news. Masjidly.com is built around finding and reading a dated timetable across supported places. Choose based on whether you want to see a local mosque’s next event as well as prayer times, or open an individual timetable on the web and send someone the link. <Cite n={1} /> <Cite n={4} /></p>
+        <h2>How does each app label adhan, jamaat and Friday prayer times?</h2>
+        <p>Adhan is the call to prayer. On a timetable, the adhan time shows when the prayer starts. The jamaat time, also called iqamah, tells you when the group is due to pray. Jumu’ah is Friday prayer, and its arrangements can differ from the regular midday timetable.</p>
+        <p>The GTA listing says it calculates adhan for the mosque’s location and provides jamaat times including Jumu’ah. It says mosque information comes from public mosque websites or the mosques’ own admins. On Masjidly.com, mosque pages take their times from published mosque timetables. Before you go on Friday, check that you’re looking at a Jumu’ah listing for the date and venue, and confirm with the mosque if there’s a late change. <Cite n={1} /> <Cite n={4} /></p>
+        <h2>What does a dated mosque timetable look like in practice?</h2>
+        <p>The Islamic Society of Markham published an Asr start of <strong>15:00</strong> and iqamah of <strong>15:30</strong> for December 18th, 2026, Markham local time. Those are the two Asr times shown for the same date in the <Link href="/mosques/markham-masjid">Markham Masjid timetable on Masjidly.com</Link>. The congregation starts 30 minutes after the start time, so 15:30 is the one you’d use to plan your arrival for the group. These numbers came from the mosque’s timetable. They aren’t a reading from inside Masjidly GTA. <Cite n={5} /></p>
+        <h2>How do you check whether either app lists your mosque?</h2>
+        <p>For Masjidly GTA, its App Store page says that you can choose a mosque in the app. Search or browse for the one you plan to attend, then check the address and look for any note about how recently the times were confirmed. On Masjidly.com you can <Link href="/cities/ca/toronto">browse Toronto mosques</Link> or <Link href="/mosques">search the full directory</Link> by mosque name or city before you install anything. <Cite n={1} /> <Cite n={3} /></p>
+        <h2>Which app should you open for your mosque?</h2>
+        <p>If your local mosque shares its news through the Toronto-area app, open <a href="https://apps.apple.com/ca/app/masjidly-gta/id6822102144">Masjidly GTA on the App Store</a>. If you want a published timetable you can open on the web first, <Link href="/mosques">look for your mosque on Masjidly.com</Link>. Check the day and address before you rely on either listing.</p>
+        <p>Read more: <Link href="/blog/adhan-and-iqamah">Adhan and iqamah: what's the difference?</Link></p>
+      </>
+    ),
+    sources: [
+      { label: "Apple App Store, Masjidly GTA by Yawar Ali Butt", href: "https://apps.apple.com/ca/app/masjidly-gta/id6822102144" },
+      { label: "Apple App Store, Masjidly - Masjid Prayer Times by Mikhail Wijanarko", href: "https://apps.apple.com/ca/app/masjidly-masjid-prayer-times/id6767841833" },
+      { label: "Masjidly.com, Toronto mosque directory", href: "https://masjidly.com/cities/ca/toronto" },
+      { label: "Masjidly.com, about the timetable service and its sources", href: "https://masjidly.com/about" },
+      { label: "Islamic Society of Markham, salaat timetable checked on December 18th, 2026", href: "https://markhammasjid.ca/salaat/" },
+    ],
+  },
 ];
