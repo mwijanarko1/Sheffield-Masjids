@@ -232,5 +232,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muslims_praying_at_Fatih_Mosque.jpg",
     "width": 1280,
     "height": 1042
+  },
+  "masjidly-vs-roomiyo-android": {
+    "src": "/images/articles/masjidly-vs-roomiyo-android.jpg",
+    "alt": "Three smartphones side by side with their screens on.",
+    "creator": "彭嘉傑 (resized)",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Smartphone_(screen_on).jpg",
+    "width": 1280,
+    "height": 960
   }
 }

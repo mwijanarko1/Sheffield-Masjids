@@ -1204,4 +1204,46 @@ export const BLOG_ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    slug: "masjidly-vs-roomiyo-android",
+    title: "Which Masjidly app should I download on Android?",
+    description: "Two apps use the Masjidly name on Google Play. Compare the developers, see where their prayer times come from and find the right listing.",
+    published: "2026-12-18",
+    body: (
+      <>
+        <p><strong>Short answer:</strong> For adhan and jamaat times from your mosque's own timetable, look for <a href="https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly">Masjidly by Mikhail Wijanarko</a>, the app from <Link href="/">Masjidly.com</Link>. The other <a href="https://play.google.com/store/apps/details?id=com.masjidly.masjidlyapp.masjidly_adhan">Masjidly on Google Play is by Roomiyo LLC</a>. Its listing describes prayer times calculated for your location and a tool to find mosques near you. <Cite n={1} /> <Cite n={2} /></p>
+        <p>We make the Masjidly.com app. We checked both public Google Play listings for this comparison. We haven't tested Roomiyo's app on a phone, so what we say about its features comes from its listing and the policy it links to.</p>
+        <h2>Why are there two Masjidly apps on Google Play?</h2>
+        <p>Two different listings use the name Masjidly. Ours is listed as “Masjidly - Masjid Prayer Times”. Roomiyo's listing is titled “Masjidly”, and its description calls it “Adhan by Masjidly”. If someone sends you only the app name, it isn't clear which listing they mean. <Cite n={1} /> <Cite n={2} /></p>
+        <p>The privacy policy linked from Roomiyo's listing gives Masjidly.com as a contact website. That link doesn't identify the app's publisher. The developer names and app IDs on Google Play are different. Use those to check before installing. <Cite n={2} /> <Cite n={3} /></p>
+        <h2>Which developer makes each app?</h2>
+        <p>Look at the developer name just below the app's title. Our listing says <strong>Mikhail Wijanarko</strong>. The other says <strong>Roomiyo LLC</strong>. If you're comparing links rather than looking at the store page, look for the app ID after <strong>id=</strong>. Each listing has its own ID.</p>
+        <ArticleTable
+          headers={["Google Play listing", "Developer", "App ID"]}
+          rows={[
+            ["Masjidly - Masjid Prayer Times", "Mikhail Wijanarko", "com.mikhailspeaks.masjidly"],
+            ["Masjidly", "Roomiyo LLC", "com.masjidly.masjidlyapp.masjidly_adhan"],
+          ]}
+        />
+        <p>You don't need to type those IDs into Google Play. The direct links in this guide take you to the two listings. If you share one, include the developer name so the person receiving it can check they're on the right page. <Cite n={1} /> <Cite n={2} /></p>
+        <h2>Where does each app get its prayer times?</h2>
+        <p>Roomiyo says its app uses your location to calculate when each prayer starts and to find mosques nearby. That's useful if you want a time for the place you're in or want to find a mosque you haven't visited before. Seeing a mosque on a map doesn't by itself tell you when its congregation will pray. The listing describes the calculation and mosque finder, but it doesn't say it provides each mosque's own published jamaat timetable. <Cite n={2} /></p>
+        <p>On Masjidly.com, start with the mosque, not just the city. For a supported mosque, we use the timetable it publishes. The <strong>adhan</strong> time in the table shows when the prayer starts. The <strong>iqamah</strong>, also called the <strong>jamaat</strong> time, tells you when the mosque's group is due to pray. If the mosque hasn't published a time, we don't guess it. <Cite n={1} /> <Cite n={4} /></p>
+        <p>Take Isha at Manchester Central Mosque on December 18th, 2026. The mosque listed Isha start at <strong>18:01</strong> and jamaat at <strong>19:00</strong>, UK local time. You'll see the same two times in the <Link href="/mosques/manchester-central-mosque">mosque's December timetable on Masjidly.com</Link>. The gap from 18:01 to 19:00 is 60 minus 1, or 59 minutes. If you're meeting someone for the congregation, 19:00 is the time to plan around on that date. This is an example from the mosque's own timetable, not a reading from the Roomiyo app. <Cite n={5} /></p>
+        <p>“When does Isha start where I am?” and “When does my mosque pray Isha together?” can have different answers. Check the label beside the time before you set a reminder or tell someone when to meet.</p>
+        <h2>Which listing should you open for mosque-published timetables?</h2>
+        <p>Choose <a href="https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly">Masjidly by Mikhail Wijanarko on Google Play</a> if you want to follow your mosque's published adhan and jamaat times. Check that we have the mosque and the date you need first. Two mosques in the same city can have similar names, so match the address as well as the name.</p>
+        <p>If you want calculated times for your location and a nearby mosque finder, <a href="https://play.google.com/store/apps/details?id=com.masjidly.masjidlyapp.masjidly_adhan">Roomiyo's Masjidly listing</a> is the one that describes that combination. If you're heading to a congregation at a mosque you've just found, check what the mosque has published for that day before leaving.</p>
+        <p><Link href="/mosques">Find your mosque on Masjidly.com</Link> to see its timetable without installing anything. If we don't list it yet, <Link href="/#request-a-mosque">send us the mosque's published timetable</Link> so we can check it.</p>
+        <p>Read more: <Link href="/blog/adhan-and-iqamah">Adhan and iqamah: what's the difference?</Link></p>
+      </>
+    ),
+    sources: [
+      { label: "Google Play, Masjidly - Masjid Prayer Times by Mikhail Wijanarko", href: "https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly" },
+      { label: "Google Play, Masjidly by Roomiyo LLC", href: "https://play.google.com/store/apps/details?id=com.masjidly.masjidlyapp.masjidly_adhan" },
+      { label: "Privacy policy linked from Roomiyo's Google Play listing, Contact Us section", href: "https://sites.google.com/view/masjidly/home" },
+      { label: "Masjidly.com, about our timetable sources", href: "https://masjidly.com/about" },
+      { label: "Manchester Central Mosque, published prayer times checked on December 18th, 2026", href: "https://manchestercentralmosque.org/timetable/" },
+    ],
+  },
 ];
