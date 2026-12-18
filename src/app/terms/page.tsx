@@ -61,16 +61,25 @@ export default function TermsPage() {
         </section>
 
         <section>
+          <h2>Governing Law</h2>
+          <p>
+            The law of England and Wales governs these terms. If you are a consumer, you keep the mandatory
+            protections of the law where you live and any right you have to bring a claim in your local courts.
+          </p>
+        </section>
+
+        <section>
           <h2>Privacy, Changes and Contact</h2>
           <p>
-            See the <a href="/privacy">Website Privacy Policy</a> for how we handle personal data. If we change
-            these terms, we will post the revised terms here and update the date below. For questions, complaints,
-            or accessibility issues, email <a href="mailto:mikhailspeaks@gmail.com">mikhailspeaks@gmail.com</a>.
+            See the <a href="/privacy">Website Privacy Policy</a> for how we handle personal data. We will post revised
+            terms and their effective date here. For significant changes, we will publish a notice on this page before
+            they take effect. Revisions apply from the stated effective date. For questions, complaints, or accessibility
+            issues, email <a href="mailto:mikhailspeaks@gmail.com">mikhailspeaks@gmail.com</a>.
           </p>
         </section>
 
         <p className="pt-4 text-[10px] font-bold uppercase tracking-[0.2em] opacity-55">
-          Last updated: 10 December 2026
+          Last updated: 18 December 2026
         </p>
         <p>
           Adapted from a template by <a href="https://github.com/General-Legal/legal-templates">General Legal</a>,

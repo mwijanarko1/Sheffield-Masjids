@@ -11,6 +11,10 @@ type MapProvider = "google" | "osm";
 
 export default function MosqueMap({ mosque }: MosqueMapProps) {
   const [mapProvider, setMapProvider] = useState<MapProvider>("google");
+  // The embed contacts Google (or OpenStreetMap) only after the visitor asks for it,
+  // and only for the mosque they asked about.
+  const [loadedFor, setLoadedFor] = useState<string | null>(null);
+  const mapLoaded = loadedFor === mosque.id;
 
   const googleEmbedUrl = useMemo(() => {
     const encodedQuery = encodeURIComponent(`${mosque.lat},${mosque.lng}`);
@@ -37,23 +41,46 @@ export default function MosqueMap({ mosque }: MosqueMapProps) {
 
   return (
     <div className="flex h-[50vh] min-h-[280px] w-full max-h-[400px] flex-col sm:h-[360px] md:h-[400px]">
-      <iframe
-        className="min-h-0 flex-1"
-        width="100%"
-        height="100%"
-        frameBorder="0"
-        style={{ border: 0 }}
-        src={embedUrl}
-        allowFullScreen
-        loading="lazy"
-        referrerPolicy="strict-origin-when-cross-origin"
-        title={`Map showing location of ${mosque.name}`}
-        onError={() => {
-          if (mapProvider === "google") {
-            setMapProvider("osm");
-          }
-        }}
-      />
+      {mapLoaded ? (
+        <iframe
+          className="min-h-0 flex-1"
+          width="100%"
+          height="100%"
+          frameBorder="0"
+          style={{ border: 0 }}
+          src={embedUrl}
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          title={`Map showing location of ${mosque.name}`}
+          onError={() => {
+            if (mapProvider === "google") {
+              setMapProvider("osm");
+            }
+          }}
+        />
+      ) : (
+        <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-4 text-center">
+          <button
+            type="button"
+            onClick={() => setLoadedFor(mosque.id)}
+            className="liquid-glass min-h-11 rounded-full px-5 font-medium"
+          >
+            Show map
+          </button>
+          <p className="max-w-sm text-xs text-white/60">
+            Showing the map shares your IP address and browser details with{" "}
+            <a href="https://policies.google.com/privacy" className="underline">Google Maps</a>. If it cannot load,
+            we use{" "}
+            <a href="https://osmfoundation.org/wiki/Privacy_Policy" className="underline">OpenStreetMap</a> instead.
+            See our{" "}
+            <a href="/privacy#maps" className="underline">
+              privacy policy
+            </a>
+            .
+          </p>
+        </div>
+      )}
       <div className="shrink-0 px-3 pt-2 text-center text-xs text-white/60">
         <a
           href={externalMapUrl}

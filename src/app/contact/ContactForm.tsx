@@ -74,6 +74,14 @@ export default function ContactForm({ siteKey }: { siteKey: string }) {
         Message
         <textarea name="message" required maxLength={5000} rows={6} className={FIELD} />
       </label>
+      <p className="text-sm">
+        We use your name, email and message to reply and to check what you report. Cloudflare Turnstile checks
+        that you are not a bot, and we limit how often one visitor can send. See the{" "}
+        <a href="/privacy#contact-forms" className="underline">
+          privacy policy
+        </a>
+        .
+      </p>
       <div ref={container} className="min-h-[65px]" />
       <button type="submit" disabled={sending} className="liquid-glass min-h-11 rounded-full px-5 font-medium">
         {sending ? "Sending" : "Send message"}

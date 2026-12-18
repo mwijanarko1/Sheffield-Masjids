@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { isLegalPagePath } from './lib/legal-page-path';
 
 const DEFAULT_LEGACY_DOMAIN = 'sheffield-masjids.netlify.app';
 const STATIC_ASSET_PATH_RE =
@@ -26,7 +27,7 @@ const WEB_APP_PATHS = new Map([
   ['/compare', '/compare'],
 ]);
 
-function buildContentSecurityPolicy(frameAncestors: string): string {
+function buildContentSecurityPolicy(frameAncestors: string, frameSources: string): string {
   return [
     "default-src 'self' https:",
     "base-uri 'self'",
@@ -37,12 +38,14 @@ function buildContentSecurityPolicy(frameAncestors: string): string {
     "style-src 'self' 'unsafe-inline' https:",
     "connect-src 'self' https: wss:",
     "font-src 'self' data: https:",
-    "frame-src 'self' https://www.google.com https://www.openstreetmap.org https://challenges.cloudflare.com",
+    `frame-src ${frameSources}`,
   ].join('; ');
 }
 
-const PROD_CONTENT_SECURITY_POLICY = buildContentSecurityPolicy("'none'");
-const EMBEDDABLE_PROD_CONTENT_SECURITY_POLICY = buildContentSecurityPolicy(PORTFOLIO_FRAME_ANCESTORS);
+const FRAME_SOURCES = "'self' https://www.google.com https://www.openstreetmap.org https://challenges.cloudflare.com";
+const PROD_CONTENT_SECURITY_POLICY = buildContentSecurityPolicy("'none'", FRAME_SOURCES);
+const EMBEDDABLE_PROD_CONTENT_SECURITY_POLICY = buildContentSecurityPolicy(PORTFOLIO_FRAME_ANCESTORS, FRAME_SOURCES);
+const LEGAL_CONTENT_SECURITY_POLICY = buildContentSecurityPolicy("'none'", "'none'");
 const HOME_MARKDOWN = `# Masjidly
 
 Masjidly, formerly Sheffield Masjids, provides prayer times for mosques in Sheffield, other UK cities and locations beyond the UK. The site separates adhan times from iqamah or congregation times and displays dates in the Europe/London timezone.
@@ -99,10 +102,9 @@ function applySecurityHeaders(
   response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self)');
 
   if (isProduction) {
-    response.headers.set(
-      'Content-Security-Policy',
-      embeddable ? EMBEDDABLE_PROD_CONTENT_SECURITY_POLICY : PROD_CONTENT_SECURITY_POLICY,
-    );
+    let policy = embeddable ? EMBEDDABLE_PROD_CONTENT_SECURITY_POLICY : PROD_CONTENT_SECURITY_POLICY;
+    if (isLegalPagePath(request.nextUrl.pathname)) policy = LEGAL_CONTENT_SECURITY_POLICY;
+    response.headers.set('Content-Security-Policy', policy);
 
     const forwardedProto = request.headers.get('x-forwarded-proto')?.split(',')[0]?.trim();
     const isHttps = forwardedProto === 'https' || request.nextUrl.protocol === 'https:';

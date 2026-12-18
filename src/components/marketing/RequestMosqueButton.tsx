@@ -160,6 +160,14 @@ export function RequestMosqueDialog({
               A website or Facebook page where the mosque publishes its prayer times.
             </span>
           </label>
+          <p className="text-sm text-white/60">
+            We use these details to check the mosque. Cloudflare Turnstile checks that you are not a bot, and we
+            limit how often one visitor can send. See the{" "}
+            <a href="/privacy#contact-forms" target="_blank" rel="noopener noreferrer" className="underline">
+              privacy policy
+            </a>
+            .
+          </p>
           <div ref={container} className="min-h-[65px]" />
           <div className="flex flex-wrap items-center gap-3">
             <button type="submit" disabled={sending} className="liquid-glass min-h-11 rounded-full px-5 font-medium">

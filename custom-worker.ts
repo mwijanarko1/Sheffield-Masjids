@@ -3,6 +3,7 @@
  * load the Next.js server: rendering costs far more CPU than a cache hit.
  */
 import { getBotType, HTML_LIMITED_BOT_UA_RE } from "next/dist/shared/lib/router/utils/is-bot";
+import { isLegalPagePath } from "./src/lib/legal-page-path";
 // @ts-ignore written by `opennextjs-cloudflare build`
 import openNext from "./.open-next/worker.js";
 
@@ -70,36 +71,50 @@ async function store(cache: Cache, key: Request, entry: Response, pathname: stri
   if (!Buffer.from(body).includes(SKIP_MARKER)) await cache.put(key, new Response(body, entry));
 }
 
+async function serve(request: Request, env: Env, ctx: Context): Promise<Response> {
+  const key = cacheKey(request, env);
+  if (!key) return openNext.fetch(request, env, ctx);
+
+  const cache = caches.default;
+  // A broken cache must cost a render, never the page.
+  const stored = await cache.match(key).catch(() => undefined);
+  if (stored) {
+    const hit = new Response(stored.body, stored);
+    const browserCacheControl = hit.headers.get(BROWSER_CACHE_CONTROL);
+    if (browserCacheControl) hit.headers.set("cache-control", browserCacheControl);
+    else hit.headers.delete("cache-control");
+    hit.headers.delete(BROWSER_CACHE_CONTROL);
+    hit.headers.set("x-page-cache", "HIT");
+    return hit;
+  }
+
+  const rendered: Response = await openNext.fetch(request, env, ctx);
+  if (!isCacheable(rendered)) return rendered;
+
+  const response = new Response(rendered.body, rendered);
+  const copy = response.clone();
+  const entry = new Response(copy.body, copy);
+  entry.headers.set(BROWSER_CACHE_CONTROL, entry.headers.get("cache-control") ?? "");
+  entry.headers.set("cache-control", `public, max-age=${TTL_SECONDS}`);
+  ctx.waitUntil(
+    store(cache, key, entry, new URL(request.url).pathname).catch((error: Error) => console.warn("Page cache write failed:", error)),
+  );
+  response.headers.set("x-page-cache", "MISS");
+  return response;
+}
+
 const worker = {
   async fetch(request: Request, env: Env, ctx: Context): Promise<Response> {
-    const key = cacheKey(request, env);
-    if (!key) return openNext.fetch(request, env, ctx);
+    const result = await serve(request, env, ctx);
+    if (!isLegalPagePath(new URL(request.url).pathname)) return result;
 
-    const cache = caches.default;
-    // A broken cache must cost a render, never the page.
-    const stored = await cache.match(key).catch(() => undefined);
-    if (stored) {
-      const hit = new Response(stored.body, stored);
-      const browserCacheControl = hit.headers.get(BROWSER_CACHE_CONTROL);
-      if (browserCacheControl) hit.headers.set("cache-control", browserCacheControl);
-      else hit.headers.delete("cache-control");
-      hit.headers.delete(BROWSER_CACHE_CONTROL);
-      hit.headers.set("x-page-cache", "HIT");
-      return hit;
+    const response = new Response(result.body, result);
+    response.headers.delete("x-nextjs-cache");
+    response.headers.delete("x-powered-by");
+    if (response.headers.get("content-type")?.startsWith("text/html")) {
+      response.headers.delete("x-nextjs-prerender");
+      response.headers.delete("x-nextjs-stale-time");
     }
-
-    const rendered: Response = await openNext.fetch(request, env, ctx);
-    if (!isCacheable(rendered)) return rendered;
-
-    const response = new Response(rendered.body, rendered);
-    const copy = response.clone();
-    const entry = new Response(copy.body, copy);
-    entry.headers.set(BROWSER_CACHE_CONTROL, entry.headers.get("cache-control") ?? "");
-    entry.headers.set("cache-control", `public, max-age=${TTL_SECONDS}`);
-    ctx.waitUntil(
-      store(cache, key, entry, new URL(request.url).pathname).catch((error: Error) => console.warn("Page cache write failed:", error)),
-    );
-    response.headers.set("x-page-cache", "MISS");
     return response;
   },
 };

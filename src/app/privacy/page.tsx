@@ -47,6 +47,38 @@ export default function PrivacyPage() {
           </ul>
         </section>
 
+        <section id="contact-forms">
+          <h2>Contact and Mosque Request Forms</h2>
+          <p>
+            The contact form collects your name, email address and message. The request-a-mosque form collects the
+            mosque name, a website or Facebook page for the mosque, and, when you open it from a city page, that
+            city. We need your name, email address and message to respond to a contact form submission. We need
+            the mosque name and a link to check a mosque request. Please do not include sensitive information.
+          </p>
+          <p>
+            To use a form you also send the technical information that comes with any web request, such as your IP
+            address and browser details. We use it to stop abuse. Before we accept a submission, the form runs a
+            bot check from a service provider. Your browser connects to that provider, and we send it the check result
+            for verification. We count submissions per visitor and across the site to prevent abuse. The shared visitor
+            counter uses a keyed hash of your IP address. An hourly cleanup job removes counters whose windows started
+            more than 24 hours earlier.
+          </p>
+          <p>
+            Email delivery and mailbox providers handle submissions on our behalf. We use submissions to reply, check
+            the timetable or mosque you tell us about, investigate problems and protect the service.
+          </p>
+        </section>
+
+        <section id="maps">
+          <h2>Maps</h2>
+          <p>
+            When you choose Show map on a mosque page, your browser loads a map from an external provider. If that map
+            fails to load, the page can try another provider. A provider that loads a map receives your IP address and
+            browser details and may use cookies or browser storage under its own privacy policy. We show the providers
+            beside the map button. You can also follow the external map link to open the provider&apos;s website.
+          </p>
+        </section>
+
         <section>
           <h2>API Problem Reports</h2>
           <p>
@@ -66,6 +98,10 @@ export default function PrivacyPage() {
             in your browser settings. Clearing it resets saved choices and progress on this browser.
           </p>
           <p>
+            The bot check on our forms and any map you choose to show load from other providers. Those providers
+            may use cookies or browser storage under their own policies.
+          </p>
+          <p>
             Where enabled, website analytics measure visits and page performance, including pages viewed, referrers,
             and load times. The analytics do not use cookies or browser storage or track you across websites.
             We do not use advertising cookies.
@@ -75,8 +111,9 @@ export default function PrivacyPage() {
         <section>
           <h2>Why We Use Personal Data</h2>
           <p>
-            Where UK GDPR applies, we rely on our legitimate interests to run and secure the service, prevent abuse,
-            understand site performance, and respond to enquiries and reports. Optional access to your location
+            Where UK GDPR applies, we rely on our legitimate interests to run and secure the service, prevent abuse
+            (including checking and counting form submissions), understand site performance, and respond to enquiries,
+            form submissions and reports. Optional access to your location
             depends on your permission. We process or disclose information when required by law.
           </p>
         </section>
@@ -84,8 +121,10 @@ export default function PrivacyPage() {
         <section>
           <h2>Service Providers and Retention</h2>
           <p>
-            We use service providers to host and protect the website, measure site performance where analytics
-            are enabled, store API problem reports, and handle email. We do not sell personal data or share it
+            We use service providers to host and protect the website, verify form submissions, measure site
+            performance where analytics are enabled, store API problem reports and rate-limit counters, and deliver
+            and receive email. We also disclose personal data to the map providers you choose to load, and
+            to anyone we must disclose it to by law. We do not sell personal data or share it
             for targeted advertising.
           </p>
           <p>
@@ -94,9 +133,12 @@ export default function PrivacyPage() {
             us about safeguards using the contact address below.
           </p>
           <p>
-            Browser preferences and checklist progress stay until you clear or reset them. We retain correspondence
-            and technical records for as long as needed to respond, investigate an issue, protect the service, or
-            meet legal obligations. The API report retention period is described above.
+            Browser preferences and checklist progress stay until you clear or reset them. We keep a form submission
+            or email while we deal with it, and afterwards for as long as we need to follow up with you, keep a record
+            of a timetable or listing correction we made because of it, protect the service, or meet legal
+            obligations. We do not set a fixed period for correspondence. Rate-limit counters are described in the
+            forms section above. We keep technical records as long as needed to diagnose problems, protect the
+            service or meet legal obligations. The API report retention period is described above.
           </p>
         </section>
 
@@ -120,7 +162,7 @@ export default function PrivacyPage() {
         </section>
 
         <p className="pt-4 text-[10px] font-bold uppercase tracking-[0.2em] opacity-55">
-          Last updated: 10 December 2026
+          Last updated: 18 December 2026
         </p>
         <p>
           Adapted from templates by <a href="https://github.com/General-Legal/legal-templates">General Legal</a>,
