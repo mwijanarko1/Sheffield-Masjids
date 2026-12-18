@@ -1211,7 +1211,7 @@ export const BLOG_ARTICLES: Article[] = [
     published: "2026-12-18",
     body: (
       <>
-        <p><strong>Short answer:</strong> For adhan and jamaat times from your mosque's own timetable, look for <a href="https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly">Masjidly by Mikhail Wijanarko</a>, the app from <Link href="/">Masjidly.com</Link>. The other <a href="https://play.google.com/store/apps/details?id=com.masjidly.masjidlyapp.masjidly_adhan">Masjidly on Google Play is by Roomiyo LLC</a>. Its listing describes prayer times calculated for your location and a tool to find mosques near you. <Cite n={1} /> <Cite n={2} /></p>
+        <p>For adhan and jamaat times from your mosque's own timetable, look for <a href="https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly">Masjidly by Mikhail Wijanarko</a>, the app from <Link href="/">Masjidly.com</Link>. The other <a href="https://play.google.com/store/apps/details?id=com.masjidly.masjidlyapp.masjidly_adhan">Masjidly on Google Play is by Roomiyo LLC</a>. Its listing describes prayer times calculated for your location and a tool to find mosques near you. <Cite n={1} /> <Cite n={2} /></p>
         <p>We make the Masjidly.com app. We checked both public Google Play listings for this comparison. We haven't tested Roomiyo's app on a phone, so what we say about its features comes from its listing and the policy it links to.</p>
         <h2>Why are there two Masjidly apps on Google Play?</h2>
         <p>Two different listings use the name Masjidly. Ours is listed as “Masjidly - Masjid Prayer Times”. Roomiyo's listing is titled “Masjidly”, and its description calls it “Adhan by Masjidly”. If someone sends you only the app name, it isn't clear which listing they mean. <Cite n={1} /> <Cite n={2} /></p>
@@ -1253,7 +1253,7 @@ export const BLOG_ARTICLES: Article[] = [
     published: "2026-12-18",
     body: (
       <>
-        <p><strong>Short answer:</strong> Use <a href="https://www.masjidly.net/">Masjidly.net</a> if you want to join a mosque group, see announcements or follow jamaat times maintained by the group’s admins. Use <Link href="/">Masjidly.com</Link> if you want to look up the adhan and jamaat times a mosque publishes on its timetable. <Cite n={1} /> <Cite n={2} /></p>
+        <p>Use <a href="https://www.masjidly.net/">Masjidly.net</a> if you want to join a mosque group, see announcements or follow jamaat times maintained by the group’s admins. Use <Link href="/">Masjidly.com</Link> if you want to look up the adhan and jamaat times a mosque publishes on its timetable. <Cite n={1} /> <Cite n={2} /></p>
         <p>We make Masjidly.com. For this comparison, we checked the public pages of both services and read Masjidly.net’s terms. We didn’t join a group or test its private features.</p>
         <h2>What is Masjidly.net?</h2>
         <p>Masjidly.net is a web platform for mosque communities. Its site says you can search for a mosque by name or location and apply to join its group. It also offers location-based prayer times and says you can install the web app without going to an app store. <Cite n={1} /></p>
@@ -1289,7 +1289,7 @@ export const BLOG_ARTICLES: Article[] = [
     published: "2026-12-18",
     body: (
       <>
-        <p><strong>Short answer:</strong> <a href="https://www.masjidly.co.uk/">Masjidly.co.uk</a> is for mosque committees that want to show prayer times and notices on a TV. <Link href="/">Masjidly.com</Link> is for people who want to look up their mosque’s published adhan and jamaat times on the web or in a phone app. <Cite n={1} /> <Cite n={2} /></p>
+        <p><a href="https://www.masjidly.co.uk/">Masjidly.co.uk</a> is for mosque committees that want to show prayer times and notices on a TV. <Link href="/">Masjidly.com</Link> is for people who want to look up their mosque’s published adhan and jamaat times on the web or in a phone app. <Cite n={1} /> <Cite n={2} /></p>
         <p>We make Masjidly.com. We read the Masjidly.co.uk features and setup pages for this guide. We didn’t install or test the display in a prayer hall.</p>
         <h2>What is Masjidly.co.uk for?</h2>
         <p>Masjidly.co.uk describes a display that a mosque can put on its own TV. People walking into the prayer hall can read the timings and see notices on the screen. A committee member runs the display from a dashboard in their browser. It’s meant to answer the question, “What should our screen show today?” <Cite n={1} /></p>
@@ -1321,7 +1321,7 @@ export const BLOG_ARTICLES: Article[] = [
     published: "2026-12-18",
     body: (
       <>
-        <p><strong>Short answer:</strong> <a href="https://masjidly.org/">Masjidly.org</a> has a mosque finder with nearby listings and times on some mosque cards. <Link href="/">Masjidly.com</Link> shows the adhan and jamaat times that supported mosques publish, with a dated timetable you can read before setting off. <Cite n={1} /> <Cite n={2} /></p>
+        <p><a href="https://masjidly.org/">Masjidly.org</a> has a mosque finder with nearby listings and times on some mosque cards. <Link href="/">Masjidly.com</Link> shows the adhan and jamaat times that supported mosques publish, with a dated timetable you can read before setting off. <Cite n={1} /> <Cite n={2} /></p>
         <p>We make Masjidly.com. In this guide, we compare what we could read on the two public websites. We didn’t sign in to Masjidly.org or review how it manages its data behind the scenes.</p>
         <h2>What does the Masjidly.org mosque finder show?</h2>
         <p>The Masjidly.org homepage shows prayer times for the selected location, followed by a list of mosques sorted by distance. In the list we checked, some cards named a next prayer and time. Other cards showed the mosque’s name and town without a time. The results included East London Mosque in the UK and Dar Al-Hijrah Islamic Center in Virginia. <Cite n={1} /></p>
@@ -1357,7 +1357,7 @@ export const BLOG_ARTICLES: Article[] = [
     published: "2026-12-18",
     body: (
       <>
-        <p><strong>Short answer:</strong> If you’re looking for a Greater Toronto Area iPhone app with local mosque announcements and jamaat times, open <a href="https://apps.apple.com/ca/app/masjidly-gta/id6822102144">Masjidly GTA by Yawar Ali Butt</a>. For a mosque’s published timetable on the web or in our iPhone or Android app, look for <Link href="/">Masjidly.com</Link>, by Mikhail Wijanarko. Our directory has some Toronto-area mosques too, so check your mosque rather than choosing by city or name alone. <Cite n={1} /> <Cite n={2} /> <Cite n={3} /></p>
+        <p>If you’re looking for a Greater Toronto Area iPhone app with local mosque announcements and jamaat times, open <a href="https://apps.apple.com/ca/app/masjidly-gta/id6822102144">Masjidly GTA by Yawar Ali Butt</a>. For a mosque’s published timetable on the web or in our iPhone or Android app, look for <Link href="/">Masjidly.com</Link>, by Mikhail Wijanarko. Our directory has some Toronto-area mosques too, so check your mosque rather than choosing by city or name alone. <Cite n={1} /> <Cite n={2} /> <Cite n={3} /></p>
         <p>We make Masjidly.com. We used public App Store listings and timetable pages for this comparison. We didn’t install Masjidly GTA or test a private announcement channel.</p>
         <h2>What is Masjidly GTA, and which area does it serve?</h2>
         <p>GTA stands for the Greater Toronto Area. The app’s Canadian App Store listing says it serves mosques in that area and nearby cities. It lists local jamaat and Jumu’ah times, mosque news and upcoming events, plus optional reminders. Its description also says some announcement channels can be joined with a code from the mosque. <Cite n={1} /></p>
