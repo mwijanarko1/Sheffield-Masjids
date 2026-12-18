@@ -75,7 +75,7 @@ export default function TermsPage() {
             See the <a href="/privacy">Website Privacy Policy</a> for how we handle personal data. We will post revised
             terms and their effective date here. For significant changes, we will publish a notice on this page before
             they take effect. Revisions apply from the stated effective date. For questions, complaints, or accessibility
-            issues, email <a href="mailto:mikhailspeaks@gmail.com">mikhailspeaks@gmail.com</a>.
+            issues, use the <a href="/contact">contact form</a>.
           </p>
         </section>
 

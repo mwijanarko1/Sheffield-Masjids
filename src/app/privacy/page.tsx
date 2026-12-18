@@ -42,7 +42,7 @@ export default function PrivacyPage() {
               diagnose problems, and enforce API rate limits.
             </li>
             <li>
-              <strong>Messages.</strong> If you email us, we receive your email address and whatever you send.
+              <strong>Messages.</strong> If you contact us, we receive your email address and whatever you send.
               We use it to respond, investigate problems, and check timetable or listing corrections.
             </li>
           </ul>
@@ -131,7 +131,7 @@ export default function PrivacyPage() {
           <p>
             Providers may process information outside the UK. Where a transfer is subject to UK data protection law,
             it must be covered by an adequacy decision or another safeguard recognised under that law. You can ask
-            us about safeguards using the contact address below.
+            us about safeguards through the contact form linked below.
           </p>
           <p>
             Browser preferences and checklist progress stay until you clear or reset them. We keep a form submission
@@ -148,8 +148,8 @@ export default function PrivacyPage() {
           <p>
             Depending on applicable law, you may ask us to access, correct, delete, restrict, or transfer personal
             data we hold about you. You may also object to certain uses or withdraw consent where we rely on it.
-            To make a request or ask a privacy question, email{" "}
-            <a href="mailto:mikhailspeaks@gmail.com">mikhailspeaks@gmail.com</a>. In the UK, you can complain to the{" "}
+            To make a request or ask a privacy question, use the{" "}
+            <a href="/contact">contact form</a>. In the UK, you can complain to the{" "}
             <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner&apos;s Office</a>.
           </p>
         </section>

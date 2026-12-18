@@ -77,7 +77,7 @@ export default function MasjidlyPrivacyPage() {
         <p>
           Providers may process information outside the UK. Where a transfer is subject to UK data protection law,
           it must be covered by an adequacy decision or another safeguard recognised under that law. You can ask
-          us about safeguards using the contact address below.
+          us about safeguards through the contact form linked below.
         </p>
         <p>
           You can remove local data by deleting the app or clearing its data on Android. Manage any backups
@@ -91,9 +91,9 @@ export default function MasjidlyPrivacyPage() {
         <p>
           You can change location, notification, and Prayer Focus permissions in device settings. Depending on
           applicable law, you may ask us to access, correct, delete, restrict, or transfer personal data we hold
-          about you. You may also object to certain uses or withdraw consent where we rely on it. Email{" "}
-          <a href="mailto:mikhailspeaks@gmail.com">mikhailspeaks@gmail.com</a> to make a request or ask a privacy
-          question. In the UK, you can complain to the{" "}
+          about you. You may also object to certain uses or withdraw consent where we rely on it. Use the{" "}
+          <a href="/contact">contact form</a> to make a request or ask a privacy question. In the UK, you can
+          complain to the{" "}
           <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner&apos;s Office</a>.
         </p>
       </section>
@@ -106,7 +106,7 @@ export default function MasjidlyPrivacyPage() {
         </p>
       </section>
 
-      <p>Last updated: 10 December 2026</p>
+      <p>Last updated: 18 December 2026</p>
       <p>
         Adapted from a template by <a href="https://github.com/General-Legal/legal-templates">General Legal</a>,
         which has not reviewed this policy.
