@@ -241,5 +241,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Smartphone_(screen_on).jpg",
     "width": 1280,
     "height": 960
+  },
+  "masjidly-com-vs-masjidly-net": {
+    "src": "/images/articles/masjidly-com-vs-masjidly-net.jpg",
+    "alt": "Exterior of East London Mosque in Whitechapel.",
+    "creator": "Colin McLaughlin",
+    "license": "CC0 1.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_East_London_Mosque_Whitechapel.jpg",
+    "width": 1280,
+    "height": 960
   }
 }

@@ -1246,4 +1246,40 @@ export const BLOG_ARTICLES: Article[] = [
       { label: "Manchester Central Mosque, published prayer times checked on December 18th, 2026", href: "https://manchestercentralmosque.org/timetable/" },
     ],
   },
+  {
+    slug: "masjidly-com-vs-masjidly-net",
+    title: "Masjidly.com vs Masjidly.net: what's the difference?",
+    description: "Masjidly.net is a mosque community platform. Masjidly.com shows published mosque timetables. See how each works and which one to use.",
+    published: "2026-12-18",
+    body: (
+      <>
+        <p><strong>Short answer:</strong> Use <a href="https://www.masjidly.net/">Masjidly.net</a> if you want to join a mosque group, see announcements or follow jamaat times maintained by the group’s admins. Use <Link href="/">Masjidly.com</Link> if you want to look up the adhan and jamaat times a mosque publishes on its timetable. <Cite n={1} /> <Cite n={2} /></p>
+        <p>We make Masjidly.com. For this comparison, we checked the public pages of both services and read Masjidly.net’s terms. We didn’t join a group or test its private features.</p>
+        <h2>What is Masjidly.net?</h2>
+        <p>Masjidly.net is a web platform for mosque communities. Its site says you can search for a mosque by name or location and apply to join its group. It also offers location-based prayer times and says you can install the web app without going to an app store. <Cite n={1} /></p>
+        <p>If your mosque has an active group, you can use it to find its notices and the times its admins have entered. Look for the exact mosque name and address before you join, especially if two mosques nearby have similar names.</p>
+        <h2>How do mosque groups and announcements work on Masjidly.net?</h2>
+        <p>The site describes a process where you find a mosque’s community, ask to join, and get access once accepted. It says group admins maintain jamaat times and post announcements. Its terms also say you need an account for some features, including creating or managing a group. <Cite n={1} /> <Cite n={3} /></p>
+        <p>You might open a group to check whether a class is going ahead or to look for a notice about Friday prayer. Whether you find that information depends on what the group’s admins have posted. Masjidly.net says it doesn’t independently check every community entry in real time. <Cite n={3} /></p>
+        <h2>What is Masjidly.com, and how is it different from Masjidly.net?</h2>
+        <p>Masjidly.com is a public directory of mosque timetables, with apps for iPhone and Android. It started as Sheffield Masjids and now has timetables for supported mosques in the UK and elsewhere. You don’t need to join a group or sign in to view a timetable on the website. <Cite n={2} /></p>
+        <p>On Masjidly.net, look for the group that serves your mosque. On Masjidly.com, look for the mosque and open its timetable. The group makes sense when you want to hear from its admins. The timetable makes sense when you want to check two figures for your visit: when prayer starts and when the group prays.</p>
+        <h2>Where does each service get its adhan and jamaat times?</h2>
+        <p>On a timetable, the <strong>adhan</strong> time tells you when the prayer starts. The <strong>iqamah</strong> or <strong>jamaat</strong> time tells you when the congregation is due to pray at that mosque. A prayer start for your location doesn’t tell you when a specific mosque will hold the congregation.</p>
+        <p>Masjidly.net says it calculates prayer starts for a location and offers a choice of calculation methods. Community admins maintain its group jamaat schedules. On Masjidly.com, we use the mosque’s published timetable for the mosque page and don’t guess a time if the mosque hasn’t published it. <Cite n={1} /> <Cite n={2} /> <Cite n={3} /></p>
+        <h2>How do you read a mosque’s published timetable on Masjidly.com?</h2>
+        <p>Open <Link href="/mosques/east-london-mosque">East London Mosque’s timetable</Link>, pick the right month and look along the row for your date. On December 18th, 2026, the mosque’s own timetable showed Fajr starting at <strong>06:18</strong> and the Fajr congregation at <strong>06:38</strong>, UK local time. Subtract 18 minutes from 38 minutes and the gap is 20 minutes. If you were going to join the group on that date, 06:38 was the time to plan around. This is a published example from East London Mosque, not a comparison of values from both services. <Cite n={4} /></p>
+        <p>Check the date each time. A time you saved last week may not be the same today. If there’s a short-notice change, follow the mosque’s announcement over a saved timetable.</p>
+        <h2>Which site should you use for your mosque community or its timetable?</h2>
+        <p>For notices and group updates from a mosque that uses the service, try <a href="https://www.masjidly.net/">Masjidly.net</a> and look for that mosque’s group. For published adhan and jamaat times, <Link href="/mosques">look up your mosque on Masjidly.com</Link>. Check that it lists the date and congregation you need before you make the trip.</p>
+        <p>Read more: <Link href="/how-to/find-your-mosques-iqamah-times">How to find your mosque’s iqamah times</Link></p>
+      </>
+    ),
+    sources: [
+      { label: "Masjidly.net, community and prayer-time features", href: "https://www.masjidly.net/" },
+      { label: "Masjidly.com, about the mosque timetable service", href: "https://masjidly.com/about" },
+      { label: "Masjidly.net, terms on community content and admin responsibilities", href: "https://www.masjidly.net/terms" },
+      { label: "East London Mosque, official prayer timetable for December 18th, 2026", href: "https://www.eastlondonmosque.org.uk/prayer-times" },
+    ],
+  },
 ];
