@@ -18,12 +18,12 @@
 - **A link to a related post in each post**, reading `Read more: [title]`.
 - Real hyperlinks throughout, to live routes (`/mosques`, `/ramadan`,
   `/blog/<slug>`, `/how-to/<slug>` and mosque pages).
-- First paragraph of a blog should start with "Short answer:..."
+- Answer the headline question directly in the first paragraph. Don’t add a “Short answer:” label.
 - Following paragraphs build on the short answer with more details
 
 ### Writing an app comparison
 
-- Start off with Short answer as like other blogs.
+- Answer the comparison question directly in the first paragraph, without a label.
 
 - Put the relevant Masjidly feature next to each competitor feature and explain
   why it matters for the reader's task. For example, a calculated time answers
