@@ -232,5 +232,50 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muslims_praying_at_Fatih_Mosque.jpg",
     "width": 1280,
     "height": 1042
+  },
+  "masjidly-vs-roomiyo-android": {
+    "src": "/images/articles/masjidly-vs-roomiyo-android.jpg",
+    "alt": "Three smartphones side by side with their screens on.",
+    "creator": "彭嘉傑 (resized)",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Smartphone_(screen_on).jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "masjidly-com-vs-masjidly-net": {
+    "src": "/images/articles/masjidly-com-vs-masjidly-net.jpg",
+    "alt": "Exterior of East London Mosque in Whitechapel.",
+    "creator": "Colin McLaughlin",
+    "license": "CC0 1.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_East_London_Mosque_Whitechapel.jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "masjidly-com-vs-masjidly-co-uk": {
+    "src": "/images/articles/masjidly-com-vs-masjidly-co-uk.jpg",
+    "alt": "Wall-mounted prayer-time clock at Ja’me Masjid Yokohama, not the Masjidly.co.uk product.",
+    "creator": "KQuhen (resized)",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jame_Masjid_Yokohama_prayer_time_clock_2025.jpg",
+    "width": 964,
+    "height": 1280
+  },
+  "masjidly-com-vs-masjidly-org": {
+    "src": "/images/articles/masjidly-com-vs-masjidly-org.jpg",
+    "alt": "Dar Al-Hijrah Mosque seen from outside in Northern Virginia.",
+    "creator": "Mdy66 (resized)",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dar_Al-Hijrah_Mosque.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "masjidly-vs-masjidly-gta": {
+    "src": "/images/articles/masjidly-vs-masjidly-gta.jpg",
+    "alt": "Exterior of the Islamic Foundation of Toronto mosque.",
+    "creator": "BZS123 (resized)",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Islamic_Foundation_of_Toronto.jpg",
+    "width": 1280,
+    "height": 960
   }
 }
