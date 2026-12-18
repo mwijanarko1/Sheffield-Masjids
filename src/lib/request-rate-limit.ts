@@ -19,7 +19,7 @@ export type RateLimitResult = {
   allowed: boolean;
   remaining: number;
   resetAt: number;
-  /** "shared" when the Convex-backed limiter answered, "local" for the per-instance fallback. */
+  /** "shared" for a Convex decision or a refusal after contention, "local" for the per-instance fallback. */
   store: "shared" | "local";
 };
 
@@ -86,40 +86,95 @@ export function sharedRateLimitKey(scope: string, ip: string, secret: string): s
   return `api:${scope}:${digest}`;
 }
 
+/**
+ * Convex reports a mutation that lost its write race on every internal retry
+ * as a plain `Error(errorMessage)`: "Documents read from or written to the
+ * table ... changed while this mutation was being run and on every subsequent
+ * retry." The SDK exposes no error code, so this message is the only signal.
+ * An OCC failure means the transaction did not commit, so reattempting it
+ * cannot charge the request twice. Timeouts, aborts, network errors and every
+ * other failure leave the outcome unknown and are never matched here.
+ */
+const OCC_FAILURE_RE = /Documents read from or written to[^\r\n]+changed while this mutation was being run and on every subsequent retry/i;
+const CONTENTION_MAX_ATTEMPTS = 3;
+const CONTENTION_BACKOFF_MS = 25;
+/** Retry-After sent when contention is exhausted and the request is refused. */
+const CONTENTION_RETRY_MS = 1_000;
+
+type SharedAttempt<Result> =
+  | { status: "ok"; value: Result }
+  | { status: "contended" }
+  | { status: "unavailable" };
+
+async function runSharedAttempt<Result>(
+  scope: string,
+  ip: string,
+  env: Record<string, string | undefined> | undefined,
+  consume: (client: ConvexHttpClient, identity: SharedRateLimitIdentity) => Promise<Result>,
+  retryContention: boolean,
+): Promise<SharedAttempt<Result>> {
+  const convex = getServerConvex(env);
+  if (!convex?.readSecret) return { status: "unavailable" };
+
+  // A dedicated client keeps unrelated requests moving if this mutation stalls.
+  // One deadline covers every reattempt, so contention cannot extend the wait.
+  const controller = new AbortController();
+  const timer = setTimeout(
+    () => controller.abort(new Error("Shared rate limit timed out")),
+    SHARED_TIMEOUT_MS,
+  );
+  const deadline = Date.now() + SHARED_TIMEOUT_MS;
+  let hasContended = false;
+  try {
+    const identity = {
+      readSecret: convex.readSecret,
+      key: sharedRateLimitKey(scope, ip, convex.readSecret),
+    };
+    for (let attempt = 1; ; attempt += 1) {
+      try {
+        const value = await consume(convex.clientWithSignal(controller.signal), identity);
+        return { status: "ok", value };
+      } catch (error) {
+        if (!retryContention || !(error instanceof Error && OCC_FAILURE_RE.test(error.message))) throw error;
+        hasContended = true;
+        const delay = Math.random() * CONTENTION_BACKOFF_MS * attempt;
+        if (attempt >= CONTENTION_MAX_ATTEMPTS || Date.now() + delay >= deadline) {
+          console.warn("Shared rate limit contended.", error);
+          return { status: "contended" };
+        }
+        await new Promise((resolve) => setTimeout(resolve, delay));
+        if (Date.now() >= deadline || controller.signal.aborted) return { status: "contended" };
+      }
+    }
+  } catch (error) {
+    console.warn("Shared rate limit unavailable.", error);
+    return { status: hasContended ? "contended" : "unavailable" };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function runSharedRateLimit<Result>(
   scope: string,
   ip: string,
   env: Record<string, string | undefined> | undefined,
   consume: (client: ConvexHttpClient, identity: SharedRateLimitIdentity) => Promise<Result>,
 ): Promise<Result | null> {
-  const convex = getServerConvex(env);
-  if (!convex?.readSecret) return null;
-
-  // A dedicated client keeps unrelated requests moving if this mutation stalls.
-  const controller = new AbortController();
-  const timer = setTimeout(
-    () => controller.abort(new Error("Shared rate limit timed out")),
-    SHARED_TIMEOUT_MS,
-  );
-  try {
-    return await consume(convex.clientWithSignal(controller.signal), {
-      readSecret: convex.readSecret,
-      key: sharedRateLimitKey(scope, ip, convex.readSecret),
-    });
-  } catch (error) {
-    console.warn("Shared rate limit unavailable.", error);
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
+  const attempt = await runSharedAttempt(scope, ip, env, consume, false);
+  return attempt.status === "ok" ? attempt.value : null;
 }
 
 /**
  * Shared rate limit backed by Convex `rateLimits:consume` (the same
  * `rateLimitBuckets` table the push registration limiter uses), so the limit
  * holds across every server instance. Falls back to the per-instance limiter
- * when Convex is not configured, errors, or is slow, so a Convex problem never
- * takes the API down.
+ * if Convex is unavailable before a conflict is confirmed.
+ *
+ * Concurrent requests for one key all write one bucket row, so Convex can
+ * reject some with an OCC conflict. Each request reattempts its own mutation a
+ * few times inside the shared deadline. If the conflict persists, the request
+ * is refused (429) instead of falling back to the per-instance counter, which
+ * would admit it without counting it against the shared limit.
  */
 export async function checkSharedRateLimit(args: {
   scope: string;
@@ -129,10 +184,18 @@ export async function checkSharedRateLimit(args: {
   env?: Record<string, string | undefined>;
 }): Promise<RateLimitResult> {
   const ip = clientIp(args.headers);
-  const result = await runSharedRateLimit(args.scope, ip, args.env, (client, identity) =>
-    client.mutation(consumeRef, { ...identity, limit: args.limit, windowMs: args.windowMs }),
+  const attempt = await runSharedAttempt(
+    args.scope,
+    ip,
+    args.env,
+    (client, identity) =>
+      client.mutation(consumeRef, { ...identity, limit: args.limit, windowMs: args.windowMs }),
+    true,
   );
-  if (result) return { ...result, store: "shared" };
+  if (attempt.status === "ok") return { ...attempt.value, store: "shared" };
+  if (attempt.status === "contended") {
+    return { allowed: false, remaining: 0, resetAt: Date.now() + CONTENTION_RETRY_MS, store: "shared" };
+  }
 
   const local = checkRequestRateLimit(`${args.scope}:${ip}`, args.limit, args.windowMs);
   return { ...local, store: "local" };
