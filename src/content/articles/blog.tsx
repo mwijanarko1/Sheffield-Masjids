@@ -1282,4 +1282,36 @@ export const BLOG_ARTICLES: Article[] = [
       { label: "East London Mosque, official prayer timetable for December 18th, 2026", href: "https://www.eastlondonmosque.org.uk/prayer-times" },
     ],
   },
+  {
+    slug: "masjidly-com-vs-masjidly-co-uk",
+    title: "Masjidly.com vs Masjidly.co.uk: phone app or mosque TV display?",
+    description: "Masjidly.co.uk is a prayer-hall TV display. Masjidly.com provides mosque-published prayer times for your phone or browser. See which fits your needs.",
+    published: "2026-12-18",
+    body: (
+      <>
+        <p><strong>Short answer:</strong> <a href="https://www.masjidly.co.uk/">Masjidly.co.uk</a> is for mosque committees that want to show prayer times and notices on a TV. <Link href="/">Masjidly.com</Link> is for people who want to look up their mosque’s published adhan and jamaat times on the web or in a phone app. <Cite n={1} /> <Cite n={2} /></p>
+        <p>We make Masjidly.com. We read the Masjidly.co.uk features and setup pages for this guide. We didn’t install or test the display in a prayer hall.</p>
+        <h2>What is Masjidly.co.uk for?</h2>
+        <p>Masjidly.co.uk describes a display that a mosque can put on its own TV. People walking into the prayer hall can read the timings and see notices on the screen. A committee member runs the display from a dashboard in their browser. It’s meant to answer the question, “What should our screen show today?” <Cite n={1} /></p>
+        <p>Suppose your mosque wants to keep today’s prayer times on one side of the screen and a poster for a weekend event on the other. That’s the sort of setup the .co.uk site shows. A volunteer can set when the poster should stop showing so the screen doesn’t keep advertising the event afterwards. <Cite n={1} /></p>
+        <h2>How does a mosque committee put its timetable and notices on a TV?</h2>
+        <p>The .co.uk site says the committee supplies the timetable as a CSV or JSON file. Those are files that store the dates and times in a form the dashboard can read. The committee can upload a poster and give it an end date. The site says the display then shows the timetable and notices together. <Cite n={1} /></p>
+        <p>The site describes a hosted option, where the provider runs the service, and a self-hosted option, where the mosque runs it. It lists a ready-made device as coming soon. If you’re choosing for a mosque, check which option is available before buying equipment. Ask who will update the times when they change and who can check the screen before Friday prayer. <Cite n={1} /></p>
+        <h2>What is Masjidly.com, and how is it different from Masjidly.co.uk?</h2>
+        <p>Masjidly.com is a directory of published mosque timetables, with apps for iPhone and Android. You look up the mosque you plan to visit, select the date and check when the congregation starts. You can do that before you leave home, without managing a dashboard or setting up a TV. <Cite n={2} /></p>
+        <p>A committee looking at Masjidly.co.uk is choosing what to display inside the building. A worshipper using Masjidly.com is looking up times for a specific mosque on a personal device. If you’re trying to make it to Asr on your way home, start with the mosque’s timetable.</p>
+        <h2>What does a published timetable look like on Masjidly.com?</h2>
+        <p>Open the <Link href="/mosques/manchester-central-mosque">Manchester Central Mosque timetable</Link> for December 18th, 2026. The mosque’s own timetable gave <strong>14:04</strong> as the start of Asr and <strong>14:30</strong> as the jamaat time, UK local time. The jamaat is the group prayer. The two times are 26 minutes apart: 30 minus 4. If you were planning to join the group on that date, 14:30 was the time to plan around. <Cite n={3} /></p>
+        <p>On the month view, read the date first and follow the row to the prayer you want. Check the adhan and jamaat labels before you share a time. This example comes from the mosque’s published timetable. We didn’t put it on the .co.uk display or check how that product would lay it out.</p>
+        <h2>Which site should you use for a prayer-hall screen or a personal timetable?</h2>
+        <p>For a prayer-hall TV, look at <a href="https://www.masjidly.co.uk/">Masjidly.co.uk’s display examples</a>. Take your mosque’s current timetable to the setup discussion so you can check it will show the dates and columns you need. For a timetable you can read before you go, <Link href="/mosques">find your mosque on Masjidly.com</Link> and check the jamaat time for the day you plan to visit.</p>
+        <p>Read more: <Link href="/blog/adhan-and-iqamah">Adhan and iqamah: what's the difference?</Link></p>
+      </>
+    ),
+    sources: [
+      { label: "Masjidly.co.uk, display features, setup and showcase", href: "https://www.masjidly.co.uk/" },
+      { label: "Masjidly.com, about the public timetable directory and apps", href: "https://masjidly.com/about" },
+      { label: "Manchester Central Mosque, published prayer times checked on December 18th, 2026", href: "https://manchestercentralmosque.org/timetable/" },
+    ],
+  },
 ];
