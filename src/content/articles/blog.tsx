@@ -1314,4 +1314,40 @@ export const BLOG_ARTICLES: Article[] = [
       { label: "Manchester Central Mosque, published prayer times checked on December 18th, 2026", href: "https://manchestercentralmosque.org/timetable/" },
     ],
   },
+  {
+    slug: "masjidly-com-vs-masjidly-org",
+    title: "Masjidly.com vs Masjidly.org: which mosque finder do you need?",
+    description: "Masjidly.org lists nearby mosques and next-prayer cards. Masjidly.com shows dated, mosque-published adhan and jamaat times. See what to check on each site.",
+    published: "2026-12-18",
+    body: (
+      <>
+        <p><strong>Short answer:</strong> <a href="https://masjidly.org/">Masjidly.org</a> has a mosque finder with nearby listings and times on some mosque cards. <Link href="/">Masjidly.com</Link> shows the adhan and jamaat times that supported mosques publish, with a dated timetable you can read before setting off. <Cite n={1} /> <Cite n={2} /></p>
+        <p>We make Masjidly.com. In this guide, we compare what we could read on the two public websites. We didn’t sign in to Masjidly.org or review how it manages its data behind the scenes.</p>
+        <h2>What does the Masjidly.org mosque finder show?</h2>
+        <p>The Masjidly.org homepage shows prayer times for the selected location, followed by a list of mosques sorted by distance. In the list we checked, some cards named a next prayer and time. Other cards showed the mosque’s name and town without a time. The results included East London Mosque in the UK and Dar Al-Hijrah Islamic Center in Virginia. <Cite n={1} /></p>
+        <p>The site has a link to suggest a missing mosque. Its <a href="https://masjidly.org/Tools">Tools page</a> also lists Qiblah and Tasbih and invites users to sign in to track prayers. Those are separate from checking the timetable for a mosque you want to visit. <Cite n={1} /> <Cite n={3} /></p>
+        <h2>What can you learn from an individual mosque listing?</h2>
+        <p>Start with what the card actually says. The name and town can help you pick the right place. Some cards also show what’s next at that mosque. On Masjidly.org, the East London Mosque card linked to a detail page, but the public view we could verify didn’t show a dated timetable or identify the source behind that time. That doesn’t tell us what another visitor or signed-in user might see. <Cite n={1} /> <Cite n={4} /></p>
+        <p>If you're going for a congregation, check whether the listing labels the time as a start or a jamaat. Also check when the time applies. If you can’t see both on a listing, use the mosque’s own website or notice to confirm before you travel.</p>
+        <h2>What is Masjidly.com, and how is it different from Masjidly.org?</h2>
+        <p>Masjidly.com is our public mosque timetable directory. You can search by mosque or city, then open the timetable without signing in. On a supported mosque’s page, we show the date and separate the start of the prayer from the congregation when the mosque has published both. If there’s no published time, we don’t fill the gap with a guess. <Cite n={2} /></p>
+        <p>Use Masjidly.org to browse its nearby results and see what information a card has. Use Masjidly.com when you need the dated rows for a specific mosque. The directories needn’t have the same coverage, so look for the mosque name and address rather than assuming a listing on one means it’s on the other.</p>
+        <h2>How do you read a dated timetable on Masjidly.com?</h2>
+        <p>Open the <Link href="/mosques/east-london-mosque">East London Mosque page</Link> and find the row for December 17th, 2026. The mosque’s published timetable gave <strong>15:55</strong> for the start of Maghrib and <strong>16:02</strong> for the congregation, UK local time. There are five minutes from 15:55 to 16:00, then two more to 16:02: a seven-minute gap. If you wanted to meet someone for the group prayer on that date, 16:02 was the time to plan around. <Cite n={5} /></p>
+        <p>This is an example of how to read one mosque’s published timetable. It doesn’t tell you which time Masjidly.org shows for that mosque or what time either site will show on a different day.</p>
+        <h2>How can you tell whether a time is the start of prayer or the congregation?</h2>
+        <p>Look for <strong>adhan</strong>, <strong>start</strong> or <strong>begins</strong> for the start of the prayer. Look for <strong>iqamah</strong> or <strong>jamaat</strong> for the group prayer. If the card only says <strong>next prayer</strong>, check its detail page or the mosque’s own timetable to see what the time means. If the mosque puts out a new notice for a change of schedule, check that too.</p>
+        <h2>Which site should you open to find a mosque or check a published timetable?</h2>
+        <p>To browse a nearby list, open <a href="https://masjidly.org/">the Masjidly.org finder</a> and check the place on the card. To plan when to reach a mosque for jamaat, <Link href="/mosques">find your mosque’s timetable on Masjidly.com</Link> and check the date and congregation column. If the mosque you need isn’t listed, look for the timetable the mosque publishes directly.</p>
+        <p>Read more: <Link href="/how-to/find-your-mosques-iqamah-times">How to find your mosque’s iqamah times</Link></p>
+      </>
+    ),
+    sources: [
+      { label: "Masjidly.org, public mosque finder checked on December 18th, 2026", href: "https://masjidly.org/" },
+      { label: "Masjidly.com, about the public timetable directory and its sources", href: "https://masjidly.com/about" },
+      { label: "Masjidly.org, public Tools page", href: "https://masjidly.org/Tools" },
+      { label: "Masjidly.org, detail link from the East London Mosque card", href: "https://masjidly.org/MasjidDetail?id=6996c109842c07f36f76b289" },
+      { label: "East London Mosque, official prayer timetable for December 17th, 2026", href: "https://www.eastlondonmosque.org.uk/prayer-times" },
+    ],
+  },
 ];
