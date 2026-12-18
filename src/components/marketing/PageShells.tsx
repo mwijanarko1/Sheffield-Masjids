@@ -18,12 +18,16 @@ type HeadProps = {
  * One sky behind the whole page. `sky` is the one it opens on; any element with
  * `data-sky` changes it as it crosses the middle of the screen.
  */
-export function SkyPage({ sky = "fajr", children }: { sky?: SkyName; children: ReactNode }) {
+export function SkyPage({ sky = "fajr", children, fullReload = false }: {
+  sky?: SkyName;
+  children: ReactNode;
+  fullReload?: boolean;
+}) {
   return (
-    <MarketingShell header={false}>
+    <MarketingShell header={false} fullReload={fullReload}>
       <div className={styles.page} data-page>
         <SkyStage initial={sky} line={25}>
-          <SiteNav />
+          <SiteNav fullReload={fullReload} />
           {children}
         </SkyStage>
       </div>
@@ -59,9 +63,10 @@ export function ContentPage({
   backHref,
   backLabel,
   children,
-}: Pick<HeadProps, "title" | "backHref" | "backLabel"> & { children: ReactNode }) {
+  fullReload = false,
+}: Pick<HeadProps, "title" | "backHref" | "backLabel"> & { children: ReactNode; fullReload?: boolean }) {
   return (
-    <SkyPage sky="isha">
+    <SkyPage sky="isha" fullReload={fullReload}>
       <PageHead title={title} backHref={backHref} backLabel={backLabel} sky="isha" compact />
       <div data-sky="isha" className={styles.reading}>
         {children}

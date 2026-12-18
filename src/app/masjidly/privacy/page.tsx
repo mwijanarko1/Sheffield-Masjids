@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata(
 
 export default function MasjidlyPrivacyPage() {
   return (
-    <ContentPage title="Privacy Policy">
+    <ContentPage title="Privacy Policy" fullReload>
       <p>
         Mikhail Wijanarko operates Masjidly and is the data controller for the personal data described here.
         This policy covers the Masjidly app on Apple and Android devices. For the website and public API, see the{" "}

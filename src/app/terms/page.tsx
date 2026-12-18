@@ -12,6 +12,7 @@ export const metadata: Metadata = pageMetadata(
 export default function TermsPage() {
   return (
     <ContentPage
+        fullReload
         title="Terms of Use"
         backHref={`${MASJIDLY_WEB_APP_URL}/settings`}
         backLabel="Back to settings"

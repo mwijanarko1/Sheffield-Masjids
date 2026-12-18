@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata(
 
 export default function MasjidlyTermsPage() {
   return (
-    <ContentPage title="Terms of Use">
+    <ContentPage title="Terms of Use" fullReload>
       <p>
         Mikhail Wijanarko provides Masjidly. These terms apply to your use of the app on Apple and Android
         devices. The website and its public API have separate <a href="/terms">Website Terms of Use</a>.

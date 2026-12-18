@@ -11,7 +11,8 @@ export const metadata: Metadata = pageMetadata(
 
 export default function PrivacyPage() {
   return (
-    <ContentPage
+      <ContentPage
+        fullReload
         title="Privacy Policy"
         backHref={`${MASJIDLY_WEB_APP_URL}/settings`}
         backLabel="Back to settings"

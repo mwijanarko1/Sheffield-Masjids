@@ -61,8 +61,8 @@ export default function AboutPage() {
       </section>
       <nav data-sky="isha" className={`${styles.section} ${styles.links}`} aria-label="Related information">
         <Link href="/contact">Contact</Link>
-        <Link href="/privacy">Privacy policy</Link>
-        <Link href="/terms">Terms</Link>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms</a>
         <Link href="/#get-app">Get the app</Link>
       </nav>
     </SkyPage>

@@ -5,29 +5,44 @@ import { ChevronDown, Globe, Menu } from "lucide-react";
 import { MASJIDLY_MODERN_SKIES } from "@/lib/masjidly-theme";
 import { MASJIDLY_WEB_APP_URL } from "@/lib/site";
 import { ABOUT_NAV, FOOTER_NAV, PRIMARY_NAV, RESOURCES_NAV, TRAILING_NAV } from "@/lib/site-nav";
+import { isLegalPagePath } from "@/lib/legal-page-path";
 import styles from "./marketing.module.css";
 import NavBar from "./NavBar";
 import StoreLinks from "./StoreLinks";
 
+// SAFETY: These entries use CSS custom property names and string values from the theme.
 const skyVariables = Object.fromEntries(
   Object.entries(MASJIDLY_MODERN_SKIES).map(([prayer, { sky }]) => [`--sky-${prayer}`, sky]),
 ) as CSSProperties;
 
-function Brand() {
+function SiteLink({ href, children, className, prefetch, fullReload = false }: {
+  href: string;
+  children: ReactNode;
+  className?: string;
+  prefetch?: false;
+  fullReload?: boolean;
+}) {
+  // A document keeps its CSP on client navigation. Crossing into or out of a
+  // legal page needs a new document because its frame policy is stricter.
+  if (fullReload || isLegalPagePath(href)) return <a href={href} className={className}>{children}</a>;
+  return <Link href={href} className={className} prefetch={prefetch}>{children}</Link>;
+}
+
+function Brand({ fullReload }: { fullReload: boolean }) {
   return (
-    <Link href="/" className={styles.brand}>
+    <SiteLink href="/" className={styles.brand} fullReload={fullReload}>
       <Image src="/masjidly/app-icon.png" alt="" width={28} height={28} />
       Masjidly
-    </Link>
+    </SiteLink>
   );
 }
 
 /** The floating navigation, shared by every page. */
-export function SiteNav() {
+export function SiteNav({ fullReload = false }: { fullReload?: boolean } = {}) {
   const toLink = (item: { href: string; label: string }) => (
-    <Link key={item.href} href={item.href} prefetch={false}>
+    <SiteLink key={item.href} href={item.href} prefetch={false} fullReload={fullReload}>
       {item.label}
-    </Link>
+    </SiteLink>
   );
   const aboutLinks = ABOUT_NAV.map(toLink);
   const links = PRIMARY_NAV.map(toLink);
@@ -36,7 +51,7 @@ export function SiteNav() {
 
   return (
     <NavBar>
-      <Brand />
+      <Brand fullReload={fullReload} />
 
       <nav className={styles.navLinks} aria-label="Main navigation">
         <button type="button" className={`${styles.resourcesButton} ${styles.aboutButton}`} popoverTarget="about-menu">
@@ -91,13 +106,13 @@ export function SiteNav() {
   );
 }
 
-function SiteFooter() {
+function SiteFooter({ fullReload }: { fullReload: boolean }) {
   return (
     <footer className={styles.footer}>
       <div className={styles.footerInner}>
         <div className={styles.footerTop}>
           <div className={styles.footerBrand}>
-            <Brand />
+            <Brand fullReload={fullReload} />
             <p>Adhan and iqamah times as your mosque publishes them.</p>
           </div>
           {FOOTER_NAV.map((group) => (
@@ -106,9 +121,9 @@ function SiteFooter() {
               <ul>
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} prefetch={false}>
+                    <SiteLink href={link.href} prefetch={false} fullReload={fullReload}>
                       {link.label}
-                    </Link>
+                    </SiteLink>
                   </li>
                 ))}
               </ul>
@@ -142,20 +157,22 @@ export default function MarketingShell({
   children,
   header = true,
   footer = true,
+  fullReload = false,
 }: {
   children: ReactNode;
   header?: boolean;
   footer?: boolean;
+  fullReload?: boolean;
 }) {
   return (
     <div className={styles.site} style={skyVariables}>
       {header ? (
         <header>
-          <SiteNav />
+          <SiteNav fullReload={fullReload} />
         </header>
       ) : null}
       <main>{children}</main>
-      {footer ? <SiteFooter /> : null}
+      {footer ? <SiteFooter fullReload={fullReload} /> : null}
     </div>
   );
 }
