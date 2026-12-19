@@ -258,3 +258,13 @@ Batley/Dewsbury/Scunthorpe are the three iOS "Salaah Times" apps (Dewsbury and B
 - Read the exact discovered component path. Do not guess a subdirectory.
 - ImageMagick is not assumed. Use Pillow (`python3` + `PIL`) for lossless RGBA conversion.
 - Mosque PDF/HTML months from the same publisher vary: case-insensitive day names, strip `*` date affixes (`*16`, `16*`), and resolve Maghrib/Isha jamaat by min/max of the last two times rather than a fixed column index.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
