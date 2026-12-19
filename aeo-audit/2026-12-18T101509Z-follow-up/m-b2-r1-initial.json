@@ -1,0 +1,11 @@
+{
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "k": "m",
+  "id": "B2",
+  "run": 1,
+  "prompt": "Can I use Sheffield Masjids without an app or account, and does it show jamaat times for individual mosques?",
+  "sentAt": "2026-12-18T10:21:48.715Z",
+  "blocked": true,
+  "note": "ReferenceError: s is not defined"
+}

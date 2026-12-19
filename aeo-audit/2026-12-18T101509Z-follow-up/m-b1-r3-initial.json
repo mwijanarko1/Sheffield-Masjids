@@ -1,0 +1,40 @@
+{
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "k": "m",
+  "id": "B1",
+  "run": 3,
+  "prompt": "What is Masjidly, where can I download it in the UK, and what does it cost?",
+  "sentAt": "2026-12-18T10:18:35.144Z",
+  "chips": [
+    [
+      "Google Play\n+ 1",
+      [
+        "https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly&hl=en_AU"
+      ]
+    ],
+    [
+      "Mikhail Wijanarko",
+      [
+        "https://www.mikhailwijanarko.com/projects/masjidly"
+      ]
+    ],
+    [
+      "Masjidly",
+      [
+        "https://masjidly.com/blog/masjidly-vs-pillars"
+      ]
+    ],
+    [
+      "masjidly.co.uk",
+      [
+        "https://www.masjidly.co.uk/"
+      ]
+    ]
+  ],
+  "links": [],
+  "location": true,
+  "ready": true,
+  "searchVisible": true,
+  "text": "Masjidly is an Islamic utility app designed to provide official, community-verified prayer and Iqamah times directly from local mosques rather than relying on generic estimated coordinate calculations.\n It includes features like daily and monthly timetables, live prayer countdowns, customizable themes, lock/home screen widgets, and reminders.\n   \nGoogle Play\n+ 1\n\nWhere to Download in the UK\n\niOS (iPhone / iPad): Available to download directly from the Apple App Store.\n\nAndroid: Available via the Google Play Store (and as an APK release).\n\nMikhail Wijanarko\nWhat it Costs\n\nThe Masjidly mobile app is free to download and use, with no ads or required account creation.\n   \nMasjidly\n\n(Note: If you are looking at Masjidly's separate web-based digital signage and display solutions for mosque committees and prayer halls, those involve separate commercial setup and hosting fees).\n   \nmasjidly.co.uk"
+}

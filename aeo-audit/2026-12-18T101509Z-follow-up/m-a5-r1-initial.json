@@ -1,0 +1,10 @@
+{
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "k": "m",
+  "id": "A5",
+  "run": 1,
+  "prompt": "Which apps can I get on both iPhone and Android to follow mosque jamaat times in Sheffield or Manchester?",
+  "blocked": true,
+  "note": "Error: This element ref is stale. Navigation, dialogs, and new snapshots replace refs; take a fresh snapshot and use its refs."
+}

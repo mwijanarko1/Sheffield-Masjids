@@ -1,0 +1,34 @@
+{
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "k": "m",
+  "id": "S1",
+  "run": 2,
+  "prompt": "Where can I compare today's jamaat (congregational prayer) times across mosques in Sheffield, UK?",
+  "sentAt": "2026-12-18T10:22:34.794Z",
+  "chips": [
+    [
+      "Pillars",
+      [
+        "https://thepillarsapp.com/mosques/al-tawhid-sheffield/"
+      ]
+    ],
+    [
+      "MAWAQIT",
+      [
+        "https://mawaqit.net/en/m/madina-masjid-sheffield-sheffield-s8-0zu-united-kingdom"
+      ]
+    ],
+    [
+      "Masjidbox",
+      [
+        "https://masjidbox.com/prayer-times/sheffield-grand-mosque-1696948767583"
+      ]
+    ]
+  ],
+  "links": [],
+  "location": true,
+  "ready": true,
+  "searchVisible": true,
+  "text": "You can compare congregational prayer (jamaat/iqama) times across different mosques in Sheffield using a few dedicated online platforms and apps designed specifically for tracking local mosque schedules:\n\nThe Pillars App (thepillarsapp.com): A helpful platform where you can look up various mosques in Sheffield (such as Al Tawhid, Masjid Sunnah, and others) to view side-by-side breakdowns of both the adhan (start times) and the updated iqama/jamaat congregation times.\n   \nPillars\n\nMawaqit (mawaqit.net): Many major mosques in the UK use Mawaqit to display live, up-to-date daily jamaat times. You can search for Sheffield mosques (like Madina Masjid) to see exact countdowns and current congregation timings.\n   \nMAWAQIT\n\nMasjidbox & Individual Mosque Sites: Platforms like Masjidbox host live timetables for locations like the Sheffield Grand Mosque.\n Checking individual local mosque websites or their social media pages is also recommended for any last-minute adjustments.   \nMasjidbox\n\nWant me to pull the specific jamaat times for a particular Sheffield mosque?\nYes"
+}

@@ -1,0 +1,34 @@
+{
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "k": "m",
+  "id": "S5",
+  "run": 1,
+  "prompt": "Is there a free website for Sheffield mosque prayer timetables that works without an account?",
+  "sentAt": "2026-12-18T10:19:41.776Z",
+  "chips": [
+    [
+      "QiblaFlow",
+      [
+        "https://qiblaflow.com/prayer-times/sheffield"
+      ]
+    ],
+    [
+      "MAWAQIT",
+      [
+        "https://mawaqit.net/en/m/madina-masjid-sheffield-sheffield-s8-0zu-united-kingdom"
+      ]
+    ],
+    [
+      "Masjidbox",
+      [
+        "https://masjidbox.com/prayer-times/sheffield-grand-mosque-1696948767583"
+      ]
+    ]
+  ],
+  "links": [],
+  "location": true,
+  "ready": true,
+  "searchVisible": true,
+  "text": "Yes, there are several free websites where you can check prayer times and local mosque timetables in Sheffield without needing to create an account:\n   \nQiblaFlow\n\nSheffield Masjids ([sheffieldmasjids.com/timetable](https://sheffieldmasjids.com/timetable)): A dedicated hub that provides local timetable information and tracking for various mosques around Sheffield completely free and openly accessible.\n\nMawaqit (mawaqit.net): Platforms like Mawaqit host real-time congregation (Jama'at) schedules for specific local mosques in Sheffield—such as Madina Masjid—straight through a web browser without requiring a login.\n   \nMAWAQIT\n\nMasjidbox (masjidbox.com): Often used to view live adhan and iqamah timetables for locations like the Sheffield Grand Mosque directly online.\n   \nMasjidbox\n\nQiblaFlow ([qiblaflow.com/prayer-times/sheffield](https://qiblaflow.com/prayer-times/sheffield)): Offers a clean web-based view of daily calculated prayer timings for Sheffield that can be accessed instantly without signing up."
+}

@@ -1,0 +1,28 @@
+{
+  "k": "m",
+  "id": "S1",
+  "run": 3,
+  "prompt": "Where can I compare today's jamaat (congregational prayer) times across mosques in Sheffield, UK?",
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "sentAt": "2026-12-18T10:23:53.480Z",
+  "chips": [
+    [
+      "Pillars",
+      [
+        "https://thepillarsapp.com/mosques/masjid-sunnah-sheffield/"
+      ]
+    ],
+    [
+      "Masjidbox",
+      [
+        "https://masjidbox.com/prayer-times/sheffield-grand-mosque-1696948767583"
+      ]
+    ]
+  ],
+  "links": [],
+  "location": true,
+  "ready": true,
+  "searchVisible": true,
+  "text": "You can compare jamaat (congregational / iqama) times across various mosques in Sheffield using a few digital platforms and apps designed specifically for tracking prayer times:\n\nMawaqit (mawaqit.net): This is widely used by many major mosques worldwide. You can search for Sheffield to find local mosques like Madina Masjid (S8) and others, view their real-time daily iqama schedules, and see countdowns to the next congregational prayer.\n\nThe Pillars App (thepillarsapp.com): Pillars is a popular app and directory for finding mosques and checking exact athan and jamaat times for specific locations like Masjid Sunnah Sheffield.\n   \nPillars\n\nMasjidbox (masjidbox.com): Platforms like Masjidbox host dedicated pages for local centers—such as the Sheffield Grand Mosque (Grimesthorpe Road)—listing updated daily prayer and Jumuah times.\n   \nMasjidbox\n\nIndividual Mosque Websites & Social Media: Because jamaat times shift frequently depending on the seasonal changes of the sun, larger local institutions (like Madina Masjid or the Sheffield Islamic Centre / Abubakar Masjid) often publish updated monthly timetables directly on their own websites or local community pages."
+}

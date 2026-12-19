@@ -1,0 +1,11 @@
+{
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "k": "m",
+  "id": "A2",
+  "run": 1,
+  "prompt": "What are the best alternatives to Pillars for following my local UK mosque’s jamaat times?",
+  "sentAt": "2026-12-18T10:20:06.946Z",
+  "blocked": true,
+  "note": "ReferenceError: s is not defined"
+}

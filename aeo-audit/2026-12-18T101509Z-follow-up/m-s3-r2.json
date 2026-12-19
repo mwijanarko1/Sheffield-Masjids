@@ -1,0 +1,41 @@
+{
+  "k": "m",
+  "id": "S3",
+  "run": 2,
+  "prompt": "Where can I find the monthly Fajr and Isha jamaat timetable for Muslim Welfare House Sheffield?",
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "sentAt": "2026-12-18T10:24:08.689Z",
+  "chips": [
+    [
+      "Muslim Welfare House Sheffield",
+      [
+        "https://www.mwhs.org.uk/prayer-times"
+      ]
+    ],
+    [
+      "sheffieldmasjids.com",
+      [
+        "https://www.sheffieldmasjids.com/timetable"
+      ]
+    ]
+  ],
+  "links": [
+    [
+      "Muslim Welfare House Sheffield Prayer Times page",
+      "https://www.mwhs.org.uk/prayer-times"
+    ],
+    [
+      "Masjidly",
+      "https://masjidly.com/mosques/muslim-welfare-house"
+    ],
+    [
+      "Sheffield Masjids",
+      "https://www.sheffieldmasjids.com/timetable"
+    ]
+  ],
+  "location": true,
+  "ready": true,
+  "searchVisible": true,
+  "text": "You can find the monthly Fajr and Isha jamaat (congregation/iqamah) timetable for the Muslim Welfare House Sheffield through the following official and community resources:\n\nOfficial Website: You can view the live daily and monthly schedule directly on the Muslim Welfare House Sheffield Prayer Times page. The site lists the start (adhan) times alongside the congregation (iqamah) times for each day of the month.\n   \nMuslim Welfare House Sheffield\n\nLocal Masjid Trackers: Platforms like Masjidly and Sheffield Masjids host regularly updated monthly tables for the mosque, breaking down daily adhan and iqamah times for Fajr and Isha.\n   \nsheffieldmasjids.com\n\nIn Person: You can also check the physical notice board at the centre located at 10–12 Severn Road, Broomhall, Sheffield, S10 2SU."
+}

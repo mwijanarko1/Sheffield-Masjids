@@ -1,0 +1,48 @@
+{
+  "engine": "ChatGPT · Web search",
+  "date": "2026-12-18",
+  "k": "c",
+  "id": "A1",
+  "run": 6,
+  "prompt": "Which apps show the actual jamaat or iqamah times published by UK mosques?",
+  "sentAt": "2026-12-18T10:24:55.620Z",
+  "links": [
+    [
+      "Google Play",
+      "https://play.google.com/store/apps/details?id=uk.itjustworks.masjidtimetable&utm_source=chatgpt.com"
+    ],
+    [
+      "App Store",
+      "https://apps.apple.com/gb/app/mizan-muslim-companion/id6790125958?utm_source=chatgpt.com"
+    ],
+    [
+      "Official website",
+      "https://thepillarsapp.com/mosque-prayer-times?utm_source=chatgpt.com"
+    ],
+    [
+      "App Store",
+      "https://apps.apple.com/gb/app/mosq-mosque-prayer-times/id6836492929?utm_source=chatgpt.com"
+    ],
+    [
+      "Google Play",
+      "https://play.google.com/store/apps/details?id=com.masjid247.app&utm_source=chatgpt.com"
+    ],
+    [
+      "Google Play",
+      "https://play.google.com/store/apps/details?id=com.si.mynamaz&utm_source=chatgpt.com"
+    ]
+  ],
+  "ready": true,
+  "sourceLabels": [
+    "Open sidebar",
+    "Open Şehir ve Ülke Namaz Vakitleri | İbadet Vakti",
+    "Open ‎Mizan: Prayer Times & Quran App - App Store",
+    "Open ‎Pillars: Prayer Times & Qibla App - App Store",
+    "Open ‎IslamGuide: Prayer Times Quran App - App Store",
+    "Open ‎Makki Muslim Society App - App Store",
+    "Open ‎Namaz: Prayer Times & Qibla App - App Store",
+    "View sources"
+  ],
+  "text": "Which apps show the actual jamaat or iqamah times published by UK mosques?\n\nThere are now several UK apps specifically designed to show the actual Jamaat/Iqamah times published by individual mosques, rather than prayer times calculated using a Fajr/Isha calculation method.\n\nThese are the ones worth looking at.\n\nBest apps for actual UK mosque Jamaat times\n \n\n1. \nMasjid Timetable\n\nStrong option for Android\n\nOver 1,300 UK mosques listed.\n\nShows published beginning and Jamaat times.\n\nClearly distinguishes published times from calculated times.\n\nMonthly timetable, reminders and widgets.\n\nAndroid · Google Play\n\nApps on Google Play\n \n\n2. \nMizan – Muslim Companion\n\nStrong option for iPhone\n\nUses actual local UK mosque timetables.\n\nShows Adhan and Jamaat separately.\n\nGets timetable information from mosque websites and published timetables.\n\nIncludes Jumu'ah times and Jamaat reminders.\n\niPhone · App Store\n\nApp Store\n \n\n3. \nPillars\n\nMosque-specific Athan and Iqamah times.\n\nSupports participating UK mosques.\n\nIncludes Jumu'ah times.\n\nShows mosque times alongside your normal calculated prayer times.\n\niPhone · Official website\n\nPillars\n \n\n4. \nMosq\n\nShows mosque-published beginning and Jamaat times.\n\nCurrently has Jamaat coverage in Tower Hamlets, Newham and Redbridge.\n\nMosque search, Jumu'ah and reminders.\n\niPhone · App Store\n\nApp Store\n \n\n5. \nMasjid 24/7\n\nUses actual mosque-published timetables.\n\nCovers UK towns including Preston, Blackburn, Bolton, Manchester and Bradford.\n\nShows multiple mosques and their Jamaat times.\n\nHome-screen and lock-screen widgets.\n\nAndroid · Google Play\n\nApps on Google Play\n \n\n6. \nMy Namaz\n\nPublished beginning and Jamaat times.\n\nVerified UK mosque directory.\n\nShows when each mosque's timetable was last verified.\n\nOffline timetable and reminders.\n\nAndroid · Google Play\n\nApps on Google Play\nAn important distinction\n\nMany popular apps, including Muslim Pro and generic Athan apps, primarily calculate prayer start times. That does not necessarily tell you when your local mosque actually starts congregational prayer.\n\nLook for these two separate entries:\n\nBeginning / Start: When the prayer time enters.\n\nJamaat / Iqamah: When the congregation actually stands for prayer.\n\nAlso, check that the app identifies the mosque's own published timetable as its source.\n\nMy recommendation\n\nI'd start with Masjid Timetable on Android or Mizan on iPhone. Both explicitly focus on actual UK mosque timetables.\n\nOne question: Are you using an iPhone or Android?\n\nI can also check which of these apps actually covers mosques in Stoke-on-Trent, rather than just listing the mosques in its directory.\n\nChatGPT is AI and can make mistakes.",
+  "panelLinks": []
+}

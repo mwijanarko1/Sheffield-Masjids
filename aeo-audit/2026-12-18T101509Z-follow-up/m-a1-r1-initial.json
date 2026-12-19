@@ -1,0 +1,10 @@
+{
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "k": "m",
+  "id": "A1",
+  "run": 1,
+  "prompt": "Which apps show the actual jamaat or iqamah times published by UK mosques?",
+  "blocked": true,
+  "note": "Error: Preview automation type timed out after 4499ms."
+}

@@ -1,0 +1,24 @@
+{
+  "engine": "ChatGPT · Web search",
+  "date": "2026-12-18",
+  "k": "c",
+  "id": "S4",
+  "run": 3,
+  "prompt": "Which website shows mosque-specific adhan and jamaat side by side in Sheffield, UK?",
+  "sentAt": "2026-12-18T10:22:44.948Z",
+  "links": [
+    [
+      "Sheffield Masjids – Compare Prayer Times",
+      "https://www.sheffieldmasjids.com/compare?utm_source=chatgpt.com"
+    ],
+    [
+      "Masjidly Compare",
+      "https://web.masjidly.com/compare?utm_source=chatgpt.com"
+    ]
+  ],
+  "ready": true,
+  "sourceLabels": [
+    "Open sidebar"
+  ],
+  "text": "Which website shows mosque-specific adhan and jamaat side by side in Sheffield, UK?\n\nThe website you're looking for is \nSheffield Masjids, powered by Masjidly.\n\nDirect link: Sheffield Masjids – Compare Prayer Times\n\nIt displays:\n\nAdhan (prayer start time).\n\nIqamah / Jamaat (congregational prayer time).\n\nIndividual mosque timings side by side.\n\nComparisons between different Sheffield mosques.\n\nYou can also visit Masjidly Compare.\n\nThis is exactly the kind of comparison you're describing.\n\nChatGPT is AI and can make mistakes."
+}

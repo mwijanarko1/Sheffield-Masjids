@@ -1,0 +1,48 @@
+{
+  "prompt": "What is Masjidly, where can I download it in the UK, and what does it cost?",
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "run": 1,
+  "chips": [
+    [
+      "Google Play\n+ 1",
+      [
+        "https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly&hl=en_AU"
+      ]
+    ],
+    [
+      "App Store - Apple",
+      [
+        "https://apps.apple.com/gb/app/masjidly-masjid-prayer-times/id6767841833"
+      ]
+    ],
+    [
+      "masjidly.com",
+      [
+        "https://masjidly.com/"
+      ]
+    ],
+    [
+      "masjidly.com",
+      [
+        "https://masjidly.com/"
+      ]
+    ],
+    [
+      "masjidly.co.uk",
+      [
+        "https://www.masjidly.co.uk/"
+      ]
+    ]
+  ],
+  "links": [
+    [
+      "masjidly.com",
+      "https://masjidly.com/"
+    ]
+  ],
+  "location": true,
+  "ready": true,
+  "searchVisible": true,
+  "text": "Masjidly is a mobile and web application designed to help Muslims track official prayer times (both Adhan and Iqamah / Jama'at times) directly from the specific timetables published by local mosques, rather than relying on generic calculated times.\n It includes features like mosque comparison, live countdowns to the next prayer, Qibla direction, lock/home screen widgets, and notifications for Iqamah schedule changes.\n   \nGoogle Play\n+ 1\n\nWhere to Download in the UK\n\nYou can download the mobile app across major app stores:\n\nApple App Store: Search for \"Masjid Prayer Times\" (developed by Mikhail Wijanarko / published as Masjidly) for iOS devices (iPhone and iPad).\n   \nApp Store - Apple\n\nGoogle Play Store: Search for \"Masjidly\" or \"Masjid Prayer Times\" for Android devices.\n\nWeb App: You can also access it directly via browser at masjidly.com without needing to download anything.\n   \nmasjidly.com\n\nWhat Does It Cost?\n\nApp Users: The mobile and web app is completely free to use, contains no ads, and does not require you to create an account.\n   \nmasjidly.com\n\nMosques / Signage Displays: If a mosque or organization is looking to use Masjidly's CMS display software for TVs and physical screens inside a building, hosting plans typically start around £9 to £69 a month depending on the setup and features required.\n   \nmasjidly.co.uk"
+}

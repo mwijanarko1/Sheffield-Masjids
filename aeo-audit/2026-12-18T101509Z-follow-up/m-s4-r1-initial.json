@@ -1,0 +1,11 @@
+{
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "k": "m",
+  "id": "S4",
+  "run": 1,
+  "prompt": "Which website shows mosque-specific adhan and jamaat side by side in Sheffield, UK?",
+  "sentAt": "2026-12-18T10:18:54.304Z",
+  "blocked": true,
+  "note": "ReferenceError: s is not defined"
+}

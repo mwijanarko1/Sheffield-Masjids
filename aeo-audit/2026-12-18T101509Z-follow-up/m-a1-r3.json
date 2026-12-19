@@ -1,0 +1,40 @@
+{
+  "k": "m",
+  "id": "A1",
+  "run": 3,
+  "prompt": "Which apps show the actual jamaat or iqamah times published by UK mosques?",
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "sentAt": "2026-12-18T10:23:45.207Z",
+  "chips": [
+    [
+      "mawaqit.net\n+ 1",
+      [
+        "https://www.mawaqit.net/"
+      ]
+    ],
+    [
+      "Pillars",
+      [
+        "https://thepillarsapp.com/mosque-prayer-times"
+      ]
+    ],
+    [
+      "my-masjid.com",
+      [
+        "https://my-masjid.com/"
+      ]
+    ],
+    [
+      "Google Play",
+      [
+        "https://play.google.com/store/apps/details?id=io.masjid.times&hl=en_GB"
+      ]
+    ]
+  ],
+  "links": [],
+  "location": true,
+  "ready": true,
+  "searchVisible": true,
+  "text": "Several reliable apps are used in the UK to track the actual, verified jamaat and iqamah times published directly by local mosques rather than relying solely on generic mathematical calculations:\n\nMAWAQIT: One of the most widely adopted platforms globally and across the UK. It syncs directly with participating mosques' official timetables.\n If a mosque updates its congregational times (or has multiple jamaat times), it updates live on the app.\n   \nmawaqit.net\n+ 1\n\nPillars: A popular, ad-free prayer app that features a dedicated \"Mosque Times\" section for the UK and other regions.\n It allows you to select your local masjid and view its exact athan and iqama times right alongside your standard personal prayer times.\n   \nPillars\n\nMy-Masjid: Used by many communities and local mosques to broadcast their official timetables.\n It lets users check accurate, committee-managed iqamah schedules and announcements directly from their phones.\n   \nmy-masjid.com\n\nMasjid Times: A UK-focused app designed specifically to display actual prayer timetables, locations, and direct contact details for hundreds of mosques around the country.\n   \nGoogle Play\n\nNote: Availability can sometimes depend on whether your specific local mosque actively manages and updates its schedule on a given app's platform."
+}

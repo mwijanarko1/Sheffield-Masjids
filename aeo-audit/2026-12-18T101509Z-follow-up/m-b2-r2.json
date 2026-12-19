@@ -1,0 +1,28 @@
+{
+  "k": "m",
+  "id": "B2",
+  "run": 2,
+  "prompt": "Can I use Sheffield Masjids without an app or account, and does it show jamaat times for individual mosques?",
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "sentAt": "2026-12-18T10:24:50.882Z",
+  "chips": [
+    [
+      "Masjidly",
+      [
+        "https://masjidly.com/about"
+      ]
+    ],
+    [
+      "Google Play\n+ 1",
+      [
+        "https://play.google.com/store/apps/details?id=net.apptimist.mosqueapp"
+      ]
+    ]
+  ],
+  "links": [],
+  "location": true,
+  "ready": true,
+  "searchVisible": true,
+  "text": "Whether you can check prayer and jamaat times without an app or account depends on the specific platform or masjid you are looking at:\n\nWithout an App or Account: Platforms like Masjidly allow you to view daily prayer and iqamah (jamaat) times directly on their web app without needing to download an application or sign up for an account.\n Similarly, many individual masjids in Sheffield (such as the Sheffield Grand Mosque or Madina Masjid) publish their monthly timetables directly on their official websites, which you can check using a standard web browser.   \nMasjidly\n\nIndividual Masjid Times: Yes, platforms that track local mosques (or apps dedicated to specific Sheffield mosques like the Sheffield Grand Mosque or Masjid Risalah/The Message) are designed to show specific jamaat/iqamah times for individual mosques.\n Because different masjids in Sheffield often hold congregational prayers at slightly different times, these services pull or display distinct schedules for each location.\n   \nGoogle Play\n+ 1"
+}

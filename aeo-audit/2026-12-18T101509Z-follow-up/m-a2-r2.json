@@ -1,0 +1,46 @@
+{
+  "k": "m",
+  "id": "A2",
+  "run": 2,
+  "prompt": "What are the best alternatives to Pillars for following my local UK mosque’s jamaat times?",
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "sentAt": "2026-12-18T10:24:27.319Z",
+  "chips": [
+    [
+      "Muslim Now",
+      [
+        "https://www.muslimnow.app/blog/best-muslim-apps-2026"
+      ]
+    ],
+    [
+      "Tasleem AI",
+      [
+        "https://tasleem.ai/best-islamic-apps/"
+      ]
+    ],
+    [
+      "prayertimes.dev\n+ 2",
+      [
+        "https://prayertimes.dev/"
+      ]
+    ],
+    [
+      "Google Play\n+ 1",
+      [
+        "https://play.google.com/store/apps/details?id=io.masjid.times&hl=en_GB"
+      ]
+    ],
+    [
+      "BetterMuslim\n+ 1",
+      [
+        "https://bettermuslim.net/blog/best-islamic-apps/"
+      ]
+    ]
+  ],
+  "links": [],
+  "location": true,
+  "ready": true,
+  "searchVisible": true,
+  "text": "If you love the clean, minimalist design of Pillars but want better integration with local UK mosque jamaat times, several alternatives fit different needs:\n   \nMuslim Now\n\n1. MAWAQIT\n\nBest for: Direct mosque jamaat schedules.\n\nWhy it works: MAWAQIT is a global, non-profit platform heavily used by mosques across the UK and Europe.\n If your local mosque uses MAWAQIT screens in their hall, the app displays their exact live jamaat times rather than just calculated start times.\n   \nTasleem AI\n\n2. PrayerTimes.dev (or local UK Web Apps)\n\nBest for: UK-specific city timings and crowd-sourced PDF timetables.\n\nWhy it works: This platform is tailored specifically to UK regions and major cities.\n It allows users or committee members to upload local mosque PDF timetables so that daily jamaat adjustments are accurately reflected.\n\nprayertimes.dev\n+ 2\n3. Masjid Times / MasjidConnect\n\nBest for: Finding nearby UK mosques and viewing official announcements.\n\nWhy it works: Apps like Masjid Times focus heavily on listing UK-specific prayer rooms and local mosques, providing phone numbers, map directions, and direct congregation details.\n\nGoogle Play\n+ 1\n4. Tasleem or BetterMuslim\n\nBest for: Clean, ad-free habit tracking similar to Pillars.\n\nWhy it works: If your main reason for using Pillars was the distraction-free, ad-free interface for tracking prayers, these alternatives offer modern trackers, widget support, and daily routines without cluttered ads.\n\nBetterMuslim\n+ 1\n\nWould you like help finding out if your specific local UK mosque uses a dedicated platform like MAWAQIT or a published PDF timetable?"
+}

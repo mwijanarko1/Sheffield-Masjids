@@ -1,0 +1,616 @@
+{
+  "production": [
+    {
+      "canonical": "https://masjidly.com",
+      "comparisonLinks": [
+        [
+          "Compare",
+          "/compare"
+        ],
+        [
+          "Compare",
+          "/compare"
+        ],
+        [
+          "",
+          "/compare"
+        ],
+        [
+          "",
+          "/compare"
+        ],
+        [
+          "Compare Sheffield mosques",
+          "/compare"
+        ],
+        [
+          "Compare mosques",
+          "/compare"
+        ]
+      ],
+      "excerpt": "MasjidlyAboutAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsContactGet the appDownload on theApp StoreGet it onGoogle PlayOpen theWeb appAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsMoreContactYour mosque's times. Not a calculation.See the adhan and iqamah exactly as your mosque publishes them.Find my mosqueDownload on theApp StoreGet it onGoogle PlayFriday 18 December9 Rajab 14488:14AMDuha: 8:29AM - 11:47AMSunriseFSJAMIMuslim Welfare HouseMasjid RisalahAndalus Community CentreTap a prayer, the circle or a mosque to try itSunrise at Muslim Welfare House: 8:14amReal timetables from real mosquesPlus 142 city calendars where one official timetable covers the whole city.482 mosques339 cities covered27 countries6th of October City Prayer TimesAl KalaamAl-Ihsaan AcademyAswan Prayer TimesBirmingham Central MosqueCentral Mosque BlackpoolDarussalam Masjid & Cultural CentreFinsbury Park MosqueHalesowen/Dudley Yemeni Community AssociationIslamic Center of Lincoln ParkIzmir Prayer TimesKhafji Prayer TimesLozells Central MosqueMakki MasjidMasjid Al HikmaMasjid As-Sunnah (Albaseerah)Masjid Eesa Ibn MaryamMasjid RashideenMasjid Zeenatul IslamMuhammadi MasjidPadang Prayer TimesSalahuddin MasjidSomers Town MosqueTuzla Prayer TimesFind your mosqueRequest a mosquePrayer times, redesigned and simplified.Press a prayer. The sky follows.FFajr6:06amSSunrise8:14amJJummah12:45pmAAsr1:33pmMMaghr",
+      "final": "https://masjidly.com/",
+      "headings": [
+        "Your mosque's times. Not a calculation.",
+        "Real timetables from real mosques",
+        "Prayer times, redesigned and simplified.",
+        "Your mosques, open in tabs.",
+        "The full month timetable, one tap away.",
+        "Find the iqamah you can make.",
+        "Widgets show your next prayer without opening the app.",
+        "Pray first. Scroll later.",
+        "Mosque prayer times around the world",
+        "What people say",
+        "Frequently asked questions",
+        "Be there for the iqamah.",
+        "Prayer times",
+        "Resources",
+        "Masjidly",
+        "Legal"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "start": "https://masjidly.com/",
+      "status": 200,
+      "tableRows": 6,
+      "textFlags": {
+        "adhan": true,
+        "december": true,
+        "jamaat": true,
+        "jummah": false,
+        "loading": false,
+        "workerLimit": false
+      },
+      "title": "Masjidly | Prayer Times from Your Local Masjid",
+      "xRobots": null
+    },
+    {
+      "canonical": "https://masjidly.com/faq",
+      "comparisonLinks": [
+        [
+          "Compare",
+          "/compare"
+        ],
+        [
+          "Compare",
+          "/compare"
+        ],
+        [
+          "Compare Sheffield mosques",
+          "/compare"
+        ],
+        [
+          "Compare mosques",
+          "/compare"
+        ]
+      ],
+      "excerpt": "MasjidlyAboutAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsContactGet the appDownload on theApp StoreGet it onGoogle PlayOpen theWeb appAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsMoreContactFrequently asked questionsWhere do the prayer times come from?From timetables that each mosque publishes. They are not calculated from your location. When a mosque has not published a time, we do not guess one.Why do some cities show one calendar instead of many mosques?Some countries publish a single official timetable per city rather than per mosque. Those entries are labelled as city prayer times and list adhan times only, since no per-mosque congregation times are published.What is the difference between adhan and iqamah?Adhan marks the start of the prayer time. Iqamah is when the congregation stands to pray.Why do two mosques in the same city show different times?Each mosque sets its own congregation times, and some follow different methods for adhan times. Compare Sheffield mosques to see the differences.Do I need the app?No. You can read today's prayer times on the web without installing anything or signing in. The app adds reminders, widgets and offline access.Is Masjidly free?Yes. It is free, has no ads and needs no account. Get it for iPhone or Android.Is my mosque included?Search the mosque directory by name or city. If your mosque is missing, send us its published time",
+      "final": "https://masjidly.com/faq",
+      "headings": [
+        "Frequently asked questions",
+        "Where do the prayer times come from?",
+        "Why do some cities show one calendar instead of many mosques?",
+        "What is the difference between adhan and iqamah?",
+        "Why do two mosques in the same city show different times?",
+        "Do I need the app?",
+        "Is Masjidly free?",
+        "Is my mosque included?",
+        "A time looks wrong. What should I do?",
+        "Prayer times",
+        "Resources",
+        "Masjidly",
+        "Legal"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "start": "https://masjidly.com/faq",
+      "status": 200,
+      "tableRows": 0,
+      "textFlags": {
+        "adhan": true,
+        "december": false,
+        "jamaat": true,
+        "jummah": false,
+        "loading": false,
+        "workerLimit": false
+      },
+      "title": "Prayer Times and Masjidly App FAQs",
+      "xRobots": null
+    },
+    {
+      "final": "https://masjidly.com/robots.txt",
+      "rules": "User-Agent: *\nAllow: /\n\nSitemap: https://masjidly.com/sitemap.xml\n",
+      "start": "https://masjidly.com/robots.txt",
+      "status": 200,
+      "xRobots": null
+    },
+    {
+      "count": 1073,
+      "final": "https://masjidly.com/sitemap.xml",
+      "priority": [
+        "https://masjidly.com/compare",
+        "https://masjidly.com/compare/gb/sheffield",
+        "https://masjidly.com/cities/gb/sheffield",
+        "https://masjidly.com/mosques/baitul-mukarram-sheffield",
+        "https://masjidly.com/mosques/didsbury-mosque",
+        "https://masjidly.com/mosques/jamia-masjid-usmania-sheffield",
+        "https://masjidly.com/mosques/madina-masjid-sheffield",
+        "https://masjidly.com/mosques/masjid-al-huda-sheffield",
+        "https://masjidly.com/mosques/masjid-sunnah-sheffield",
+        "https://masjidly.com/mosques/muslim-welfare-house"
+      ],
+      "start": "https://masjidly.com/sitemap.xml",
+      "status": 200,
+      "xRobots": null
+    },
+    {
+      "canonical": "https://masjidly.com/cities/gb/sheffield",
+      "comparisonLinks": [
+        [
+          "Compare",
+          "/compare"
+        ],
+        [
+          "Compare",
+          "/compare"
+        ],
+        [
+          "Compare iqamah and Jumu'ah prayer times in Sheffield",
+          "/compare/gb/sheffield"
+        ],
+        [
+          "Compare mosques",
+          "/compare"
+        ]
+      ],
+      "excerpt": "MasjidlyAboutAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsContactGet the appDownload on theApp StoreGet it onGoogle PlayOpen theWeb appAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsMoreContact← All cities and mosquesSheffield mosques and prayer timesFind adhan and iqamah schedules for 21 mosques in Sheffield, United Kingdom. Choose below for daily adhan times, monthly timetables and, for mosques, congregation times and location.Compare iqamah and Jumu'ah prayer times in SheffieldRequest a mosque in SheffieldAl-Huda AcademyAl Huda Academy, Ouseburn Croft, Darnall, Sheffield S9 3FYMonthly timetable for Al-Huda AcademyAl-Rahman Mosque3 Gower St, Sheffield S4 7HAMonthly timetable for Al-Rahman MosqueAndalus Community Centre43 Townhead Street, Sheffield S1 2EB, United KingdomMonthly timetable for Andalus Community CentreAt-Taqwa Mosque Sheffield31-33 Andover Street, Sheffield S3 9EP, United KingdomMonthly timetable for At-Taqwa Mosque SheffieldBaitul Mukarram Jame Masjid358 London Rd, Highfield, Sheffield S2 4NB, United KingdomMonthly timetable for Baitul Mukarram Jame MasjidDar Ul Uloom Siddiqia Masjid24 Burngreave Rd, Sheffield S3 9DDMonthly timetable for Dar Ul Uloom Siddiqia MasjidFatima Community Centre105 Brunswick Road, Sheffield S3 9LQ, United KingdomMonthly timetable for Fatima Community CentreFirth Park Cultural Centre121 Bevercotes Road, Sheffield S5 6HBMonthly t",
+      "final": "https://masjidly.com/cities/gb/sheffield",
+      "headings": [
+        "Sheffield mosques and prayer times",
+        "Al-Huda Academy",
+        "Al-Rahman Mosque",
+        "Andalus Community Centre",
+        "At-Taqwa Mosque Sheffield",
+        "Baitul Mukarram Jame Masjid",
+        "Dar Ul Uloom Siddiqia Masjid",
+        "Fatima Community Centre",
+        "Firth Park Cultural Centre",
+        "Hanfia Masjid and Islamic Cultural Centre",
+        "Jamia Masjid & Usmania Education Centre",
+        "Jamia Masjid Ghausia",
+        "Madina Masjid Sheffield",
+        "Masjid al Huda Sheffield",
+        "Masjid Quba Education Centre",
+        "Masjid Risalah",
+        "Masjid Sunnah Sheffield",
+        "Masjid Umar (YMA)",
+        "Muslim Welfare House Sheffield",
+        "Sheffield Grand Mosque"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "start": "https://masjidly.com/cities/gb/sheffield",
+      "status": 200,
+      "tableRows": 0,
+      "textFlags": {
+        "adhan": true,
+        "december": false,
+        "jamaat": true,
+        "jummah": true,
+        "loading": false,
+        "workerLimit": false
+      },
+      "title": "Sheffield Mosques & Prayer Times | Masjidly",
+      "xRobots": null
+    },
+    {
+      "canonical": "https://masjidly.com/cities/gb/manchester",
+      "comparisonLinks": [
+        [
+          "Compare",
+          "/compare"
+        ],
+        [
+          "Compare",
+          "/compare"
+        ],
+        [
+          "Compare iqamah and Jumu'ah prayer times in Manchester",
+          "/compare/gb/manchester"
+        ],
+        [
+          "Compare mosques",
+          "/compare"
+        ]
+      ],
+      "excerpt": "MasjidlyAboutAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsContactGet the appDownload on theApp StoreGet it onGoogle PlayOpen theWeb appAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsMoreContact← All cities and mosquesManchester mosques and prayer timesFind adhan and iqamah schedules for 16 mosques in Manchester, United Kingdom. Choose below for daily adhan times, monthly timetables and, for mosques, congregation times and location.Compare iqamah and Jumu'ah prayer times in ManchesterRequest a mosque in ManchesterAl Furqan Islamic CentreManchester, United KingdomMonthly timetable for Al Furqan Islamic CentreAl-Falah Mosque & Islamic Centre96 Heywood St, Cheetham Hill, Manchester M8 0DT, United KingdomMonthly timetable for Al-Falah Mosque & Islamic CentreAl-Sunnah Mosque Manchester13 Winterford Road, Cheetham Hill, Manchester M8 9PB, United KingdomMonthly timetable for Al-Sunnah Mosque ManchesterBritish Muslim Heritage CentreCollege Road, Manchester M16 8BP, United KingdomMonthly timetable for British Muslim Heritage CentreCheadle Masjid377 Wilmslow Road, Heald Green, Cheadle SK8 3NP, United KingdomMonthly timetable for Cheadle MasjidDidsbury Mosque271 Burton Rd, Manchester M20 2WA, United KingdomMonthly timetable for Didsbury MosqueEccles Mosque (Eccles & Salford Islamic Society)5 Liverpool Road, Eccles, Salford M30 0WB, United KingdomMonthly timetable for Eccles Mosque ",
+      "final": "https://masjidly.com/cities/gb/manchester",
+      "headings": [
+        "Manchester mosques and prayer times",
+        "Al Furqan Islamic Centre",
+        "Al-Falah Mosque & Islamic Centre",
+        "Al-Sunnah Mosque Manchester",
+        "British Muslim Heritage Centre",
+        "Cheadle Masjid",
+        "Didsbury Mosque",
+        "Eccles Mosque (Eccles & Salford Islamic Society)",
+        "Khizra Mosque & Community Centre",
+        "Madina Masjid (Levenshulme, UKIM)",
+        "Makki Masjid & Islamic Centre",
+        "Manchester Central Mosque",
+        "Manchester Jame Masjid",
+        "Masjid Bilal (Cheetham Hill)",
+        "Masjid e Iqbal (Cheetham Hill)",
+        "Masjid-E-Hidayah (Chorlton)",
+        "Nimrah Masjid (Levenshulme)",
+        "Prayer times",
+        "Resources",
+        "Masjidly"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "start": "https://masjidly.com/cities/gb/manchester",
+      "status": 200,
+      "tableRows": 0,
+      "textFlags": {
+        "adhan": true,
+        "december": false,
+        "jamaat": true,
+        "jummah": true,
+        "loading": false,
+        "workerLimit": false
+      },
+      "title": "Manchester Mosques & Prayer Times | Masjidly",
+      "xRobots": null
+    },
+    {
+      "canonical": "https://masjidly.com/mosques/muslim-welfare-house",
+      "comparisonLinks": [
+        [
+          "Compare",
+          "/compare"
+        ],
+        [
+          "Compare",
+          "/compare"
+        ],
+        [
+          "Compare mosques",
+          "/compare"
+        ]
+      ],
+      "excerpt": "MasjidlyAboutAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsContactGet the appDownload on theApp StoreGet it onGoogle PlayOpen theWeb appAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsMoreContact← Mosques in SheffieldMuslim Welfare House Sheffield Prayer Times in Sheffield10-12 Severn Rd, Sheffield S10 2SUMuslim Welfare House Sheffield monthly prayer timetableVisit websitePrayer timesFri 18 December 20269 Raj. 14486:06amIqamah: 7:00amFajrFSJAMILocationShow mapShowing the map shares your IP address and browser details with Google Maps. If it cannot load, we use OpenStreetMap instead. See our privacy policy.Open location in Google MapsFull monthly timetableMonthly ScheduleDecember 2026Muslim Welfare House SheffieldDateFajrSunriseDhuhrAsrMaghribIshaJummah1 Dec5:50am6:45am7:55am11:55am1:10pm1:34pm1:50pm3:55pm3:55pm5:59pm7:30pm2 Dec5:51am6:45am7:56am11:55am1:10pm1:34pm1:50pm3:54pm3:54pm5:59pm7:30pm3 Dec5:53am6:45am7:58am11:56am1:10pm1:33pm1:50pm3:53pm3:53pm5:58pm7:30pm4 Dec5:54am6:45am7:59am11:56am1:10pm1:33pm1:50pm3:53pm3:53pm5:58pm7:30pm12:45pm5 Dec5:55am6:45am8:01am11:56am1:10pm1:33pm1:50pm3:52pm3:52pm5:58pm7:30pm6 Dec5:56am6:45am8:02am11:57am1:10pm1:32pm1:50pm3:52pm3:52pm5:58pm7:30pm7 Dec5:57am6:45am8:03am11:57am1:10pm1:32pm1:50pm3:51pm3:51pm5:57pm7:30pm8 Dec5:58am6:45am8:04am11:58am1:10pm1:32pm1:50pm3:51pm3:51pm5:57pm7:30pm9 Dec5:59am6:45am8:05am11:58am1:10pm1:32pm1:50pm3",
+      "final": "https://masjidly.com/mosques/muslim-welfare-house",
+      "headings": [
+        "Muslim Welfare House Sheffield Prayer Times in Sheffield",
+        "Prayer times",
+        "Location",
+        "Full monthly timetable",
+        "December 2026",
+        "Through the year",
+        "Prayer times",
+        "Resources",
+        "Masjidly",
+        "Legal"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "start": "https://masjidly.com/mosques/muslim-welfare-house",
+      "status": 200,
+      "tableRows": 32,
+      "textFlags": {
+        "adhan": false,
+        "december": true,
+        "jamaat": true,
+        "jummah": false,
+        "loading": true,
+        "workerLimit": false
+      },
+      "title": "Muslim Welfare House Sheffield Prayer Times in Sheffield",
+      "xRobots": null
+    },
+    {
+      "canonical": "https://masjidly.com/mosques/didsbury-mosque",
+      "comparisonLinks": [
+        [
+          "Compare",
+          "/compare"
+        ],
+        [
+          "Compare",
+          "/compare"
+        ],
+        [
+          "Compare mosques",
+          "/compare"
+        ]
+      ],
+      "excerpt": "MasjidlyAboutAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsContactGet the appDownload on theApp StoreGet it onGoogle PlayOpen theWeb appAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsMoreContact← Mosques in ManchesterDidsbury Mosque Prayer Times in Manchester271 Burton Rd, Manchester M20 2WA, United KingdomDidsbury Mosque monthly prayer timetableVisit websitePrayer timesFri 18 December 20269 Raj. 14486:51amIqamah: 7:15amFajrFSJAMILocationShow mapShowing the map shares your IP address and browser details with Google Maps. If it cannot load, we use OpenStreetMap instead. See our privacy policy.Open location in Google MapsFull monthly timetableMonthly ScheduleDecember 2026Didsbury MosqueDateFajrSunriseDhuhrAsrMaghribIshaJummah1 Dec6:32am6:45am8:02am12:03pm1:15pm1:37pm1:36pm3:57pm3:57pm5:29pm7:30pm2 Dec6:33am6:45am8:03am12:03pm1:15pm1:36pm1:36pm3:56pm3:56pm5:28pm7:30pm3 Dec6:34am6:45am8:04am12:04pm1:15pm1:36pm1:35pm3:56pm3:56pm5:28pm7:30pm4 Dec6:36am7:45am8:06am12:04pm1:15pm1:35pm1:35pm3:55pm3:55pm5:27pm7:30pm1:15pm5 Dec6:37am6:45am8:07am12:05pm1:15pm1:35pm1:35pm3:55pm3:55pm5:27pm7:30pm6 Dec6:39am7:00am8:09am12:05pm1:00pm1:35pm1:35pm3:54pm3:54pm5:27pm7:30pm7 Dec6:40am7:00am8:10am12:05pm1:15pm1:35pm1:34pm3:54pm3:54pm5:27pm7:30pm8 Dec6:41am7:00am8:11am12:06pm1:15pm1:34pm1:34pm3:53pm3:53pm5:27pm7:30pm9 Dec6:42am7:00am8:12am12:06pm1:15pm1:34pm1:34pm3:53pm3:53pm5:27pm7:30pm10 Dec",
+      "final": "https://masjidly.com/mosques/didsbury-mosque",
+      "headings": [
+        "Didsbury Mosque Prayer Times in Manchester",
+        "Prayer times",
+        "Location",
+        "Full monthly timetable",
+        "December 2026",
+        "Through the year",
+        "Prayer times",
+        "Resources",
+        "Masjidly",
+        "Legal"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "start": "https://masjidly.com/mosques/didsbury-mosque",
+      "status": 200,
+      "tableRows": 32,
+      "textFlags": {
+        "adhan": false,
+        "december": true,
+        "jamaat": true,
+        "jummah": false,
+        "loading": true,
+        "workerLimit": false
+      },
+      "title": "Didsbury Mosque Prayer Times in Manchester | Masjidly",
+      "xRobots": null
+    },
+    {
+      "canonical": "https://masjidly.com/mosques/madina-masjid-sheffield/ramadan-timetable",
+      "comparisonLinks": [
+        [
+          "Compare",
+          "/compare"
+        ],
+        [
+          "Compare",
+          "/compare"
+        ],
+        [
+          "Compare mosques",
+          "/compare"
+        ]
+      ],
+      "excerpt": "MasjidlyAboutAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsContactGet the appDownload on theApp StoreGet it onGoogle PlayOpen theWeb appAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsMoreContact← Madina Masjid Sheffield prayer timesMadina Masjid SheffieldRamadan timetableRamadan timetableRAMADAN 2026/1447 schedule for Madina Masjid Sheffield.DayDateFajr AdhanFajr IqamahSunriseDhuhr AdhanDhuhr IqamahAsr AdhanAsr IqamahMaghrib AdhanMaghrib IqamahIsha AdhanIsha IqamahJummah IqamahDay 119 Feb5:21am5:40am7:15am12:21pm1:00pm2:52pm4:00pm5:27pmsunset7:14pm7:30pm1:00pmDay 220 Feb5:19am5:40am7:13am12:21pm1:00pm2:54pm4:00pm5:29pmsunset7:16pm7:30pm1:00pmDay 321 Feb5:17am5:40am7:11am12:21pm1:00pm2:55pm4:00pm5:31pmsunset7:18pm7:30pm1:00pmDay 422 Feb5:15am5:40am7:09am12:20pm1:00pm2:57pm4:00pm5:33pmsunset7:20pm7:30pm1:00pmDay 523 Feb5:13am5:30am7:07am12:20pm1:00pm2:58pm4:00pm5:35pmsunset7:22pm7:45pm1:00pmDay 624 Feb5:11am5:30am7:04am12:20pm1:00pm3:00pm4:00pm5:37pmsunset7:24pm7:45pm1:00pmDay 725 Feb5:09am5:30am7:02am12:20pm1:00pm3:01pm4:00pm5:39pmsunset7:25pm7:45pm1:00pmDay 826 Feb5:07am5:30am7:00am12:20pm1:00pm3:02pm4:00pm5:41pmsunset7:27pm7:45pm1:00pmDay 927 Feb5:05am5:30am6:58am12:20pm1:00pm3:04pm4:00pm5:43pmsunset7:29pm7:45pm1:00pmDay 1028 Feb5:03am5:30am6:55am12:19pm1:00pm3:05pm4:15pm5:45pmsunset7:31pm7:45pm1:00pmDay 111 Mar5:01am5:20am6:53am12:19pm1:00pm3:07pm4:15pm5:48pmsunset7:33",
+      "final": "https://masjidly.com/mosques/madina-masjid-sheffield/ramadan-timetable",
+      "headings": [
+        "Madina Masjid Sheffield",
+        "Prayer times",
+        "Resources",
+        "Masjidly",
+        "Legal"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "start": "https://masjidly.com/mosques/madina-masjid-sheffield/ramadan-timetable",
+      "status": 200,
+      "tableRows": 31,
+      "textFlags": {
+        "adhan": true,
+        "december": false,
+        "jamaat": true,
+        "jummah": false,
+        "loading": false,
+        "workerLimit": false
+      },
+      "title": "Madina Masjid Sheffield Ramadan Timetable in Sheffield",
+      "xRobots": null
+    }
+  ],
+  "web": [
+    {
+      "canonical": "https://web.masjidly.com",
+      "comparisonLinks": [
+        [
+          "",
+          "/compare"
+        ]
+      ],
+      "excerpt": "UK mosque prayer times - adhan and iqamah in Sheffield and other citiesFri 18 December 20269 Raj. 14486:06amIqamah: 7:00amFajrFSJAMI",
+      "final": "https://web.masjidly.com/",
+      "headings": [
+        "UK mosque prayer times - adhan and iqamah in Sheffield and other cities"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "start": "https://web.masjidly.com/",
+      "status": 200,
+      "tableRows": 0,
+      "textFlags": {
+        "adhan": true,
+        "december": true,
+        "jamaat": true,
+        "jummah": false,
+        "loading": false,
+        "workerLimit": false
+      },
+      "title": "Mosque Prayer Times Today | Masjidly",
+      "xRobots": null
+    },
+    {
+      "final": "https://web.masjidly.com/robots.txt",
+      "rules": "User-Agent: *\nAllow: /\n\nSitemap: https://web.masjidly.com/sitemap.xml\n",
+      "start": "https://web.masjidly.com/robots.txt",
+      "status": 200,
+      "xRobots": null
+    },
+    {
+      "count": 3,
+      "final": "https://web.masjidly.com/sitemap.xml",
+      "priority": [
+        "https://web.masjidly.com/compare",
+        "https://web.masjidly.com/timetable"
+      ],
+      "start": "https://web.masjidly.com/sitemap.xml",
+      "status": 200,
+      "xRobots": null
+    },
+    {
+      "canonical": "https://web.masjidly.com/compare",
+      "comparisonLinks": [],
+      "excerpt": "CompareMasjidsBy timeLoading your saved mosque...Sheffield iqamah timesFriday, 18 December 2026. UK local time (Europe/London, GMT+0). Each cell shows the adhan, then the iqamah in bold. In the Friday column, the bold times are Jummah prayer times.MosqueFajrDhuhr / JummahAsrMaghribIshaAl-Huda Academy6:35am7:45am12:08pm1:00pm2:00pm2:30pm3:51pm3:51pm5:29pm7:00pmAl-Rahman Mosque6:06am6:45am12:02pm12:15pm1:33pm1:45pm3:51pm3:56pm5:59pm6:30pmAndalus Community Centre6:06am7:00am12:02pm12:30pm1:33pm1:45pm3:51pm3:56pm5:59pm7:00pmAt-Taqwa Mosque Sheffield5:58am5:58am12:02pm1:45pm1:32pm1:32pm3:51pm3:51pm6:06pm6:06pmBaitul Mukarram Jame Masjid6:35amNot published12:07pm12:45pm1:30pm2:00pmNot published3:51pmNot published5:29pmNot publishedDar Ul Uloom Siddiqia Masjid6:04am7:15am12:06pm2:00pm2:01pm2:45pm3:52pm3:52pm6:00pm6:45pmFatima Community Centre6:06am6:45am12:02pm12:30pm1:33pm2:15pm3:51pm3:56pm5:59pm6:00pmFirth Park Cultural Centre6:49am7:15am12:02pm12:30pm1:33pm2:30pm3:48pm3:48pm5:16pm7:00pmHanfia Masjid and Islamic Cultural Centre6:05am7:30am12:06pm1:30pm2:02pm2:45pm3:52pm3:54pm6:00pm7:00pmJamia Masjid & Usmania Education Centre6:35am7:00am12:07pm1:00pm2:00pm2:45pm3:51pm3:51pm5:29pm7:30pmJamia Masjid Ghausia6:04am7:15am12:06pm2:00pm2:01pm2:45pm3:52pm3:52pm6:00pm6:45pmMadina Masjid Sheffield6:04am7:15am12:06pm1:00pm2:01pm2:45pm3:52pm3:52pm6:00pm7:00pmMasjid al Huda Sheffield6:21am6:45am12:04pm12:30pm1:35pm2:00pm3:50pm3:50pm5:38pm6:15pm",
+      "final": "https://web.masjidly.com/compare",
+      "headings": [
+        "Compare",
+        "Sheffield iqamah times"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "start": "https://web.masjidly.com/compare",
+      "status": 200,
+      "tableRows": 22,
+      "textFlags": {
+        "adhan": true,
+        "december": true,
+        "jamaat": true,
+        "jummah": false,
+        "loading": true,
+        "workerLimit": false
+      },
+      "title": "Compare Mosque Prayer Times | Masjidly",
+      "xRobots": null
+    },
+    {
+      "canonical": "https://web.masjidly.com/timetable",
+      "comparisonLinks": [],
+      "excerpt": "TimetableLoading your saved mosque...All mosques",
+      "final": "https://web.masjidly.com/timetable",
+      "headings": [
+        "Timetable"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "start": "https://web.masjidly.com/timetable",
+      "status": 200,
+      "tableRows": 0,
+      "textFlags": {
+        "adhan": false,
+        "december": false,
+        "jamaat": false,
+        "jummah": false,
+        "loading": true,
+        "workerLimit": false
+      },
+      "title": "Mosque Prayer Timetables | Masjidly",
+      "xRobots": null
+    }
+  ],
+  "comparison": [
+    {
+      "canonical": "https://prayer-times.co.uk/sheffield",
+      "comparisonLinks": [
+        [
+          "Compare with another city",
+          "/cities?city=sheffield#compare"
+        ]
+      ],
+      "excerpt": "Sheffield Prayer Times Today Friday, 18th December 2026 · Updated Friday, 18th December 2026Muslim World League (MWL) · How we calculate — Fajr 06:06 · Dhuhr 12:02 · Asr 13:32 · Maghrib 15:48 · Isha 17:52 Local mosques (6) Jama’ah times ↓ This week ↓ Monthly timetable Ramadan · Sehri & Iftar Search by mosque or postcode Sheffield prayer times for Friday, 18th December 2026 Prayer Begins Fajr Dawn 06:06 Sunrise Shurūq 08:17 Dhuhr Midday 12:02 Asr Afternoon 13:32 Hanafi 14:00 Maghrib Sunset 15:48 Isha Night 17:52 Begins = the start of each prayer window (Muslim World League (MWL), Sheffield, England). Each mosque sets its own iqamah (congregation) time — set by the mosque. Friday, 18th December 2026. World Aid Network · UK charity 1220731 ↗ Give Sadaqah this Friday Your Sadaqah can help fund emergency food packs or cataract surgery. Choose a cause and an amount on World Aid Network’s Ramadan appeal page. Give monthly ↗ Our relationship with the charity Donate to the Ramadan appeal ↗ Calculate Zakat ↗ Pay Zakat ↗ World Aid Network receives donations directly. Zakat payments open on Zakat Calculator UK. Mosque timetables · 3 mosques Jama’ah times today at Sheffield mosques Congregation (iqamah) times for Friday, 18th December 2026, taken from each mosque’s own published timetable. Select a mosque for the source and date checked. Prayer start times and congregation times can differ. Jama’ah times today at 3 mosques in Sheffield Mos",
+      "final": "https://prayer-times.co.uk/sheffield",
+      "headings": [
+        " Sheffield Prayer Times Today\n",
+        "Give Sadaqah this Friday",
+        "\nJama’ah times today at Sheffield mosques\n",
+        " Sheffield prayer times this week\n",
+        "\nHow are Sheffield prayer times calculated?\n",
+        " Sheffield prayer times through the year\n",
+        "\nMuslim community & mosques in Sheffield ",
+        "\nMosques in Sheffield ",
+        "\nMore prayer times and tools for Sheffield ",
+        "\nPrayer Times FAQ — Sheffield ",
+        " UK Prayer Times by City ",
+        "Prayer times",
+        "Tools",
+        "Learn",
+        "Give & Guides",
+        "Mosque timetables"
+      ],
+      "robots": [
+        "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+      ],
+      "start": "https://prayer-times.co.uk/sheffield",
+      "status": 200,
+      "tableRows": 32,
+      "textFlags": {
+        "adhan": false,
+        "december": true,
+        "jamaat": true,
+        "jummah": true,
+        "loading": false,
+        "workerLimit": false
+      },
+      "title": "Prayer Times Sheffield Today – December 2026 Timetable",
+      "xRobots": null
+    }
+  ],
+  "pillars": [
+    {
+      "canonical": "https://thepillarsapp.com/prayer-times/uk/sheffield/",
+      "comparisonLinks": [],
+      "excerpt": "TODAY | Sheffield Prayer Times Friday 18 December 9 Rajab 1448 Fajr 06:35Sunrise 08:17Dhuhr 12:07Asr EarlierLater 13:32Maghrib 15:51Isha 17:26 Prayer Times calculated with the Moonsighting Committee method · Fajr & Isha 18° · GMT+00:00 (GMT+0) Prayer Times United Kingdom Sheffield Sheffield Prayer Times Today Salah (namaz) times in Sheffield today, Friday 18 December 2026 · 9 Rajab 1448: Fajr 06:35 · Sunrise 08:17 · Dhuhr 12:07 · Asr 13:32 (Hanafi 14:00) · Maghrib 15:51 · Isha 17:26. Updated Friday 18 December 2026 · Times calculated with the Moonsighting Committee method · Sheffield Ramadan 2027 timetable Sheffield Prayer Timetable | December 2026 Sheffield prayer timetable, December 2026 DateFajrSunriseDhuhrAsrIAsrIIMaghribIsha Tue 121 Jum II06:1707:5812:0013:3314:0315:5417:26 Wed 222 Jum II06:1908:0012:0013:3214:0215:5417:25 Thu 323 Jum II06:2008:0112:0113:3214:0215:5317:25 Fri 424 Jum II06:2108:0212:0113:3214:0115:5217:25 Sat 525 Jum II06:2308:0412:0113:3114:0115:5217:24 Sun 626 Jum II06:2408:0512:0213:3114:0015:5117:24 Mon 727 Jum II06:2508:0612:0213:3114:0015:5117:24 Tue 828 Jum II06:2608:0812:0313:3114:0015:5117:24 Wed 929 Jum II06:2708:0912:0313:3114:0015:5017:24 Thu 101 Raj06:2808:1012:0413:3113:5915:5017:24 Fri 112 Raj06:2908:1112:0413:3113:5915:5017:24 Sat 123 Raj06:3008:1212:0513:3113:5915:5017:24 Sun 134 Raj06:3108:1312:0513:3113:5915:5017:24 Mon 145 Raj06:3208:1412:0613:3113:5915:5017:25 Tue 156 Raj06:3308:1512:0",
+      "final": "https://thepillarsapp.com/prayer-times/uk/sheffield/",
+      "headings": [
+        "Sheffield Prayer Times Today",
+        "Sheffield Prayer Timetable | December 2026",
+        "Fajr Time In Sheffield Today",
+        "Maghrib Time In Sheffield Today",
+        "Isha Time In Sheffield Today",
+        "Mosques In Sheffield | Jama'ah Times",
+        "Frequently Asked Questions",
+        "How Are Sheffield Prayer Times Calculated?",
+        "Prayer Times Near Sheffield",
+        "Calculated"
+      ],
+      "robots": [],
+      "start": "https://thepillarsapp.com/prayer-times/uk/sheffield/",
+      "status": 200,
+      "tableRows": 77,
+      "textFlags": {
+        "adhan": true,
+        "december": true,
+        "jamaat": true,
+        "jummah": true,
+        "loading": false,
+        "workerLimit": false
+      },
+      "title": "Sheffield Prayer Times Today – Salah Times, Fajr to Isha | Pillars",
+      "xRobots": null
+    }
+  ],
+  "publisher": [
+    {
+      "canonical": "https://www.mwhs.org.uk/prayer-times",
+      "comparisonLinks": [],
+      "excerpt": "HomeKhutbahsEventsServicesSchoolContactDonateHomeKhutbahsEventsServicesSchoolContactDonatePrayer TimesMonthly timetable with adhan, iqamah, and Jummah.Muslim Welfare House SheffieldOperated by MAB CHARITABLE TRUST. Charity number: 114703110-12 Severn RoadSheffield, S10 2SUUnited KingdomContactsCentre Managermanager@mwhs.org.ukJummah Khateebkhateeb@mwhs.org.ukQuick LinksHomePrayer TimesEventsServicesSchoolContactLegalPrivacy PolicyCookie PolicyTerms of UseDonation TermsM A B CHARITABLE TRUST is a charitable company limited by guarantee, registered in England and Wales. Company number: 08043568. Registered office: 10 Severn Road, Sheffield, South Yorkshire, S10 2SU, England.© 2026 Muslim Welfare House Sheffield. All rights reserved.Made by @mikhailbuilds",
+      "final": "https://www.mwhs.org.uk/prayer-times",
+      "headings": [
+        "Prayer Times"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "start": "https://www.mwhs.org.uk/prayer-times",
+      "status": 200,
+      "tableRows": 0,
+      "textFlags": {
+        "adhan": true,
+        "december": false,
+        "jamaat": true,
+        "jummah": false,
+        "loading": false,
+        "workerLimit": false
+      },
+      "title": "Prayer Times | MWHS",
+      "xRobots": null
+    }
+  ]
+}

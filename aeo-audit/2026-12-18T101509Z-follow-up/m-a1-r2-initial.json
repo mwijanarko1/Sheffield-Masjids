@@ -1,0 +1,58 @@
+{
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "k": "m",
+  "id": "A1",
+  "run": 2,
+  "prompt": "Which apps show the actual jamaat or iqamah times published by UK mosques?",
+  "sentAt": "2026-12-18T10:22:41.494Z",
+  "chips": [
+    [
+      "Pillars",
+      [
+        "https://thepillarsapp.com/mosque-prayer-times"
+      ]
+    ],
+    [
+      "Tasleem AI",
+      [
+        "https://tasleem.ai/best-islamic-apps/best-islamic-app-uk/"
+      ]
+    ],
+    [
+      "musally.co.uk",
+      [
+        "https://musally.co.uk/"
+      ]
+    ],
+    [
+      "Pillars",
+      [
+        "https://thepillarsapp.com/mosque-prayer-times"
+      ]
+    ],
+    [
+      "my-masjid.com",
+      [
+        "https://my-masjid.com/"
+      ]
+    ],
+    [
+      "Google Play",
+      [
+        "https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly&hl=en"
+      ]
+    ],
+    [
+      "Tasleem AI",
+      [
+        "https://tasleem.ai/best-islamic-apps/best-islamic-app-uk/"
+      ]
+    ]
+  ],
+  "links": [],
+  "location": true,
+  "ready": true,
+  "searchVisible": true,
+  "text": "Several mobile applications and platforms are widely used in the UK to show the actual, mosque-published jamaat (congregation) and iqamah times rather than just mathematically calculated prayer times:\n   \nPillars\n\nMAWAQIT: One of the most globally and nationally adopted platforms for mosque timetables. Many UK mosques use MAWAQIT to sync their live daily iqamah times, announcements, and screen displays directly to the app.\n   \nTasleem AI\n\nMusally (musally.co.uk): A platform built specifically to aggregate daily salaah and jama'ah times from participating masjids across the UK, complete with countdowns and home-screen widgets.\n   \nmusally.co.uk\n\nPillars: A popular, ad-free prayer app that features a dedicated \"Mosque Times\" section in regions like the UK, allowing you to pin local mosques and view their official iqama schedules alongside standard calculated times.\n   \nPillars\n\nMy-Masjid / Athan+ (Masjidal): Many UK mosques use the My-Masjid ecosystem to broadcast their official committee-set timetables straight to mobile apps, wall displays, and smart TVs.\n   \nmy-masjid.com\n\nMasjidly: A localized app designed to pull official adhan and iqamah timetables for supported masjids (such as in areas like Sheffield and expanding across UK cities).\n   \nGoogle Play\n\nTip: Because mosque timetables depend on whether a specific local committee has partnered with or uploaded their schedule to a platform, availability can vary by neighborhood. It is always a good idea to search for your specific local masjid inside these apps to see if they actively maintain their live schedule there.\n   \nTasleem AI"
+}

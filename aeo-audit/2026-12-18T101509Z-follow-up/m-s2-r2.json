@@ -1,0 +1,46 @@
+{
+  "k": "m",
+  "id": "S2",
+  "run": 2,
+  "prompt": "Where can I check Friday Jumu'ah times at mosques in Sheffield without installing an app?",
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "sentAt": "2026-12-18T10:24:00.281Z",
+  "chips": [
+    [
+      "sheffieldmasjids.com",
+      [
+        "https://www.sheffieldmasjids.com/timetable"
+      ]
+    ],
+    [
+      "UK Prayer Times",
+      [
+        "https://prayer-times.co.uk/sheffield/jummah"
+      ]
+    ],
+    [
+      "Masjidly",
+      [
+        "https://masjidly.com/cities/gb/sheffield"
+      ]
+    ],
+    [
+      "Pillars",
+      [
+        "https://thepillarsapp.com/mosques/masjid-e-noor-sheffield/"
+      ]
+    ],
+    [
+      "UK Prayer Times",
+      [
+        "https://prayer-times.co.uk/sheffield/jummah"
+      ]
+    ]
+  ],
+  "links": [],
+  "location": true,
+  "ready": true,
+  "searchVisible": true,
+  "text": "You can easily check Friday Jumu'ah times for mosques in Sheffield directly through mobile or desktop web browsers without needing to download any apps.\n\nThe best online platforms for this include:\n\nSheffield Masjids (sheffieldmasjids.com): A dedicated local resource providing monthly prayer and Iqamah timetables for various mosques across Sheffield, including the Muslim Welfare House and others.\n   \nsheffieldmasjids.com\n\nUK Prayer Times (prayer-times.co.uk/sheffield/jummah): Features a dedicated directory breakdown of Jumuah congregation times for specific Sheffield mosques (such as Madina Masjid on Wolseley Road, Jamia Masjid & Usmania Education Centre, and Masjid Abu Bakr).\n   \nUK Prayer Times\n\nMasjidly ([masjidly.com/cities/gb/sheffield](https://masjidly.com/cities/gb/sheffield)): An online directory listing local Sheffield mosques (like Madina Masjid, Jamia Masjid Ghausia, and Masjid Umar) with links to their daily adhan and monthly community timetables.\n   \nMasjidly\n\nPillars Web Version (thepillarsapp.com): While it has an app, you can view mosque profiles and posted timetables directly via their website by searching for specific local spots like Masjid-E-Noor or Masjid Sunnah.\n   \nPillars\n\nTip: Because Jumu'ah times shift slightly with the seasonal changes of the Dhuhr prayer, checking the mosque's web timetable or a local directory right before heading out is always a good idea.\n   \nUK Prayer Times\n\nWant to see the specific addresses and listed Jumu'ah times for the major mosques in Sheffield?\nYes"
+}

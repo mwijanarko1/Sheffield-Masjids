@@ -1,0 +1,52 @@
+{
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "k": "m",
+  "id": "A4",
+  "run": 1,
+  "prompt": "Which prayer times app can remind me before my local mosque's iqamah in the UK?",
+  "sentAt": "2026-12-18T10:21:39.798Z",
+  "chips": [
+    [
+      "App Store - Apple",
+      [
+        "https://apps.apple.com/gb/app/masjidal-athan-times-more/id1524990518"
+      ]
+    ],
+    [
+      "Tasleem AI",
+      [
+        "https://tasleem.ai/best-islamic-apps/best-islamic-app-uk/"
+      ]
+    ],
+    [
+      "App Store - Apple",
+      [
+        "https://apps.apple.com/gb/app/masjidal-athan-times-more/id1524990518"
+      ]
+    ],
+    [
+      "Pillars",
+      [
+        "https://thepillarsapp.com/mosque-prayer-times"
+      ]
+    ],
+    [
+      "Live Mosque",
+      [
+        "https://livemosque.live/worshipper-app.html"
+      ]
+    ],
+    [
+      "Tasleem AI",
+      [
+        "https://tasleem.ai/best-islamic-apps/best-islamic-app-uk/"
+      ]
+    ]
+  ],
+  "links": [],
+  "location": true,
+  "ready": true,
+  "searchVisible": true,
+  "text": "Several prayer time apps widely used in the UK allow you to track and receive reminders for your local mosque's Iqamah (Jamaat) times.\n   \nApp Store - Apple\n\nMAWAQIT: This is one of the most popular platforms for UK mosques. Many local masjids upload their exact weekly or monthly timetables directly to MAWAQIT. You can search for your local mosque within the app to view its live Iqamah schedule and set up alerts.\n   \nTasleem AI\n\nAthan+ (by Masjidal): This app connects with mosques that use the Masjidal platform. It lets you save your local mosque as a favorite, view exact congregational times, and set customizable reminders before the Iqamah.\n   \nApp Store - Apple\n\nPillars: Pillars features a dedicated \"Mosque Times\" section (expanding rapidly across the UK) that displays your local masjid's Iqamah times right alongside your standard calculated prayer times and widgets.\n   \nPillars\n\nLive Mosque (Worshipper App): This app connects you to participating local masjids in the UK to view published Iqamah schedules, track countdowns, and receive notifications when Iqamah times change.\n   \nLive Mosque\n\nTip: Because many UK mosques set unique congregation schedules that change throughout the year (especially for Fajr and Isha), it is best to download one of these apps and search for your specific local masjid to see if its schedule is actively updated on their network.\n   \nTasleem AI"
+}

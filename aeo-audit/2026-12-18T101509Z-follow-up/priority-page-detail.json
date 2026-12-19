@@ -1,0 +1,601 @@
+{
+  "city": {
+    "canonical": "https://masjidly.com/compare/gb/sheffield",
+    "final": "https://masjidly.com/compare/gb/sheffield",
+    "raw": {
+      "headings": [
+        "Compare Prayer Times in Sheffield",
+        "Iqamah times today",
+        "Jummah prayer times"
+      ],
+      "relevantText": [
+        "MasjidlyAboutAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsContactGet the appDownload on theApp StoreGet it onGoogle PlayOpen theWeb appAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsMoreContact← All citiesCompare Prayer Ti"
+      ],
+      "tables": [
+        {
+          "rows": 22,
+          "sample": [
+            [
+              "Mosque",
+              "Fajr",
+              "Dhuhr / Jummah",
+              "Asr",
+              "Maghrib",
+              "Isha"
+            ],
+            [
+              "Al-Huda Academy",
+              "6:35am7:45am",
+              "12:08pm1:00pm",
+              "2:00pm2:30pm",
+              "3:51pm3:51pm",
+              "5:29pm7:00pm"
+            ],
+            [
+              "Al-Rahman Mosque",
+              "6:06am6:45am",
+              "12:02pm12:15pm",
+              "1:33pm1:45pm",
+              "3:51pm3:56pm",
+              "5:59pm6:30pm"
+            ],
+            [
+              "Andalus Community Centre",
+              "6:06am7:00am",
+              "12:02pm12:30pm",
+              "1:33pm1:45pm",
+              "3:51pm3:56pm",
+              "5:59pm7:00pm"
+            ]
+          ]
+        },
+        {
+          "rows": 22,
+          "sample": [
+            [
+              "Mosque",
+              "Jumu'ah"
+            ],
+            [
+              "Al-Rahman Mosque",
+              "12:15pm"
+            ],
+            [
+              "Andalus Community Centre",
+              "12:30pm"
+            ],
+            [
+              "Fatima Community Centre",
+              "12:30pm"
+            ]
+          ]
+        }
+      ],
+      "title": "Compare Prayer Times in Sheffield: Iqamah and Jummah"
+    },
+    "rendered": {
+      "headings": [
+        "Compare Prayer Times in Sheffield",
+        "Iqamah times today",
+        "Jummah prayer times"
+      ],
+      "relevantText": [
+        "Iqamah and Jumu'ah prayer times at 21 mosques, as each mosque publishes them.",
+        "Iqamah times today",
+        "Friday, 18 December 2026. UK local time (Europe/London, GMT+0). Each cell shows the adhan, then the iqamah in bold. In the Friday column, the bold times are Jummah prayer times.",
+        "Friday, 18 December 2026. UK local time (Europe/London, GMT+0). Khutbah start times are not listed separately, so check with the mosque.",
+        "Mosque\tJumu'ah"
+      ],
+      "tables": [
+        {
+          "rows": 22,
+          "sample": [
+            [
+              "Mosque",
+              "Fajr",
+              "Dhuhr / Jummah",
+              "Asr",
+              "Maghrib",
+              "Isha"
+            ],
+            [
+              "Al-Huda Academy",
+              "6:35am7:45am",
+              "12:08pm1:00pm",
+              "2:00pm2:30pm",
+              "3:51pm3:51pm",
+              "5:29pm7:00pm"
+            ],
+            [
+              "Al-Rahman Mosque",
+              "6:06am6:45am",
+              "12:02pm12:15pm",
+              "1:33pm1:45pm",
+              "3:51pm3:56pm",
+              "5:59pm6:30pm"
+            ],
+            [
+              "Andalus Community Centre",
+              "6:06am7:00am",
+              "12:02pm12:30pm",
+              "1:33pm1:45pm",
+              "3:51pm3:56pm",
+              "5:59pm7:00pm"
+            ]
+          ]
+        },
+        {
+          "rows": 22,
+          "sample": [
+            [
+              "Mosque",
+              "Jumu'ah"
+            ],
+            [
+              "Al-Rahman Mosque",
+              "12:15pm"
+            ],
+            [
+              "Andalus Community Centre",
+              "12:30pm"
+            ],
+            [
+              "Fatima Community Centre",
+              "12:30pm"
+            ]
+          ]
+        }
+      ],
+      "title": "Compare Prayer Times in Sheffield: Iqamah and Jummah"
+    },
+    "requested": "https://masjidly.com/compare/gb/sheffield",
+    "status": 200
+  },
+  "legacy": {
+    "canonical": "https://web.masjidly.com/timetable",
+    "final": "https://web.masjidly.com/timetable",
+    "raw": {
+      "headings": [
+        "Timetable"
+      ],
+      "relevantText": [
+        "TimetableLoading your saved mosque...All mosques"
+      ],
+      "tables": [],
+      "title": "Mosque Prayer Timetables | Masjidly"
+    },
+    "rendered": {
+      "headings": [
+        "Timetable",
+        "Muslim Welfare House Sheffield"
+      ],
+      "relevantText": [
+        "Friday 18 December · 9 Rajab 1448 AH",
+        "December 2026",
+        "Iqamah"
+      ],
+      "tables": [],
+      "title": "Mosque Prayer Timetables | Masjidly"
+    },
+    "requested": "https://sheffieldmasjids.com/timetable",
+    "status": 200
+  },
+  "compare": {
+    "canonical": "https://web.masjidly.com/compare",
+    "final": "https://web.masjidly.com/compare",
+    "raw": {
+      "headings": [
+        "Compare",
+        "Sheffield iqamah times"
+      ],
+      "relevantText": [
+        "CompareMasjidsBy timeLoading your saved mosque...Sheffield iqamah timesFriday, 18 December 2026. UK local time (Europe/London, GMT+0). Each cell shows the adhan, then the iqamah in bold. In the Friday column, the bold times are Jummah prayer times.MosqueFajrDhuhr / JummahAsrMaghr"
+      ],
+      "tables": [
+        {
+          "rows": 22,
+          "sample": [
+            [
+              "Mosque",
+              "Fajr",
+              "Dhuhr / Jummah",
+              "Asr",
+              "Maghrib",
+              "Isha"
+            ],
+            [
+              "Al-Huda Academy",
+              "6:35am7:45am",
+              "12:08pm1:00pm",
+              "2:00pm2:30pm",
+              "3:51pm3:51pm",
+              "5:29pm7:00pm"
+            ],
+            [
+              "Al-Rahman Mosque",
+              "6:06am6:45am",
+              "12:02pm12:15pm",
+              "1:33pm1:45pm",
+              "3:51pm3:56pm",
+              "5:59pm6:30pm"
+            ],
+            [
+              "Andalus Community Centre",
+              "6:06am7:00am",
+              "12:02pm12:30pm",
+              "1:33pm1:45pm",
+              "3:51pm3:56pm",
+              "5:59pm7:00pm"
+            ]
+          ]
+        }
+      ],
+      "title": "Compare Mosque Prayer Times | Masjidly"
+    },
+    "rendered": {
+      "headings": [
+        "Compare",
+        "Sheffield iqamah times"
+      ],
+      "relevantText": [
+        "Iqamah",
+        "Sheffield iqamah times",
+        "Friday, 18 December 2026. UK local time (Europe/London, GMT+0). Each cell shows the adhan, then the iqamah in bold. In the Friday column, the bold times are Jummah prayer times."
+      ],
+      "tables": [
+        {
+          "rows": 22,
+          "sample": [
+            [
+              "Mosque",
+              "Fajr",
+              "Dhuhr / Jummah",
+              "Asr",
+              "Maghrib",
+              "Isha"
+            ],
+            [
+              "Al-Huda Academy",
+              "6:35am7:45am",
+              "12:08pm1:00pm",
+              "2:00pm2:30pm",
+              "3:51pm3:51pm",
+              "5:29pm7:00pm"
+            ],
+            [
+              "Al-Rahman Mosque",
+              "6:06am6:45am",
+              "12:02pm12:15pm",
+              "1:33pm1:45pm",
+              "3:51pm3:56pm",
+              "5:59pm6:30pm"
+            ],
+            [
+              "Andalus Community Centre",
+              "6:06am7:00am",
+              "12:02pm12:30pm",
+              "1:33pm1:45pm",
+              "3:51pm3:56pm",
+              "5:59pm7:00pm"
+            ]
+          ]
+        }
+      ],
+      "title": "Compare Mosque Prayer Times | Masjidly"
+    },
+    "requested": "https://web.masjidly.com/compare",
+    "status": 200
+  },
+  "timetable": {
+    "canonical": "https://web.masjidly.com/timetable",
+    "final": "https://web.masjidly.com/timetable",
+    "raw": {
+      "headings": [
+        "Timetable"
+      ],
+      "relevantText": [
+        "TimetableLoading your saved mosque...All mosques"
+      ],
+      "tables": [],
+      "title": "Mosque Prayer Timetables | Masjidly"
+    },
+    "rendered": {
+      "headings": [
+        "Timetable",
+        "Muslim Welfare House Sheffield"
+      ],
+      "relevantText": [
+        "Friday 18 December · 9 Rajab 1448 AH",
+        "December 2026",
+        "Iqamah"
+      ],
+      "tables": [],
+      "title": "Mosque Prayer Timetables | Masjidly"
+    },
+    "requested": "https://web.masjidly.com/timetable",
+    "status": 200
+  },
+  "mwhs": {
+    "canonical": "https://masjidly.com/mosques/muslim-welfare-house",
+    "final": "https://masjidly.com/mosques/muslim-welfare-house#timetable",
+    "raw": {
+      "headings": [
+        "Muslim Welfare House Sheffield Prayer Times in Sheffield",
+        "Prayer times",
+        "Location",
+        "Full monthly timetable",
+        "December 2026",
+        "Through the year"
+      ],
+      "relevantText": [
+        "MasjidlyAboutAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsContactGet the appDownload on theApp StoreGet it onGoogle PlayOpen theWeb appAbout MasjidlyWhat's newMosquesCompareRamadanResourcesBlogHow-to guidesFAQsMoreContact← Mosques in SheffieldMuslim "
+      ],
+      "tables": [
+        {
+          "rows": 32,
+          "sample": [
+            [
+              "Date",
+              "Fajr",
+              "Sunrise",
+              "Dhuhr",
+              "Asr",
+              "Maghrib",
+              "Isha",
+              "Jummah"
+            ],
+            [
+              "1 Dec",
+              "5:50am6:45am",
+              "7:55am",
+              "11:55am1:10pm",
+              "1:34pm1:50pm",
+              "3:55pm3:55pm",
+              "5:59pm7:30pm",
+              ""
+            ],
+            [
+              "2 Dec",
+              "5:51am6:45am",
+              "7:56am",
+              "11:55am1:10pm",
+              "1:34pm1:50pm",
+              "3:54pm3:54pm",
+              "5:59pm7:30pm",
+              ""
+            ],
+            [
+              "3 Dec",
+              "5:53am6:45am",
+              "7:58am",
+              "11:56am1:10pm",
+              "1:33pm1:50pm",
+              "3:53pm3:53pm",
+              "5:58pm7:30pm",
+              ""
+            ]
+          ]
+        }
+      ],
+      "title": "Muslim Welfare House Sheffield Prayer Times in Sheffield"
+    },
+    "rendered": {
+      "headings": [
+        "Muslim Welfare House Sheffield Prayer Times in Sheffield",
+        "Prayer times",
+        "Location",
+        "Full monthly timetable",
+        "December 2026",
+        "Through the year"
+      ],
+      "relevantText": [
+        "Fri 18 December 2026",
+        "Showing the map shares your IP address and browser details with Google Maps. If it cannot load, we use OpenStreetMap instead. See our privacy policy.",
+        "December 2026",
+        "Loading the year."
+      ],
+      "tables": [
+        {
+          "rows": 32,
+          "sample": [
+            [
+              "Date",
+              "Fajr",
+              "Sunrise",
+              "Dhuhr",
+              "Asr",
+              "Maghrib",
+              "Isha",
+              "Jummah"
+            ],
+            [
+              "1 Dec",
+              "5:50am6:45am",
+              "7:55am",
+              "11:55am1:10pm",
+              "1:34pm1:50pm",
+              "3:55pm3:55pm",
+              "5:59pm7:30pm",
+              ""
+            ],
+            [
+              "2 Dec",
+              "5:51am6:45am",
+              "7:56am",
+              "11:55am1:10pm",
+              "1:34pm1:50pm",
+              "3:54pm3:54pm",
+              "5:59pm7:30pm",
+              ""
+            ],
+            [
+              "3 Dec",
+              "5:53am6:45am",
+              "7:58am",
+              "11:56am1:10pm",
+              "1:33pm1:50pm",
+              "3:53pm3:53pm",
+              "5:58pm7:30pm",
+              ""
+            ]
+          ]
+        }
+      ],
+      "title": "Muslim Welfare House Sheffield Prayer Times in Sheffield"
+    },
+    "requested": "https://masjidly.com/mosques/muslim-welfare-house#timetable",
+    "status": 200
+  },
+  "openai-docs": {
+    "canonical": "https://developers.openai.com/api/docs/bots",
+    "final": "https://developers.openai.com/api/docs/bots",
+    "raw": {
+      "headings": [
+        "Overview of OpenAI Crawlers"
+      ],
+      "relevantText": [
+        "Copy Page              Overview of OpenAI Crawlers             Copy Page          OpenAI uses web crawlers (“robots”) and user agents to perform actions for its products, either automatically or triggered by user request. OpenAI uses OAI-SearchBot and GPTBot robots.txt tags to en",
+        "OAI-SearchBot",
+        "OAI-SearchBot is for search. OAI-SearchBot is used to surface websites in search results in ChatGPT’s search features. Sites that are opted out of OAI-SearchBot will not be shown in ChatGPT search answers, though can still appear as navigational links. To help ensure your site ap",
+        "GPTBot",
+        "GPTBot is used to make our generative AI foundation models more useful and safe. It is used to crawl content that may be used in training our generative AI foundation models. Disallowing GPTBot indicates a site’s content should not be used in training generative AI foundation mod",
+        "OpenAI also uses ChatGPT-User for certain user actions in ChatGPT and Custom GPTs. When users ask ChatGPT or a CustomGPT a question, it may visit a web page with a ChatGPT-User agent. ChatGPT users may also interact with external applications via GPT Actions. ChatGPT-User is not "
+      ],
+      "tables": [
+        {
+          "rows": 5,
+          "sample": [
+            [
+              "User agent",
+              "Description & details"
+            ],
+            [
+              "OAI-SearchBot",
+              "OAI-SearchBot is for search. OAI-SearchBot is used to surface websites in search results in ChatGPT’s search features. Sites that are opted out of OAI-SearchBot will not be shown in ChatGPT search answers, though can still appear as navigational links. To help ensure your site appears in search results, we recommend allowing OAI-SearchBot in your site’s robots.txt file and allowing requests from our published IP ranges below. Example user-agent string (the version number may change): Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot When fetching robots.txt files, we may use a user-agent string with an additional robots.txt marker. The marker helps site owners distinguish requests for the robots.txt file from requests for other resources, especially when their logs do not include paths: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; robots.txt; +https://openai.com/searchbot Published IP addresses: https://openai.com/searchbot.json"
+            ],
+            [
+              "OAI-AdsBot",
+              "OAI-AdsBot is used to validate the safety of web pages submitted as ads on ChatGPT. When you submit an ad, OpenAI may visit the landing page to ensure it complies with our policies. We may also use content from the landing page to determine when it’s most relevant to show the ad to users. OAI-AdsBot only visits pages submitted as ads, and the data collected by OAI-AdsBot is not used to train generative AI foundation models. Full user-agent string: Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot Published IP addresses: https://openai.com/adsbot.json"
+            ],
+            [
+              "GPTBot",
+              "GPTBot is used to make our generative AI foundation models more useful and safe. It is used to crawl content that may be used in training our generative AI foundation models. Disallowing GPTBot indicates a site’s content should not be used in training generative AI foundation models. Example user-agent string (the version number may change): Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot When fetching robots.txt files, we may add a robots.txt marker to the user-agent string to help site owners distinguish those requests from requests for other resources, especially when logs do not include paths. Published IP addresses: https://openai.com/gptbot.json"
+            ]
+          ]
+        }
+      ],
+      "title": "Overview of OpenAI Crawlers"
+    },
+    "rendered": {
+      "headings": [
+        "Overview of OpenAI Crawlers"
+      ],
+      "relevantText": [
+        "OpenAI uses web crawlers (“robots”) and user agents to perform actions for its products, either automatically or triggered by user request. OpenAI uses OAI-SearchBot and GPTBot robots.txt tags to enable webmasters to manage how their sites and content work with AI. Each setting i",
+        "OAI-SearchBot\tOAI-SearchBot is for search. OAI-SearchBot is used to surface websites in search results in ChatGPT’s search features. Sites that are opted out of OAI-SearchBot will not be shown in ChatGPT search answers, though can still appear as navigational links. To help ensur",
+        "Example user-agent string (the version number may change): Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot",
+        "When fetching robots.txt files, we may use a user-agent string with an additional robots.txt marker. The marker helps site owners distinguish requests for the robots.txt file from requests for other resources, especially when their logs do not include paths: Mozilla/5.0 (Macintos",
+        "GPTBot\tGPTBot is used to make our generative AI foundation models more useful and safe. It is used to crawl content that may be used in training our generative AI foundation models. Disallowing GPTBot indicates a site’s content should not be used in training generative AI foundat",
+        "Example user-agent string (the version number may change): Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot",
+        "Published IP addresses: https://openai.com/gptbot.json",
+        "ChatGPT-User\tOpenAI also uses ChatGPT-User for certain user actions in ChatGPT and Custom GPTs. When users ask ChatGPT or a CustomGPT a question, it may visit a web page with a ChatGPT-User agent. ChatGPT users may also interact with external applications via GPT Actions. ChatGPT"
+      ],
+      "tables": [
+        {
+          "rows": 5,
+          "sample": [
+            [
+              "User agent",
+              "Description & details"
+            ],
+            [
+              "OAI-SearchBot",
+              "OAI-SearchBot is for search. OAI-SearchBot is used to surface websites in search results in ChatGPT’s search features. Sites that are opted out of OAI-SearchBot will not be shown in ChatGPT search answers, though can still appear as navigational links. To help ensure your site appears in search results, we recommend allowing OAI-SearchBot in your site’s robots.txt file and allowing requests from our published IP ranges below. Example user-agent string (the version number may change): Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot When fetching robots.txt files, we may use a user-agent string with an additional robots.txt marker. The marker helps site owners distinguish requests for the robots.txt file from requests for other resources, especially when their logs do not include paths: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; robots.txt; +https://openai.com/searchbot Published IP addresses: https://openai.com/searchbot.json"
+            ],
+            [
+              "OAI-AdsBot",
+              "OAI-AdsBot is used to validate the safety of web pages submitted as ads on ChatGPT. When you submit an ad, OpenAI may visit the landing page to ensure it complies with our policies. We may also use content from the landing page to determine when it’s most relevant to show the ad to users. OAI-AdsBot only visits pages submitted as ads, and the data collected by OAI-AdsBot is not used to train generative AI foundation models. Full user-agent string: Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot Published IP addresses: https://openai.com/adsbot.json"
+            ],
+            [
+              "GPTBot",
+              "GPTBot is used to make our generative AI foundation models more useful and safe. It is used to crawl content that may be used in training our generative AI foundation models. Disallowing GPTBot indicates a site’s content should not be used in training generative AI foundation models. Example user-agent string (the version number may change): Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot When fetching robots.txt files, we may add a robots.txt marker to the user-agent string to help site owners distinguish those requests from requests for other resources, especially when logs do not include paths. Published IP addresses: https://openai.com/gptbot.json"
+            ]
+          ]
+        }
+      ],
+      "title": "Overview of OpenAI Crawlers"
+    },
+    "requested": "https://developers.openai.com/api/docs/bots",
+    "status": 200
+  },
+  "google-docs": {
+    "canonical": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "final": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "raw": {
+      "headings": [
+        "Optimizing your website for generative AI features on Google Search",
+        "Is SEO still relevant for generative AI search?",
+        "Apply foundational SEO best practices to generative AI search",
+        "Mythbusting generative AI search: what you don't need to do",
+        "Measure visibility in generative AI features with Search Console",
+        "Control how your content appears in generative AI features",
+        "Explore agentic experiences",
+        "Next steps: what to focus on",
+        "Stay informed and ask questions"
+      ],
+      "relevantText": [
+        "generative AI search, and there's no special schema.org markup you need to add. However, it's a",
+        "browser agents may access your website to gather the data they need to complete these tasks, such",
+        "which gives some insights into how a website can generally prepare for current browser agents.",
+        "allow AI agents to interact with your site, such as browser agents and new protocols."
+      ],
+      "tables": [
+        {
+          "rows": 1,
+          "sample": [
+            [
+              "",
+              "Google Search Central blog: Get the latest information from our\n          Google Search Central blog. You can find information about generative AI in Search, new Search\n          Console features, and much more.\n        \n        Google Search Central on LinkedIn and X (Twitter):\n          Follow us for updates on Google Search and resources to help you make a great site.",
+              "Google Search Central Help Forum:\n          Post questions about your site's SEO issues and find tips to create high quality sites from the\n          product forum for website owners. There are many experienced contributors in the forum, including\n          Product Experts and\n          occasionally Googlers.\n        \n        Google Search Central YouTube Channel:\n          Watch hundreds of helpful videos created for website owners."
+            ]
+          ]
+        }
+      ],
+      "title": "Google's Guide to Optimizing for Generative AI Features on Google Search | Google Search Central  |  Documentation  |  Google for Developers"
+    },
+    "rendered": {
+      "headings": [
+        "Optimizing your website for generative AI features on Google Search",
+        "Is SEO still relevant for generative AI search?",
+        "Apply foundational SEO best practices to generative AI search",
+        "Mythbusting generative AI search: what you don't need to do",
+        "Measure visibility in generative AI features with Search Console",
+        "Control how your content appears in generative AI features",
+        "Explore agentic experiences",
+        "Next steps: what to focus on",
+        "Stay informed and ask questions"
+      ],
+      "relevantText": [
+        "Overfocusing on structured data: Structured data isn't required for generative AI search, and there's no special schema.org markup you need to add. However, it's a good idea to continue using it as part of your overall SEO strategy, as it helps with being eligible for rich result",
+        "AI agents are autonomous systems that can perform tasks on behalf of people, such as booking a reservation or comparing product specifications. These agents can take many forms; for example, browser agents may access your website to gather the data they need to complete these tas",
+        "If this is something that's relevant to your business and you have extra time, check out the available agentic experiences and review the guide to agent-friendly website best practices, which gives some insights into how a website can generally prepare for current browser agents.",
+        "Explore agentic experiences: Stay informed about emerging technologies that allow AI agents to interact with your site, such as browser agents and new protocols."
+      ],
+      "tables": [
+        {
+          "rows": 1,
+          "sample": [
+            [
+              "",
+              "Google Search Central blog: Get the latest information from our\n          Google Search Central blog. You can find information about generative AI in Search, new Search\n          Console features, and much more.\n        \n        Google Search Central on LinkedIn and X (Twitter):\n          Follow us for updates on Google Search and resources to help you make a great site.",
+              "Google Search Central Help Forum:\n          Post questions about your site's SEO issues and find tips to create high quality sites from the\n          product forum for website owners. There are many experienced contributors in the forum, including\n          Product Experts and\n          occasionally Googlers.\n        \n        Google Search Central YouTube Channel:\n          Watch hundreds of helpful videos created for website owners."
+            ]
+          ]
+        }
+      ],
+      "title": "Google's Guide to Optimizing for Generative AI Features on Google Search | Google Search Central  |  Documentation  |  Google for Developers"
+    },
+    "requested": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "status": 200
+  }
+}

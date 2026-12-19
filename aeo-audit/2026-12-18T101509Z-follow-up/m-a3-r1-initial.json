@@ -1,0 +1,11 @@
+{
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "k": "m",
+  "id": "A3",
+  "run": 1,
+  "prompt": "Is there a free app that shows actual mosque jamaat times in the UK?",
+  "sentAt": "2026-12-18T10:20:53.842Z",
+  "blocked": true,
+  "note": "ReferenceError: s is not defined"
+}

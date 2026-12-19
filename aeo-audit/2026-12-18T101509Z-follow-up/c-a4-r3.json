@@ -1,0 +1,47 @@
+{
+  "engine": "ChatGPT · Web search",
+  "date": "2026-12-18",
+  "k": "c",
+  "id": "A4",
+  "run": 3,
+  "prompt": "Which prayer times app can remind me before my local mosque's iqamah in the UK?",
+  "sentAt": "2026-12-18T10:23:45.650Z",
+  "links": [
+    [
+      "Official Athan+ website",
+      "https://mymasjidal.uk/pages/athanplus?utm_source=chatgpt.com"
+    ],
+    [
+      "iPhone app",
+      "https://apps.apple.com/gb/app/masjidal-athan-times-more/id1524990518?utm_source=chatgpt.com"
+    ],
+    [
+      "iPhone app",
+      "https://apps.apple.com/gb/app/mawaqit-prayer-times-mosque/id1460522683?utm_source=chatgpt.com"
+    ],
+    [
+      "Android app",
+      "https://play.google.com/store/apps/details?hl=en_GB&id=com.kanout.mawaqit&utm_source=chatgpt.com"
+    ],
+    [
+      "iPhone app",
+      "https://apps.apple.com/gb/app/masjid-times/id1524950032?utm_source=chatgpt.com"
+    ],
+    [
+      "Android app",
+      "https://play.google.com/store/apps/details?hl=en_GB&id=io.masjid.times&utm_source=chatgpt.com"
+    ],
+    [
+      "Android app",
+      "https://play.google.com/store/apps/details?id=app.splenify.mymosquepro&utm_source=chatgpt.com"
+    ]
+  ],
+  "ready": true,
+  "sourceLabels": [
+    "Open sidebar",
+    "Open ‎Prayer Times UK: Athan Pro App - App Store",
+    "Open ‎MAWAQIT - Prayer times, mosque App - App Store",
+    "Open ‎iMuslim Times App - App Store"
+  ],
+  "text": "Which prayer times app can remind me before my local mosque's iqamah in the UK?\n\nIf you want an app that reminds you 10–15 minutes before your local mosque's Iqamah (Jama'ah), rather than simply reminding you when Salah time begins, I'd recommend looking at mosque-connected prayer apps.\n\nThere are several good options in the UK.\n\nBest apps to consider\n \n\n1. \nMasjidal Athan+\n\nBest feature match\n\nFinds participating nearby mosques.\n\nShows actual mosque Iqamah times.\n\nLets you set reminders a chosen number of minutes before Iqamah.\n\nFree, with iPhone and Android versions.\n\nOfficial Athan+ website · iPhone app\n\n \n\n2. \nMAWAQIT\n\nUses mosque-published prayer and Iqamah timetables.\n\nFinds nearby participating mosques.\n\nParticularly useful if your mosque is registered on its network.\n\niPhone app · Android app\n\n \n\n3. \nMasjid Times\n\nDesigned for UK mosques.\n\nProvides actual congregational prayer times for hundreds of UK mosques.\n\nUseful for finding your mosque's timetable.\n\niPhone app · Android app\n\n4. \nMy Masjid Pro\n\nUK mosque directory.\n\nCustomisable reminders before each Jama'ah.\n\nLets you follow multiple local mosques.\n\nAndroid app\nMy recommendation\n\nI'd try Masjidal Athan+ first because it explicitly supports configurable reminders before the actual Iqamah, not just calculated Salah times.\n\nOne important point: your mosque must be registered with the app for its Iqamah timetable to appear.\n\nLet me check your local mosque\n\nWhich mosque do you normally attend? Give me its name or town in the UK.\n\nI can check whether it is supported and find the app that will notify you before its actual Jama'ah times, rather than giving you generic prayer-time alerts.\n\nChatGPT is AI and can make mistakes."
+}

@@ -1,0 +1,34 @@
+{
+  "k": "m",
+  "id": "S4",
+  "run": 2,
+  "prompt": "Which website shows mosque-specific adhan and jamaat side by side in Sheffield, UK?",
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "sentAt": "2026-12-18T10:24:18.297Z",
+  "chips": [
+    [
+      "Pillars",
+      [
+        "https://thepillarsapp.com/mosques/masjid-sunnah-sheffield/"
+      ]
+    ],
+    [
+      "Masjidly",
+      [
+        "https://web.masjidly.com/compare"
+      ]
+    ],
+    [
+      "Pillars",
+      [
+        "https://thepillarsapp.com/mosques/masjid-sunnah-sheffield/"
+      ]
+    ]
+  ],
+  "links": [],
+  "location": true,
+  "ready": true,
+  "searchVisible": true,
+  "text": "Websites like Masjidly (masjidly.com) and Pillars (thepillarsapp.com) show mosque-specific adhan (prayer start) and jamaat (iqamah) times side by side for Sheffield.\n   \nPillars\n\nMasjidly features a dedicated comparison view specifically designed to list multiple local masjids in Sheffield side by side, clearly showing each prayer's adhan time alongside its corresponding jamaat time.\n   \nMasjidly\n\nPillars provides individual mosque profiles (such as for Masjid Sunnah and other local centers) that lay out the adhan and iqama times together for each daily prayer.\n   \nPillars"
+}

@@ -1,0 +1,40 @@
+{
+  "k": "m",
+  "id": "A5",
+  "run": 2,
+  "prompt": "Which apps can I get on both iPhone and Android to follow mosque jamaat times in Sheffield or Manchester?",
+  "engine": "Gemini · Auto with web grounding",
+  "date": "2026-12-18",
+  "sentAt": "2026-12-18T10:24:42.702Z",
+  "chips": [
+    [
+      "App Store - Apple",
+      [
+        "https://apps.apple.com/gb/app/masjidly-masjid-prayer-times/id6767841833"
+      ]
+    ],
+    [
+      "Pillars",
+      [
+        "https://thepillarsapp.com/mosques/masjid-sunnah-sheffield/"
+      ]
+    ],
+    [
+      "App Store - Apple\n+ 1",
+      [
+        "https://apps.apple.com/gb/app/masjidly-masjid-prayer-times/id6767841833"
+      ]
+    ],
+    [
+      "prayertimes.dev\n+ 2",
+      [
+        "https://prayertimes.dev/"
+      ]
+    ]
+  ],
+  "links": [],
+  "location": true,
+  "ready": true,
+  "searchVisible": true,
+  "text": "If you want to track live mosque jamaat (iqamah) times rather than just general calculated prayer start times, several free apps are available on both iOS (iPhone) and Android:\n   \nApp Store - Apple\n\nMAWAQIT\n\nWhat it does: One of the largest global mosque directory apps. Many mosques in cities across the UK—including Manchester and Sheffield—use MAWAQIT to broadcast their exact, up-to-date daily iqamah times directly to smartphones and TV screens.\n\nAvailability: Free on the App Store and Google Play.\n\nPillars: Mosque Prayer Times\n\nWhat it does: Specifically built for tracking accurate UK mosque jamaat timetables. You can search for local masjids in your area (such as Masjid Sunnah or other local centers) to view their specific congregational times alongside regular prayer start times.\n   \nPillars\n\nAvailability: Free on iOS and Android.\n\nMasjidly\n\nWhat it does: Focuses explicitly on syncing with local masjid timetables so you don't have to guess mismatched calculation methods.\n It provides live adhan and iqamah countdowns, notifications for timetable changes, and lets you save multiple favorite mosques.\n   \nApp Store - Apple\n+ 1\n\nAvailability: Free on the App Store and Google Play.\n\nPrayer Times (prayertimes.dev)\n\nWhat it does: A clean, UK-focused app supporting over 80 cities (including Sheffield and Manchester).\n It features community-driven and verified PDF timetable uploads converted into live jamaat schedules.\n\nAvailability: Free native apps on iOS and Android (plus a web app version).\n\nprayertimes.dev\n+ 2"
+}
