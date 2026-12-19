@@ -4,6 +4,7 @@
  */
 .page {
   --hairline: color-mix(in srgb, currentColor 28%, transparent);
+  --link: color-mix(in srgb, var(--theme-highlight) 55%, currentColor);
 }
 
 .head,
@@ -468,13 +469,18 @@
   margin-top: 8px;
 }
 
-.article a {
+/* Links in reading text: a tint of the text colour toward the sky's blue, and always underlined. */
+.article a:not(:global(.article-action)) {
+  color: var(--link);
   font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
 }
 
-.blogBody a {
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
+.article a:not(:global(.article-action)):hover {
+  color: color-mix(in srgb, var(--link) 55%, currentColor);
+  text-decoration-thickness: 3px;
 }
 
 .article :global(.article-action) {

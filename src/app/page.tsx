@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FocusPhone, LockPhone, WidgetsPhone } from "@/components/marketing/AppMockups";
 import CompareSection from "@/components/marketing/CompareSection";
 import CountUp from "@/components/marketing/CountUp";
-import { FaqList } from "@/components/marketing/faqs";
+import { FaqList, getFaqGroups, getFaqStats, getHomeFaqs } from "@/components/marketing/faqs";
 import HeroPhone from "@/components/marketing/HeroPhone";
 import HomeScreen from "@/components/marketing/HomeScreen";
 import HomeTimetable from "@/components/marketing/HomeTimetable";
@@ -392,7 +392,7 @@ export default async function HomePage() {
 
         <section data-sky="isha" className={`${story.section} ${story.faq}`}>
           <h2>Frequently asked questions</h2>
-          <FaqList />
+          <FaqList items={getHomeFaqs(getFaqGroups(getFaqStats(mosques)))} />
         </section>
 
         <section id="get-app" data-sky="isha" className={story.closing}>
