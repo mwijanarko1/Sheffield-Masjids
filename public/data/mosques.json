@@ -1852,6 +1852,20 @@
       "website": "https://masjidnoorbradford.co.uk"
     },
     {
+      "id": "masjid-noorul-islam-bradford",
+      "name": "Masjid Noorul Islam",
+      "address": "58-62 St Margaret's Road, Bradford BD7 3AE, United Kingdom",
+      "lat": 53.7885247,
+      "lng": -1.7752944,
+      "slug": "masjid-noorul-islam-bradford",
+      "citySlug": "bradford",
+      "cityName": "Bradford",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "isHidden": false,
+      "website": "https://www.masjidnoorulislam.co.uk"
+    },
+    {
       "id": "muhammadi-masjid",
       "name": "Muhammadi Masjid",
       "address": "Lumb Lane, Bradford BD8 7RS, United Kingdom",
@@ -1864,6 +1878,20 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": ""
+    },
+    {
+      "id": "masjid-quba-bradford",
+      "name": "Masjid Quba",
+      "address": "20 Quba Court, Manningham, Bradford BD8 7LA, United Kingdom",
+      "lat": 53.8069817,
+      "lng": -1.7678875,
+      "slug": "masjid-quba-bradford",
+      "citySlug": "bradford",
+      "cityName": "Bradford",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "isHidden": false,
+      "website": "https://masjidquba.org"
     },
     {
       "id": "sultan-bahu-bradford",
