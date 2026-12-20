@@ -73,15 +73,19 @@ export function RequestMosqueDialog({
   const [scriptReady, setScriptReady] = useState(false);
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState("");
-  const container = useRef<HTMLDivElement>(null);
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
   const widgetId = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!open || !scriptReady || !container.current || !window.turnstile) return;
-    const id = window.turnstile.render(container.current, { sitekey: TURNSTILE_SITE_KEY, action: "mosque_request" });
+    // The dialog body mounts on open, so wait for its container before rendering the widget.
+    if (!open || !scriptReady || !container || !window.turnstile) return;
+    const id = window.turnstile.render(container, { sitekey: TURNSTILE_SITE_KEY, action: "mosque_request" });
     widgetId.current = id;
-    return () => window.turnstile?.remove(id);
-  }, [open, scriptReady]);
+    return () => {
+      window.turnstile?.remove(id);
+      container.replaceChildren();
+    };
+  }, [open, scriptReady, container]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -110,7 +114,7 @@ export function RequestMosqueDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       {children}
-      <DialogContent showCloseButton={false} className="max-w-md" onCloseAutoFocus={onCloseAutoFocus}>
+      <DialogContent showCloseButton={false} className="grid max-w-md" onCloseAutoFocus={onCloseAutoFocus}>
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
           onReady={() => setScriptReady(true)}
@@ -160,15 +164,7 @@ export function RequestMosqueDialog({
               A website or Facebook page where the mosque publishes its prayer times.
             </span>
           </label>
-          <p className="text-sm text-white/60">
-            We use these details to check the mosque. Cloudflare Turnstile checks that you are not a bot, and we
-            limit how often one visitor can send. See the{" "}
-            <a href="/privacy#contact-forms" target="_blank" rel="noopener noreferrer" className="underline">
-              privacy policy
-            </a>
-            .
-          </p>
-          <div ref={container} className="min-h-[65px]" />
+          <div ref={setContainer} className="min-h-[65px]" />
           <div className="flex flex-wrap items-center gap-3">
             <button type="submit" disabled={sending} className="liquid-glass min-h-11 rounded-full px-5 font-medium">
               {sending ? "Sending" : "Send request"}

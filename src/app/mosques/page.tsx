@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MosqueSearch from "@/components/marketing/MosqueSearch";
+import RequestMosqueButton from "@/components/marketing/RequestMosqueButton";
 import { PageHead, SkyPage } from "@/components/marketing/PageShells";
 import styles from "@/components/marketing/pages.module.css";
 import { getMosques } from "@/lib/mosques";
@@ -58,9 +59,8 @@ export default async function MosqueDirectoryPage({ searchParams }: MosqueDirect
         below={
           <>
             <p className={styles.lead}>
-              Across {cities.length} cities in {countries.length} countries, the directory lists {describeEntries(mosques)}.
-              Search for a mosque by name or city to see its timetable and address.
-              City calendars show prayer start times for the area. Open an individual mosque to check its iqamah times.
+              Search by mosque name or city, then open a mosque for its adhan and iqamah times.
+              City calendars show prayer start times only.
             </p>
             <MosqueSearch key={query} defaultValue={query} />
           </>
@@ -89,7 +89,11 @@ export default async function MosqueDirectoryPage({ searchParams }: MosqueDirect
             </ul>
             {matches.length > 50 ? <p className={styles.lead}>Showing the first 50. Add a word to narrow the search.</p> : null}
             <div className={styles.actions}>
-              <Link href="/mosques" className={`liquid-glass ${styles.button}`}>Show all cities</Link>
+              {matches.length === 0 ? (
+                <RequestMosqueButton className={`liquid-glass ${styles.button}`}>Request a mosque</RequestMosqueButton>
+              ) : (
+                <Link href="/mosques" className={`liquid-glass ${styles.button}`}>Show all cities</Link>
+              )}
             </div>
           </section>
         ) : (
