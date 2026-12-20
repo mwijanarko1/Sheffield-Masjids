@@ -277,5 +277,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Islamic_Foundation_of_Toronto.jpg",
     "width": 1280,
     "height": 960
+  },
+  "first-salah": {
+    "src": "/images/articles/first-salah.jpg",
+    "alt": "A prayer mat laid out ready for prayer.",
+    "creator": "Mian09",
+    "license": "CC0 1.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prayer_Mat.jpg",
+    "width": 653,
+    "height": 950
   }
 }
