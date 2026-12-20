@@ -37,5 +37,17 @@ Run each prompt as written in a fresh conversation with the engine’s web searc
 | B1 | Branded | What is Masjidly, where can I download it in the UK, and what does it cost? |
 | B2 | Branded | Can I use Sheffield Masjids without an app or account, and does it show jamaat times for individual mosques? |
 
+### Generic app segment (added 20 December 2026)
+
+Head-term prompts with no Sheffield or mosque-specific wording. They test whether Masjidly appears outside its niche and which apps it competes with. No baseline exists, so the first run on 20 December 2026 or later is the baseline. The v1 IDs above are unchanged, so earlier trend tables stay comparable. Report G separately from the S and A tables.
+
+| ID | Scope | Prompt |
+| --- | --- | --- |
+| G1 | Generic app | Best prayer times app |
+| G2 | Generic app | Best Muslim prayer app UK |
+| G3 | Generic app | Best Salah app for iPhone |
+| G4 | Generic app | Best Athan app with a widget |
+| G5 | Generic app | Prayer times app with mosque iqamah |
+
 Repeat S1 and A1 in fresh sessions to check variation. Repeat B1 if Android app identity is misattributed. Use the results file to identify which engines completed each attempt. Weekly monitoring can start with S1–S5, A1–A5 and B1–B2. Keep changes to prompt wording, available engines and locations in the log. Compare repeat runs individually and use one result per prompt in the headline comparison. Track official store clicks and successful web lookups if analytics already collect those events.
 
