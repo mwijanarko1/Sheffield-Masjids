@@ -17,6 +17,7 @@ export const BLOG_TOPICS: ArticleTopic[] = [
     slugs: [
       "adhan-and-iqamah",
       "wudu-steps",
+      "first-mosque-visit",
       "jummah-prayer-time",
       "how-many-rakats-in-each-prayer",
       "why-prayer-times-differ",

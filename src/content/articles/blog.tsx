@@ -1408,4 +1408,50 @@ export const BLOG_ARTICLES: Article[] = [
       { label: "Islamic Society of Markham, salaat timetable checked on December 18th, 2026", href: "https://markhammasjid.ca/salaat/" },
     ],
   },
+  {
+    slug: "first-mosque-visit",
+    title: "What should I expect on my first visit to a mosque?",
+    description:
+      "A friendly guide for new Muslims visiting a mosque to pray: checking times, what to wear, where to go and how to ask for help.",
+    published: "2026-12-20",
+    body: (
+      <>
+        <p>For your first mosque visit, check when the congregation starts, wear clean, modest clothes and ask where to go when you arrive. Take your shoes off before you step onto the prayer hall carpet. If you're not sure what to do next, tell someone it's your first visit. You can keep it as simple as, “I'm new here. Can you show me where to pray?” <Cite n={1} /> <Cite n={2} /></p>
+        <h2>What should I check before I leave home?</h2>
+        <p>Check the mosque's name and address, not just the city. Some mosques have a main entrance and another door for a separate prayer space. If you're not sure which one to use, look on the mosque's site or contact the mosque before you go. Ask about step-free entry if you need it. An address on a map won't tell you which door will be open.</p>
+        <p>Look for the group prayer time. It's often labelled <strong>jamaat</strong> or <strong>iqamah</strong>. That's different from the start time for the prayer. On December 22nd, 2026, for example, East London Mosque listed Isha beginning at <strong>17:34</strong>, but the group prayer at <strong>19:30</strong>, both local times. If your plan had been to pray with the group there, 19:30 would have been the time to arrive before. Don't use that date's times for your own visit. <Link href="/mosques">Check your mosque and today's times</Link>. <Cite n={3} /></p>
+        <p>For a first visit, consider a weekday or weekend daily prayer rather than the busy Friday gathering. Leave enough time to find the right door and ask one question. If you're visiting to look around rather than to pray, check whether the mosque offers tours. East London Mosque, for example, has separate information about guided visits. A tour booking isn't the same as turning up for daily prayer. <Cite n={1} /></p>
+        <h2>What should I wear?</h2>
+        <p>Choose loose, clean clothes that cover your body and let you bow and kneel without needing to adjust them. If you're not sure what to bring for covering your hair or what clothing you need to pray in, ask the mosque when you plan the visit. If you're accompanying someone or going on a tour, check the particular venue's dress guidance. East London Mosque asks its tour visitors to avoid see-through, tight or revealing clothing. <Cite n={2} /></p>
+        <p>You don't need to buy a whole outfit just to turn up. Start with suitable clothes you already own. If you need help checking whether those clothes are suitable for prayer, describe what you have when you call or message. Someone who knows the space can help you prepare before you get there.</p>
+        <h2>Where do I put my shoes and make wudu?</h2>
+        <p>Look for a shoe rack or ask the person at the entrance. There's usually a point where the carpet begins and people leave their shoes behind. East London Mosque's tour guidance asks visitors to remove their shoes when entering the carpeted prayer hall. Follow the signs at the mosque you're visiting and keep the way through clear. <Cite n={2} /></p>
+        <p>If you need wudu, ask for the wash area. You might hear it called the ablution area. If you've already made wudu at home and still have it, you can go straight to the prayer space. If you're learning, you can check <Link href="/blog/wudu-steps">the step-by-step wudu guide</Link> before you go, or ask someone to show you where to do it.</p>
+        <p>Silence your phone before entering the hall. Keep talk quiet when people are praying and go round anyone who's praying on their own rather than walking across the space just in front of them. If you don't know where to wait, ask a staff member or volunteer to point you to a spot that isn't in the way.</p>
+        <h2>What happens when the group prayer starts?</h2>
+        <p>The imam is the person who leads. People stand in rows facing the same way. If the prayer hasn't started, ask where to stand before people line up. If you hear someone announce that the group is about to begin, that call is the iqamah. It helps to know that term before you walk in. <Link href="/blog/adhan-and-iqamah">Read about the adhan and iqamah</Link> if they sound alike to you at first.</p>
+        <p>Don't feel you have to work out every detail by watching other people. If you aren't yet sure how to pray in a group, ask someone to explain what you'll see. If the group prayer has started, see <Link href="/how-to/join-prayer-already-started">how to join a prayer that's already started</Link>. If you're attending on Friday, check the <Link href="/blog/jummah-prayer-time">Jumu'ah time and what it means</Link> separately.</p>
+        <h2>Who can I ask when I get there?</h2>
+        <p>Try the office, a volunteer or someone who isn't in the middle of prayer. Say what you need in one sentence: “Where can I make wudu?”, “Where's the prayer space for women?” or “Is there someone who helps new Muslims learn to pray?” A specific question is easier to answer than asking them to explain the whole visit at once.</p>
+        <p>If no one can talk before the prayer, ask where you can wait and who you could speak to afterwards. If the mosque has a new-Muslim class or a person who can show you around next time, ask for the class time or contact details before you leave.</p>
+        <h2>What can I do before my first visit?</h2>
+        <p><Link href="/mosques">Find a mosque near you</Link>, check its jamaat time and save its address. If you're nervous about finding the right entrance, ask a friend to meet you there or call ahead. Try one visit and see what would make the second one easier.</p>
+        <p>Read more: <Link href="/how-to/first-salah">How do I pray my first salah?</Link></p>
+      </>
+    ),
+    sources: [
+      {
+        label: "East London Mosque Trust, guided tours and visitor information",
+        href: "https://www.eastlondonmosque.org.uk/tours",
+      },
+      {
+        label: "East London Mosque Trust, guided tour booking form, clothing and shoes in the prayer hall",
+        href: "https://www.eastlondonmosque.org.uk/forms/tours",
+      },
+      {
+        label: "East London Mosque, December 22nd, 2026 timetable, Isha begins and Jamā‘ah columns",
+        href: "https://www.eastlondonmosque.org.uk/prayer-times?Title=prayer-times",
+      },
+    ],
+  },
 ];

@@ -286,5 +286,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prayer_Mat.jpg",
     "width": 653,
     "height": 950
+  },
+  "first-mosque-visit": {
+    "src": "/images/articles/first-mosque-visit.jpg",
+    "alt": "The entrance and minaret of East London Mosque in Whitechapel.",
+    "creator": "CAPTAIN RAJU",
+    "license": "CC0 1.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:East_London_Mosque_in_2025.02.jpg",
+    "width": 1267,
+    "height": 950
   }
 }
