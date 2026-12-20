@@ -352,6 +352,14 @@ def rebuild_batley_map(mosques: list[dict]) -> dict[int, tuple[str, str]]:
 
 
 
+def month_output_path(city: str, slug: str, year: int, month: int) -> Path:
+    """Yearless month files are only valid for 2026 (timetable-coverage yearlessYears)."""
+    base = DATA / city / slug
+    if year == 2026:
+        return base / f"{MONTH_FILE[month]}.json"
+    return base / str(year) / f"{MONTH_FILE[month]}.json"
+
+
 def extract_city(base: str, mapping: dict[int, tuple[str, str]], year: int, months: list[int]) -> list[str]:
     written: list[str] = []
     for mosque_id, (city, slug) in sorted(mapping.items()):
@@ -371,13 +379,19 @@ def extract_city(base: str, mapping: dict[int, tuple[str, str]], year: int, mont
             if payload.get("status") != "success":
                 print(f"SKIP {slug} {month_token}: {payload}")
                 continue
-            path = out_dir / f"{MONTH_FILE[month]}.json"
+            path = month_output_path(city, slug, year, month)
             previous = None
-            if path.exists():
-                try:
-                    previous = json.loads(path.read_text())
-                except json.JSONDecodeError:
-                    previous = None
+            # Prefer same-year previous month file, else yearless (2026) sibling.
+            candidates = [path]
+            if year != 2026:
+                candidates.append(out_dir / f"{MONTH_FILE[month]}.json")
+            for cand in candidates:
+                if cand.exists():
+                    try:
+                        previous = json.loads(cand.read_text())
+                        break
+                    except json.JSONDecodeError:
+                        previous = None
             try:
                 built = build_month(payload, previous)
             except ValueError as err:
@@ -394,6 +408,7 @@ def extract_city(base: str, mapping: dict[int, tuple[str, str]], year: int, mont
                 built["jummah_iqamah"] = previous.get("jummah_iqamah", "")
             # Leave jummah empty when the source has no Friday Dhuhr jamaat
             # (e.g. Al-Ihsan): do not invent from weekday begin/iqamah.
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(built, indent=2) + "\n")
             print(f"Wrote {path} ({len(built['prayer_times'])} days, jummah {built['jummah_iqamah']})")
             written.append(slug)
@@ -462,7 +477,8 @@ def extract_scunthorpe(year: int, months: list[int], min_days: int = 7) -> list[
             "iqamah_times": iqamah_times,
             "jummah_iqamah": jummah,
         }
-        path = out_dir / f"{MONTH_FILE[month]}.json"
+        path = month_output_path(SCM_CITY, SCM_SLUG, year, month)
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(built, indent=2) + "\n")
         print(f"Wrote {path} ({len(prayer_times)} days, jummah {jummah})")
         written.append(SCM_SLUG)
