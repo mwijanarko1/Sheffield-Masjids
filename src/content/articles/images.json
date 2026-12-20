@@ -313,5 +313,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muslim_Ablutions_Sheffield_20July_2017.jpg",
     "width": 1267,
     "height": 950
+  },
+  "what-is-a-madhhab": {
+    "src": "/images/articles/what-is-a-madhhab.jpg",
+    "alt": "A worn page fragment with handwritten Arabic from a historic book of Islamic law.",
+    "creator": "Leiden University Libraries (resized manuscript scan)",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fragment_of_an_unidentified_compendium_of_Islamic_law,_Maliki_school,_apparently_related_to_al-Mudawwana_Or._14.052_11.pdf",
+    "width": 793,
+    "height": 950
   }
 }

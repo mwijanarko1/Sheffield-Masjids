@@ -220,6 +220,7 @@ export const BLOG_ARTICLES: Article[] = [
         <p>Start by checking which time on the Ramadan timetable is the Isha congregation. Tarawih follows Isha, sometimes after a short break. If it's your first visit, arrive for Isha and follow the congregation when it stands for Tarawih. During each pair you'll stand with the imam for the recitation, bow and prostrate as in other prayers, then sit and end the pair with salam. A mosque may announce when it takes a break or starts Witr.</p>
         <h2>How many rak'ahs will the mosque pray?</h2>
         <p>Mosques follow different Ramadan routines. Al-Adawi's Maliki commentary says the Companions prayed twenty rak'ahs in the time of Umar ibn al-Khattab, and adds that Abu Hanifa, al-Shafi'i and Ahmad chose twenty and that people now practise it. He says that in the time of Umar ibn Abd al-Aziz people later prayed thirty-six rak'ahs, not counting the shaf' and Witr, and that this is Malik's choice in the Mudawwana. Those figures are for Tarawih. Witr comes separately, even when a mosque advertises the whole evening as one total. <Cite n={1} /></p>
+        <p>If you're new to the reason behind differences like these, see <Link href="/blog/what-is-a-madhhab">what a school of Islamic law is and why scholars can differ</Link>.</p>
         <p>Suppose your mosque says it prays 20 rak'ahs of Tarawih. That means ten pairs. After four pairs, you will have prayed eight rak'ahs. You can end your own attendance between pairs, or stay for the rest and for Witr. Ask how that mosque describes its final prayers if you're trying to plan when you'll be home.</p>
         <h2>When did people start praying it as one congregation?</h2>
         <p>In the Muwatta, Imam Malik records Aishah's account of the Prophet Muhammad (peace be upon him) praying in the mosque and others joining him over successive nights. He stopped coming out to lead them because he was concerned that the prayer would be made obligatory. Imam Malik also records that Umar later gathered people behind Ubayy ibn Ka'b as one congregation. <Cite n={3} /> · <Cite n={4} /></p>
@@ -402,7 +403,7 @@ export const BLOG_ARTICLES: Article[] = [
         <ArticleTable headers={["Arabic", "English meaning", "Adhan", "Iqamah"]} rows={[["الله أكبر", "Allah is the Greatest", "Twice", "Twice"], ["أشهد أن لا إله إلا الله", "I bear witness that there is no god worthy of worship except Allah", "Four times", "Once"], ["أشهد أن محمدًا رسول الله", "I bear witness that Muhammad is the Messenger of Allah", "Four times", "Once"], ["حي على الصلاة", "Come to prayer", "Twice", "Once"], ["حي على الفلاح", "Come to success", "Twice", "Once"], ["الصلاة خير من النوم", "Prayer is better than sleep", "Twice (Fajr only)", "Not included"], ["قد قامت الصلاة", "The prayer is about to begin", "Not included", "Once"], ["الله أكبر", "Allah is the Greatest", "Twice", "Twice"], ["لا إله إلا الله", "There is no god worthy of worship except Allah", "Once", "Once"]]} />
         <p>In the Maliki adhan, the two statements of faith are each said twice in a lower voice, then repeated twice in a louder voice. This is known as <em>tarji'</em>.</p>
         <p>You may hear slightly different versions of the adhan and iqamah at different mosques. For example, some mosques repeat more of the phrases in the iqamah.</p>
-        <p>This is because the different schools of Islamic law follow different forms of the two calls.</p>
+        <p>The schools of Islamic law follow different forms of the two calls. <Link href="/blog/what-is-a-madhhab">Learn why some details of worship differ</Link>.</p>
         <h2>Why do iqamah times differ between mosques?</h2>
         <p>Two mosques on the same street can have different iqamah times, even if they have the same adhan time.</p>
         <p>That's because each mosque sets its own congregation schedule within the prayer's permitted time.</p>
@@ -491,6 +492,7 @@ export const BLOG_ARTICLES: Article[] = [
         <h2>Why do two apps give different start times?</h2>
         <p>Apps calculate times from your location and the conventions you've selected. One Fajr method may use the point when the sun is 18 degrees below the horizon. Another uses 15 degrees. For Isha, some methods use a twilight angle and others use a fixed interval after sunset. The time shown can also change if the app uses your exact location instead of a nearby city. <Cite n={2} /></p>
         <p>Mosque timetables often follow a school's own definitions. In the Maliki school, as al-Sawi explains, Fajr begins at true dawn, the light that spreads across the whole horizon, not the thin false dawn that rises and fades. Isha begins when the red twilight has gone, not the white. Calculation methods use sun angles to approximate those markers, which is one reason two settings can differ. <Cite n={6} /></p>
+        <p>For the background, see <Link href="/blog/what-is-a-madhhab">how different schools of Islamic law reach their answers</Link>.</p>
         <p>In Britain, twilight during the brightest part of summer makes some methods harder to apply in the usual way. A timetable team may use a rule for those nights. Check the mosque's notes if you see the Fajr or Isha gap grow seasonally. <Cite n={3} /> · <Cite n={4} /></p>
         <h2>Why do mosques sometimes list two Asr times?</h2>
         <p>The two usual methods mark Asr by the length of an object's shadow. One uses one additional object-length beyond its noon shadow, and the other uses two. The two-shadow time comes later. East London Mosque's December 16th timetable gave the one-shadow start as <strong>13:36</strong>, the two-shadow start as <strong>14:06</strong>, and the jama'ah as <strong>14:30</strong>. Read across the full row before deciding which time applies to you. <Cite n={3} /> · <Cite n={1} /></p>
@@ -876,6 +878,7 @@ export const BLOG_ARTICLES: Article[] = [
         <h2>What's the next step once I've made wudu?</h2>
         <p>Check when your prayer starts on <Link href="/mosques">your local mosque's timetable</Link>. If you're going to pray at the mosque, look for the group prayer time as well.</p>
         <p>Read more: <Link href="/how-to/first-salah">How do I pray my first salah?</Link></p>
+        <p><Link href="/blog/what-is-a-madhhab">Why might someone make wudu differently?</Link></p>
       </>
     ),
     sources: [
@@ -1501,6 +1504,65 @@ export const BLOG_ARTICLES: Article[] = [
       {
         label: "University of Sheffield, Muslim chaplaincy, campus prayer rooms and wudu facilities",
         href: "https://sheffield.ac.uk/bnbr-life-centre/muslim",
+      },
+    ],
+  },
+  {
+    slug: "what-is-a-madhhab",
+    title: "What is a madhhab?",
+    description:
+      "A plain guide to the four Sunni schools of Islamic law, why some details of prayer and wudu differ, and where to start if you're new to Islam.",
+    published: "2026-12-20",
+    body: (
+      <>
+        <p>A <strong>madhhab</strong> is a school of Islamic law. It's a way scholars study the Qur'an and the teachings of Prophet Muhammad (peace be upon him) to answer questions like how to pray or make wudu. A madhhab isn't a separate religion. If two people do a small part of the same prayer in different ways, they may have learnt from different schools. <Cite n={1} /> <Cite n={2} /></p>
+        <h2>What is a madhhab?</h2>
+        <p>A school gives teachers and learners a way to turn what they read in the sources into something they can do. If you're learning to pray, you might ask, “How do I know when to start?” At the sink, you might ask, “Does the water have to reach this part?” Scholars study questions like these. They look at what the texts say and work out how the words apply to the act you're trying to do. <Cite n={1} /> <Cite n={2} /></p>
+        <p>A madhhab is more than a list of answers from one person. When someone tells you they learnt with a particular school, they mean a tradition of teaching and study. It includes reasons for the steps they were taught. There are also views within a school. Ibn Rushd, for example, records that some of Malik's own students differed from him on the head wipe in wudu. You don't need to know all those views to learn one method well. <Cite n={1} /> <Cite n={2} /></p>
+        <h2>Why do Muslims sometimes pray or make wudu differently?</h2>
+        <p>Take one step in <strong>wudu</strong>, the wash before prayer. In the method taught in <Link href="/blog/wudu-steps">our guide to making wudu</Link>, you wipe your whole head with wet hands. Ibn Rushd explains that Malik required the whole head. Abu Hanifa and al-Shafi'i held that wiping part of it could be enough, though they didn't agree on how much was needed. Ibn Rushd traces the difference in part to how scholars read a small word in the Arabic of the verse about wudu. Does it point to wiping part of the head, or does it call for wiping the head as a whole? They studied the same question and gave different reasons for their answers. <Cite n={2} /> <Cite n={3} /></p>
+        <p>Here's what that might look like at the sink. Your teacher shows you how to pass wet hands over your whole head. Later you see someone wipe a smaller area. That alone doesn't tell you they've missed a step. They may have been taught a different method. Keep practising the steps your teacher gave you and ask if you're unsure which parts are needed in that method. <Cite n={2} /> <Cite n={3} /></p>
+        <p>You may hear a change at the mosque, too. A phrase in the <Link href="/blog/adhan-and-iqamah">adhan, the call to prayer</Link>, might be repeated more often at one mosque than another. And on some <Link href="/blog/why-prayer-times-differ">prayer timetables</Link>, the school can affect what counts as the start of a prayer. That's a different issue from when the mosque chooses to hold its group prayer. If you're planning a visit, check the mosque's group time instead of guessing from the time your app says prayer begins. <Cite n={4} /> <Cite n={5} /></p>
+        <h2>What are the four Sunni schools of Islamic law?</h2>
+        <p>The four major Sunni schools are <strong>Hanafi, Maliki, Shafi'i and Hanbali</strong>. Each name comes from a scholar linked to the school: <Cite n={1} /> <Cite n={6} /></p>
+        <ul>
+          <li><strong>Hanafi:</strong> Abu Hanifa.</li>
+          <li><strong>Maliki:</strong> Malik ibn Anas.</li>
+          <li><strong>Shafi'i:</strong> Muhammad ibn Idris al-Shafi'i.</li>
+          <li><strong>Hanbali:</strong> Ahmad ibn Hanbal.</li>
+        </ul>
+        <p>These names tell you whose tradition of legal reasoning a teacher or guide draws on. They're not four kinds of prayer to learn at once. If two guides agree on the main steps but show one part differently, check which way each guide is teaching before you try to combine the instructions. You can also ask your teacher why one detail looks different. <Cite n={1} /> <Cite n={2} /></p>
+        <h2>Where should I start if I'm new to Islam?</h2>
+        <p>Start with what helps you pray today. Ask one qualified teacher to show you wudu and a complete prayer. You can say, “I'm new to Islam. Could you show me how you teach this from start to finish?” Ask them which parts you need to learn first and which you can practise next. If you've already learnt some of the steps, show them where you get stuck. That's more useful than bringing a list of differences you found online.</p>
+        <p>If a video and your teacher seem to disagree, note the exact step. You can ask, “Is wiping part of the head part of a different way of doing wudu, or did I miss something?” You don't have to work it out by watching strangers at the sink. When you're ready, ask your teacher which tradition they're teaching and for one guide you can return to. Keep your notes simple enough to use when you're about to pray.</p>
+        <p><Link href="/mosques">Find a mosque near you</Link> and ask if someone can run through your first prayer with you. If you want to see what the visit may be like, use the <Link href="/blog/first-mosque-visit">first mosque visit guide</Link>.</p>
+        <p>Read more: <Link href="/how-to/first-salah">How do I pray my first salah?</Link></p>
+      </>
+    ),
+    sources: [
+      {
+        label: "Egypt's Dar al-Ifta, The Journey of Issuing Fatwas, the sources used and the four Sunni scholars associated with the schools",
+        href: "https://www.dar-alifta.org/en/article/details/41/the-journey-of-issuing-fatwas",
+      },
+      {
+        label: "Ibn Rushd, Bidayat al-Mujtahid wa Nihayat al-Muqtasid, vol. 1, p. 19, how much of the head is wiped in wudu and why scholars differ",
+        href: "https://turath.io/book/21739?page=11",
+      },
+      {
+        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, pp. 140 to 141, the full head wipe taught in the Maliki school",
+        href: "https://turath.io/book/21589?page=138",
+      },
+      {
+        label: "Ibn Rushd, Bidayat al-Mujtahid wa Nihayat al-Muqtasid, vol. 1, p. 113, forms and repetitions of the adhan",
+        href: "https://turath.io/book/21739?page=105",
+      },
+      {
+        label: "Al-Dardir and al-Dasuqi, Al-Sharh al-Kabir with Hashiyat al-Dasuqi, vol. 1, pp. 176 to 177, how the start of Asr is marked",
+        href: "https://turath.io/book/21604?page=175",
+      },
+      {
+        label: "Egypt's Dar al-Ifta, The Sunnah and the Shi’te: Two Poles Apart?, the names of the four Sunni schools of Islamic law",
+        href: "https://www.dar-alifta.org/en/article/details/53/the-sunnah-and-the-shi%E2%80%99te-two-poles-apart",
       },
     ],
   },
