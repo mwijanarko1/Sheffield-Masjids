@@ -304,5 +304,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jemaah_bersujud.jpg",
     "width": 1280,
     "height": 583
+  },
+  "prayer-at-work-or-university": {
+    "src": "/images/articles/prayer-at-work-or-university.jpg",
+    "alt": "Low taps and seats for wudu at the University of Sheffield.",
+    "creator": "Chemical Engineer (photo resized)",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muslim_Ablutions_Sheffield_20July_2017.jpg",
+    "width": 1267,
+    "height": 950
   }
 }

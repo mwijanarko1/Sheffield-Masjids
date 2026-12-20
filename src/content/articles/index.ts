@@ -21,6 +21,7 @@ export const BLOG_TOPICS: ArticleTopic[] = [
       "jummah-prayer-time",
       "how-many-rakats-in-each-prayer",
       "why-prayer-times-differ",
+      "prayer-at-work-or-university",
       "tahajjud-time",
     ],
   },

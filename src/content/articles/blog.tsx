@@ -1454,4 +1454,54 @@ export const BLOG_ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    slug: "prayer-at-work-or-university",
+    title: "How can I fit the five daily prayers around work or university?",
+    description:
+      "Plan salah around classes and shifts. Learn which timetable columns to use, where to ask for a prayer space and how to leave time for wudu.",
+    published: "2026-12-20",
+    body: (
+      <>
+        <p>To fit salah around work or university, check the prayer start times for where you'll be, pick a break within each prayer's time, and find a clean place to pray before you need it. Leave time for wudu and the walk there. If you're praying on your own, use the start time. If you're meeting a group at a mosque, check its jamaat time as well. <Cite n={1} /></p>
+        <h2>Which number should I use when I look at a timetable?</h2>
+        <p>Most mosque timetables show when the prayer begins and when the group prays. The start may say <strong>begins</strong> or <strong>adhan</strong>. The group time may say <strong>jamaat</strong> or <strong>iqamah</strong>. If you're praying on your own at work, the group time isn't a deadline or a time you have to wait for. If you're going to the mosque instead, the group time tells you when to be there. <Cite n={1} /> <Cite n={2} /></p>
+        <p>Use the timetable for the place you'll be during the prayer, not a saved screenshot from another town. Read the correct day's row. In winter, check the afternoon times before fixing a late lunch break. In summer, look at the early times as well. The best spot in your diary can change as the year goes on, even if your shift or lecture time doesn't.</p>
+        <p>The Maliki school distinguishes between the regular time to aim for and a later time in which certain prayers may still be performed. The details differ by prayer. When planning your day, pick a slot early in the regular time and don't work on the idea that every prayer can always wait until the next one. If you're not sure how to read the end of a particular time window, ask your mosque to show you. <Cite n={1} /></p>
+        <h2>What could a weekday plan look like?</h2>
+        <p>Take East London Mosque's published timetable for <strong>December 22nd, 2026</strong>. Dhuhr, the midday prayer, began at <strong>12:04</strong>. The mosque's Dhuhr group prayed at <strong>12:45</strong>. The timetable showed the first Asr marker at <strong>13:39</strong> and also printed a later Asr marker separately. A sample lunch break around half past twelve near the mosque was after Dhuhr began and before either Asr marker. <Cite n={2} /></p>
+        <p>If you've got such a break, you can use a suitable room at work or university instead of trying to get to the mosque in time for the group. If you want to pray with that group, allow time to reach the mosque and be ready before 12:45. These times only illustrate how to read that one row. Use the current row for wherever you are. <Cite n={1} /> <Cite n={2} /></p>
+        <p>Build a plan around the actual day you have:</p>
+        <ul>
+          <li><strong>Before you leave:</strong> check Fajr and choose when you'll get up with time for wudu.</li>
+          <li><strong>At midday:</strong> check Dhuhr and protect a break or a gap between classes for it.</li>
+          <li><strong>Before the afternoon fills up:</strong> check Asr and where you'll be then. If you'll already be in a lecture when the time comes in, look for a gap after it within the prayer time.</li>
+          <li><strong>Near sunset:</strong> check Maghrib before travelling home or starting an evening shift. Don't assume it'll still be within the regular time when you arrive.</li>
+          <li><strong>In the evening:</strong> check when Isha begins and leave time to pray rather than relying on a reminder after you've gone to bed. <Cite n={1} /></li>
+        </ul>
+        <h2>How do I find somewhere to pray?</h2>
+        <p>At university, search for “prayer room”, “multifaith room” or “Muslim chaplaincy” with the university's name. Check what building it's in, when you can enter and whether you need a key or pass. The University of Sheffield's Muslim chaplaincy, for example, provides a map of campus prayer rooms and says wudu facilities are nearby. Check your own campus map and instructions rather than relying on this example. <Cite n={3} /></p>
+        <p>At work, you could ask the person who manages rooms or breaks: “Is there a clean, quiet space I can use to pray on my break?” If reception or a shared desk has to stay staffed, agree a handover with a colleague in advance. If your work varies by site, ask where you can go each time you're sent somewhere new.</p>
+        <p>When you find a room, check the route once before you need it. Find out where you could <Link href="/blog/wudu-steps">make wudu</Link> and whether you'll need to leave time to walk back. If it's a shared room, leave it clean and keep the walkway clear. It helps to check the qiblah and ask someone who uses the room to show you which way to face the first time.</p>
+        <h2>What if the day doesn't go to plan?</h2>
+        <p>Check the timetable again rather than writing the whole afternoon off. A meeting that runs over may still leave time to pray in another break. If a clash keeps happening, identify the specific prayer and the part of your day that blocks it. Ask about a different break, a closer room or cover for a short time. If you repeatedly can't find a way to pray on time, speak to a qualified teacher about your situation. Don't assume work or classes on their own mean you can put several prayers together or keep missing them. <Cite n={1} /></p>
+        <h2>What can I put in my calendar today?</h2>
+        <p><Link href="/mosques">Find your local timetable</Link> and look at tomorrow's times next to your shifts or classes. Pick the room you can use and mark a break for the prayer you're most likely to overlook. A calendar feed can put mosque timings next to your diary, but you still choose when and where you can actually pray.</p>
+        <p>Read more: <Link href="/how-to/add-prayer-times-to-your-calendar">How to add prayer times to your calendar</Link></p>
+      </>
+    ),
+    sources: [
+      {
+        label: "Al-Dardir and al-Dasuqi, Al-Sharh al-Kabir with Hashiyat al-Dasuqi, vol. 1, pp. 176 to 178, the regular prayer windows and their starts and limits",
+        href: "https://turath.io/book/21604?page=175",
+      },
+      {
+        label: "East London Mosque, December 22nd, 2026 timetable, Dhuhr begins and Jamā‘ah columns and first Asr marker",
+        href: "https://www.eastlondonmosque.org.uk/prayer-times?Title=prayer-times",
+      },
+      {
+        label: "University of Sheffield, Muslim chaplaincy, campus prayer rooms and wudu facilities",
+        href: "https://sheffield.ac.uk/bnbr-life-centre/muslim",
+      },
+    ],
+  },
 ];
