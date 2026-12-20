@@ -149,4 +149,63 @@ export const HOW_TO_ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    slug: "join-prayer-already-started",
+    title: "How do I join a prayer that's already started?",
+    description:
+      "A Maliki beginner's guide to joining the imam late, knowing if a rak'ah counts and finishing the part you missed.",
+    published: "2026-12-20",
+    body: (
+      <>
+        <p>If you arrive during a daily group prayer, join the row, say “Allahu akbar” while standing if you're able, then follow the imam in the position they're in. In the Maliki school, a rak'ah counts if you catch its bow in time and go on to do its prostrations with the imam. When the imam finishes with salam, stand and pray what you missed. This guide is for the daily prayers, not Friday Jumu'ah. <Cite n={1} /> <Cite n={2} /> <Cite n={3} /></p>
+        <h2>How do I join the row without rushing?</h2>
+        <p>Walk in calmly. Find a place in the row and face the same direction as everyone else. Decide which prayer you're joining and intend to follow the imam. Say the opening “Allahu akbar” standing upright before you move, if you can stand. That's your start even if you hear the imam say “Allahu akbar” at the same time for a different movement. <Cite n={1} /> <Cite n={2} /> <Cite n={4} /></p>
+        <p>If the imam is already bowed, bow after your opening words. If they're down in prostration, go down after your opening words. If they're sitting, sit after opening your prayer. You don't have to stand outside the row and wait for the next rak'ah. The point of joining the position they're in is to follow the prayer from where it is, not to catch it up on your own while everyone else carries on. <Cite n={1} /> <Cite n={3} /></p>
+        <h2>How do I know if that rak'ah counted?</h2>
+        <p>A rak'ah is one unit of prayer. <strong>If you're sure you reached the bow, with your hands on your knees before the imam raised their head, count that rak'ah once you go on to complete its prostrations with them.</strong> If the imam was already coming up when you reached the bow, or you joined in prostration instead, don't count that unit. You can still follow the imam from that point. <Cite n={3} /></p>
+        <p>If you're unsure whether you reached the bow in time, don't count that unit. Keep following the imam. There's no need to work out their unit number before you join. Instead, keep track of the full units you caught from the bow onwards. The number you have left is the full count for that prayer minus the number of units you caught. <Cite n={2} /> <Cite n={3} /></p>
+        <p>Here are two ways this can look at the door: <Cite n={1} /> <Cite n={3} /></p>
+        <ul>
+          <li><strong>You reached the row while everyone was still bowing.</strong> Open your prayer while standing, then bow. If you're sure you caught the imam's bow in time, count the unit after completing its prostrations.</li>
+          <li><strong>You reached the row while everyone was already on the floor.</strong> Open your prayer while standing, then follow them down. Don't count that unit because you didn't catch its bow.</li>
+        </ul>
+        <h2>What do I do when the imam finishes?</h2>
+        <p>Wait for the imam's salam, the greeting that ends the prayer. If you missed any units, don't finish your own prayer at that point. Stand up and complete them. If you joined the final sitting and didn't catch a single full unit, you still pray the full count after the imam finishes. <Cite n={2} /> <Cite n={3} /> <Cite n={5} /></p>
+        <p>When you finish what you missed, the Maliki rule treats the movements and the recitation in different ways. <strong>For standing and sitting, count the units you caught as your first units. For recitation, read the part you missed.</strong> That can seem odd when you're new. The example below shows how it works without needing to learn every possible case on your first visit. <Cite n={3} /> <Cite n={5} /></p>
+        <h2>What if I caught two rak'ahs of Isha?</h2>
+        <p>Isha, the night prayer, normally has four obligatory rak'ahs. Say you arrived late, caught the last two and completed both with the imam. You have two more to pray after the imam's salam. <Cite n={2} /> <Cite n={5} /> <Cite n={6} /></p>
+        <p>For your movements, the two you caught count as your first two. The next one you pray on your own is your third for standing and sitting, so stand again after its two prostrations rather than adding a sitting there. After the next unit, sit to finish your prayer. For recitation, you're making up what you missed from the start of Isha, so read Al-Fatihah and a further passage in each of those two units. <Cite n={5} /> <Cite n={6} /></p>
+        <p>If you're still learning, practise this example with someone after a prayer. Ask them to show you when to stand and sit, then ask what you'd recite. You can ask your imam for guidance if you follow a different school or if your case isn't like the example. For instance, if you're arriving for Friday prayer, use the <Link href="/blog/jummah-prayer-time">Jumu'ah guide</Link> instead of applying the daily prayer example to it.</p>
+        <h2>How can I give myself more time next time?</h2>
+        <p><Link href="/how-to/find-your-mosques-iqamah-times">Find your mosque's iqamah time</Link> before you leave. Plan to arrive with time to put your shoes away, find a place and make wudu if you need it. If you didn't understand one part of today's prayer, ask about that one part after the imam finishes rather than trying to guess next time.</p>
+        <p>Read more: <Link href="/blog/first-mosque-visit">What should I expect on my first visit to a mosque?</Link></p>
+      </>
+    ),
+    sources: [
+      {
+        label: "Al-Dardir and al-Dasuqi, Al-Sharh al-Kabir with Hashiyat al-Dasuqi, vol. 1, pp. 231 to 232, opening takbir while standing when joining late",
+        href: "https://turath.io/book/21604?page=230",
+      },
+      {
+        label: "Ibn Abi Zayd al-Qayrawani, Al-Risala, vol. 1, pp. 35 to 36, following the imam and completing what you missed",
+        href: "https://turath.io/book/11373?page=40",
+      },
+      {
+        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, p. 207, joining the current position, catching the bow, and what to do if unsure",
+        href: "https://turath.io/book/21589?page=205",
+      },
+      {
+        label: "Al-Dardir and al-Dasuqi, Al-Sharh al-Kabir with Hashiyat al-Dasuqi, vol. 1, p. 235, the follower's intention",
+        href: "https://turath.io/book/21604?page=234",
+      },
+      {
+        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, pp. 207 to 208, reading the missed part and counting the movements after the imam's salam",
+        href: "https://turath.io/book/21589?page=206",
+      },
+      {
+        label: "Ibn Abi Zayd al-Qayrawani, Al-Risala, vol. 1, pp. 32 to 33, the four units of Isha and recitation in its first two units",
+        href: "https://turath.io/book/11373?page=37",
+      },
+    ],
+  },
 ];

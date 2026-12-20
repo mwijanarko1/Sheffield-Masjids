@@ -295,5 +295,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:East_London_Mosque_in_2025.02.jpg",
     "width": 1267,
     "height": 950
+  },
+  "join-prayer-already-started": {
+    "src": "/images/articles/how-many-rakats-in-each-prayer.jpg",
+    "alt": "Rows of worshippers in prostration (sujud) during prayer inside a mosque.",
+    "creator": "Muhamad Izzul Fiqih",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jemaah_bersujud.jpg",
+    "width": 1280,
+    "height": 583
   }
 }
