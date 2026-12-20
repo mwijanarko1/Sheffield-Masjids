@@ -1,0 +1,187 @@
+{
+  "engine": "Perplexity · Search (signed in, free plan)",
+  "date": "2026-12-20",
+  "prompts_completed": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "prompts_not_run": [
+    "B1",
+    "B2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5"
+  ],
+  "not_run_reason": "Free search limit reached after 10 prompts.",
+  "domain_frequency": [
+    [
+      "apps.apple.com",
+      20
+    ],
+    [
+      "prayer-times.co.uk",
+      15
+    ],
+    [
+      "thepillarsapp.com",
+      11
+    ],
+    [
+      "globalprayertimes.org",
+      10
+    ],
+    [
+      "play.google.com",
+      7
+    ],
+    [
+      "masjidly.com",
+      5
+    ],
+    [
+      "mwht.org.uk",
+      4
+    ],
+    [
+      "khatwa-app.com",
+      3
+    ],
+    [
+      "waqt.uk",
+      2
+    ],
+    [
+      "mwhs.org.uk",
+      2
+    ],
+    [
+      "getwaqt.app",
+      2
+    ],
+    [
+      "masjid.faith",
+      1
+    ],
+    [
+      "fridayprayertimes.com",
+      1
+    ],
+    [
+      "iqamah.co.uk",
+      1
+    ],
+    [
+      "flykaaba.com",
+      1
+    ],
+    [
+      "halaleuropeguide.com",
+      1
+    ],
+    [
+      "mosquedirectory.co.uk",
+      1
+    ],
+    [
+      "mosq.app",
+      1
+    ],
+    [
+      "ghh.org.uk",
+      1
+    ],
+    [
+      "muslimsaroundtheworld.org",
+      1
+    ],
+    [
+      "namazvakitleri.diyanet.gov.tr",
+      1
+    ],
+    [
+      "umatyn.com",
+      1
+    ],
+    [
+      "niyatapp.com",
+      1
+    ],
+    [
+      "tasleem.ai",
+      1
+    ],
+    [
+      "theislam365.com",
+      1
+    ],
+    [
+      "islamtics.com",
+      1
+    ],
+    [
+      "mylocalmasjid.com",
+      1
+    ],
+    [
+      "mawaqit.net",
+      1
+    ],
+    [
+      "prayertimes.dev",
+      1
+    ],
+    [
+      "islamicfinder.org",
+      1
+    ]
+  ],
+  "own_domain_hits": [
+    {
+      "prompt": "S3",
+      "urls": [
+        "https://masjidly.com/"
+      ]
+    },
+    {
+      "prompt": "S4",
+      "urls": [
+        "https://masjidly.com/"
+      ]
+    },
+    {
+      "prompt": "S5",
+      "urls": [
+        "https://masjidly.com/"
+      ]
+    },
+    {
+      "prompt": "A1",
+      "urls": [
+        "https://masjidly.com/",
+        "https://apps.apple.com/td/app/masjidly-masjid-prayer-times/id6767841833"
+      ]
+    },
+    {
+      "prompt": "A4",
+      "urls": [
+        "https://apps.apple.com/td/app/masjidly-masjid-prayer-times/id6767841833"
+      ]
+    },
+    {
+      "prompt": "A5",
+      "urls": [
+        "https://masjidly.com/"
+      ]
+    }
+  ]
+}

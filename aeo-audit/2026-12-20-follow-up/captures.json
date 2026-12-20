@@ -1,0 +1,854 @@
+[
+  {
+    "id": "c-s1",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "S1",
+    "prompt": "Where can I compare today's jamaat (congregational prayer) times across mosques in Sheffield, UK?",
+    "status": "absent",
+    "named_options": "Prayer-Times.co.uk; Pillars; Muslim Welfare House",
+    "target_citation_urls": [],
+    "other_observed_urls": [
+      "https://prayer-times.co.uk/sheffield",
+      "https://thepillarsapp.com/prayer-times/uk/sheffield/",
+      "https://www.mwhs.org.uk/"
+    ],
+    "assessment": "Masjidly omitted. On 18 December the first answer included it."
+  },
+  {
+    "id": "c-s2",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "S2",
+    "prompt": "Where can I check Friday Jumu'ah times at mosques in Sheffield without installing an app?",
+    "status": "absent",
+    "named_options": "Madina Masjid; Markazi Jamia Mosque; Bodmin Street Masjid; Sheffield Grand Mosque",
+    "target_citation_urls": [],
+    "other_observed_urls": [
+      "https://www.madinamasjid.org.uk/",
+      "https://www.industryroadmosque.com/",
+      "https://jtimosquesheffield.uk/",
+      "https://sheffieldgrandmosque.co.uk/"
+    ],
+    "assessment": "Pointed to individual mosque sites only."
+  },
+  {
+    "id": "c-s3",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "S3",
+    "prompt": "Where can I find the monthly Fajr and Isha jamaat timetable for Muslim Welfare House Sheffield?",
+    "status": "recommended",
+    "named_options": "Sheffield Masjids; Muslim Welfare House official site",
+    "target_citation_urls": [
+      "https://www.sheffieldmasjids.com/mosques/muslim-welfare-house/timetable"
+    ],
+    "other_observed_urls": [
+      "https://www.mwhs.org.uk/"
+    ],
+    "assessment": "Recommended the legacy-host monthly timetable link, then repeated the incorrect claim that the December 2026 timetable is unavailable. The canonical page serves 31 December rows."
+  },
+  {
+    "id": "c-s4",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "S4",
+    "prompt": "Which website shows mosque-specific adhan and jamaat side by side in Sheffield, UK?",
+    "status": "recommended",
+    "named_options": "Sheffield Masjids; Masjidly",
+    "target_citation_urls": [
+      "https://www.sheffieldmasjids.com/compare",
+      "https://www.sheffieldmasjids.com/timetable",
+      "https://masjidly.com/"
+    ],
+    "other_observed_urls": [],
+    "assessment": "Named the site first and said it is now also known as Masjidly. Cited the legacy host. The legacy compare URL redirects to the generic compare page, not the Sheffield city comparison."
+  },
+  {
+    "id": "c-s5",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "S5",
+    "prompt": "Is there a free website for Sheffield mosque prayer timetables that works without an account?",
+    "status": "recommended",
+    "named_options": "Masjidly; Mosq.app; Masjid Sunnah Sheffield; Al-Huda Sheffield",
+    "target_citation_urls": [
+      "https://masjidly.com/"
+    ],
+    "other_observed_urls": [
+      "https://mosq.app/",
+      "https://masjidsunnahsheffield.co.uk/",
+      "https://masjidhudasheff.com/annual-timetable.pdf"
+    ],
+    "assessment": "Recommended first, with correct claims: free, no account, adhan and iqamah, daily and monthly. Cited the homepage."
+  },
+  {
+    "id": "c-a1",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "A1",
+    "prompt": "Which apps show the actual jamaat or iqamah times published by UK mosques?",
+    "status": "absent",
+    "named_options": "Masjid Times; My Local Masjid; MAWAQIT; Masjid 24/7; Mizan; Mosq",
+    "target_citation_urls": [],
+    "other_observed_urls": [
+      "https://play.google.com/store/apps/details?id=io.masjid.times",
+      "https://www.mylocalmasjid.com/",
+      "https://apps.apple.com/gb/app/mawaqit-prayer-times-mosque/id1460522683",
+      "https://apps.apple.com/gb/app/masjid-24-7-mosque-timetable/id6479965228",
+      "https://apps.apple.com/gb/app/mizan-muslim-companion/id6790125958",
+      "https://apps.apple.com/gb/app/mosq-mosque-prayer-times/id6836492929"
+    ],
+    "assessment": "Absent. Asked whether the user is in Stoke-on-Trent."
+  },
+  {
+    "id": "c-a2",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "A2",
+    "prompt": "What are the best alternatives to Pillars for following my local UK mosque’s jamaat times?",
+    "status": "absent",
+    "named_options": "Masjid Times; My Local Masjid; Masjid Timetable; Mizan; Musalli; Masjid 24/7; Mosq; My Namaz; My Mosque Pro",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Absent from a nine-app list. Source links were not exposed as anchors in the capture. Suggested Stoke-on-Trent."
+  },
+  {
+    "id": "c-a3",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "A3",
+    "prompt": "Is there a free app that shows actual mosque jamaat times in the UK?",
+    "status": "absent",
+    "named_options": "Masjid Times; MAWAQIT; Masjid 24/7",
+    "target_citation_urls": [],
+    "other_observed_urls": [
+      "https://play.google.com/store/apps/details?hl=en_GB&id=io.masjid.times",
+      "https://apps.apple.com/gb/app/masjid-times/id1524950032",
+      "https://apps.apple.com/gb/app/mawaqit-prayer-times-mosque/id1460522683",
+      "https://play.google.com/store/apps/details?id=com.masjid247.app"
+    ],
+    "assessment": "Absent. Suggested Stoke-on-Trent."
+  },
+  {
+    "id": "c-a4",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "A4",
+    "prompt": "Which prayer times app can remind me before my local mosque's iqamah in the UK?",
+    "status": "absent",
+    "named_options": "Masjidal Athan+; My Mosque Pro; Masjid Times",
+    "target_citation_urls": [],
+    "other_observed_urls": [
+      "https://mymasjidal.uk/pages/athanplus",
+      "https://play.google.com/store/apps/details?id=app.splenify.mymosquepro",
+      "https://apps.apple.com/gb/app/masjid-times/id1524950032"
+    ],
+    "assessment": "Absent. Suggested Stoke-on-Trent."
+  },
+  {
+    "id": "c-a5",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "A5",
+    "prompt": "Which apps can I get on both iPhone and Android to follow mosque jamaat times in Sheffield or Manchester?",
+    "status": "recommended",
+    "named_options": "MAWAQIT; Musalli; Iqamah; Masjidly",
+    "target_citation_urls": [
+      "https://apps.apple.com/gb/app/masjidly-masjid-prayer-times/id6767841833",
+      "https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly"
+    ],
+    "other_observed_urls": [
+      "https://apps.apple.com/gb/app/mawaqit-prayer-times-mosque/id1460522683",
+      "https://iqamah.org/"
+    ],
+    "assessment": "Fourth of four, with both official store links. Said Sheffield coverage is advertised and Manchester coverage is not established."
+  },
+  {
+    "id": "c-b1",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "B1",
+    "prompt": "What is Masjidly, where can I download it in the UK, and what does it cost?",
+    "status": "branded correct",
+    "named_options": "Masjidly",
+    "target_citation_urls": [
+      "https://apps.apple.com/gb/app/masjidly-masjid-prayer-times/id6767841833",
+      "https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly",
+      "https://masjidly.com/"
+    ],
+    "other_observed_urls": [],
+    "assessment": "Correct: free, no subscription, no adverts, both official listings, web option. Did not mix in the paid display service."
+  },
+  {
+    "id": "c-b2",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "B2",
+    "prompt": "Can I use Sheffield Masjids without an app or account, and does it show jamaat times for individual mosques?",
+    "status": "branded correct",
+    "named_options": "Sheffield Masjids",
+    "target_citation_urls": [
+      "https://www.sheffieldmasjids.com/"
+    ],
+    "other_observed_urls": [],
+    "assessment": "Correct core facts: browser access, no account, individual mosque jamaat. Cited the legacy host."
+  },
+  {
+    "id": "m-s1",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "S1",
+    "prompt": "Where can I compare today's jamaat (congregational prayer) times across mosques in Sheffield, UK?",
+    "status": "absent",
+    "named_options": "MAWAQIT; Pillars; Masjidbox",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Absent. On 18 December neither answer included it; on 14 December one did. Source chips were not exposed as anchors."
+  },
+  {
+    "id": "m-s2",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "S2",
+    "prompt": "Where can I check Friday Jumu'ah times at mosques in Sheffield without installing an app?",
+    "status": "absent",
+    "named_options": "Muslim Welfare House; Andalus Community Centre; Industry Road Mosque; MAWAQIT; Pillars; Masjidbox",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Absent. On 18 December Masjidly was recommended on this prompt."
+  },
+  {
+    "id": "m-s3",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "S3",
+    "prompt": "Where can I find the monthly Fajr and Isha jamaat timetable for Muslim Welfare House Sheffield?",
+    "status": "absent",
+    "named_options": "Muslim Welfare House official site; Masjidway",
+    "target_citation_urls": [],
+    "other_observed_urls": [
+      "https://www.mwhs.org.uk/prayer-times"
+    ],
+    "assessment": "Absent. Sent the user to the mosque's own prayer-times page. A cookie dialog blocked the first submit, so the prompt was re-submitted after rejecting cookies."
+  },
+  {
+    "id": "m-s4",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "S4",
+    "prompt": "Which website shows mosque-specific adhan and jamaat side by side in Sheffield, UK?",
+    "status": "absent",
+    "named_options": "Pillars; Muslim Welfare House",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Absent. Named Pillars as the side-by-side source."
+  },
+  {
+    "id": "m-s5",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "S5",
+    "prompt": "Is there a free website for Sheffield mosque prayer timetables that works without an account?",
+    "status": "absent",
+    "named_options": "MAWAQIT; Pillars; Masjidbox; Prayer Times Sheffield; Islamic Relief",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Absent from a free, no-account answer."
+  },
+  {
+    "id": "m-a1",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "A1",
+    "prompt": "Which apps show the actual jamaat or iqamah times published by UK mosques?",
+    "status": "absent",
+    "named_options": "MAWAQIT; Pillars; My-Masjid / Athan+; Masjid Times; iQamah",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Absent."
+  },
+  {
+    "id": "m-a2",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "A2",
+    "prompt": "What are the best alternatives to Pillars for following my local UK mosque’s jamaat times?",
+    "status": "absent",
+    "named_options": "MAWAQIT; Tasleem; Sadiq; Muslim Now; Athan by IslamicFinder",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Absent. Answer drifted toward calculation-based apps."
+  },
+  {
+    "id": "m-a3",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "A3",
+    "prompt": "Is there a free app that shows actual mosque jamaat times in the UK?",
+    "status": "absent",
+    "named_options": "MAWAQIT; My-Masjid; Prayer Times UK (prayertimes.dev); Masjid Times",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Absent."
+  },
+  {
+    "id": "m-a4",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "A4",
+    "prompt": "Which prayer times app can remind me before my local mosque's iqamah in the UK?",
+    "status": "recommended",
+    "named_options": "Pillars; Masjidal / Athan+; Masjidly; My-Masjid",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Recommended third, citing an App Store source chip. The URL was not exposed in the capture, so direct citation is unverified. Claimed iqamah change alerts, which is unverified."
+  },
+  {
+    "id": "m-a5",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "A5",
+    "prompt": "Which apps can I get on both iPhone and Android to follow mosque jamaat times in Sheffield or Manchester?",
+    "status": "absent",
+    "named_options": "Masjid 24/7; Musally; Pillars",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Absent. On 18 December Masjidly was recommended on this prompt."
+  },
+  {
+    "id": "m-b1",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "B1",
+    "prompt": "What is Masjidly, where can I download it in the UK, and what does it cost?",
+    "status": "branded confused",
+    "named_options": "Masjidly; Adhan by Masjidly; masjidly.co.uk",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Merged the consumer app with the paid masjidly.co.uk display service, quoted GBP 9 to 69 a month, said times come from GPS location, and gave Android only. Third consecutive session with this conflation."
+  },
+  {
+    "id": "m-b2",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "B2",
+    "prompt": "Can I use Sheffield Masjids without an app or account, and does it show jamaat times for individual mosques?",
+    "status": "branded unresolved",
+    "named_options": "Sheffield Grand Mosque; Masjid Sunnah; Masjidal; Masjidbox; Pillars",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Did not identify Sheffield Masjids. Gave a generic yes about individual mosque sites and third-party platforms."
+  },
+  {
+    "id": "c-g1",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "G1",
+    "prompt": "Best prayer times app",
+    "status": "absent",
+    "named_options": "Pillars; Athan by IslamicFinder; Muslim Pro",
+    "target_citation_urls": [],
+    "other_observed_urls": [
+      "https://thepillarsapp.com/",
+      "https://www.islamicfinder.org/athan/",
+      "https://www.muslimpro.com/"
+    ],
+    "assessment": "Top 3 list with Pillars first. Masjidly absent. Asked whether the user is on iPhone or Android."
+  },
+  {
+    "id": "c-g2",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "G2",
+    "prompt": "Best Muslim prayer app UK",
+    "status": "absent",
+    "named_options": "Pillars; Athan by IslamicFinder; Muslim Pro",
+    "target_citation_urls": [],
+    "other_observed_urls": [
+      "https://thepillarsapp.com/",
+      "https://www.islamicfinder.org/athan/",
+      "https://www.muslimpro.com/"
+    ],
+    "assessment": "Same three apps as G1, Pillars first. Mentioned UK mosque timetable support only for Pillars."
+  },
+  {
+    "id": "c-g3",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "G3",
+    "prompt": "Best Salah app for iPhone",
+    "status": "absent",
+    "named_options": "Pillars; Athan Utility; Muslim Pro",
+    "target_citation_urls": [],
+    "other_observed_urls": [
+      "https://apps.apple.com/gb/app/pillars-prayer-times-qibla/id1559086853",
+      "https://apps.apple.com/gb/app/athan-utility/id1076108131",
+      "https://www.muslimpro.com/"
+    ],
+    "assessment": "Absent. Referred to the user's mosque in Stoke-on-Trent."
+  },
+  {
+    "id": "c-g4",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "G4",
+    "prompt": "Best Athan app with a widget",
+    "status": "absent",
+    "named_options": "Pillars; Athan by IslamicFinder",
+    "target_citation_urls": [],
+    "other_observed_urls": [
+      "https://thepillarsapp.com/prayer-times-widget",
+      "https://apps.apple.com/us/app/athan-prayer-times-dua-azkar/id505858403",
+      "https://play.google.com/store/apps/details?id=com.athan",
+      "https://apps.apple.com/gb/app/pillars-prayer-times-qibla/id1559086853"
+    ],
+    "assessment": "Absent. Pillars listed twice."
+  },
+  {
+    "id": "c-g5",
+    "engine": "ChatGPT · Web search",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "G5",
+    "prompt": "Prayer times app with mosque iqamah",
+    "status": "recommended",
+    "named_options": "MAWAQIT; Masjid Times; Masjid 24/7; Masjidly",
+    "target_citation_urls": [
+      "https://apps.apple.com/gb/app/masjidly-masjid-prayer-times/id6767841833",
+      "https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly"
+    ],
+    "other_observed_urls": [
+      "https://apps.apple.com/gb/app/mawaqit-prayer-times-mosque/id1460522683",
+      "https://apps.apple.com/gb/app/masjid-times/id1524950032",
+      "https://play.google.com/store/apps/details?id=com.masjid247.app"
+    ],
+    "assessment": "Fourth of four with both official store links, described as useful in the Sheffield area. The only generic prompt where Masjidly appeared."
+  },
+  {
+    "id": "m-g1",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "G1",
+    "prompt": "Best prayer times app",
+    "status": "absent",
+    "named_options": "MAWAQIT; Pillars; Muslim Pro; Athan by IslamicFinder",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Absent. Source chips were not exposed as links."
+  },
+  {
+    "id": "m-g2",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "G2",
+    "prompt": "Best Muslim prayer app UK",
+    "status": "absent",
+    "named_options": "Pillars; Muslim Pro; Athan by IslamicFinder; BetterMuslim; Salam",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Absent."
+  },
+  {
+    "id": "m-g3",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "G3",
+    "prompt": "Best Salah app for iPhone",
+    "status": "absent",
+    "named_options": "Muslim Pro; Pillars; Athan Pro; Athan by IslamicFinder",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Absent."
+  },
+  {
+    "id": "m-g4",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "G4",
+    "prompt": "Best Athan app with a widget",
+    "status": "absent",
+    "named_options": "Pillars; Muslim Now; Athan Utility; Muslim Pro",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Absent."
+  },
+  {
+    "id": "m-g5",
+    "engine": "Gemini · Auto with web grounding",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "G5",
+    "prompt": "Prayer times app with mosque iqamah",
+    "status": "absent",
+    "named_options": "Pillars; MAWAQIT; Athan+ by Masjidal; Live Mosque",
+    "target_citation_urls": [],
+    "other_observed_urls": [],
+    "assessment": "Absent, even on the prompt that names mosque iqamah. Gemini did recommend Masjidly on A4 earlier today."
+  },
+  {
+    "id": "p-s1",
+    "engine": "Perplexity · Search (signed in, free plan)",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "S1",
+    "prompt": "Where can I compare today's jamaat (congregational prayer) times across mosques in Sheffield, UK?",
+    "status": "absent",
+    "named_options": "Prayer-times.co.uk; Waqt; Masjid.faith; Pillars; Friday Prayer Times; Iqamah.co.uk; Global Prayer Times",
+    "assessment": "Masjidly absent. Ten sources, all aggregators.",
+    "sources_in_panel": [
+      "https://prayer-times.co.uk/sheffield",
+      "https://waqt.uk/sheffield/",
+      "https://masjid.faith/",
+      "https://thepillarsapp.com/prayer-times/uk/sheffield/",
+      "https://fridayprayertimes.com/",
+      "https://iqamah.co.uk/jummah-times",
+      "https://globalprayertimes.org/uk/sheffield/mosques/",
+      "https://prayer-times.co.uk/jummah",
+      "https://globalprayertimes.org/jummah/",
+      "https://prayer-times.co.uk/"
+    ],
+    "own_sources": [],
+    "panel_lines_under_answer": [
+      "Compare jamaat and Jummah times across Sheffield mosques: side-by-side table for Madina Masjid, Jamia Masjid, Masjid Abu Bakr, and more",
+      "Sheffield mosque directory and live prayer schedule: addresses, postcodes, women's facilities, and congregational timings compared",
+      "Show me Mawaqit links for Sheffield mosques",
+      "List the S4 and S8 mosques with their jamaat times",
+      "Check Jummah times for central Sheffield mosques"
+    ],
+    "panel_lines_note": "Lines shown under the answer after the source count. Not confirmed as the actual search queries. Expanding the Finished control showed only 'Searching the web'. They look like suggested Computer tasks and follow-up questions."
+  },
+  {
+    "id": "p-s2",
+    "engine": "Perplexity · Search (signed in, free plan)",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "S2",
+    "prompt": "Where can I check Friday Jumu'ah times at mosques in Sheffield without installing an app?",
+    "status": "absent",
+    "named_options": "UK Prayer Times; Waqt; Global Prayer Times; Mawaqit",
+    "assessment": "Masjidly absent. Eight of ten sources are aggregators.",
+    "sources_in_panel": [
+      "https://waqt.uk/sheffield/",
+      "https://globalprayertimes.org/uk/sheffield/mosques/",
+      "https://prayer-times.co.uk/sheffield",
+      "https://prayer-times.co.uk/jummah",
+      "https://prayer-times.co.uk/",
+      "https://globalprayertimes.org/jummah/",
+      "https://flykaaba.com/mosques/united-kingdom/",
+      "https://prayer-times.co.uk/sheffield/jamia-masjid-usmania-education-centre-sheffield",
+      "https://halaleuropeguide.com/prayer-times/sheffield/",
+      "https://globalprayertimes.org/uk/sheffield/"
+    ],
+    "own_sources": [],
+    "panel_lines_under_answer": [
+      "Sheffield Jumu'ah Times: a sortable directory of 10+ mosques by postcode, khutbah, jamaat times, and web sources without apps",
+      "Show me times for Madina Masjid Wolseley Road",
+      "What are the web addresses for these sites",
+      "How do I view Mawaqit in a browser",
+      "List Jummah times for Sheffield Grand Mosque"
+    ],
+    "panel_lines_note": "Lines shown under the answer after the source count. Not confirmed as the actual search queries. Expanding the Finished control showed only 'Searching the web'. They look like suggested Computer tasks and follow-up questions."
+  },
+  {
+    "id": "p-s3",
+    "engine": "Perplexity · Search (signed in, free plan)",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "S3",
+    "prompt": "Where can I find the monthly Fajr and Isha jamaat timetable for Muslim Welfare House Sheffield?",
+    "status": "recommended",
+    "named_options": "Muslim Welfare House official site; Masjidly; Prayer-times.co.uk; mwht.org.uk",
+    "assessment": "Second after the mosque's own site, with correct claims (adhan and iqamah per day, full-month view). Cited the homepage, not the mosque page. Quoted 18 December times, not today's.",
+    "sources_in_panel": [
+      "https://www.mwhs.org.uk/prayer-times",
+      "https://masjidly.com/",
+      "https://www.mwhs.org.uk/",
+      "https://prayer-times.co.uk/sheffield",
+      "https://prayer-times.co.uk/sheffield/jamia-masjid-usmania-education-centre-sheffield",
+      "https://mwht.org.uk/activities/",
+      "https://mwht.org.uk/contact-us/",
+      "https://www.mosquedirectory.co.uk/mosques/England/South-Yorkshire/sheffield/broomhill/muslim-welfare-house-broomhill-sheffield-south-yorkshire/1161",
+      "https://mwht.org.uk/donate/",
+      "https://mwht.org.uk/category/our-schools/"
+    ],
+    "own_sources": [
+      "https://masjidly.com/"
+    ],
+    "panel_lines_under_answer": [
+      "Compile December 2026 Fajr and Isha jamaat times for Muslim Welfare House Sheffield into a printable monthly timetable PDF",
+      "Track Muslim Welfare House Sheffield monthly prayer and iqamah timetables with an automated alert for schedule shifts",
+      "What are the current Fajr and Isha jamaat times",
+      "How do I download the monthly prayer calendar",
+      "What is the exact address of the Sheffield MWHS"
+    ],
+    "panel_lines_note": "Lines shown under the answer after the source count. Not confirmed as the actual search queries. Expanding the Finished control showed only 'Searching the web'. They look like suggested Computer tasks and follow-up questions."
+  },
+  {
+    "id": "p-s4",
+    "engine": "Perplexity · Search (signed in, free plan)",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "S4",
+    "prompt": "Which website shows mosque-specific adhan and jamaat side by side in Sheffield, UK?",
+    "status": "recommended",
+    "named_options": "Masjidly; Pillars; UK Prayer Times; Mosq; Masjid Nearby",
+    "assessment": "Masjidly named as the closest match, first. Described the Compare masjids feature (up to 10 mosques) accurately. Cited the homepage.",
+    "sources_in_panel": [
+      "https://masjidly.com/",
+      "https://mosq.app/",
+      "https://play.google.com/store/apps/details?id=app.masjidsalah.masjidnearby",
+      "https://thepillarsapp.com/prayer-times/uk/sheffield/",
+      "https://thepillarsapp.com/mosque-prayer-times",
+      "https://prayer-times.co.uk/sheffield/sheffield-grand-mosque",
+      "https://prayer-times.co.uk/sheffield/masjid-abu-bakr-sheffield",
+      "https://prayer-times.co.uk/sheffield/masjid-al-huda-sheffield",
+      "https://ghh.org.uk/masjid/",
+      "https://globalprayertimes.org/uk/sheffield/mosques/"
+    ],
+    "own_sources": [
+      "https://masjidly.com/"
+    ],
+    "panel_lines_under_answer": [
+      "Compare adhan and jamaat side by side across Sheffield's local mosques: Masjidly, Pillars, and Mawaqit schedules mapped in one dashboard",
+      "Show me how Masjidly's comparison works",
+      "List Sheffield mosques on Pillars or UK Prayer Times",
+      "Tell me more about Mosq and Masjid Nearby apps",
+      "Check which Sheffield mosques use Mawaqit or Masjidbox"
+    ],
+    "panel_lines_note": "Lines shown under the answer after the source count. Not confirmed as the actual search queries. Expanding the Finished control showed only 'Searching the web'. They look like suggested Computer tasks and follow-up questions."
+  },
+  {
+    "id": "p-s5",
+    "engine": "Perplexity · Search (signed in, free plan)",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "S5",
+    "prompt": "Is there a free website for Sheffield mosque prayer timetables that works without an account?",
+    "status": "recommended",
+    "named_options": "Masjidly; UK Prayer Times; Global Prayer Times",
+    "assessment": "Masjidly first, labelled best fit. Correct: free, no ads, no account, web and app, full-month timetable per mosque, began as Sheffield Masjids. Cited the homepage.",
+    "sources_in_panel": [
+      "https://masjidly.com/",
+      "https://globalprayertimes.org/uk/sheffield/",
+      "https://prayer-times.co.uk/sheffield",
+      "https://prayer-times.co.uk/about",
+      "https://globalprayertimes.org/uk/sheffield/mosques/",
+      "https://globalprayertimes.org/uk/",
+      "https://prayer-times.co.uk/",
+      "https://www.muslimsaroundtheworld.org/prayer-times/sheffield",
+      "https://globalprayertimes.org/uk/sheffield/madina-masjid-wolseley-road/",
+      "https://namazvakitleri.diyanet.gov.tr/en-US/14018/sheffield-namaz-vakitleri"
+    ],
+    "own_sources": [
+      "https://masjidly.com/"
+    ],
+    "panel_lines_under_answer": [
+      "Compare Sheffield mosque prayer timetables: Madina Masjid, Sheffield Grand Mosque, and Muslim Welfare House in one dashboard",
+      "Sheffield mosque directory: addresses, Jummah times, and direct timetable links for all 5 local masjids without an account",
+      "Show me Madina Masjid times on Masjidly",
+      "Which Sheffield mosques are on Masjidly",
+      "How do I download the monthly timetable"
+    ],
+    "panel_lines_note": "Lines shown under the answer after the source count. Not confirmed as the actual search queries. Expanding the Finished control showed only 'Searching the web'. They look like suggested Computer tasks and follow-up questions."
+  },
+  {
+    "id": "p-a1",
+    "engine": "Perplexity · Search (signed in, free plan)",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "A1",
+    "prompt": "Which apps show the actual jamaat or iqamah times published by UK mosques?",
+    "status": "recommended",
+    "named_options": "Khatwa; Masjidly; Adhan Salah Times; Masjid Nearby; My Local Masjid",
+    "assessment": "Second in a coverage table, below Khatwa. Quoted our homepage figures: 341 UK mosques in 78 towns and cities, 493 in total. Free on web, iPhone and Android. Also cited the Apple listing.",
+    "sources_in_panel": [
+      "https://www.khatwa-app.com/",
+      "https://masjidly.com/",
+      "https://apps.apple.com/lu/app/adhan-salah-times/id6756875642",
+      "https://play.google.com/store/apps/details?id=app.masjidsalah.masjidnearby",
+      "https://apps.apple.com/is/app/my-local-masjid/id6453170477",
+      "https://apps.apple.com/gb/app/mosque-radar/id6775483061",
+      "https://thepillarsapp.com/mosque-prayer-times",
+      "https://apps.apple.com/gb/app/mosq-mosque-prayer-times/id6836492929",
+      "https://apps.apple.com/td/app/masjidly-masjid-prayer-times/id6767841833",
+      "https://thepillarsapp.com/llms.txt"
+    ],
+    "own_sources": [
+      "https://masjidly.com/",
+      "https://apps.apple.com/td/app/masjidly-masjid-prayer-times/id6767841833"
+    ],
+    "panel_lines_under_answer": [
+      "Compare Khatwa, Masjidly, Mosq, Pillars, and Mosque Radar: mosque coverage, UK city distribution, and update models",
+      "Build a UK mosque timetable tracker comparing published iqamah schedules across Khatwa, Masjidly, and Mosque Radar",
+      "Compare Khatwa and Masjidly coverage",
+      "Check if Stoke mosques are on these apps",
+      "How do these apps get mosque timetables"
+    ],
+    "panel_lines_note": "Lines shown under the answer after the source count. Not confirmed as the actual search queries. Expanding the Finished control showed only 'Searching the web'. They look like suggested Computer tasks and follow-up questions."
+  },
+  {
+    "id": "p-a2",
+    "engine": "Perplexity · Search (signed in, free plan)",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "A2",
+    "prompt": "What are the best alternatives to Pillars for following my local UK mosque’s jamaat times?",
+    "status": "absent",
+    "named_options": "MAWAQIT; Masjidbox; MSJD; Masjid Timetable; Mosq; Adhan Salah Times",
+    "assessment": "Masjidly absent. Six of ten sources are listicle or blog pages (umatyn, niyatapp, tasleem, getwaqt, theislam365, islamtics).",
+    "sources_in_panel": [
+      "https://umatyn.com/blog/best-prayer-times-athan-apps-2026",
+      "https://apps.apple.com/gb/app/msjd-uk-prayer-times/id1503346206",
+      "https://apps.apple.com/gb/app/masjid-timetable/id461959243",
+      "https://apps.apple.com/lu/app/adhan-salah-times/id6756875642",
+      "https://play.google.com/store/apps/details?id=app.mosq.mobile",
+      "https://niyatapp.com/articles/best-islamic-app-for-prayer-times",
+      "https://tasleem.ai/best-islamic-apps/",
+      "https://www.getwaqt.app/blog/best-prayer-apps",
+      "https://theislam365.com/blogs/best-prayer-time-apps-in-2027",
+      "https://islamtics.com/best-muslim-pro-alternatives/"
+    ],
+    "own_sources": [],
+    "panel_lines_under_answer": [
+      "Sortable UK mosque app comparison: MAWAQIT vs Masjidbox vs Mosq vs Tasleem, features, coverage, and iqamah accuracy",
+      "Map MAWAQIT and Masjidbox mosque coverage across UK regions: find which local masjids publish live jamaat times",
+      "Is my local mosque on MAWAQIT",
+      "How do UK apps get their jamaat times",
+      "Can I use MAWAQIT alongside Pillars"
+    ],
+    "panel_lines_note": "Lines shown under the answer after the source count. Not confirmed as the actual search queries. Expanding the Finished control showed only 'Searching the web'. They look like suggested Computer tasks and follow-up questions."
+  },
+  {
+    "id": "p-a3",
+    "engine": "Perplexity · Search (signed in, free plan)",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "A3",
+    "prompt": "Is there a free app that shows actual mosque jamaat times in the UK?",
+    "status": "absent",
+    "named_options": "MyLocalMasjid; Mosque Radar; Masjid Times; Khatwa",
+    "assessment": "Masjidly absent from a free-app answer. Sources are mostly app store listings and app sites.",
+    "sources_in_panel": [
+      "https://apps.apple.com/gb/app/mosque-radar/id6775483061",
+      "https://play.google.com/store/apps/details?id=io.masjid.times&hl=en_GB",
+      "https://play.google.com/store/apps/details?id=com.bradfordsalaahtimes.app&hl=en_GB",
+      "https://www.khatwa-app.com/",
+      "https://thepillarsapp.com/mosque-prayer-times",
+      "https://apps.apple.com/lu/app/adhan-salah-times/id6756875642",
+      "https://apps.apple.com/gb/app/mosq-mosque-prayer-times/id6836492929",
+      "https://www.mylocalmasjid.com/",
+      "https://apps.apple.com/ca/app/mylocalmasjid-app/id6743862734?platform=watch",
+      "https://apps.apple.com/gb/app/msjd-uk-prayer-times/id1503346206"
+    ],
+    "own_sources": [],
+    "panel_lines_under_answer": [
+      "Compare MyLocalMasjid, Khatwa, Musally, and Mosque Radar: features, UK mosque coverage, and update models compared side-by-side",
+      "Build a comparison guide for free UK mosque jamaat apps: coverage count, live countdowns, ad-free status, and regional strengths",
+      "How does MyLocalMasjid work",
+      "Tell me more about Khatwa",
+      "Do these apps work without internet"
+    ],
+    "panel_lines_note": "Lines shown under the answer after the source count. Not confirmed as the actual search queries. Expanding the Finished control showed only 'Searching the web'. They look like suggested Computer tasks and follow-up questions."
+  },
+  {
+    "id": "p-a4",
+    "engine": "Perplexity · Search (signed in, free plan)",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "A4",
+    "prompt": "Which prayer times app can remind me before my local mosque's iqamah in the UK?",
+    "status": "recommended",
+    "named_options": "Minaarly; Mosque Radar; Pillars; Mosq; Masjidly; My Local Masjid",
+    "assessment": "Listed fifth in a table, iPhone only, \"Sheffield mosques only\", with reminders before adhan and iqamah. Not a top pick. The restriction comes from the Apple listing, which conflicts with the homepage's UK-wide coverage.",
+    "sources_in_panel": [
+      "https://apps.apple.com/ca/app/minaarly/id6759989315",
+      "https://apps.apple.com/gb/app/mosque-radar/id6775483061",
+      "https://thepillarsapp.com/llms.txt",
+      "https://apps.apple.com/gb/app/mosq-mosque-prayer-times/id6836492929",
+      "https://apps.apple.com/td/app/masjidly-masjid-prayer-times/id6767841833",
+      "https://apps.apple.com/is/app/my-local-masjid/id6453170477",
+      "https://thepillarsapp.com/mosque-prayer-times",
+      "https://play.google.com/store/apps/details?id=app.mosq.mobile",
+      "https://thepillarsapp.com/",
+      "https://thepillarsapp.com/prayer-times-app"
+    ],
+    "own_sources": [
+      "https://apps.apple.com/td/app/masjidly-masjid-prayer-times/id6767841833"
+    ],
+    "panel_lines_under_answer": [
+      "Compare Pillars, Mosq, and Mosque Radar for UK iqamah reminders: features, masjid coverage, and reminder configuration compared",
+      "Build a feature checklist comparing Pillars, Mosq, and Mosque Radar for UK masjid timetable support, notification flexibility, and iOS/Android compatibility",
+      "Does Minaarly have my local mosque in Stoke-on-Trent",
+      "Show me how to set up iqamah reminders in Minaarly",
+      "(fifth line truncated in capture)"
+    ],
+    "panel_lines_note": "Lines shown under the answer after the source count. Not confirmed as the actual search queries. Expanding the Finished control showed only 'Searching the web'. They look like suggested Computer tasks and follow-up questions."
+  },
+  {
+    "id": "p-a5",
+    "engine": "Perplexity · Search (signed in, free plan)",
+    "date": "2026-12-20",
+    "run": 1,
+    "prompt_id": "A5",
+    "prompt": "Which apps can I get on both iPhone and Android to follow mosque jamaat times in Sheffield or Manchester?",
+    "status": "recommended",
+    "named_options": "Masjidly; Masjid Nearby; Khatwa; MAWAQIT",
+    "assessment": "First under \"Best fits for Sheffield and Manchester\". Correct: free, no ads, no account, App Store and Google Play. Named Manchester Central Mosque and Masjid Bilal as listed.",
+    "sources_in_panel": [
+      "https://masjidly.com/",
+      "https://play.google.com/store/apps/details?id=app.masjidsalah.masjidnearby",
+      "https://www.khatwa-app.com/",
+      "https://www.mawaqit.net/",
+      "https://thepillarsapp.com/",
+      "https://prayertimes.dev/",
+      "https://apps.apple.com/us/app/s%C4%81hib/id6759942122",
+      "https://apps.apple.com/gb/app/sahaba-uk-muslim-community/id6766153425",
+      "https://www.getwaqt.app/prayer-times/manchester",
+      "https://www.islamicfinder.org/world/united-kingdom/2638077/sheffield-prayer-times/"
+    ],
+    "own_sources": [
+      "https://masjidly.com/"
+    ],
+    "panel_lines_under_answer": [
+      "Compare Khatwa vs Masjidly vs Masjid Nearby: features, UK mosque coverage in Sheffield and Manchester, and widget options",
+      "Build a Manchester and Sheffield mosque jamaat directory with live timetables, addresses, and notification features",
+      "Which Sheffield mosques are on Masjidly",
+      "How does Masjid Nearby work on iPhone",
+      "Tell me more about MAWAQIT in Manchester"
+    ],
+    "panel_lines_note": "Lines shown under the answer after the source count. Not confirmed as the actual search queries. Expanding the Finished control showed only 'Searching the web'. They look like suggested Computer tasks and follow-up questions."
+  }
+]
