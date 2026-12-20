@@ -117,11 +117,9 @@ Each mosque must have an entry in `/public/data/mosques.json`:
 - `curl` / `fetch` to download structured data
 - Python to parse JSON, CSV, or HTML tables
 - Direct text parsing from user-provided raw data
-- **PDF and image timetables**: use the `extract-mosque-pdf-vision` skill only (vision model). **Do not use `pdftotext`, tesseract, or other text/OCR extraction on PDFs or images.**
+- **PDF and image timetables**: use the `extract-mosque-pdf-vision` skill (vision model — available; run it). **Do not use `pdftotext`, tesseract, or other text/OCR extraction on PDFs or images.** Do not mark `[VISION-DEFERRED]` just because the source is visual; defer only if download fails or vision cannot read the table after a real attempt.
 
-Load `extract-mosque-prayer-times` before HTTP extraction. Known traps: Newham/Humera Sheets (`2PACX` + `gid`, separate jamat vs `salahBeginning`, 12h +12), Witton DPT (HTTP not HTTPS, GET not POST, thead-only means no month data), Brand Lane (single-day embed, stop and request PDF), HTML tables with `Sep 1, 2026` date cells and nested iqamah spans. Write Python files instead of quoted one-liners. `scripts/seed-convex.ts` maps month names with `Array.from(MONTH_FILES.entries())`.
-
-When the **only** source is a PDF or image and vision has not been run, mark the mosque **`[VISION-DEFERRED]`** and move on to HTTP-extractable rows.
+Load `extract-mosque-prayer-times` before HTTP extraction. Known traps: Newham/Humera Sheets (`2PACX` + `gid`, separate jamat vs `salahBeginning`, 12h +12), Witton DPT (HTTP not HTTPS, GET not POST, thead-only means no month data), Brand Lane (single-day embed — vision-extract PDF/image if present), HTML tables with `Sep 1, 2026` date cells and nested iqamah spans. Write Python files instead of quoted one-liners. `scripts/seed-convex.ts` maps month names with `Array.from(MONTH_FILES.entries())`.
 
 ### ❌ Banned:
 - **Astronomical calculations**: never compute/calculate prayer times using libraries, formulas, or algorithms
@@ -134,7 +132,7 @@ When the **only** source is a PDF or image and vision has not been run, mark the
 
 1. **Always cross-verify**: The default "Daily Prayer Time for Mosques" WordPress plugin AJAX endpoint (`get_monthly_timetable`) may return auto-calculated data that differs from the mosque's actual published timetable.
 2. **Check for custom endpoints**: Some mosques have custom AJAX actions or download parameters (e.g. `mcm_get_month_file`, `?ptp_download=2026-{MM}`).
-3. **MasjidBox widget**: Only exposes 7 days of data via `window.REDUX_STATE`. Not sufficient for full year.
+3. **MasjidBox**: Use the **mosque site’s widget embed** (`data-masjidbox-widget` → `https://masjidbox.com/w/{key}` with mosque Referer). Do not use `masjidbox.com/prayer-times/…` or `landing/athany` (often 410). Widget SSR is a rolling ~7–9 day window — write those days only; re-run to refresh.
 4. **DST clock changes**: UK clocks spring forward (late March) and fall back (late October). Times shift accordingly. Verify the transition days are correct.
 5. **Summer solstice**: Some mosques use `00:00` for Fajr iqamah during shortest nights (Jun 22-25). Preserve as-is from source.
 
@@ -194,7 +192,7 @@ Default: do **not** run `npm` / `npx` (tell the user to run it), except when the
 2. Check for API/JSON endpoints (look in Network tab, page source, or JS files)
 3. Check for Google Sheets published CSV (Newham Mosques pattern)
 4. Check for PDF download links or custom WordPress plugin endpoints
-5. Check for MasjidBox widget (7 days only, insufficient)
+5. Check for MasjidBox widget on the mosque page (`data-masjidbox-widget` → `/w/{key}` SSR; rolling ~7–9 days)
 6. If Cloudflare blocks access, ask user to provide data manually
 
 ### Known endpoints by mosque:
@@ -204,7 +202,7 @@ Default: do **not** run `npm` / `npx` (tell the user to run it), except when the
 | Didsbury Mosque | `?ptp_download=2026-{MM}` | PDF |
 | Manchester Central | `admin-ajax.php?action=mcm_get_month_file&month={MM}&year=2026` | JSON |
 | Cheadle Masjid | Cloudflare blocked, manual data from user | Table text |
-| Al Furqan | Framer site, image timetable (OCR if permitted) | Image |
+| Al Furqan | Framer site, image timetable (vision skill) | Image |
 | Newham Mosques | Google Sheets published CSV | CSV |
 | Muslim Welfare House Sheffield | `https://docs.google.com/spreadsheets/d/1Bb4x6ilumnvlmZSvpg6s1i3AQ1rNkWyrib3BQ2n3-M4` (`gid=1913640521` Entry & Iqamah; see `sheffield/muslim-welfare-house/SOURCE.md`) | Google Sheets CSV (live day) |
 | Croydon ICT | REST API JSON | JSON |
