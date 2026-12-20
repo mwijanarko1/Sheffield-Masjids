@@ -847,42 +847,61 @@ export const BLOG_ARTICLES: Article[] = [
     slug: "wudu-steps",
     title: "How to perform wudu, step by step",
     description:
-      "A step-by-step guide to wudu in the Maliki school, with its seven obligations separated from the sunnah actions.",
+      "A step-by-step guide to wudu in the Maliki school, with its seven obligations separated from the sunnah actions, plus when to renew it.",
     published: "2026-12-11",
     body: (
       <>
-        <p><strong>To make wudu in the Maliki school, intend wudu, wash your face and arms, wipe your whole head, then wash your feet.</strong> Rub the areas you're washing as the water reaches them, and carry on from one part to the next without a long break. This guide includes the usual sunnah actions so you can follow the whole sequence at the sink. <Cite n={1} /></p>
-        <h2>How do you do wudu step by step?</h2>
-        <p>1. <strong>Intend wudu and wash your hands.</strong> Make the intention in your heart and begin by washing both hands. Keep your intention present when you start washing your face. 2. <strong>Rinse your mouth and nose.</strong> Rinse your mouth. Draw a little water into the nose and blow it out gently. 3. <strong>Wash your face.</strong> Take water over the face from the usual hairline to the chin and from side to side. Rub as you wash. 4. <strong>Wash both arms up to and including your elbows.</strong> Check the elbows and the parts between the fingers where water can miss. 5. <strong>Wipe your whole head with wet hands.</strong> Pass wet hands over the head. Wiping the ears is part of the customary sequence. 6. <strong>Wash both feet up to and including your ankles.</strong> Rub as you wash, and get water around the heels and between the toes. <Cite n={2} /> · <Cite n={3} /></p>
-        <h2>What makes the wudu complete?</h2>
-        <p>The seven Maliki obligations are the intention, washing the face, washing the arms, wiping the whole head, washing the feet, rubbing the washed areas and continuity. The initial hand wash and rinsing the mouth and nose are sunnah actions in this sequence. A single complete wash of each required area suffices. Repeating a wash cannot make up for leaving part of that area dry. Al-Nafrawi lists keeping the obligatory limbs in order among the sunnahs, not among the seven obligations. Returning the hands over the head and renewing the water for the ears are sunnahs too. <Cite n={1} /> · <Cite n={2} /> · <Cite n={3} /></p>
-        <p>A common place to miss is the heel. When you wash the foot, bring the water round the back rather than just passing it over the top. Do the same with the elbow when you wash your arm. A deliberate pass over those spots is easier to check than counting how many times you splashed water.</p>
-        <h2>Can you pause in the middle?</h2>
-        <p>Keep the parts of wudu together. Moving the tap handle or reaching for more water can happen in the course of one wudu. If you stop for a long while or notice a missed area much later, the Maliki books give details about the reason for the pause and what you need to repeat. When you're learning, set out what you need first so you can finish in one go. <Cite n={1} /></p>
-        <h2>What if a printed guide shows a different head wipe?</h2>
-        <p>Recognised schools differ on how much of the head must be wiped. This guide uses the Maliki requirement to wipe the whole head. Follow that sequence if you're learning Maliki wudu, and look for the school named in a guide when its instructions differ. <Cite n={4} /></p>
-        <h2>How do you check water has reached everywhere it needs to?</h2>
-        <p>Wash each limb slowly enough that you can see where the water has gone. On the arms and feet, watch for the side that's facing away from the tap. Turn your arm so water reaches around the elbow, and move your foot enough to wash the heel. When you wipe your head, you can reorient your hands to follow the surface of the head. A person showing you wudu in person can help you see which area you tend to miss. <Cite n={3} /></p>
-        <p>When you learn the full order, notice which actions are washing and which are wiping. Washing brings water over the limb. Wiping the head means passing wet hands over it. You don't have to put your head under the tap. Take a moment to finish each act before moving to the next.</p>
-        <p>Read more: <Link href="/blog/how-many-rakats-in-each-prayer">How many rak'ahs are in each prayer?</Link></p>
+        <p>To make wudu in the Maliki school, intend to make wudu, wash your face and arms, wipe your whole head and wash your feet. Rub the areas you're washing as water reaches them, and go from one part to the next without a long break. Wudu is the wash you do to get ready for prayer. This guide includes the usual sunnah steps, the parts you learn and practise even though they aren't required for a valid wudu. <Cite n={1} /></p>
+        <h2>What should I have ready at the sink?</h2>
+        <p>Use plain water. Roll your sleeves above your elbows and remove your ordinary shoes and socks for the steps below. Have somewhere to put your things so you don't have to look for them halfway through. If you're at a mosque and haven't seen a wudu area before, ask where it is. The seats and low taps there make it easier to reach your feet. At home, pick somewhere safe where you can reach them and won't slip. <Cite n={1} /> <Cite n={2} /></p>
+        <h2>How do I make wudu step by step?</h2>
+        <ol>
+          <li><strong>Intend wudu and start with your hands.</strong> Make the intention in your heart. Wash both hands to the wrists as a sunnah step. Have the intention to make wudu when you start the required wash of your face.</li>
+          <li><strong>Rinse your mouth and nose.</strong> Rinse your mouth. Draw a little water into your nose and blow it out gently. These are sunnah steps.</li>
+          <li><strong>Wash your face.</strong> With water, rub from the usual hairline to the chin and across the width of the face. Wash rather than just passing a damp hand over it.</li>
+          <li><strong>Wash your arms, including the elbows.</strong> Start with the right if following the usual order. Rub each arm as the water reaches it, and check the fingers and elbows.</li>
+          <li><strong>Wipe your whole head with wet hands.</strong> Start at the front and wipe back over the head. Wiping your ears is part of the sunnah sequence.</li>
+          <li><strong>Wash both feet, including the ankles.</strong> Rub each foot as you wash. Check the backs of the heels and between the toes so you don't miss a dry spot. <Cite n={1} /> <Cite n={3} /> <Cite n={2} /></li>
+        </ol>
+        <h2>Which steps do I need to get right for it to count?</h2>
+        <p>The seven Maliki obligations are the intention, washing the face, washing the arms, wiping the whole head, washing the feet, rubbing the washed areas and continuity. Continuity means doing the steps together, without a long gap between them when you can carry on. It doesn't mean doing them so fast that you miss part of an arm or foot. <Cite n={1} /></p>
+        <p>Taking time to turn your arm over and get water round the elbow is still part of that wash. If you have to stop for a long time or notice much later that you missed a spot, ask someone who knows the Maliki rules what to repeat. The details can depend on why you stopped and how much time has gone by. <Cite n={1} /> <Cite n={2} /></p>
+        <p>Washing is different from wiping. Bring water over your face, arms and feet and rub as you wash. To wipe your head, pass wet hands over it. You don't need to put your head under the tap. A little water used carefully works better than a big splash that leaves a dry heel. <Cite n={1} /> <Cite n={2} /></p>
+        <h2>Which parts are sunnah?</h2>
+        <p>Washing your hands at the start, rinsing the mouth and nose, wiping the ears and keeping the required body parts in the order shown are sunnahs. Wiping your whole head is required. The way you bring your hands back over the head and use water for the ears is part of the fuller sequence. Other recognised schools can set a different minimum for the head wipe. This guide uses the Maliki one. <Cite n={1} /> <Cite n={3} /> <Cite n={2} /></p>
+        <p>A full wash once is enough for a required area. A second or third wash isn't a substitute for water reaching the whole area the first time. For a practical check, look at the back of your heel before going on. If that skin is dry while you're washing the foot, bring water round to it and rub it. <Cite n={1} /> <Cite n={2} /></p>
+        <h2>When do I need to renew wudu?</h2>
+        <p>You don't need to repeat wudu just because another prayer has come in if nothing has broken it. Going to the toilet, passing wind and deep sleep are common reasons to renew it. Light dozing while you remain aware isn't the same as deep sleep. The Maliki books discuss other situations too, so this is a starter list rather than a full set of rules. <Cite n={4} /> <Cite n={5} /></p>
+        <p>Here's a common example. You make wudu and pray Dhuhr. Later, you use the toilet before Asr. Clean yourself as needed, then make wudu again for Asr. If a full ritual wash, called ghusl, is needed, wudu on its own doesn't replace it. If you're unsure which one applies to you, ask a qualified teacher. <Cite n={4} /> <Cite n={6} /></p>
+        <h2>What's the next step once I've made wudu?</h2>
+        <p>Check when your prayer starts on <Link href="/mosques">your local mosque's timetable</Link>. If you're going to pray at the mosque, look for the group prayer time as well.</p>
+        <p>Read more: <Link href="/how-to/first-salah">How do I pray my first salah?</Link></p>
       </>
     ),
     sources: [
       {
-        label: "Ibn Hanifa al-Abidin, Al-Ujala, vol. 1, p. 390",
-        href: "https://turath.io/book/30008?page=385",
-      },
-      {
-        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, p. 135, the obligations and sunnahs of wudu, quoting Qur'an 5:6",
+        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, p. 135, the seven obligations, intention, rubbing, continuity and sunnah order",
         href: "https://turath.io/book/21589?page=133",
       },
       {
-        label: "Ibn Abi Zayd al-Qayrawani, Al-Risala, pp. 14 to 18",
-        href: "https://qurangallery.com/maktabah/book/11373/00",
+        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, pp. 139 to 143, washing the arms and feet, wiping the whole head and ears, and reaching the heels",
+        href: "https://turath.io/book/21589?page=138",
       },
       {
-        label: "Mayyara, Al-Durr al-Thamin, obligations of wudu",
-        href: "https://khzanah.com/books/14249?pageIndex=104",
+        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, pp. 134 to 137, washing the hands, rinsing, washing the face and keeping the intention",
+        href: "https://turath.io/book/21589?page=132",
+      },
+      {
+        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, p. 111, passing urine or stool and passing wind",
+        href: "https://turath.io/book/21589?page=109",
+      },
+      {
+        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, p. 114, heavy sleep and light dozing",
+        href: "https://turath.io/book/21589?page=112",
+      },
+      {
+        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, pp. 116 to 117, when a full ritual bath is needed",
+        href: "https://turath.io/book/21589?page=114",
       },
     ],
   },
