@@ -17,9 +17,12 @@ export const BLOG_TOPICS: ArticleTopic[] = [
     slugs: [
       "adhan-and-iqamah",
       "wudu-steps",
+      "what-is-a-madhhab",
+      "first-mosque-visit",
       "jummah-prayer-time",
       "how-many-rakats-in-each-prayer",
       "why-prayer-times-differ",
+      "prayer-at-work-or-university",
       "tahajjud-time",
     ],
   },

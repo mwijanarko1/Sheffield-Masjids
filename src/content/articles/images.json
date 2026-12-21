@@ -277,5 +277,50 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Islamic_Foundation_of_Toronto.jpg",
     "width": 1280,
     "height": 960
+  },
+  "first-salah": {
+    "src": "/images/articles/first-salah.jpg",
+    "alt": "A prayer mat laid out ready for prayer.",
+    "creator": "Mian09",
+    "license": "CC0 1.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prayer_Mat.jpg",
+    "width": 653,
+    "height": 950
+  },
+  "first-mosque-visit": {
+    "src": "/images/articles/first-mosque-visit.jpg",
+    "alt": "The entrance and minaret of East London Mosque in Whitechapel.",
+    "creator": "CAPTAIN RAJU",
+    "license": "CC0 1.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:East_London_Mosque_in_2025.02.jpg",
+    "width": 1267,
+    "height": 950
+  },
+  "join-prayer-already-started": {
+    "src": "/images/articles/how-many-rakats-in-each-prayer.jpg",
+    "alt": "Rows of worshippers in prostration (sujud) during prayer inside a mosque.",
+    "creator": "Muhamad Izzul Fiqih",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jemaah_bersujud.jpg",
+    "width": 1280,
+    "height": 583
+  },
+  "prayer-at-work-or-university": {
+    "src": "/images/articles/prayer-at-work-or-university.jpg",
+    "alt": "Low taps and seats for wudu at the University of Sheffield.",
+    "creator": "Chemical Engineer (photo resized)",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muslim_Ablutions_Sheffield_20July_2017.jpg",
+    "width": 1267,
+    "height": 950
+  },
+  "what-is-a-madhhab": {
+    "src": "/images/articles/what-is-a-madhhab.jpg",
+    "alt": "A worn page fragment with handwritten Arabic from a historic book of Islamic law.",
+    "creator": "Leiden University Libraries (resized manuscript scan)",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fragment_of_an_unidentified_compendium_of_Islamic_law,_Maliki_school,_apparently_related_to_al-Mudawwana_Or._14.052_11.pdf",
+    "width": 793,
+    "height": 950
   }
 }

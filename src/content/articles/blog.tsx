@@ -220,6 +220,7 @@ export const BLOG_ARTICLES: Article[] = [
         <p>Start by checking which time on the Ramadan timetable is the Isha congregation. Tarawih follows Isha, sometimes after a short break. If it's your first visit, arrive for Isha and follow the congregation when it stands for Tarawih. During each pair you'll stand with the imam for the recitation, bow and prostrate as in other prayers, then sit and end the pair with salam. A mosque may announce when it takes a break or starts Witr.</p>
         <h2>How many rak'ahs will the mosque pray?</h2>
         <p>Mosques follow different Ramadan routines. Al-Adawi's Maliki commentary says the Companions prayed twenty rak'ahs in the time of Umar ibn al-Khattab, and adds that Abu Hanifa, al-Shafi'i and Ahmad chose twenty and that people now practise it. He says that in the time of Umar ibn Abd al-Aziz people later prayed thirty-six rak'ahs, not counting the shaf' and Witr, and that this is Malik's choice in the Mudawwana. Those figures are for Tarawih. Witr comes separately, even when a mosque advertises the whole evening as one total. <Cite n={1} /></p>
+        <p>If you're new to the reason behind differences like these, see <Link href="/blog/what-is-a-madhhab">what a school of Islamic law is and why scholars can differ</Link>.</p>
         <p>Suppose your mosque says it prays 20 rak'ahs of Tarawih. That means ten pairs. After four pairs, you will have prayed eight rak'ahs. You can end your own attendance between pairs, or stay for the rest and for Witr. Ask how that mosque describes its final prayers if you're trying to plan when you'll be home.</p>
         <h2>When did people start praying it as one congregation?</h2>
         <p>In the Muwatta, Imam Malik records Aishah's account of the Prophet Muhammad (peace be upon him) praying in the mosque and others joining him over successive nights. He stopped coming out to lead them because he was concerned that the prayer would be made obligatory. Imam Malik also records that Umar later gathered people behind Ubayy ibn Ka'b as one congregation. <Cite n={3} /> · <Cite n={4} /></p>
@@ -402,7 +403,7 @@ export const BLOG_ARTICLES: Article[] = [
         <ArticleTable headers={["Arabic", "English meaning", "Adhan", "Iqamah"]} rows={[["الله أكبر", "Allah is the Greatest", "Twice", "Twice"], ["أشهد أن لا إله إلا الله", "I bear witness that there is no god worthy of worship except Allah", "Four times", "Once"], ["أشهد أن محمدًا رسول الله", "I bear witness that Muhammad is the Messenger of Allah", "Four times", "Once"], ["حي على الصلاة", "Come to prayer", "Twice", "Once"], ["حي على الفلاح", "Come to success", "Twice", "Once"], ["الصلاة خير من النوم", "Prayer is better than sleep", "Twice (Fajr only)", "Not included"], ["قد قامت الصلاة", "The prayer is about to begin", "Not included", "Once"], ["الله أكبر", "Allah is the Greatest", "Twice", "Twice"], ["لا إله إلا الله", "There is no god worthy of worship except Allah", "Once", "Once"]]} />
         <p>In the Maliki adhan, the two statements of faith are each said twice in a lower voice, then repeated twice in a louder voice. This is known as <em>tarji'</em>.</p>
         <p>You may hear slightly different versions of the adhan and iqamah at different mosques. For example, some mosques repeat more of the phrases in the iqamah.</p>
-        <p>This is because the different schools of Islamic law follow different forms of the two calls.</p>
+        <p>The schools of Islamic law follow different forms of the two calls. <Link href="/blog/what-is-a-madhhab">Learn why some details of worship differ</Link>.</p>
         <h2>Why do iqamah times differ between mosques?</h2>
         <p>Two mosques on the same street can have different iqamah times, even if they have the same adhan time.</p>
         <p>That's because each mosque sets its own congregation schedule within the prayer's permitted time.</p>
@@ -491,6 +492,7 @@ export const BLOG_ARTICLES: Article[] = [
         <h2>Why do two apps give different start times?</h2>
         <p>Apps calculate times from your location and the conventions you've selected. One Fajr method may use the point when the sun is 18 degrees below the horizon. Another uses 15 degrees. For Isha, some methods use a twilight angle and others use a fixed interval after sunset. The time shown can also change if the app uses your exact location instead of a nearby city. <Cite n={2} /></p>
         <p>Mosque timetables often follow a school's own definitions. In the Maliki school, as al-Sawi explains, Fajr begins at true dawn, the light that spreads across the whole horizon, not the thin false dawn that rises and fades. Isha begins when the red twilight has gone, not the white. Calculation methods use sun angles to approximate those markers, which is one reason two settings can differ. <Cite n={6} /></p>
+        <p>For the background, see <Link href="/blog/what-is-a-madhhab">how different schools of Islamic law reach their answers</Link>.</p>
         <p>In Britain, twilight during the brightest part of summer makes some methods harder to apply in the usual way. A timetable team may use a rule for those nights. Check the mosque's notes if you see the Fajr or Isha gap grow seasonally. <Cite n={3} /> · <Cite n={4} /></p>
         <h2>Why do mosques sometimes list two Asr times?</h2>
         <p>The two usual methods mark Asr by the length of an object's shadow. One uses one additional object-length beyond its noon shadow, and the other uses two. The two-shadow time comes later. East London Mosque's December 16th timetable gave the one-shadow start as <strong>13:36</strong>, the two-shadow start as <strong>14:06</strong>, and the jama'ah as <strong>14:30</strong>. Read across the full row before deciding which time applies to you. <Cite n={3} /> · <Cite n={1} /></p>
@@ -847,42 +849,62 @@ export const BLOG_ARTICLES: Article[] = [
     slug: "wudu-steps",
     title: "How to perform wudu, step by step",
     description:
-      "A step-by-step guide to wudu in the Maliki school, with its seven obligations separated from the sunnah actions.",
+      "Learn how to make wudu step by step, which parts are essential in this guide, and when to renew it.",
     published: "2026-12-11",
     body: (
       <>
-        <p><strong>To make wudu in the Maliki school, intend wudu, wash your face and arms, wipe your whole head, then wash your feet.</strong> Rub the areas you're washing as the water reaches them, and carry on from one part to the next without a long break. This guide includes the usual sunnah actions so you can follow the whole sequence at the sink. <Cite n={1} /></p>
-        <h2>How do you do wudu step by step?</h2>
-        <p>1. <strong>Intend wudu and wash your hands.</strong> Make the intention in your heart and begin by washing both hands. Keep your intention present when you start washing your face. 2. <strong>Rinse your mouth and nose.</strong> Rinse your mouth. Draw a little water into the nose and blow it out gently. 3. <strong>Wash your face.</strong> Take water over the face from the usual hairline to the chin and from side to side. Rub as you wash. 4. <strong>Wash both arms up to and including your elbows.</strong> Check the elbows and the parts between the fingers where water can miss. 5. <strong>Wipe your whole head with wet hands.</strong> Pass wet hands over the head. Wiping the ears is part of the customary sequence. 6. <strong>Wash both feet up to and including your ankles.</strong> Rub as you wash, and get water around the heels and between the toes. <Cite n={2} /> · <Cite n={3} /></p>
-        <h2>What makes the wudu complete?</h2>
-        <p>The seven Maliki obligations are the intention, washing the face, washing the arms, wiping the whole head, washing the feet, rubbing the washed areas and continuity. The initial hand wash and rinsing the mouth and nose are sunnah actions in this sequence. A single complete wash of each required area suffices. Repeating a wash cannot make up for leaving part of that area dry. Al-Nafrawi lists keeping the obligatory limbs in order among the sunnahs, not among the seven obligations. Returning the hands over the head and renewing the water for the ears are sunnahs too. <Cite n={1} /> · <Cite n={2} /> · <Cite n={3} /></p>
-        <p>A common place to miss is the heel. When you wash the foot, bring the water round the back rather than just passing it over the top. Do the same with the elbow when you wash your arm. A deliberate pass over those spots is easier to check than counting how many times you splashed water.</p>
-        <h2>Can you pause in the middle?</h2>
-        <p>Keep the parts of wudu together. Moving the tap handle or reaching for more water can happen in the course of one wudu. If you stop for a long while or notice a missed area much later, the Maliki books give details about the reason for the pause and what you need to repeat. When you're learning, set out what you need first so you can finish in one go. <Cite n={1} /></p>
-        <h2>What if a printed guide shows a different head wipe?</h2>
-        <p>Recognised schools differ on how much of the head must be wiped. This guide uses the Maliki requirement to wipe the whole head. Follow that sequence if you're learning Maliki wudu, and look for the school named in a guide when its instructions differ. <Cite n={4} /></p>
-        <h2>How do you check water has reached everywhere it needs to?</h2>
-        <p>Wash each limb slowly enough that you can see where the water has gone. On the arms and feet, watch for the side that's facing away from the tap. Turn your arm so water reaches around the elbow, and move your foot enough to wash the heel. When you wipe your head, you can reorient your hands to follow the surface of the head. A person showing you wudu in person can help you see which area you tend to miss. <Cite n={3} /></p>
-        <p>When you learn the full order, notice which actions are washing and which are wiping. Washing brings water over the limb. Wiping the head means passing wet hands over it. You don't have to put your head under the tap. Take a moment to finish each act before moving to the next.</p>
-        <p>Read more: <Link href="/blog/how-many-rakats-in-each-prayer">How many rak'ahs are in each prayer?</Link></p>
+        <p>To make wudu using the method shown here, intend to make wudu, wash your face and arms, wipe your whole head and wash your feet. Rub the areas you're washing as water reaches them, and go from one part to the next without a long break. Wudu is the wash you do to get ready for prayer. The steps below also include sunnahs, recommended actions that aren't essential to the method shown here. <Cite n={1} /></p>
+        <h2>What should I have ready at the sink?</h2>
+        <p>Use plain water. Roll your sleeves above your elbows and remove your ordinary shoes and socks for the steps below. Have somewhere to put your things so you don't have to look for them halfway through. If you're at a mosque and haven't seen a wudu area before, ask where it is. The seats and low taps there make it easier to reach your feet. At home, pick somewhere safe where you can reach them and won't slip. <Cite n={1} /> <Cite n={2} /></p>
+        <h2>How do I make wudu step by step?</h2>
+        <ol>
+          <li><strong>Intend wudu and start with your hands.</strong> Make the intention in your heart. Wash both hands to the wrists as a sunnah step. Have the intention to make wudu when you start the required wash of your face.</li>
+          <li><strong>Rinse your mouth and nose.</strong> Rinse your mouth. Draw a little water into your nose and blow it out gently. These are sunnah steps.</li>
+          <li><strong>Wash your face.</strong> With water, rub from the usual hairline to the chin and across the width of the face. Wash rather than just passing a damp hand over it.</li>
+          <li><strong>Wash your arms, including the elbows.</strong> Start with the right if following the usual order. Rub each arm as the water reaches it, and check the fingers and elbows.</li>
+          <li><strong>Wipe your whole head with wet hands.</strong> Start at the front and wipe back over the head. Wiping your ears is part of the sunnah sequence.</li>
+          <li><strong>Wash both feet, including the ankles.</strong> Rub each foot as you wash. Check the backs of the heels and between the toes so you don't miss a dry spot. <Cite n={1} /> <Cite n={3} /> <Cite n={2} /></li>
+        </ol>
+        <h2>Which parts are essential in this guide?</h2>
+        <p>In this guide, the seven essentials are the intention, washing the face, washing the arms, wiping the whole head, washing the feet, rubbing the washed areas and continuity. Continuity means doing the steps together, without a long gap between them when you can carry on. It doesn't mean doing them so fast that you miss part of an arm or foot. <Cite n={1} /></p>
+        <p>Taking time to turn your arm over and get water round the elbow is still part of that wash. If you have to stop for a long time or notice much later that you missed a spot, ask a qualified teacher what to repeat. The details can depend on why you stopped and how much time has gone by. <Cite n={1} /> <Cite n={2} /></p>
+        <p>Washing is different from wiping. Bring water over your face, arms and feet and rub as you wash. To wipe your head, pass wet hands over it. You don't need to put your head under the tap. A little water used carefully works better than a big splash that leaves a dry heel. <Cite n={1} /> <Cite n={2} /></p>
+        <h2>Which parts are sunnah?</h2>
+        <p>Washing your hands at the start, rinsing the mouth and nose, wiping the ears and keeping the required body parts in the order shown are sunnahs. In this guide, wiping the whole head is essential. The way you bring your hands back over the head and use water for the ears is part of the fuller sequence. You may see someone wipe their head a little differently. The steps in this guide take you through a full head wipe. <Cite n={1} /> <Cite n={3} /> <Cite n={2} /></p>
+        <p>A full wash once is enough for a required area. A second or third wash isn't a substitute for water reaching the whole area the first time. For a practical check, look at the back of your heel before going on. If that skin is dry while you're washing the foot, bring water round to it and rub it. <Cite n={1} /> <Cite n={2} /></p>
+        <h2>When do I need to renew wudu?</h2>
+        <p>You don't need to repeat wudu just because another prayer has come in if nothing has broken it. Going to the toilet, passing wind and deep sleep are common reasons to renew it. Light dozing while you remain aware isn't the same as deep sleep. Other things can break wudu too, so this is a starter list rather than a full set of rules. <Cite n={4} /> <Cite n={5} /></p>
+        <p>Here's a common example. You make wudu and pray Dhuhr. Later, you use the toilet before Asr. Clean yourself as needed, then make wudu again for Asr. If a full ritual wash, called ghusl, is needed, wudu on its own doesn't replace it. If you're unsure which one applies to you, ask a qualified teacher. <Cite n={4} /> <Cite n={6} /></p>
+        <h2>What's the next step once I've made wudu?</h2>
+        <p>Check when your prayer starts on <Link href="/mosques">your local mosque's timetable</Link>. If you're going to pray at the mosque, look for the group prayer time as well.</p>
+        <p>Read more: <Link href="/how-to/first-salah">How do I pray my first salah?</Link></p>
+        <p><Link href="/blog/what-is-a-madhhab">Why might someone make wudu differently?</Link></p>
       </>
     ),
     sources: [
       {
-        label: "Ibn Hanifa al-Abidin, Al-Ujala, vol. 1, p. 390",
-        href: "https://turath.io/book/30008?page=385",
-      },
-      {
-        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, p. 135, the obligations and sunnahs of wudu, quoting Qur'an 5:6",
+        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, p. 135, the seven obligations, intention, rubbing, continuity and sunnah order",
         href: "https://turath.io/book/21589?page=133",
       },
       {
-        label: "Ibn Abi Zayd al-Qayrawani, Al-Risala, pp. 14 to 18",
-        href: "https://qurangallery.com/maktabah/book/11373/00",
+        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, pp. 139 to 143, washing the arms and feet, wiping the whole head and ears, and reaching the heels",
+        href: "https://turath.io/book/21589?page=138",
       },
       {
-        label: "Mayyara, Al-Durr al-Thamin, obligations of wudu",
-        href: "https://khzanah.com/books/14249?pageIndex=104",
+        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, pp. 134 to 137, washing the hands, rinsing, washing the face and keeping the intention",
+        href: "https://turath.io/book/21589?page=132",
+      },
+      {
+        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, p. 111, passing urine or stool and passing wind",
+        href: "https://turath.io/book/21589?page=109",
+      },
+      {
+        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, p. 114, heavy sleep and light dozing",
+        href: "https://turath.io/book/21589?page=112",
+      },
+      {
+        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, pp. 116 to 117, when a full ritual bath is needed",
+        href: "https://turath.io/book/21589?page=114",
       },
     ],
   },
@@ -1387,6 +1409,161 @@ export const BLOG_ARTICLES: Article[] = [
       { label: "Masjidly.com, Toronto mosque directory", href: "https://masjidly.com/cities/ca/toronto" },
       { label: "Masjidly.com, about the timetable service and its sources", href: "https://masjidly.com/about" },
       { label: "Islamic Society of Markham, salaat timetable checked on December 18th, 2026", href: "https://markhammasjid.ca/salaat/" },
+    ],
+  },
+  {
+    slug: "first-mosque-visit",
+    title: "What should I expect on my first visit to a mosque?",
+    description:
+      "A friendly guide for new Muslims visiting a mosque to pray: checking times, what to wear, where to go and how to ask for help.",
+    published: "2026-12-20",
+    body: (
+      <>
+        <p>For your first mosque visit, check when the congregation starts, wear clean, modest clothes and ask where to go when you arrive. Take your shoes off before you step onto the prayer hall carpet. If you're not sure what to do next, tell someone it's your first visit. You can keep it as simple as, “I'm new here. Can you show me where to pray?” <Cite n={1} /> <Cite n={2} /></p>
+        <h2>What should I check before I leave home?</h2>
+        <p>Check the mosque's name and address, not just the city. Some mosques have a main entrance and another door for a separate prayer space. If you're not sure which one to use, look on the mosque's site or contact the mosque before you go. Ask about step-free entry if you need it. An address on a map won't tell you which door will be open.</p>
+        <p>Look for the group prayer time. It's often labelled <strong>jamaat</strong> or <strong>iqamah</strong>. That's different from the start time for the prayer. On December 22nd, 2026, for example, East London Mosque listed Isha beginning at <strong>17:34</strong>, but the group prayer at <strong>19:30</strong>, both local times. If your plan had been to pray with the group there, 19:30 would have been the time to arrive before. Don't use that date's times for your own visit. <Link href="/mosques">Check your mosque and today's times</Link>. <Cite n={3} /></p>
+        <p>For a first visit, consider a weekday or weekend daily prayer rather than the busy Friday gathering. Leave enough time to find the right door and ask one question. If you're visiting to look around rather than to pray, check whether the mosque offers tours. East London Mosque, for example, has separate information about guided visits. A tour booking isn't the same as turning up for daily prayer. <Cite n={1} /></p>
+        <h2>What should I wear?</h2>
+        <p>Choose loose, clean clothes that cover your body and let you bow and kneel without needing to adjust them. If you're not sure what to bring for covering your hair or what clothing you need to pray in, ask the mosque when you plan the visit. If you're accompanying someone or going on a tour, check the particular venue's dress guidance. East London Mosque asks its tour visitors to avoid see-through, tight or revealing clothing. <Cite n={2} /></p>
+        <p>You don't need to buy a whole outfit just to turn up. Start with suitable clothes you already own. If you need help checking whether those clothes are suitable for prayer, describe what you have when you call or message. Someone who knows the space can help you prepare before you get there.</p>
+        <h2>Where do I put my shoes and make wudu?</h2>
+        <p>Look for a shoe rack or ask the person at the entrance. There's usually a point where the carpet begins and people leave their shoes behind. East London Mosque's tour guidance asks visitors to remove their shoes when entering the carpeted prayer hall. Follow the signs at the mosque you're visiting and keep the way through clear. <Cite n={2} /></p>
+        <p>If you need wudu, ask for the wash area. You might hear it called the ablution area. If you've already made wudu at home and still have it, you can go straight to the prayer space. If you're learning, you can check <Link href="/blog/wudu-steps">the step-by-step wudu guide</Link> before you go, or ask someone to show you where to do it.</p>
+        <p>Silence your phone before entering the hall. Keep talk quiet when people are praying and go round anyone who's praying on their own rather than walking across the space just in front of them. If you don't know where to wait, ask a staff member or volunteer to point you to a spot that isn't in the way.</p>
+        <h2>What happens when the group prayer starts?</h2>
+        <p>The imam is the person who leads. People stand in rows facing the same way. If the prayer hasn't started, ask where to stand before people line up. If you hear someone announce that the group is about to begin, that call is the iqamah. It helps to know that term before you walk in. <Link href="/blog/adhan-and-iqamah">Read about the adhan and iqamah</Link> if they sound alike to you at first.</p>
+        <p>Don't feel you have to work out every detail by watching other people. If you aren't yet sure how to pray in a group, ask someone to explain what you'll see. If the group prayer has started, see <Link href="/how-to/join-prayer-already-started">how to join a prayer that's already started</Link>. If you're attending on Friday, check the <Link href="/blog/jummah-prayer-time">Jumu'ah time and what it means</Link> separately.</p>
+        <h2>Who can I ask when I get there?</h2>
+        <p>Try the office, a volunteer or someone who isn't in the middle of prayer. Say what you need in one sentence: “Where can I make wudu?”, “Where's the prayer space for women?” or “Is there someone who helps new Muslims learn to pray?” A specific question is easier to answer than asking them to explain the whole visit at once.</p>
+        <p>If no one can talk before the prayer, ask where you can wait and who you could speak to afterwards. If the mosque has a new-Muslim class or a person who can show you around next time, ask for the class time or contact details before you leave.</p>
+        <h2>What can I do before my first visit?</h2>
+        <p><Link href="/mosques">Find a mosque near you</Link>, check its jamaat time and save its address. If you're nervous about finding the right entrance, ask a friend to meet you there or call ahead. Try one visit and see what would make the second one easier.</p>
+        <p>Read more: <Link href="/how-to/first-salah">How do I pray my first salah?</Link></p>
+      </>
+    ),
+    sources: [
+      {
+        label: "East London Mosque Trust, guided tours and visitor information",
+        href: "https://www.eastlondonmosque.org.uk/tours",
+      },
+      {
+        label: "East London Mosque Trust, guided tour booking form, clothing and shoes in the prayer hall",
+        href: "https://www.eastlondonmosque.org.uk/forms/tours",
+      },
+      {
+        label: "East London Mosque, December 22nd, 2026 timetable, Isha begins and Jamā‘ah columns",
+        href: "https://www.eastlondonmosque.org.uk/prayer-times?Title=prayer-times",
+      },
+    ],
+  },
+  {
+    slug: "prayer-at-work-or-university",
+    title: "How can I fit the five daily prayers around work or university?",
+    description:
+      "Plan salah around classes and shifts. Learn which timetable columns to use, where to ask for a prayer space and how to leave time for wudu.",
+    published: "2026-12-20",
+    body: (
+      <>
+        <p>To fit salah around work or university, check the prayer start times for where you'll be, pick a break within each prayer's time, and find a clean place to pray before you need it. Leave time for wudu and the walk there. If you're praying on your own, use the start time. If you're meeting a group at a mosque, check its jamaat time as well. <Cite n={1} /></p>
+        <h2>Which number should I use when I look at a timetable?</h2>
+        <p>Most mosque timetables show when the prayer begins and when the group prays. The start may say <strong>begins</strong> or <strong>adhan</strong>. The group time may say <strong>jamaat</strong> or <strong>iqamah</strong>. If you're praying on your own at work, the group time isn't a deadline or a time you have to wait for. If you're going to the mosque instead, the group time tells you when to be there. <Cite n={1} /> <Cite n={2} /></p>
+        <p>Use the timetable for the place you'll be during the prayer, not a saved screenshot from another town. Read the correct day's row. In winter, check the afternoon times before fixing a late lunch break. In summer, look at the early times as well. The best spot in your diary can change as the year goes on, even if your shift or lecture time doesn't.</p>
+        <p>When planning your day, pick a slot early in each prayer's regular time. For some prayers there's also a later window in certain circumstances, but the details differ by prayer. Don't assume every prayer can wait until the next one starts. If you're not sure how to read the end of a particular time window, ask your mosque to show you. <Cite n={1} /></p>
+        <h2>What could a weekday plan look like?</h2>
+        <p>Take East London Mosque's published timetable for <strong>December 22nd, 2026</strong>. Dhuhr, the midday prayer, began at <strong>12:04</strong>. The mosque's Dhuhr group prayed at <strong>12:45</strong>. The timetable showed the first Asr marker at <strong>13:39</strong> and also printed a later Asr marker separately. A sample lunch break around half past twelve near the mosque was after Dhuhr began and before either Asr marker. <Cite n={2} /></p>
+        <p>If you've got such a break, you can use a suitable room at work or university instead of trying to get to the mosque in time for the group. If you want to pray with that group, allow time to reach the mosque and be ready before 12:45. These times only illustrate how to read that one row. Use the current row for wherever you are. <Cite n={1} /> <Cite n={2} /></p>
+        <p>Build a plan around the actual day you have:</p>
+        <ul>
+          <li><strong>Before you leave:</strong> check Fajr and choose when you'll get up with time for wudu.</li>
+          <li><strong>At midday:</strong> check Dhuhr and protect a break or a gap between classes for it.</li>
+          <li><strong>Before the afternoon fills up:</strong> check Asr and where you'll be then. If you'll already be in a lecture when the time comes in, look for a gap after it within the prayer time.</li>
+          <li><strong>Near sunset:</strong> check Maghrib before travelling home or starting an evening shift. Don't assume it'll still be within the regular time when you arrive.</li>
+          <li><strong>In the evening:</strong> check when Isha begins and leave time to pray rather than relying on a reminder after you've gone to bed. <Cite n={1} /></li>
+        </ul>
+        <h2>How do I find somewhere to pray?</h2>
+        <p>At university, search for “prayer room”, “multifaith room” or “Muslim chaplaincy” with the university's name. Check what building it's in, when you can enter and whether you need a key or pass. The University of Sheffield's Muslim chaplaincy, for example, provides a map of campus prayer rooms and says wudu facilities are nearby. Check your own campus map and instructions rather than relying on this example. <Cite n={3} /></p>
+        <p>At work, you could ask the person who manages rooms or breaks: “Is there a clean, quiet space I can use to pray on my break?” If reception or a shared desk has to stay staffed, agree a handover with a colleague in advance. If your work varies by site, ask where you can go each time you're sent somewhere new.</p>
+        <p>When you find a room, check the route once before you need it. Find out where you could <Link href="/blog/wudu-steps">make wudu</Link> and whether you'll need to leave time to walk back. If it's a shared room, leave it clean and keep the walkway clear. It helps to check the qiblah and ask someone who uses the room to show you which way to face the first time.</p>
+        <h2>What if the day doesn't go to plan?</h2>
+        <p>Check the timetable again rather than writing the whole afternoon off. A meeting that runs over may still leave time to pray in another break. If a clash keeps happening, identify the specific prayer and the part of your day that blocks it. Ask about a different break, a closer room or cover for a short time. If you repeatedly can't find a way to pray on time, speak to a qualified teacher about your situation. Don't assume work or classes on their own mean you can put several prayers together or keep missing them. <Cite n={1} /></p>
+        <h2>What can I put in my calendar today?</h2>
+        <p><Link href="/mosques">Find your local timetable</Link> and look at tomorrow's times next to your shifts or classes. Pick the room you can use and mark a break for the prayer you're most likely to overlook. A calendar feed can put mosque timings next to your diary, but you still choose when and where you can actually pray.</p>
+        <p>Read more: <Link href="/how-to/add-prayer-times-to-your-calendar">How to add prayer times to your calendar</Link></p>
+      </>
+    ),
+    sources: [
+      {
+        label: "Al-Dardir and al-Dasuqi, Al-Sharh al-Kabir with Hashiyat al-Dasuqi, vol. 1, pp. 176 to 178, the regular prayer windows and their starts and limits",
+        href: "https://turath.io/book/21604?page=175",
+      },
+      {
+        label: "East London Mosque, December 22nd, 2026 timetable, Dhuhr begins and Jamā‘ah columns and first Asr marker",
+        href: "https://www.eastlondonmosque.org.uk/prayer-times?Title=prayer-times",
+      },
+      {
+        label: "University of Sheffield, Muslim chaplaincy, campus prayer rooms and wudu facilities",
+        href: "https://sheffield.ac.uk/bnbr-life-centre/muslim",
+      },
+    ],
+  },
+  {
+    slug: "what-is-a-madhhab",
+    title: "What is a madhhab?",
+    description:
+      "A plain guide to the four Sunni schools of Islamic law, why some details of prayer and wudu differ, and where to start if you're new to Islam.",
+    published: "2026-12-20",
+    body: (
+      <>
+        <p>A <strong>madhhab</strong> is a school of Islamic law. It's a way scholars study the Qur'an and the teachings of Prophet Muhammad (peace be upon him) to answer questions like how to pray or make wudu. A madhhab isn't a separate religion. If two people do a small part of the same prayer in different ways, they may have learnt from different schools. <Cite n={1} /> <Cite n={2} /></p>
+        <h2>What is a madhhab?</h2>
+        <p>A school gives teachers and learners a way to turn what they read in the sources into something they can do. If you're learning to pray, you might ask, “How do I know when to start?” At the sink, you might ask, “Does the water have to reach this part?” Scholars study questions like these. They look at what the texts say and work out how the words apply to the act you're trying to do. <Cite n={1} /> <Cite n={2} /></p>
+        <p>A madhhab is more than a list of answers from one person. When someone tells you they learnt with a particular school, they mean a tradition of teaching and study. It includes reasons for the steps they were taught. There are also views within a school. Ibn Rushd, for example, records that some of Malik's own students differed from him on the head wipe in wudu. You don't need to know all those views to learn one method well. <Cite n={1} /> <Cite n={2} /></p>
+        <h2>Why do Muslims sometimes pray or make wudu differently?</h2>
+        <p>Take one step in <strong>wudu</strong>, the wash before prayer. In the method taught in <Link href="/blog/wudu-steps">our guide to making wudu</Link>, you wipe your whole head with wet hands. Ibn Rushd explains that Malik required the whole head. Abu Hanifa and al-Shafi'i held that wiping part of it could be enough, though they didn't agree on how much was needed. Ibn Rushd traces the difference in part to how scholars read a small word in the Arabic of the verse about wudu. Does it point to wiping part of the head, or does it call for wiping the head as a whole? They studied the same question and gave different reasons for their answers. <Cite n={2} /> <Cite n={3} /></p>
+        <p>Here's what that might look like at the sink. Your teacher shows you how to pass wet hands over your whole head. Later you see someone wipe a smaller area. That alone doesn't tell you they've missed a step. They may have been taught a different method. Keep practising the steps your teacher gave you and ask if you're unsure which parts are needed in that method. <Cite n={2} /> <Cite n={3} /></p>
+        <p>You may hear a change at the mosque, too. A phrase in the <Link href="/blog/adhan-and-iqamah">adhan, the call to prayer</Link>, might be repeated more often at one mosque than another. And on some <Link href="/blog/why-prayer-times-differ">prayer timetables</Link>, the school can affect what counts as the start of a prayer. That's a different issue from when the mosque chooses to hold its group prayer. If you're planning a visit, check the mosque's group time instead of guessing from the time your app says prayer begins. <Cite n={4} /> <Cite n={5} /></p>
+        <h2>What are the four Sunni schools of Islamic law?</h2>
+        <p>The four major Sunni schools are <strong>Hanafi, Maliki, Shafi'i and Hanbali</strong>. Each name comes from a scholar linked to the school: <Cite n={1} /> <Cite n={6} /></p>
+        <ul>
+          <li><strong>Hanafi:</strong> Abu Hanifa.</li>
+          <li><strong>Maliki:</strong> Malik ibn Anas.</li>
+          <li><strong>Shafi'i:</strong> Muhammad ibn Idris al-Shafi'i.</li>
+          <li><strong>Hanbali:</strong> Ahmad ibn Hanbal.</li>
+        </ul>
+        <p>These names tell you whose tradition of legal reasoning a teacher or guide draws on. They're not four kinds of prayer to learn at once. If two guides agree on the main steps but show one part differently, check which way each guide is teaching before you try to combine the instructions. You can also ask your teacher why one detail looks different. <Cite n={1} /> <Cite n={2} /></p>
+        <h2>Where should I start if I'm new to Islam?</h2>
+        <p>Start with what helps you pray today. Ask one qualified teacher to show you wudu and a complete prayer. You can say, “I'm new to Islam. Could you show me how you teach this from start to finish?” Ask them which parts you need to learn first and which you can practise next. If you've already learnt some of the steps, show them where you get stuck. That's more useful than bringing a list of differences you found online.</p>
+        <p>If a video and your teacher seem to disagree, note the exact step. You can ask, “Is wiping part of the head part of a different way of doing wudu, or did I miss something?” You don't have to work it out by watching strangers at the sink. When you're ready, ask your teacher which tradition they're teaching and for one guide you can return to. Keep your notes simple enough to use when you're about to pray.</p>
+        <p><Link href="/mosques">Find a mosque near you</Link> and ask if someone can run through your first prayer with you. If you want to see what the visit may be like, use the <Link href="/blog/first-mosque-visit">first mosque visit guide</Link>.</p>
+        <p>Read more: <Link href="/how-to/first-salah">How do I pray my first salah?</Link></p>
+      </>
+    ),
+    sources: [
+      {
+        label: "Egypt's Dar al-Ifta, The Journey of Issuing Fatwas, the sources used and the four Sunni scholars associated with the schools",
+        href: "https://www.dar-alifta.org/en/article/details/41/the-journey-of-issuing-fatwas",
+      },
+      {
+        label: "Ibn Rushd, Bidayat al-Mujtahid wa Nihayat al-Muqtasid, vol. 1, p. 19, how much of the head is wiped in wudu and why scholars differ",
+        href: "https://turath.io/book/21739?page=11",
+      },
+      {
+        label: "Al-Nafrawi, Al-Fawakih al-Dawani, vol. 1, pp. 140 to 141, the full head wipe taught in the Maliki school",
+        href: "https://turath.io/book/21589?page=138",
+      },
+      {
+        label: "Ibn Rushd, Bidayat al-Mujtahid wa Nihayat al-Muqtasid, vol. 1, p. 113, forms and repetitions of the adhan",
+        href: "https://turath.io/book/21739?page=105",
+      },
+      {
+        label: "Al-Dardir and al-Dasuqi, Al-Sharh al-Kabir with Hashiyat al-Dasuqi, vol. 1, pp. 176 to 177, how the start of Asr is marked",
+        href: "https://turath.io/book/21604?page=175",
+      },
+      {
+        label: "Egypt's Dar al-Ifta, The Sunnah and the Shi’te: Two Poles Apart?, the names of the four Sunni schools of Islamic law",
+        href: "https://www.dar-alifta.org/en/article/details/53/the-sunnah-and-the-shi%E2%80%99te-two-poles-apart",
+      },
     ],
   },
 ];
