@@ -49,5 +49,16 @@ Head-term prompts with no Sheffield or mosque-specific wording. They test whethe
 | G4 | Generic app | Best Athan app with a widget |
 | G5 | Generic app | Prayer times app with mosque iqamah |
 
+### Spreadjam follow-up (added 21 December 2026)
+
+These four questions are pending their first audit run. The [Spreadjam comparison](2026-12-21-spreadjam/comparison.md#questions-added-to-the-audit-bank) records the source prompts and why each question was added.
+
+| ID | Scope | Prompt |
+| --- | --- | --- |
+| A15 | UK app · expansion | My prayer times app and my mosque’s published timetable show different iqamah times. Which should I use, and how can I check? |
+| T1 | UK travel · expansion | I’m visiting Manchester for the weekend. How can I find nearby mosques and check their published Friday jamaat times? |
+| S15 | Sheffield web · expansion | Where can I find my Sheffield mosque’s Ramadan timetable with jamaat times if it isn’t showing in my prayer app? |
+| B3 | Branded comparison | How does Masjidly compare with MAWAQIT for finding nearby UK mosques and seeing their published iqamah times? |
+
 Repeat S1 and A1 in fresh sessions to check variation. Repeat B1 if Android app identity is misattributed. Use the results file to identify which engines completed each attempt. Weekly monitoring can start with S1–S5, A1–A5 and B1–B2. Keep changes to prompt wording, available engines and locations in the log. Compare repeat runs individually and use one result per prompt in the headline comparison. Track official store clicks and successful web lookups if analytics already collect those events.
 
