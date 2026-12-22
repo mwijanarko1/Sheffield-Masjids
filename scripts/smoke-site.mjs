@@ -324,7 +324,8 @@ await check('MCP initialize via /mcp rewrite', async () => {
   } else messages = [json(result)];
   const message = messages.find((item) => item.id === 1);
   expect(message?.jsonrpc === '2.0' && !message.error, 'missing successful JSON-RPC result');
-  expect(message.result?.serverInfo?.name === 'sheffield-masjids', 'incorrect MCP server name');
+  expect(message.result?.serverInfo?.name === 'masjidly', 'incorrect MCP server name');
+  expect(message.result?.instructions?.includes('mosque timezone returned by the tool'), 'MCP guidance must use the returned mosque timezone');
   expect(message.result?.serverInfo?.version === '1.0.0', 'incorrect MCP server version');
   expect(['2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25'].includes(message.result?.protocolVersion), 'invalid negotiated MCP protocol');
   expect(message.result?.capabilities?.tools, 'MCP must advertise tools');

@@ -15,11 +15,11 @@ const handler = createMcpHandler(
   },
   {
     serverInfo: {
-      name: "sheffield-masjids",
+      name: "masjidly",
       version: "1.0.0",
     },
     instructions:
-      "Sheffield Masjids provides published mosque prayer times. Call search_mosques to resolve a mosque, then get_prayer_times with the slug and optional YYYY-MM-DD date. Report adhan and iqamah separately with the returned date and timezone (Europe/London). Ask which mosque when the user wants iqamah without naming one.",
+      "Masjidly provides published mosque prayer times. Call search_mosques to resolve a mosque, then get_prayer_times with the slug and date (YYYY-MM-DD). An omitted date uses today in Europe/London; pass the intended local date explicitly when it may differ. Report adhan and iqamah separately using the date and mosque timezone returned by the tool. Ask which mosque when the user wants iqamah without naming one.",
   },
 );
 

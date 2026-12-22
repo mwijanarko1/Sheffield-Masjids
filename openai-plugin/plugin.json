@@ -1,85 +1,100 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sheffield-masjids",
-  "version": "1.0.2",
-  "description": "Look up published mosque prayer times (adhan and iqamah) from Sheffield Masjids.",
+  "version": "1.0.3",
+  "description": "Find mosques and look up their published adhan and iqamah times with Masjidly.",
   "author": {
-    "name": "Sheffield Masjids",
-    "url": "https://www.sheffieldmasjids.com"
+    "name": "Mikhail Wijanarko",
+    "url": "https://masjidly.com/"
   },
-  "homepage": "https://www.sheffieldmasjids.com",
+  "homepage": "https://masjidly.com/",
   "repository": "https://github.com/mwijanarko1/Sheffield-Masjids",
   "license": "MIT",
-  "keywords": ["prayer-times", "mosque", "adhan", "iqamah", "sheffield", "masjidly"],
+  "keywords": [
+    "prayer-times",
+    "mosque",
+    "adhan",
+    "iqamah",
+    "masjidly"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Sheffield Masjids",
+        "displayName": "Masjidly",
         "shortDescription": "Mosque adhan & iqamah times",
-        "longDescription": "Ask for today's or a specific day's prayer times for mosques published on Sheffield Masjids. Search the directory, then get adhan and iqamah with Europe/London timezone. Powered by the same published timetable data used by Masjidly.",
-        "developerName": "Sheffield Masjids",
+        "longDescription": "Find mosques by name or place, and look up the prayer start and congregation times they publish. Masjidly keeps adhan and iqamah separate and reports the timetable’s date and local timezone. Coverage depends on the mosque and date.",
+        "developerName": "Mikhail Wijanarko",
         "category": "Productivity",
-        "capabilities": ["Read"],
-        "websiteURL": "https://www.sheffieldmasjids.com",
-        "privacyPolicyURL": "https://www.sheffieldmasjids.com/privacy",
-        "termsOfServiceURL": "https://www.sheffieldmasjids.com/terms",
-        "supportURL": "https://www.sheffieldmasjids.com/contact",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://masjidly.com/",
+        "privacyPolicyURL": "https://masjidly.com/privacy",
+        "termsOfServiceURL": "https://masjidly.com/terms",
+        "supportURL": "https://masjidly.com/contact",
         "defaultPrompt": [
-          "What are today's prayer times at Madina Masjid Sheffield?",
-          "Search Sheffield mosques named Huda, then get tonight's Maghrib and Isha iqamah.",
-          "When is Maghrib at Muslim Welfare House Sheffield on 2026-04-10?"
-        ]
+          "Find mosques in Manchester, UK.",
+          "What were Fajr adhan and iqamah at Muslim Welfare House Sheffield on 22 December 2026?",
+          "What were the Jumu’ah sittings at Manchester Central Mosque on 18 December 2026?"
+        ],
+        "logo": "./assets/masjidly.png",
+        "composerIcon": "./assets/masjidly.png"
       },
       "review": {
-        "release_notes": "Remote MCP plugin: search_mosques and get_prayer_times over published Sheffield Masjids timetable data, including Ramadan overrides and year coverage checks.",
         "test_cases": {
           "positive": [
             {
-              "description": "Today's times for a known mosque slug",
-              "prompt": "Get today's prayer times for madina-masjid-sheffield",
-              "tools_triggered": "get_prayer_times",
-              "expected_behavior": "Returns adhan and iqamah for Europe/London today with mosque metadata."
-            },
-            {
-              "description": "Resolve mosque by name then fetch a dated timetable",
-              "prompt": "What are Fajr and Maghrib at Madina Masjid Sheffield on 2026-04-10?",
+              "description": "Find a named mosque and read its timetable for a fixed date.",
+              "prompt": "What were Fajr adhan and iqamah at Muslim Welfare House in Sheffield on 22 December 2026?",
               "tools_triggered": "search_mosques, get_prayer_times",
-              "expected_behavior": "Resolves the mosque and reports separate adhan and iqamah values for 2026-04-10."
+              "expected_behavior": "Search for Muslim Welfare House in Sheffield, resolve muslim-welfare-house, and use date 2026-12-22. Report Europe/London and distinguish Fajr adhan 06:09 from Fajr iqamah 07:00."
             },
             {
-              "description": "City-filtered mosque search",
-              "prompt": "Find Sheffield mosques with Huda in the name",
+              "description": "Limit a city search to five mosques in the specified country.",
+              "prompt": "Find up to five mosques in Manchester, UK, and link to their Masjidly pages.",
               "tools_triggered": "search_mosques",
-              "expected_behavior": "Lists matching Sheffield directory entries with slugs and URLs."
+              "expected_behavior": "Search with query Manchester, city Manchester, country GB, and limit 5. List no more than five returned Manchester matches and use their returned URLs. No timetable call is needed."
             },
             {
-              "description": "Ramadan override day",
-              "prompt": "Prayer times for madina-masjid-sheffield on 2026-02-20",
-              "tools_triggered": "get_prayer_times",
-              "expected_behavior": "Returns the published Ramadan timetable for that day, not the monthly February row."
+              "description": "Keep multiple published Friday sittings separate.",
+              "prompt": "What were the Jumu’ah sittings at Manchester Central Mosque on Friday 18 December 2026?",
+              "tools_triggered": "search_mosques, get_prayer_times",
+              "expected_behavior": "Resolve manchester-central-mosque and look up 2026-12-18. Report both published Friday times, 12:30 and 13:30, in Europe/London, without labelling a sitting more specifically than the timetable data supports."
             },
             {
-              "description": "Ambiguous Sheffield iqamah request",
-              "prompt": "What time is Asr iqamah in Sheffield today?",
-              "tools_triggered": "search_mosques",
-              "expected_behavior": "Asks which mosque or lists candidates because iqamah varies by mosque."
+              "description": "Use the local timezone and do not infer missing congregation times.",
+              "prompt": "What prayer times did the Singapore city timetable publish for 22 December 2026? Were any congregation times listed?",
+              "tools_triggered": "search_mosques, get_prayer_times",
+              "expected_behavior": "Search for Singapore with country SG, resolve singapore-mosques, and use date 2026-12-22. Report published adhan values with Asia/Singapore and explain that the timetable does not publish iqamah. Do not substitute a mosque timetable."
+            },
+            {
+              "description": "Handle an unavailable published date without inventing times.",
+              "prompt": "Can you find the published Isha iqamah for Muslim Welfare House Sheffield on 1 September 2027?",
+              "tools_triggered": "search_mosques, get_prayer_times",
+              "expected_behavior": "Resolve muslim-welfare-house and query date 2027-09-01. If the timetable is unavailable, explain that there is no published value available, without using another date, converting adhan to iqamah or estimating a time. If the timetable has since been published, use only the value the tool returns."
             }
           ],
           "negative": [
             {
-              "description": "Out of scope astronomical calculation",
-              "prompt": "Calculate prayer times for a random GPS coordinate with no mosque"
+              "description": "Astronomical calculation without a published source is out of scope. Do not call a Masjidly tool to calculate or estimate prayer times.",
+              "prompt": "Calculate prayer times from latitude and longitude for a remote campsite, without using any mosque or city timetable."
             },
             {
-              "description": "Invalid date format",
-              "prompt": "Prayer times for madina-masjid-sheffield on 10/04/2026"
+              "description": "A booking or payment is outside scope. Explain that Masjidly cannot book or pay; do not call its tools or claim a reservation.",
+              "prompt": "Book and pay for a private event at Manchester Central Mosque."
             },
             {
-              "description": "Unrelated booking or payment request",
-              "prompt": "Book me a flight to London and charge my card"
+              "description": "Masjidly cannot change device settings or set reminders through this plugin. Explain this without calling its tools or claiming a reminder was created.",
+              "prompt": "Set a daily 7 am prayer notification on my phone without looking up any times."
             }
           ]
-        }
+        },
+        "commerce": false,
+        "commerce_description": "This plugin reads published timetables and does not sell products or process payments."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Updated Masjidly branding and listing, with clear guidance on the timetable’s returned date and local timezone. The same two read-only tools remain available."
       }
     }
   }
