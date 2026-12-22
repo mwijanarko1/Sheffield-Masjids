@@ -99,6 +99,8 @@ type ChangedPlan = {
   dstChanged: boolean;
   /** slug -> month numbers touched */
   monthlyBySlug: Map<string, Set<number>>;
+  /** slug -> newest year folder touched (e.g. 2027 for 2027/january.json) */
+  maxYearBySlug: Map<string, number>;
   ramadanSlugs: Set<string>;
 };
 
@@ -204,6 +206,7 @@ function diffRegistrySlugs(cwd: string): Set<string> {
 
 function parseChangedPaths(paths: string[]): ChangedPlan {
   const monthlyBySlug = new Map<string, Set<number>>();
+  const maxYearBySlug = new Map<string, number>();
   const ramadanSlugs = new Set<string>();
   let registryChanged = false;
   let changedRegistrySlugs = new Set<string>();
@@ -218,15 +221,19 @@ function parseChangedPaths(paths: string[]): ChangedPlan {
     if (p === "public/docs/dst-start-end.json") dstChanged = true;
 
     const monthly =
-      /^public\/data\/mosques\/[^/]+\/[^/]+\/([^/]+)\/(?:\d{4}\/)?(january|february|march|april|may|june|july|august|september|october|november|december)\.json$/i.exec(
+      /^public\/data\/mosques\/[^/]+\/[^/]+\/([^/]+)\/(?:(\d{4})\/)?(january|february|march|april|may|june|july|august|september|october|november|december)\.json$/i.exec(
         p
       );
     if (monthly) {
       const slug = monthly[1];
-      const monthNum = MONTH_NAME_TO_NUM[monthly[2].toLowerCase()];
+      const monthNum = MONTH_NAME_TO_NUM[monthly[3].toLowerCase()];
       if (monthNum) {
         if (!monthlyBySlug.has(slug)) monthlyBySlug.set(slug, new Set());
         monthlyBySlug.get(slug)!.add(monthNum);
+        if (monthly[2]) {
+          const folderYear = Number(monthly[2]);
+          maxYearBySlug.set(slug, Math.max(folderYear, maxYearBySlug.get(slug) ?? folderYear));
+        }
       }
     }
 
@@ -234,7 +241,7 @@ function parseChangedPaths(paths: string[]): ChangedPlan {
     if (ram) ramadanSlugs.add(ram[1]);
   }
 
-  return { registryChanged, changedRegistrySlugs, dstChanged, monthlyBySlug, ramadanSlugs };
+  return { registryChanged, changedRegistrySlugs, dstChanged, monthlyBySlug, maxYearBySlug, ramadanSlugs };
 }
 
 function intersectMonthSets(a: Set<number>, b: Set<number>): Set<number> {
@@ -514,7 +521,10 @@ async function warnIfStaleOverrideRows(
   year: number,
   adminSecret: string,
 ) {
-  for (let y = sourceYear + 1; y <= year; y++) {
+  // Check through next year even when the seed target year is the current one:
+  // a stale override for next year is exactly the row serving next month.
+  const endYear = Math.max(year, new Date().getUTCFullYear() + 1);
+  for (let y = sourceYear + 1; y <= endYear; y++) {
     try {
       const hasRow = await client.query(api.seed.hasMonthlyRow, {
         mosqueSlug,
@@ -618,7 +628,7 @@ async function seedMonthly(
       // A newer row with no file of its own would keep overriding the one just written.
       if (monthsOnly) {
         await removeMonthlyRows(client, mosqueSlug, monthFile, source.year + 1, year, adminSecret, publishEventId);
-      } else if (warnOrphans && source.year < year) {
+      } else if (warnOrphans) {
         await warnIfStaleOverrideRows(client, mosqueSlug, monthFile, source.year, year, adminSecret);
       }
     } catch (err) {
@@ -736,15 +746,19 @@ async function main() {
       console.log(`Mosque: ${slug}`);
       const publishEventId = newPublishEventId(slug);
       let effectiveMonths = monthsOnly;
+      let effectiveYear = year;
       if (slugChangedPlan) {
         const changedMonths = slugChangedPlan.monthlyBySlug.get(slug) ?? new Set<number>();
         effectiveMonths = monthsOnly
           ? intersectMonthSets(monthsOnly, changedMonths)
           : changedMonths;
+        // A changed year-folder file (2027/january.json) must seed its own year,
+        // not be silently skipped under the default current-year target.
+        effectiveYear = Math.max(year, slugChangedPlan.maxYearBySlug.get(slug) ?? year);
         if (effectiveMonths.size === 0)
           console.log("  · no changed months vs HEAD (skipping monthly seed)");
       }
-      await seedMonthly(client, slug, effectiveMonths, adminSecret, year, publishEventId, true);
+      await seedMonthly(client, slug, effectiveMonths, adminSecret, effectiveYear, publishEventId, true);
       if (!slugChangedPlan || slugChangedPlan.ramadanSlugs.has(slug)) {
         await seedRamadan(client, slug, adminSecret, publishEventId);
       }
@@ -874,7 +888,8 @@ async function main() {
       if (plan.monthlyBySlug.has(slug)) {
         let months = new Set(plan.monthlyBySlug.get(slug)!);
         if (monthsOnly) months = intersectMonthSets(months, monthsOnly);
-        if (months.size > 0) await seedMonthly(client, slug, months, adminSecret, year, publishEventId);
+        const effectiveYear = Math.max(year, plan.maxYearBySlug.get(slug) ?? year);
+        if (months.size > 0) await seedMonthly(client, slug, months, adminSecret, effectiveYear, publishEventId);
         else
           console.log(
             "  (skip monthly: no overlap with changed files and --months, or empty after filter)\n"
@@ -887,7 +902,7 @@ async function main() {
     for (const slug of mosqueSlugs) {
       console.log(`Mosque: ${slug}`);
       const publishEventId = newPublishEventId(slug);
-      await seedMonthly(client, slug, monthsOnly, adminSecret, year, publishEventId);
+      await seedMonthly(client, slug, monthsOnly, adminSecret, year, publishEventId, true);
       await seedRamadan(client, slug, adminSecret, publishEventId);
       console.log("");
     }
