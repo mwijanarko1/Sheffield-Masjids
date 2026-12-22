@@ -8,6 +8,8 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     rules: {
       userAgent: "*",
       allow: "/",
+      // Each dated comparison links to the next day. Some crawlers follow them despite rel="nofollow".
+      disallow: "/compare/*?date=",
     },
     sitemap: `${origin}/sitemap.xml`,
   };
