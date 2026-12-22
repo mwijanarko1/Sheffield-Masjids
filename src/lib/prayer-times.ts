@@ -10,6 +10,7 @@ import {
   type MosqueLocation,
 } from '@/lib/mosque-data-path';
 import { inFlightReads } from '@/lib/in-flight';
+import { remapRepeatedYearIqamah } from '@/lib/repeat-year-iqamah';
 
 // Data path
 // ---------
@@ -560,23 +561,29 @@ export async function loadMonthlyPrayerTimesWithSource(
         throw new Error(`Prayer times for ${monthFile} ${year} are not available.`);
       }
       assertStaticYearCovered(year);
-      const publicCandidates = monthlyFolderYears(year).map((folder) =>
-        getMosqueMonthlyJsonUrl(mosqueLocation, safeSlug, monthFile, folder),
-      );
-      let response: Response | null = null;
-      for (const publicUrl of publicCandidates) {
-        const attempt = await fetchWithRetry(publicUrl);
-        if (attempt.ok) {
-          response = attempt;
-          break;
-        }
+      let data: MonthlyPrayerTimes | null = null;
+      for (const folder of monthlyFolderYears(year)) {
+        const attempt = await fetchWithRetry(
+          getMosqueMonthlyJsonUrl(mosqueLocation, safeSlug, monthFile, folder),
+        );
+        if (!attempt.ok) continue;
+        const parsed = parseTrustedJson<MonthlyPrayerTimes>(await attempt.text());
+        parsed.iqamah_times = remapRepeatedYearIqamah(
+          parsed.iqamah_times ?? [],
+          parsed.jummah_iqamah,
+          folder ?? FIRST_TIMETABLE_YEAR,
+          year,
+          month,
+        );
+        data = parsed;
+        break;
       }
-      if (!response) {
+      if (!data) {
         throw new Error(`Failed to load prayer times for ${monthFile} ${year}.`);
       }
 
       return cacheResult({
-        data: parseTrustedJson<MonthlyPrayerTimes>(await response.text()),
+        data,
         source: 'static-fallback',
       });
     } catch (error) {
