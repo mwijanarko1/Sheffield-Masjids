@@ -59,24 +59,24 @@ export default function PrivacyPage() {
           <p>
             To use a form you also send the technical information that comes with any web request, such as your IP
             address and browser details. We use it to stop abuse. Before we accept a submission, the form runs a
-            bot check from a service provider. Your browser connects to that provider, and we send it the check result
-            for verification. We count submissions per visitor and across the site to prevent abuse. The shared visitor
+            bot check using Cloudflare Turnstile. Your browser connects to Cloudflare, and we send Cloudflare the
+            check result for verification. We count submissions per visitor and across the site to prevent abuse. The shared visitor
             counter uses a keyed hash of your IP address. An hourly cleanup job removes counters whose windows started
             more than 24 hours earlier.
           </p>
           <p>
-            Email delivery and mailbox providers handle submissions on our behalf. We use submissions to reply, check
-            the timetable or mosque you tell us about, investigate problems and protect the service.
+            Cloudflare Email delivers form submissions to our Gmail inbox. We use submissions to reply, check the
+            timetable or mosque you tell us about, investigate problems and protect the service.
           </p>
         </section>
 
         <section id="maps">
           <h2>Maps</h2>
           <p>
-            When you choose Show map on a mosque page, your browser loads a map from an external provider. If that map
-            fails to load, the page can try another provider. A provider that loads a map receives your IP address and
-            browser details and may use cookies or browser storage under its own privacy policy. We show the providers
-            beside the map button. You can also follow the external map link to open the provider&apos;s website.
+            When you choose Show map on a mosque page, your browser loads Google Maps. If it fails to load, the page
+            can try OpenStreetMap. The provider that loads a map receives your IP address and browser details and may
+            use cookies or browser storage under its own privacy policy. We link to those policies beside the map
+            button. You can also follow the external map link to open Google Maps directly.
           </p>
         </section>
 
@@ -86,8 +86,9 @@ export default function PrivacyPage() {
             If you or an assistant submits an API problem report through the API, we store the report and its timestamp along with a
             hashed network identifier used for rate limits. We do not store raw IP addresses with reports.
             We redact suspected credentials and personal data before storage, but please do not submit sensitive
-            information or full transcripts. Reports are private and a maintainer can review them. They expire after
-            90 days by default. Report intake clears expired reports when new submissions arrive.
+            information or full transcripts. Reports are private and a maintainer can review them. The default expiry
+            period is 90 days. The service removes expired reports in batches when new reports are submitted, and a
+            maintainer can also remove them. Expiry does not mean automatic deletion on that day.
           </p>
         </section>
 
@@ -103,7 +104,7 @@ export default function PrivacyPage() {
             may use cookies or browser storage under their own policies.
           </p>
           <p>
-            Where enabled, website analytics measure visits and page performance, including pages viewed, referrers,
+            Where enabled, Cloudflare Web Analytics measures visits and page performance, including pages viewed, referrers,
             and load times. The analytics do not use cookies or browser storage or track you across websites.
             We do not use advertising cookies.
           </p>
@@ -122,11 +123,11 @@ export default function PrivacyPage() {
         <section>
           <h2>Service Providers and Retention</h2>
           <p>
-            We use service providers to host and protect the website, verify form submissions, measure site
-            performance where analytics are enabled, store API problem reports and rate-limit counters, and deliver
-            and receive email. We also disclose personal data to the map providers you choose to load, and
-            to anyone we must disclose it to by law. We do not sell personal data or share it
-            for targeted advertising.
+            Cloudflare hosts and protects the website, provides the form checks and email delivery described above,
+            and measures site performance where analytics are enabled. Convex stores API problem reports and shared
+            rate-limit counters. Google provides our Gmail inbox. The map providers described above receive request
+            data if you choose to load a map. We also disclose information if required by law. We do not sell personal
+            data or share it for targeted advertising.
           </p>
           <p>
             Providers may process information outside the UK. Where a transfer is subject to UK data protection law,
@@ -163,7 +164,7 @@ export default function PrivacyPage() {
         </section>
 
         <p className="pt-4 text-[10px] font-bold uppercase tracking-[0.2em] opacity-55">
-          Last updated: 18 December 2026
+          Last updated: 22 December 2026
         </p>
         <p>
           Adapted from templates by <a href="https://github.com/General-Legal/legal-templates">General Legal</a>,
