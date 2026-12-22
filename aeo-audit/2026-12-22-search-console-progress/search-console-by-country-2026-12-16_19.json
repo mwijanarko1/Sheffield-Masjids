@@ -1,0 +1,20 @@
+{
+  "siteUrl": "sc-domain:masjidly.com",
+  "collected": "2026-12-22",
+  "route": "treg google-search-console.performance (free, team-connected Mikhail Speaks account)",
+  "dimensions": ["country"],
+  "startDate": "2026-12-16",
+  "endDate": "2026-12-19",
+  "rows": [
+    {"keys": ["gbr"], "clicks": 48, "impressions": 7611, "ctr": 0.0063066614111154905, "position": 15.059124950729208},
+    {"keys": ["usa"], "clicks": 6, "impressions": 2202, "ctr": 0.0027247956403269754, "position": 14.25022706630336},
+    {"keys": ["ind"], "clicks": 4, "impressions": 29, "ctr": 0.13793103448275862, "position": 18.93103448275862},
+    {"keys": ["can"], "clicks": 2, "impressions": 820, "ctr": 0.0024390243902439024, "position": 14.613414634146341},
+    {"keys": ["aus"], "clicks": 1, "impressions": 133, "ctr": 0.007518796992481203, "position": 14.789473684210526},
+    {"keys": ["afg"], "clicks": 0, "impressions": 1, "ctr": 0, "position": 11},
+    {"keys": ["alb"], "clicks": 0, "impressions": 2, "ctr": 0, "position": 7.5},
+    {"keys": ["are"], "clicks": 0, "impressions": 378, "ctr": 0, "position": 18.243386243386244},
+    {"keys": ["arg"], "clicks": 0, "impressions": 3, "ctr": 0, "position": 13},
+    {"keys": ["aut"], "clicks": 0, "impressions": 11, "ctr": 0, "position": 9.181818181818182}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "siteUrl": "sc-domain:masjidly.com",
+  "collected": "2026-12-22",
+  "route": "treg google-search-console.performance (free, team-connected Mikhail Speaks account)",
+  "dimensions": ["device"],
+  "startDate": "2026-12-16",
+  "endDate": "2026-12-19",
+  "rows": [
+    {"keys": ["MOBILE"], "clicks": 51, "impressions": 9256, "ctr": 0.005509939498703544, "position": 9.044079515989628},
+    {"keys": ["DESKTOP"], "clicks": 10, "impressions": 3230, "ctr": 0.0030959752321981426, "position": 31.519814241486067},
+    {"keys": ["TABLET"], "clicks": 0, "impressions": 85, "ctr": 0, "position": 13.91764705882353}
+  ]
+}

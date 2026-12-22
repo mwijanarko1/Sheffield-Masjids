@@ -81,3 +81,7 @@ __pycache__/
 /.cursor/
 /.impeccable/
 /scripts/tmp-*
+
+# Google Search Console service-account keys (never commit)
+/secrets/
+*service-account*.json

@@ -93,3 +93,5 @@ Each answer exposes a source list of 10. Across 10 prompts that is 100 source sl
 | 5 · Medium impact · Medium effort | **Inferred.** Broad UK app prompts surface apps with visible coverage numbers. | Publish confirmed mosque counts and platform feature availability on the app comparison page and FAQ. Verify any claim, such as iqamah change alerts, before publishing. | Repeat A1 to A3. |
 
 No Search Console, referral, download or conversion data was collected in this run.
+
+*Addendum — 22 December 2026.* Search Console API access for this audit series is now documented in [Search Console API access](../search-console-api.md): property `sc-domain:masjidly.com` on the Mikhail Speaks account, with a direct client at `scripts/search-console.py` (runbook: `scripts/search-console.md`). The direct-API credential (service-account key) was pending at time of writing; the free Treg Search Console connector was re-verified the same day against the 10–15 December baseline totals. Future runs should collect a fresh Search Console window using that route instead of carrying forward the 17 December snapshot.

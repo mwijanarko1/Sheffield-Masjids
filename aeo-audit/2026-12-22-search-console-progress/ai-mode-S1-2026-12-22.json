@@ -1,0 +1,23 @@
+{
+  "collected": "2026-12-22",
+  "prompt_id": "S1",
+  "prompt": "Where can I compare today's jamaat (congregational prayer) times across mosques in Sheffield, UK?",
+  "surface": "Google AI Mode (GB, en)",
+  "masjidly_named": false,
+  "masjidly_cited": false,
+  "named_in_answer": ["Masjid 24/7", "Prayer-Times.co.uk", "Prayers Connect", "Pillars App", "Mawaqit", "Muslim Welfare House Sheffield", "Masjidbox"],
+  "sources": [
+    {"position": 1, "label": "Masjid Sunnah Sheffield Prayer Times", "url": "https://thepillarsapp.com/mosques/uk/sheffield/masjid-sunnah-sheffield/?googsrc=ai-uk"},
+    {"position": 2, "label": "Prayer Times Sheffield Today – December 2026 Timetable", "url": "https://prayer-times.co.uk/sheffield?googsrc=ai-uk"},
+    {"position": 3, "label": "Prayer Times in Sheffield | 29 Mosques", "url": "https://app.prayersconnect.com/united-kingdom/sheffield?googsrc=ai-uk"},
+    {"position": 4, "label": "Prayer Times Sheffield Today - Masjid 24/7", "url": "https://www.masjid247.com/prayertimes/gbr/sheffield/today?googsrc=ai-uk"},
+    {"position": 5, "label": "Madina Masjid Sheffield | Mawaqit - Prayer times, Mosque", "url": "https://mawaqit.net/en/m/madina-masjid-sheffield-sheffield-s8-0zu-united-kingdom?googsrc=ai-uk"},
+    {"position": 6, "label": "Prayer Times | MWHS - Muslim Welfare House Sheffield", "url": "https://www.mwhs.org.uk/prayer-times?googsrc=ai-uk"},
+    {"position": 7, "label": "Today's prayer times in Sheffield - Islamic Relief", "url": "https://www.islamic-relief.org.uk/resources/prayer-timetables/sheffield/?googsrc=ai-uk"}
+  ],
+  "answer_text": "You can compare today’s congregational (jamaat / iqamah) prayer times across mosques in Sheffield using several online directories and apps, including Masjid 24/7, Prayer-Times.co.uk, Prayers Connect, and the Pillars App. [Sections: Multi-Mosque Comparison Sites & Apps — Masjid 24/7 (Sheffield Directory, side-by-side table for 9 local mosques powered by Masjidbox); Prayer-Times.co.uk (Sheffield) (comparison table from published timetables); Prayers Connect (29 mosques, location sorting); Pillars App (live iqama/Jumu'ah from individual mosque timetables). Individual Mosque Live Timetables — Mawaqit (Madina Masjid Sheffield display boards); Muslim Welfare House Sheffield (monthly PDF/web timetable); Masjidbox (live prayer screens). Closes by offering to pull today's exact times by neighbourhood/postcode or prayer.]",
+  "provider_calls": [
+    {"endpoint_id": "crawl4ai.google.serp.ai_mode", "call_id": "01a29d05e4bb7e329fee51d509a062a6", "cost_usd": 0.0, "result": "answered=false, boxes=[search] — no direct answer returned (false zero: Cloro returned a full answer for the same prompt)"},
+    {"endpoint_id": "cloro.google.serp.ai_mode", "call_id": "01a29d060a9278a39eb90c8e61dca80d", "cost_usd": 0.0016, "result": "full Google AI Mode answer with 7 cited sources"}
+  ]
+}
