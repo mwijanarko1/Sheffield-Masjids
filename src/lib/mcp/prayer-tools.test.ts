@@ -56,22 +56,23 @@ test("get_prayer_times does not apply UK DST remapping to Houston iqamah", async
   assert.equal(result.iqamah?.fajr, "06:45");
 });
 
-test("get_prayer_times rejects unsupported timetable years", async () => {
+test("get_prayer_times rejects years before 2026", async () => {
   const result = await getPrayerTimes({
     mosque: "madina-masjid-sheffield",
-    date: "2099-04-10",
+    date: "2025-04-10",
   });
   assert.ok("error" in result);
-  assert.match(result.error, /2099|not available/i);
+  assert.match(result.error, /2025|2026|not available/i);
 });
 
-test("get_prayer_times rejects years outside published coverage even if they look current", async () => {
+test("get_prayer_times uses the latest earlier published month", async () => {
   const result = await getPrayerTimes({
-    mosque: "madina-masjid-sheffield",
-    date: "2027-04-10",
+    mosque: "kajang-mosques",
+    date: "2028-01-01",
   });
-  assert.ok("error" in result);
-  assert.match(result.error, /2027|not available/i);
+  if ("error" in result) assert.fail(result.error);
+  assert.equal(result.date, "2028-01-01");
+  assert.equal(result.adhan.fajr, "06:03");
 });
 
 test("get_prayer_times rejects invalid dates", async () => {

@@ -1,4 +1,4 @@
-import { query } from "./_generated/server";
+import { query, type QueryCtx } from "./_generated/server";
 import { v } from "convex/values";
 import { checkOptionalReadSecret, requireReadSecret } from "./lib/readAccess";
 
@@ -39,6 +39,20 @@ function validateYear(year: number): number {
     throw new Error("Invalid year");
   }
   return year;
+}
+
+/**
+ * The timetable repeats every year: a year with no row of its own uses the newest
+ * earlier one. Nothing exists before the first seeded year.
+ */
+function findMonth(ctx: QueryCtx, mosqueSlug: string, month: string, year: number) {
+  return ctx.db
+    .query("monthlyPrayerTimes")
+    .withIndex("by_mosque_month_year", (q) =>
+      q.eq("mosqueSlug", mosqueSlug).eq("month", month).lte("year", year),
+    )
+    .order("desc")
+    .first();
 }
 
 function parseOptionalDate(date?: string): Date | null {
@@ -86,15 +100,7 @@ export const getMonthly = query({
     const month = validateMonth(args.month);
     const year = validateYear(args.year ?? new Date().getFullYear());
 
-    const doc = await ctx.db
-      .query("monthlyPrayerTimes")
-      .withIndex("by_mosque_month_year", (q) =>
-        q
-          .eq("mosqueSlug", mosqueSlug)
-          .eq("month", month)
-          .eq("year", year)
-      )
-      .unique();
+    const doc = await findMonth(ctx, mosqueSlug, month, year);
 
     if (!doc) return null;
 
@@ -221,12 +227,7 @@ export const getDataVersions = query({
     const year = validateYear(args.year ?? new Date().getFullYear());
 
     const [monthly, ramadanDocs, dst, latestMosque] = await Promise.all([
-      ctx.db
-        .query("monthlyPrayerTimes")
-        .withIndex("by_mosque_month_year", (q) =>
-          q.eq("mosqueSlug", mosqueSlug).eq("month", month).eq("year", year)
-        )
-        .unique(),
+      findMonth(ctx, mosqueSlug, month, year),
       ctx.db.query("ramadanTimetables").withIndex("by_mosque", (q) => q.eq("mosqueSlug", mosqueSlug)).collect(),
       ctx.db.query("ukDstCalendar").withIndex("by_key", (q) => q.eq("key", "singleton")).unique(),
       // Prefer indexed max(updatedAt) over collecting every mosque row (#192).
@@ -285,12 +286,7 @@ export const getCityMonth = query({
     return Promise.all(
       args.mosqueSlugs.map(async (slug) => {
         const mosqueSlug = validateMosqueSlug(slug);
-        const doc = await ctx.db
-          .query("monthlyPrayerTimes")
-          .withIndex("by_mosque_month_year", (q) =>
-            q.eq("mosqueSlug", mosqueSlug).eq("month", month).eq("year", year),
-          )
-          .unique();
+        const doc = await findMonth(ctx, mosqueSlug, month, year);
         const calendars = args.includeRamadan
           ? await ctx.db
               .query("ramadanTimetables")

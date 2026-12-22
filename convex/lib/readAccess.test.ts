@@ -191,7 +191,7 @@ test("every public Convex query is either locked or explicitly left public", asy
   const classified = new Set([...LOCKED, ...PUBLIC_FOR_APPS].map(([name]) => name));
   classified.add("prayerTimes:listRamadanStarts"); // Server-only sitemap and Ramadan hub. Requires the read secret.
   // Admin-secret guarded queries (requireAdmin), unchanged by this lock.
-  const adminGuarded = new Set(["feedback:listReports", "feedback:counters"]);
+  const adminGuarded = new Set(["feedback:listReports", "feedback:counters", "seed:hasMonthlyRow"]);
   const convexDir = join(process.cwd(), "convex");
   const files = readdirSync(convexDir).filter((file) => /\.(ts|js)$/.test(file) && !file.endsWith(".test.ts"));
   const unclassified: string[] = [];

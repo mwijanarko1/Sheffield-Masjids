@@ -35,29 +35,20 @@ import { z } from "zod";
 import { api } from "../convex/_generated/api";
 import * as fs from "fs";
 import * as path from "path";
-import { getMosqueDataFsDir, mosqueMonthlyFsCandidates } from "../src/lib/mosque-data-path";
+import { FIRST_TIMETABLE_YEAR, getMosqueDataFsDir, monthlyFolderYears } from "../src/lib/mosque-data-path";
 import { findSuspiciousMonthlyTimes } from "./lib/monthly-times-guard";
-import timetableCoverage from "../public/data/timetable-coverage.json";
 
 loadEnvConfig(process.cwd());
 
-function yearlessStaticYears(): Set<number> {
-  const configured = (timetableCoverage as { yearlessYears?: number[] }).yearlessYears;
-  if (Array.isArray(configured) && configured.length > 0) {
-    return new Set(configured.filter((year) => Number.isInteger(year)));
-  }
-  return new Set([2026]);
-}
-
-function resolveMonthlySeedPath(mosqueSlug: string, monthFile: string, year: number): string | null {
+/**
+ * The newest repo file at or before `year`, with the year its Convex row belongs to.
+ * Queries repeat that row into later years, so it is never copied to them.
+ */
+function resolveMonthlySeedSource(mosqueSlug: string, monthFile: string, year: number) {
   const directory = getMosqueDataFsDir(process.cwd(), mosqueSlug);
-  for (const candidate of mosqueMonthlyFsCandidates(
-    directory,
-    monthFile,
-    year,
-    yearlessStaticYears().has(year),
-  )) {
-    if (fs.existsSync(candidate)) return candidate;
+  for (const folder of monthlyFolderYears(year)) {
+    const filePath = path.join(directory, String(folder ?? ""), `${monthFile}.json`);
+    if (fs.existsSync(filePath)) return { filePath, year: folder ?? FIRST_TIMETABLE_YEAR };
   }
   return null;
 }
@@ -108,6 +99,8 @@ type ChangedPlan = {
   dstChanged: boolean;
   /** slug -> month numbers touched */
   monthlyBySlug: Map<string, Set<number>>;
+  /** slug -> newest year folder touched (e.g. 2027 for 2027/january.json) */
+  maxYearBySlug: Map<string, number>;
   ramadanSlugs: Set<string>;
 };
 
@@ -213,6 +206,7 @@ function diffRegistrySlugs(cwd: string): Set<string> {
 
 function parseChangedPaths(paths: string[]): ChangedPlan {
   const monthlyBySlug = new Map<string, Set<number>>();
+  const maxYearBySlug = new Map<string, number>();
   const ramadanSlugs = new Set<string>();
   let registryChanged = false;
   let changedRegistrySlugs = new Set<string>();
@@ -227,15 +221,19 @@ function parseChangedPaths(paths: string[]): ChangedPlan {
     if (p === "public/docs/dst-start-end.json") dstChanged = true;
 
     const monthly =
-      /^public\/data\/mosques\/[^/]+\/[^/]+\/([^/]+)\/(?:\d{4}\/)?(january|february|march|april|may|june|july|august|september|october|november|december)\.json$/i.exec(
+      /^public\/data\/mosques\/[^/]+\/[^/]+\/([^/]+)\/(?:(\d{4})\/)?(january|february|march|april|may|june|july|august|september|october|november|december)\.json$/i.exec(
         p
       );
     if (monthly) {
       const slug = monthly[1];
-      const monthNum = MONTH_NAME_TO_NUM[monthly[2].toLowerCase()];
+      const monthNum = MONTH_NAME_TO_NUM[monthly[3].toLowerCase()];
       if (monthNum) {
         if (!monthlyBySlug.has(slug)) monthlyBySlug.set(slug, new Set());
         monthlyBySlug.get(slug)!.add(monthNum);
+        if (monthly[2]) {
+          const folderYear = Number(monthly[2]);
+          maxYearBySlug.set(slug, Math.max(folderYear, maxYearBySlug.get(slug) ?? folderYear));
+        }
       }
     }
 
@@ -243,7 +241,7 @@ function parseChangedPaths(paths: string[]): ChangedPlan {
     if (ram) ramadanSlugs.add(ram[1]);
   }
 
-  return { registryChanged, changedRegistrySlugs, dstChanged, monthlyBySlug, ramadanSlugs };
+  return { registryChanged, changedRegistrySlugs, dstChanged, monthlyBySlug, maxYearBySlug, ramadanSlugs };
 }
 
 function intersectMonthSets(a: Set<number>, b: Set<number>): Set<number> {
@@ -262,14 +260,16 @@ function parseCli(argv: string[]) {
                 (requires git). Skips unchanged months.
   --slug <ids>  Seed only the specified mosque(s) (registry + monthly). Comma-separated for multiple.
                 Skips everything else. Use this after committing fixes to avoid full re-seeds.
-  --year YYYY   Seed Convex rows for this Gregorian year (default: current calendar year).
-                Prefers public/.../{year}/{month}.json; yearless {month}.json only for yearlessYears
-                in timetable-coverage.json (currently 2026).
+  --year YYYY   Sync up to this Gregorian year (default: current calendar year).
+                Uses public/.../{year}/{month}.json, then earlier years, then {month}.json
+                (the month files repeat every year). The row is written under the
+                file's own year. With --months or --changed, newer rows with no file
+                are removed, up to this year.
   --allow-suspicious-times
                 Seed months even when the plausibility guard flags them (Dhuhr adhan
                 outside 10:00-15:00, or every adhan/jamaat in a row identical).
   --months A,B  Comma-separated month numbers or names (e.g. 4,5 or april,may).
-                With --changed: only applies to changed monthly files (intersection).
+                With --changed: only applies to changed monthly files (intersection), including with --slug.
                 Without --changed: only those months for every mosque.
 
 Examples:
@@ -485,7 +485,7 @@ async function seedMosques(client: ConvexHttpClient, forceUnhide = false, slugsO
 /**
  * @param monthsOnly - if null, seed every month file that exists; otherwise only listed month numbers (1-12).
  */
-// Production currently runs the older validator, so production callers omit this until Convex is deployed.
+// Shared across one mosque's seed run so monthly+ramadan/removals produce one alert.
 function newPublishEventId(mosqueSlug: string): string {
   return `seed_${mosqueSlug}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
 }
@@ -500,12 +500,75 @@ async function warnIfOrphanMonth(client: ConvexHttpClient, mosqueSlug: string, m
     if (existing) {
       console.warn(
         `  ! ${monthFile}: Convex has data but the repo has no ${monthFile}.json. ` +
-          `Remove it with --slug ${mosqueSlug} --months ${monthFile}${process.argv.includes("--prod") ? " --prod" : ""} ` +
+          `Remove it with --slug ${mosqueSlug} --months ${monthFile} --year ${year}${process.argv.includes("--prod") ? " --prod" : ""} ` +
           "after confirming the source does not publish this month."
       );
     }
   } catch (err) {
     console.warn(`  ! ${monthFile}: could not check for an orphan Convex month:`, err instanceof Error ? err.message : err);
+  }
+}
+
+/**
+ * A newer Convex row with no repo file of its own keeps overriding the file
+ * just seeded. Full/slug seeds only warn (they do not delete); --months removes.
+ */
+async function warnIfStaleOverrideRows(
+  client: ConvexHttpClient,
+  mosqueSlug: string,
+  monthFile: string,
+  sourceYear: number,
+  year: number,
+  adminSecret: string,
+) {
+  // Check through next year even when the seed target year is the current one:
+  // a stale override for next year is exactly the row serving next month.
+  const endYear = Math.max(year, new Date().getUTCFullYear() + 1);
+  for (let y = sourceYear + 1; y <= endYear; y++) {
+    try {
+      const hasRow = await client.query(api.seed.hasMonthlyRow, {
+        mosqueSlug,
+        month: monthFile,
+        year: y,
+        adminSecret,
+      });
+      if (hasRow) {
+        console.warn(
+          `  ! ${monthFile} ${y}: Convex has a ${y} row but the repo's newest file is ${sourceYear}. ` +
+            `It keeps overriding newer repo files. Remove it with --slug ${mosqueSlug} --months ${monthFile} --year ${y}${process.argv.includes("--prod") ? " --prod" : ""} ` +
+            `after confirming the source does not publish ${y}.`
+        );
+      }
+    } catch (err) {
+      console.warn(`  ! ${monthFile} ${y}: could not check for a stale Convex override:`, err instanceof Error ? err.message : err);
+    }
+  }
+}
+
+/** Delete this month's rows for `from`..`to`: the repo has no file for them. */
+async function removeMonthlyRows(
+  client: ConvexHttpClient,
+  mosqueSlug: string,
+  monthFile: string,
+  from: number,
+  to: number,
+  adminSecret: string,
+  publishEventId?: string,
+) {
+  for (let year = from; year <= to; year++) {
+    try {
+      const result = await client.mutation(api.seed.removeMonthly, {
+        mosqueSlug,
+        month: monthFile,
+        year,
+        adminSecret,
+        publishEventId,
+      });
+      if (result?.deleted) console.log(`  ✓ ${monthFile} ${year} (removed)`);
+    } catch (err) {
+      console.error(`  ✗ ${monthFile} ${year} remove:`, err instanceof Error ? err.message : err);
+    }
+    await delay(200);
   }
 }
 
@@ -523,30 +586,19 @@ async function seedMonthly(
 
     const monthFile = MONTH_FILES.get(monthNum);
     if (!monthFile) continue;
-    const filePath = resolveMonthlySeedPath(mosqueSlug, monthFile, year);
-    if (!filePath) {
+    const source = resolveMonthlySeedSource(mosqueSlug, monthFile, year);
+    if (!source) {
       // Full seed skips gaps. --changed / --months: missing file means delete that Convex month.
       if (!monthsOnly) {
         if (warnOrphans) await warnIfOrphanMonth(client, mosqueSlug, monthFile, year);
         continue;
       }
-      try {
-        const result = await client.mutation(api.seed.removeMonthly, {
-          mosqueSlug,
-          month: monthFile,
-          year,
-          adminSecret,
-        });
-        if (result?.deleted) console.log(`  ✓ ${monthFile} (removed)`);
-        else console.log(`  · ${monthFile} (no file, ${result?.reason ?? "not in Convex"})`);
-      } catch (err) {
-        console.error(`  ✗ ${monthFile} remove:`, err instanceof Error ? err.message : err);
-      }
-      await delay(200);
+      console.log(`  · ${monthFile} (no file)`);
+      await removeMonthlyRows(client, mosqueSlug, monthFile, Math.min(FIRST_TIMETABLE_YEAR, year), year, adminSecret, publishEventId);
       continue;
     }
 
-    const data: MonthlyFile = parseJsonFile(filePath, MonthlyFileSchema);
+    const data: MonthlyFile = parseJsonFile(source.filePath, MonthlyFileSchema);
 
     const suspicious = findSuspiciousMonthlyTimes(data);
     if (suspicious.length > 0 && !ALLOW_SUSPICIOUS_TIMES) {
@@ -564,7 +616,7 @@ async function seedMonthly(
       await client.mutation(api.seed.seedMonthly, {
         mosqueSlug,
         month: monthFile,
-        year,
+        year: source.year,
         monthDisplay: data.month,
         prayerTimes: data.prayer_times,
         iqamahTimes: data.iqamah_times,
@@ -572,7 +624,13 @@ async function seedMonthly(
         adminSecret,
         publishEventId,
       });
-      console.log(`  ✓ ${monthFile}`);
+      console.log(`  ✓ ${monthFile} ${source.year}`);
+      // A newer row with no file of its own would keep overriding the one just written.
+      if (monthsOnly) {
+        await removeMonthlyRows(client, mosqueSlug, monthFile, source.year + 1, year, adminSecret, publishEventId);
+      } else if (warnOrphans) {
+        await warnIfStaleOverrideRows(client, mosqueSlug, monthFile, source.year, year, adminSecret);
+      }
     } catch (err) {
       console.error(`  ✗ ${monthFile}:`, err instanceof Error ? err.message : err);
     }
@@ -670,12 +728,40 @@ async function main() {
       await delay(200);
     }
 
+    // --changed with --slug: only seed months changed vs HEAD (intersected with
+    // --months). Without this, --changed is ignored here and --months could
+    // seed or delete rows for months untouched in this change set.
+    let slugChangedPlan: ChangedPlan | undefined;
+    if (useChanged) {
+      const paths = gitChangedAndUntrackedPaths(cwd);
+      if (paths === null) {
+        console.error("--changed requires git on PATH and a repository (failed to run git diff).");
+        process.exit(1);
+      }
+      slugChangedPlan = parseChangedPaths(paths);
+    }
+
     // Seed monthly files for each slug
     for (const slug of slugList) {
       console.log(`Mosque: ${slug}`);
-      const publishEventId = isProd ? undefined : newPublishEventId(slug);
-      await seedMonthly(client, slug, monthsOnly, adminSecret, year, publishEventId, true);
-      await seedRamadan(client, slug, adminSecret, publishEventId);
+      const publishEventId = newPublishEventId(slug);
+      let effectiveMonths = monthsOnly;
+      let effectiveYear = year;
+      if (slugChangedPlan) {
+        const changedMonths = slugChangedPlan.monthlyBySlug.get(slug) ?? new Set<number>();
+        effectiveMonths = monthsOnly
+          ? intersectMonthSets(monthsOnly, changedMonths)
+          : changedMonths;
+        // A changed year-folder file (2027/january.json) must seed its own year,
+        // not be silently skipped under the default current-year target.
+        effectiveYear = Math.max(year, slugChangedPlan.maxYearBySlug.get(slug) ?? year);
+        if (effectiveMonths.size === 0)
+          console.log("  · no changed months vs HEAD (skipping monthly seed)");
+      }
+      await seedMonthly(client, slug, effectiveMonths, adminSecret, effectiveYear, publishEventId, true);
+      if (!slugChangedPlan || slugChangedPlan.ramadanSlugs.has(slug)) {
+        await seedRamadan(client, slug, adminSecret, publishEventId);
+      }
       console.log("");
     }
     console.log("Done.");
@@ -798,11 +884,12 @@ async function main() {
     const slugs = new Set([...plan.monthlyBySlug.keys(), ...plan.ramadanSlugs]);
     for (const slug of [...slugs].sort()) {
       console.log(`Mosque: ${slug}`);
-      const publishEventId = isProd ? undefined : newPublishEventId(slug);
+      const publishEventId = newPublishEventId(slug);
       if (plan.monthlyBySlug.has(slug)) {
         let months = new Set(plan.monthlyBySlug.get(slug)!);
         if (monthsOnly) months = intersectMonthSets(months, monthsOnly);
-        if (months.size > 0) await seedMonthly(client, slug, months, adminSecret, year, publishEventId);
+        const effectiveYear = Math.max(year, plan.maxYearBySlug.get(slug) ?? year);
+        if (months.size > 0) await seedMonthly(client, slug, months, adminSecret, effectiveYear, publishEventId);
         else
           console.log(
             "  (skip monthly: no overlap with changed files and --months, or empty after filter)\n"
@@ -814,8 +901,8 @@ async function main() {
   } else {
     for (const slug of mosqueSlugs) {
       console.log(`Mosque: ${slug}`);
-      const publishEventId = isProd ? undefined : newPublishEventId(slug);
-      await seedMonthly(client, slug, monthsOnly, adminSecret, year, publishEventId);
+      const publishEventId = newPublishEventId(slug);
+      await seedMonthly(client, slug, monthsOnly, adminSecret, year, publishEventId, true);
       await seedRamadan(client, slug, adminSecret, publishEventId);
       console.log("");
     }

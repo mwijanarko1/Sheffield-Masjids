@@ -9,6 +9,7 @@ import MasjidlyDayTimetable from "@/components/MasjidlyDayTimetable";
 import MonthlyCalendarExportModal from "@/features/calendar-export/components/MonthlyCalendarExportModal";
 import { useMasjidlyTheme } from "@/contexts/MasjidlyThemeContext";
 import { mutedTextForTheme, textColorForTheme } from "@/lib/masjidly-theme";
+import type { YearMonth } from "@/lib/published-date";
 
 const MONTH_LABELS = [
   "January", "February", "March", "April", "May", "June",
@@ -28,10 +29,10 @@ export default function TimetableTabContent({ mosques, directoryHref }: Timetabl
   const fg = textColorForTheme(theme);
   const fgMuted = mutedTextForTheme(theme);
   const [isRamadanPeriod, setIsRamadanPeriod] = useState(false);
-  const [selectedMonth, setSelectedMonth] = useState(
-    () => getDateInSheffield(new Date()).month,
-  );
-  const [currentYear] = useState(() => getDateInSheffield(new Date()).year);
+  const [selected, setSelected] = useState<YearMonth>(() => {
+    const { year, month } = getDateInSheffield(new Date());
+    return { year, month };
+  });
 
   useEffect(() => {
     if (!isHydrated || !mosque) return;
@@ -79,8 +80,8 @@ export default function TimetableTabContent({ mosques, directoryHref }: Timetabl
       <div className="flex min-h-0 flex-1 flex-col">
         <MasjidlyDayTimetable
           mosque={mosque}
-          selectedMonth={selectedMonth}
-          onSelectedMonthChange={setSelectedMonth}
+          selected={selected}
+          onSelectedChange={setSelected}
         />
       </div>
 
@@ -89,9 +90,9 @@ export default function TimetableTabContent({ mosques, directoryHref }: Timetabl
           key={mosque.id}
           mosque={mosque}
           mosques={mosques}
-          month={selectedMonth}
-          year={currentYear}
-          monthLabel={MONTH_LABELS[selectedMonth - 1] ?? "Month"}
+          month={selected.month}
+          year={selected.year}
+          monthLabel={MONTH_LABELS[selected.month - 1] ?? "Month"}
           triggerClassName="h-9 rounded-full border-0 bg-transparent px-4 text-sm font-medium shadow-none hover:opacity-90 sm:h-10 sm:text-base"
         />
         {directoryLink}

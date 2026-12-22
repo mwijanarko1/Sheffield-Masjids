@@ -1,4 +1,4 @@
-import { mutation } from "./_generated/server";
+import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 import { internal } from "./_generated/api";
 import { requireAdmin } from "./admin";
@@ -78,6 +78,23 @@ function sameBusinessFields(
   return true;
 }
 
+/** Year in which this month next comes round (this year if it has not passed). */
+function nextOccurrenceYear(monthNumber: number): number {
+  const today = new Date();
+  return today.getUTCFullYear() + (monthNumber < today.getUTCMonth() + 1 ? 1 : 0);
+}
+
+/** Newest row at or before `year`: the one listeners are served for that year. */
+async function servedMonthlyRow(ctx: any, mosqueSlug: string, month: string, year: number) {
+  return await ctx.db
+    .query("monthlyPrayerTimes")
+    .withIndex("by_mosque_month_year", (q: any) =>
+      q.eq("mosqueSlug", mosqueSlug).eq("month", month).lte("year", year),
+    )
+    .order("desc")
+    .first();
+}
+
 async function scheduleIfNeeded(
   ctx: any,
   mosqueSlug: string,
@@ -134,23 +151,36 @@ export const seedMonthly = mutation({
       .unique();
 
     const monthNumber = monthNameToNumber(data.month) ?? 0;
-    const nextSnap = {
-      year: data.year,
-      monthNumber,
-      iqamahTimes: data.iqamahTimes,
-      jummahIqamah: data.jummahIqamah,
-    };
+    // A row also answers every later year until a newer row, so only alert when
+    // this write changes what listeners see at the next occurrence of the month.
+    // A row for a year after that occurrence (e.g. adding next-next year's file
+    // early) changes nothing yet and must not push.
+    const upcomingYear = nextOccurrenceYear(monthNumber);
+    const served = await servedMonthlyRow(ctx, data.mosqueSlug, data.month, upcomingYear);
+    // No previous value when the next occurrence has no row yet (new coverage).
     const prevSnap =
-      existing && monthNumber > 0
+      served && monthNumber > 0
         ? {
-            year: existing.year,
+            year: upcomingYear,
             monthNumber,
-            iqamahTimes: existing.iqamahTimes,
-            jummahIqamah: existing.jummahIqamah,
+            iqamahTimes: served.iqamahTimes,
+            jummahIqamah: served.jummahIqamah,
           }
         : null;
+    // The write reaches the next occurrence only if its year is not after it
+    // and no newer row at or before it hides it.
+    const reachesNextOccurrence =
+      monthNumber > 0 &&
+      data.year <= upcomingYear &&
+      (!served || data.year >= served.year);
     const shouldNotify =
-      monthNumber > 0 && hasMeaningfulMonthlyIqamahChange(prevSnap, nextSnap);
+      reachesNextOccurrence &&
+      hasMeaningfulMonthlyIqamahChange(prevSnap, {
+        year: upcomingYear,
+        monthNumber,
+        iqamahTimes: data.iqamahTimes,
+        jummahIqamah: data.jummahIqamah,
+      });
 
     const doc = {
       mosqueSlug: data.mosqueSlug,
@@ -188,8 +218,9 @@ export const seedMonthly = mutation({
     } else {
       const inserted = await ctx.db.insert("monthlyPrayerTimes", doc);
       await bumpDataRevision(ctx);
-      // First insert: no alert (avoids bulk seed spam).
-      return { inserted, iqamahChangeAlertScheduled: false as const };
+      // New coverage does not alert (avoids bulk seed spam). Overriding an inherited year does.
+      const alert = await scheduleIfNeeded(ctx, data.mosqueSlug, publishEventId, shouldNotify);
+      return { inserted, ...alert };
     }
   },
 });
@@ -200,9 +231,10 @@ export const removeMonthly = mutation({
     month: v.string(),
     year: v.number(),
     adminSecret: v.optional(v.string()),
+    publishEventId: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
-    const { adminSecret, ...key } = args;
+    const { adminSecret, publishEventId, ...key } = args;
     requireAdmin(adminSecret);
 
     const existing = await ctx.db
@@ -217,9 +249,69 @@ export const removeMonthly = mutation({
 
     if (!existing) return { deleted: false, reason: "not_found" };
 
+    const monthNumber = monthNameToNumber(key.month) ?? 0;
+    const upcomingYear = monthNumber > 0 ? nextOccurrenceYear(monthNumber) : key.year;
+    const before =
+      monthNumber > 0
+        ? await servedMonthlyRow(ctx, key.mosqueSlug, key.month, upcomingYear)
+        : null;
+
     await ctx.db.delete(existing._id);
     await bumpDataRevision(ctx);
-    return { deleted: true };
+
+    // Deleting a serving row changes what listeners see at the next occurrence
+    // (usually falling back to an earlier year's row): alert like a seed would.
+    // Deleting a row that does not serve it leaves before === after: no alert.
+    const after =
+      monthNumber > 0
+        ? await servedMonthlyRow(ctx, key.mosqueSlug, key.month, upcomingYear)
+        : null;
+    const shouldNotify =
+      before !== null &&
+      after !== null &&
+      hasMeaningfulMonthlyIqamahChange(
+        {
+          year: upcomingYear,
+          monthNumber,
+          iqamahTimes: before.iqamahTimes,
+          jummahIqamah: before.jummahIqamah,
+        },
+        {
+          year: upcomingYear,
+          monthNumber,
+          iqamahTimes: after.iqamahTimes,
+          jummahIqamah: after.jummahIqamah,
+        },
+      );
+    const alert = await scheduleIfNeeded(ctx, key.mosqueSlug, publishEventId, shouldNotify);
+    return { deleted: true, ...alert };
+  },
+});
+
+/**
+ * Exact-row existence for one year (no fallback to earlier years).
+ * The seeder uses this to spot stale year overrides that would keep
+ * overriding newer repo files.
+ */
+export const hasMonthlyRow = query({
+  args: {
+    mosqueSlug: v.string(),
+    month: v.string(),
+    year: v.number(),
+    adminSecret: v.optional(v.string()),
+  },
+  handler: async (ctx, args) => {
+    requireAdmin(args.adminSecret);
+    const doc = await ctx.db
+      .query("monthlyPrayerTimes")
+      .withIndex("by_mosque_month_year", (q) =>
+        q
+          .eq("mosqueSlug", args.mosqueSlug)
+          .eq("month", args.month)
+          .eq("year", args.year),
+      )
+      .unique();
+    return doc !== null;
   },
 });
 

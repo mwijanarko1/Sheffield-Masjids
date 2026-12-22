@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { loadMonthlyPrayerTimes } from "@/lib/prayer-times";
 import { cn } from "@/lib/utils";
-import { isFriday } from "@/lib/published-date";
+import { isFriday, shiftMonth, type YearMonth } from "@/lib/published-date";
 import { PublishedTime } from "@/components/TimeDisplay";
 import { MonthlyPrayerTimes, Mosque } from "@/types/prayer-times";
 import { buildMonthlyTimetableRows } from "@/features/calendar-export/lib/build-monthly-calendar-events";
@@ -26,8 +26,6 @@ interface MonthlyTimetableProps {
   initialMonth: LoadedMonth;
   /** The server's London date, so hydration renders the same day and year. */
   today: { year: number; month: number; day: number };
-  selectedMonth?: number;
-  onSelectedMonthChange?: (month: number) => void;
 }
 
 const MONTH_OPTIONS = [
@@ -49,45 +47,40 @@ export default function MonthlyTimetable({
   mosque,
   initialMonth,
   today,
-  selectedMonth,
-  onSelectedMonthChange,
 }: MonthlyTimetableProps) {
-  const [internalSelectedMonth, setInternalSelectedMonth] = useState(initialMonth.month);
-  const [loaded, setLoaded] = useState<LoadedMonth>(initialMonth);
+  const [active, setActive] = useState<YearMonth>({ year: today.year, month: initialMonth.month });
+  const [loaded, setLoaded] = useState<LoadedMonth & YearMonth>({ ...initialMonth, year: today.year });
   const hasLeftInitialMonth = useRef(false);
-  const currentYear = today.year;
-  const activeMonth = selectedMonth ?? internalSelectedMonth;
-  const setActiveMonth = onSelectedMonthChange ?? setInternalSelectedMonth;
-  const isLoading = loaded.month !== activeMonth;
+  const isLoading = loaded.year !== active.year || loaded.month !== active.month;
 
   useEffect(() => {
     // The server's answer saves a read on arrival. A missing month is asked
     // again when the visitor comes back to it, in case that read had failed.
-    if (initialMonth.month !== activeMonth) hasLeftInitialMonth.current = true;
+    if (active.year !== today.year || active.month !== initialMonth.month) hasLeftInitialMonth.current = true;
     else if (initialMonth.data || !hasLeftInitialMonth.current) {
-      setLoaded(initialMonth);
+      setLoaded({ ...initialMonth, year: today.year });
       return;
     }
 
     let isMounted = true;
 
-    loadMonthlyPrayerTimes(mosque.slug, activeMonth, currentYear)
+    loadMonthlyPrayerTimes(mosque.slug, active.month, active.year)
       .then((data) => {
-        if (isMounted) setLoaded({ month: activeMonth, data });
+        if (isMounted) setLoaded({ ...active, data });
       })
       .catch(() => {
-        if (isMounted) setLoaded({ month: activeMonth, data: null });
+        if (isMounted) setLoaded({ ...active, data: null });
       });
 
     return () => {
       isMounted = false;
     };
-  }, [mosque.slug, activeMonth, currentYear, initialMonth]);
+  }, [mosque.slug, active, today.year, initialMonth]);
 
   const rows = loaded.data
     ? buildMonthlyTimetableRows({
         slug: mosque.slug,
-        year: currentYear,
+        year: loaded.year,
         monthlyData: loaded.data,
         selectedMonth: loaded.month,
         today,
@@ -95,22 +88,22 @@ export default function MonthlyTimetable({
     : [];
   const rowsByDay = new Map(rows.map((row) => [row.day, row]));
   const days = Array.from(
-    { length: new Date(Date.UTC(currentYear, activeMonth, 0)).getUTCDate() },
+    { length: new Date(Date.UTC(active.year, active.month, 0)).getUTCDate() },
     (_, index) => index + 1,
   );
   // City calendars publish adhan only, so they have no iqamah line to label.
   const showIqamah = !isCityCalendar(mosque);
 
   const goToPreviousMonth = () => {
-    setActiveMonth(activeMonth === 1 ? 12 : activeMonth - 1);
+    setActive((shown) => shiftMonth(shown, -1));
   };
 
   const goToNextMonth = () => {
-    setActiveMonth(activeMonth === 12 ? 1 : activeMonth + 1);
+    setActive((shown) => shiftMonth(shown, 1));
   };
 
   const selectedMonthName =
-    MONTH_OPTIONS.find((option) => option.value === activeMonth)?.label ?? "Month";
+    MONTH_OPTIONS.find((option) => option.value === active.month)?.label ?? "Month";
 
   return (
     <section
@@ -135,7 +128,7 @@ export default function MonthlyTimetable({
               Monthly Schedule
             </span>
             <h2 className="text-2xl font-black tracking-tight text-[var(--theme-fg,#fff)] md:text-3xl">
-              {selectedMonthName} {currentYear}
+              {selectedMonthName} {active.year}
             </h2>
             <p className="mt-1 text-xs text-[var(--theme-text-muted)]">
               {mosque.name}
@@ -184,10 +177,10 @@ export default function MonthlyTimetable({
               <TableBody>
                 {days.map((day) => {
                   const row = rowsByDay.get(day);
-                  const friday = isFriday(`${currentYear}-${String(activeMonth).padStart(2, "0")}-${String(day).padStart(2, "0")}`);
+                  const friday = isFriday(`${active.year}-${String(active.month).padStart(2, "0")}-${String(day).padStart(2, "0")}`);
                   if (!row) {
                     return (
-                      <TableRow key={`${activeMonth}-${day}`} className="h-12 border-white/5 hover:bg-white/10">
+                      <TableRow key={`${active.month}-${day}`} className="h-12 border-white/5 hover:bg-white/10">
                         <TableCell className="font-bold text-[var(--theme-fg,#fff)]/90">
                           {day} {selectedMonthName.slice(0, 3)}
                         </TableCell>
@@ -205,7 +198,7 @@ export default function MonthlyTimetable({
                   }
                   return (
                     <TableRow
-                      key={`${activeMonth}-${day}`}
+                      key={`${active.month}-${day}`}
                       className={cn(
                         "border-white/5 transition-colors h-12",
                         row.isToday

@@ -5356,8 +5356,7 @@
       "cityName": "Wakefield",
       "countryCode": "GB",
       "countryName": "United Kingdom",
-      "isHidden": false,
-      "website": "https://abu-bakr.yolasite.com/"
+      "isHidden": false
     },
     {
       "id": "bab-ul-islam-wakefield",
@@ -7081,7 +7080,7 @@
       "countryName": "United States",
       "timezone": "America/New_York",
       "isHidden": false,
-      "website": "https://www.islamiccenterofkent.org"
+      "website": "https://islamiccenterofkent.org/"
     },
     {
       "id": "muslim-association-of-kirkland",

@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import timetableCoverage from "../../public/data/timetable-coverage.json";
 import { TimeDisplay } from "@/components/TimeDisplay";
 import { buildMonthlyTimetableRows } from "@/features/calendar-export/lib/build-monthly-calendar-events";
 import { displayIqamah } from "@/lib/display-iqamah";
 import { isCityCalendar } from "@/lib/mosque-cities";
-import { getMosqueMonthlyJsonUrl } from "@/lib/mosque-data-path";
+import { FIRST_TIMETABLE_YEAR, getMosqueMonthlyJsonUrl, monthlyFolderYears } from "@/lib/mosque-data-path";
 import { formatTo12Hour, isValidTimeForMarkup } from "@/lib/prayer-times";
 import type { MonthlyPrayerTimes, Mosque } from "@/types/prayer-times";
 
@@ -107,15 +106,21 @@ function toDays(data: MonthlyPrayerTimes, month: number, year: number, slug: str
 /** Reads the published month files. A month with no file is a gap in the chart. */
 async function loadYear(mosque: Mosque, year: number): Promise<Day[]> {
   const location = { countryCode: mosque.countryCode, citySlug: mosque.citySlug };
-  // Files without a year folder belong to the years the coverage file names.
-  const folder = timetableCoverage.yearlessYears.includes(year) ? undefined : year;
   const months = await Promise.all(
     MONTHS.map(async (name, index) => {
       try {
-        const response = await fetch(getMosqueMonthlyJsonUrl(location, mosque.slug, name, folder));
-        if (!response.ok) return [];
-        // SAFETY: month files are repository-owned JSON checked by the seed guard.
-        return toDays((await response.json()) as MonthlyPrayerTimes, index + 1, year, mosque.slug);
+        // The first year lives at the yearless path; its numeric folder never
+        // exists, and each miss costs a Worker request (12 per chart view).
+        const folders = monthlyFolderYears(year).filter(
+          (f) => f === undefined || f > FIRST_TIMETABLE_YEAR,
+        );
+        for (const folder of folders) {
+          const response = await fetch(getMosqueMonthlyJsonUrl(location, mosque.slug, name, folder));
+          if (!response.ok) continue;
+          // SAFETY: month files are repository-owned JSON checked by the seed guard.
+          return toDays((await response.json()) as MonthlyPrayerTimes, index + 1, year, mosque.slug);
+        }
+        return [];
       } catch {
         return [];
       }

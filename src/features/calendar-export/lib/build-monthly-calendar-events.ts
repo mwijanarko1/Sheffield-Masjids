@@ -12,7 +12,7 @@ interface BuildMonthlyTimetableRowsOptions {
   year: number;
   monthlyData: MonthlyPrayerTimes;
   selectedMonth: number;
-  today: { day: number; month: number };
+  today: { year?: number; day: number; month: number };
 }
 
 const MONTH_OPTIONS = [
@@ -81,6 +81,7 @@ function buildEvent(
 
 /** One row per calendar day in the monthly JSON, using the published adhān and iqāmah for that same date. */
 export function buildMonthlyTimetableRows({
+  year,
   monthlyData,
   selectedMonth,
   today,
@@ -112,7 +113,7 @@ export function buildMonthlyTimetableRows({
     rows.push({
       day: d,
       dayLabel: formatDayLabel(d, selectedMonth),
-      isToday: selectedMonth === today.month && d === today.day,
+      isToday: (today.year ?? year) === year && selectedMonth === today.month && d === today.day,
       fajrAdhan: day.fajr,
       fajrIqamah: iqamahTimes.fajr,
       sunrise: day.shurooq,

@@ -29,9 +29,9 @@ IQAMAH_FIELDS = ["fajr", "dhuhr", "asr", "maghrib", "isha"]
 REQUIRED = {name for name, _ in ADHAN_FIELDS}
 
 
-def compare_city_feed(city: str, slug: str, month: int, schedule: dict, problems: list[str]) -> None:
-    label = f"{city}/{slug} {ext.MONTH_UPPER[month]}"
-    path = DATA / city / slug / f"{ext.MONTH_FILE[month]}.json"
+def compare_city_feed(city: str, slug: str, month: int, year: int, schedule: dict, problems: list[str]) -> None:
+    label = f"{city}/{slug} {ext.MONTH_UPPER[month]} {year}"
+    path = ext.month_output_path(city, slug, year, month)
     if not path.exists():
         print(f"  {'NO FILE':9} {label}")
         problems.append(f"{label}: no repo file")
@@ -111,7 +111,7 @@ def compare_city_feed(city: str, slug: str, month: int, schedule: dict, problems
 
 
 def compare_scunthorpe(month: int, year: int, problems: list[str]) -> None:
-    label = f"scunthorpe/{ext.SCM_SLUG} {ext.MONTH_UPPER[month]}"
+    label = f"scunthorpe/{ext.SCM_SLUG} {ext.MONTH_UPPER[month]} {year}"
     try:
         rows = ext.fetch_json(
             f"{ext.SCM_DISPLAY_BASE}/monthly?month={month}&year={year}"
@@ -124,7 +124,7 @@ def compare_scunthorpe(month: int, year: int, problems: list[str]) -> None:
         print(f"  {'EMPTY':9} {label}: feed publishes nothing")
         return
 
-    path = DATA / ext.SCM_CITY / ext.SCM_SLUG / f"{ext.MONTH_FILE[month]}.json"
+    path = ext.month_output_path(ext.SCM_CITY, ext.SCM_SLUG, year, month)
     if not path.exists():
         print(f"  {'NO FILE':9} {label}: api={len(rows)}")
         problems.append(f"{label}: no repo file")
@@ -173,16 +173,20 @@ def compare_scunthorpe(month: int, year: int, problems: list[str]) -> None:
 
 def main() -> None:
     today = date.today()
-    upcoming = [today.month, today.month % 12 + 1]
     parser = argparse.ArgumentParser()
     parser.add_argument("--year", type=int, default=today.year)
     parser.add_argument(
         "--months",
-        default=",".join(str(m) for m in upcoming),
-        help="comma-separated month numbers (default: current + next)",
+        default=None,
+        help="comma-separated month numbers in --year (default: current + next month, rolling into next year)",
     )
     args = parser.parse_args()
-    months = [int(m) for m in args.months.split(",") if m.strip()]
+    if args.months:
+        pairs = [(args.year, int(m)) for m in args.months.split(",") if m.strip()]
+    else:
+        next_year = today.year + (1 if today.month == 12 else 0)
+        next_month = today.month % 12 + 1
+        pairs = [(today.year, today.month), (next_year, next_month)]
 
     problems: list[str] = []
     feeds = [
@@ -190,21 +194,21 @@ def main() -> None:
         ("DEWSBURY", ext.DEWSBURY_BASE, ext.rebuild_dewsbury_map),
     ]
 
-    for month in months:
-        print(f"\n===== {args.year}-{month:02d} =====")
+    for year, month in pairs:
+        print(f"\n===== {year}-{month:02d} =====")
         for name, base, rebuild in feeds:
             mapping = rebuild(ext.fetch_json(f"{base}/mosques.php")["data"])
             for mosque_id, (city, slug) in sorted(mapping.items(), key=lambda kv: kv[1]):
                 payload = ext.fetch_json(
                     f"{base}/monthly-timetable.php?mosque_id={mosque_id}"
-                    f"&month={args.year}-{month:02d}"
+                    f"&month={year}-{month:02d}"
                 )
                 schedule = payload.get("monthly_schedule") or {}
                 if not schedule:
                     print(f"  {'EMPTY':9} {name} {city}/{slug} {ext.MONTH_UPPER[month]}")
                     continue
-                compare_city_feed(city, slug, month, schedule, problems)
-        compare_scunthorpe(month, args.year, problems)
+                compare_city_feed(city, slug, month, year, schedule, problems)
+        compare_scunthorpe(month, year, problems)
 
     print("\n===== SUMMARY =====")
     if problems:

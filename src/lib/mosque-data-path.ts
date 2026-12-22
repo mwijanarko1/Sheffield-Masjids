@@ -1,4 +1,5 @@
 import mosquesData from "../../public/data/mosques.json";
+import timetableCoverage from "../../public/data/timetable-coverage.json";
 
 export type MosqueLocation = {
   countryCode: string;
@@ -61,21 +62,26 @@ export function getMosqueMonthlyJsonUrl(
   return `${base}/${monthFile}.json`;
 }
 
+/** The year the month files without a year folder were published for. */
+export const FIRST_TIMETABLE_YEAR = Math.min(...timetableCoverage.yearlessYears);
+
 /**
- * Candidate monthly JSON paths for a year, preferred first.
- * Callers that can touch the filesystem should try these in order.
- * Yearless `{month}.json` is only valid for years in timetable-coverage yearlessYears.
+ * The month files repeat every year. These are the folders to try for a year,
+ * preferred first: its own, then earlier years, then (undefined) the files
+ * without a year folder. Years before the first only have their own folder.
  */
-export function mosqueMonthlyFsCandidates(
-  directory: string,
-  monthFile: string,
-  year: number,
-  allowYearless: boolean,
-): string[] {
+export function monthlyFolderYears(year: number): (number | undefined)[] {
+  if (year < FIRST_TIMETABLE_YEAR) return [year];
+  const own = Array.from({ length: year - FIRST_TIMETABLE_YEAR + 1 }, (_, index) => year - index);
+  return [...own, undefined];
+}
+
+/** Candidate monthly JSON paths for a year, preferred first. */
+export function mosqueMonthlyFsCandidates(directory: string, monthFile: string, year: number): string[] {
   const base = directory.replace(/[\\/]+$/, "");
-  const candidates = [`${base}/${year}/${monthFile}.json`];
-  if (allowYearless) candidates.push(`${base}/${monthFile}.json`);
-  return candidates;
+  return monthlyFolderYears(year).map((folder) =>
+    folder === undefined ? `${base}/${monthFile}.json` : `${base}/${folder}/${monthFile}.json`,
+  );
 }
 
 export function getMosqueRamadanJsonUrl(location: MosqueLocation, slug: string): string {

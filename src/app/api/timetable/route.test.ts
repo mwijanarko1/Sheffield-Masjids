@@ -32,6 +32,7 @@ test("rejects anything outside the strict input set with 400", async () => {
     "mosque=madina-masjid-sheffield&month=0&year=2026",
     "mosque=madina-masjid-sheffield&month=010&year=2026",
     "mosque=madina-masjid-sheffield&month=10&year=1999",
+    "mosque=madina-masjid-sheffield&month=10&year=2025",
     "mosque=madina-masjid-sheffield&month=10&year=26",
     "mosque=madina-masjid-sheffield&month=10",
     "mosque=madina-masjid-sheffield&month=10&year=2026&cachebust=1",
@@ -85,20 +86,36 @@ test("a missing Convex month is authoritative even when the repo has that month"
   });
 });
 
-test("yearless repo files are not returned for an uncovered year without Convex", async () => {
+test("uses the yearless timetable when the requested year has no month of its own", async () => {
   await withConvexEnv({}, async () => {
-    const { status, body } = await call("mosque=madina-masjid-sheffield&month=4&year=2027");
-    assert.equal(status, 404, JSON.stringify(body).slice(0, 300));
+    const { status, body } = await call("mosque=masjid-risalah&month=1&year=2027");
+    assert.equal(status, 200, JSON.stringify(body).slice(0, 300));
+    assert.equal(body.monthly.prayer_times[0].fajr, "06:11");
+    assert.equal(body.monthly.iqamah_times[0].fajr, "07:15");
   });
 });
 
-test("a Convex outage does not replay 2026 files for a 2027 request", async () => {
+test("a month is unavailable when no timetable exists at or before the requested year", async () => {
+  await withConvexEnv({}, async () => {
+    for (const query of [
+      "mosque=essalam-mosque&month=3&year=2028", // March was never published.
+      "mosque=essalam-mosque&month=1&year=2026", // January first appears in 2027.
+    ]) {
+      const { status, body } = await call(query);
+      assert.equal(status, 404, `${query}: ${JSON.stringify(body).slice(0, 300)}`);
+    }
+  });
+});
+
+test("a Convex outage serves the repeated repo month for the requested year", async () => {
   fake.handlers.clear();
   fake.handlers.set("rateLimits:consume", () => ({ allowed: true, remaining: 239, resetAt: Date.now() + 60_000 }));
   fake.handlers.set("prayerTimes:getMonthly", () => { throw new Error("review outage"); });
   await withConvexEnv({ CONVEX_URL: fake.url, CONVEX_READ_SECRET: SECRET }, async () => {
-    const { status, body } = await call("mosque=sheffield-grand-mosque&month=4&year=2027");
-    assert.equal(status, 404, JSON.stringify(body).slice(0, 300));
+    const { status, body, response } = await call("mosque=sheffield-grand-mosque&month=4&year=2027");
+    assert.equal(status, 200, JSON.stringify(body).slice(0, 300));
+    assert.equal(body.monthly.prayer_times[0].fajr, "05:14");
+    assert.equal(response.headers.get("x-data-source"), "static-fallback");
   });
 });
 
@@ -148,11 +165,11 @@ test("fallback data expires in-process within a minute so a recovered backend wi
   });
 });
 
-test("browser monthly requests do not resurrect a missing month or an uncovered year", async (t) => {
+test("browser monthly requests respect a missing month and the first supported year", async (t) => {
   const requests: string[] = [];
   const server = createServer((req, res) => {
     requests.push(req.url ?? "");
-    res.statusCode = req.url?.includes("year=2027") ? 400 : 404;
+    res.statusCode = req.url?.includes("year=2025") ? 400 : 404;
     res.setHeader("Content-Type", "application/json");
     res.end(JSON.stringify({ error: "Timetable unavailable" }));
   });
@@ -168,7 +185,7 @@ test("browser monthly requests do not resurrect a missing month or an uncovered 
   });
   try {
     await assert.rejects(loadMonthlyPrayerTimes("madina-masjid-sheffield", 7, 2026));
-    await assert.rejects(loadMonthlyPrayerTimes("madina-masjid-sheffield", 7, 2027));
+    await assert.rejects(loadMonthlyPrayerTimes("madina-masjid-sheffield", 7, 2025));
     assert.equal(requests.length, 2, JSON.stringify(requests));
     assert.ok(requests.every((url) => url.startsWith("/api/timetable?")), JSON.stringify(requests));
   } finally {
