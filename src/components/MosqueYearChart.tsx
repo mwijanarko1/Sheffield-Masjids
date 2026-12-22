@@ -5,7 +5,7 @@ import { TimeDisplay } from "@/components/TimeDisplay";
 import { buildMonthlyTimetableRows } from "@/features/calendar-export/lib/build-monthly-calendar-events";
 import { displayIqamah } from "@/lib/display-iqamah";
 import { isCityCalendar } from "@/lib/mosque-cities";
-import { getMosqueMonthlyJsonUrl, monthlyFolderYears } from "@/lib/mosque-data-path";
+import { FIRST_TIMETABLE_YEAR, getMosqueMonthlyJsonUrl, monthlyFolderYears } from "@/lib/mosque-data-path";
 import { formatTo12Hour, isValidTimeForMarkup } from "@/lib/prayer-times";
 import type { MonthlyPrayerTimes, Mosque } from "@/types/prayer-times";
 
@@ -109,7 +109,12 @@ async function loadYear(mosque: Mosque, year: number): Promise<Day[]> {
   const months = await Promise.all(
     MONTHS.map(async (name, index) => {
       try {
-        for (const folder of monthlyFolderYears(year)) {
+        // The first year lives at the yearless path; its numeric folder never
+        // exists, and each miss costs a Worker request (12 per chart view).
+        const folders = monthlyFolderYears(year).filter(
+          (f) => f === undefined || f > FIRST_TIMETABLE_YEAR,
+        );
+        for (const folder of folders) {
           const response = await fetch(getMosqueMonthlyJsonUrl(location, mosque.slug, name, folder));
           if (!response.ok) continue;
           // SAFETY: month files are repository-owned JSON checked by the seed guard.
