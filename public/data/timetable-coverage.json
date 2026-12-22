@@ -1,5 +1,5 @@
 {
   "years": [2026, 2027],
   "yearlessYears": [2026],
-  "notes": "Gregorian years covered by published monthly timetable JSON under public/data/mosques. Prefer `{year}/{month}.json` when present. Yearless `{month}.json` files represent yearlessYears only (currently 2026) and must not be seeded or served as a later year. Ramadan ranges can additionally cover years for mosques that ship ramadan.json."
+  "notes": "Gregorian years covered by published monthly timetable JSON under public/data/mosques. Prefer `{year}/{month}.json` when present. The month files repeat every year: a year with no `{year}/{month}.json` of its own uses the newest earlier one, ending at the yearless `{month}.json`, published for yearlessYears (2026). Times are reused as published, with no DST adjustment. Nothing is served before 2026. Ramadan ranges can additionally cover years for mosques that ship ramadan.json."
 }

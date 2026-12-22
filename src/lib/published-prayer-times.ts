@@ -250,23 +250,13 @@ function isMissingFile(error: NodeJS.ErrnoException): boolean {
   return error.code === "ENOENT";
 }
 
-function yearlessStaticYears(): Set<number> {
-  const configured = (timetableCoverage as { yearlessYears?: number[] }).yearlessYears;
-  if (Array.isArray(configured) && configured.length > 0) {
-    return new Set(configured.filter((year) => Number.isInteger(year)));
-  }
-  // Legacy coverage files only listed years; those yearless month files are 2026.
-  return new Set([2026]);
-}
-
 async function readStaticMonth(
   directory: string,
   month: number,
   year: number,
 ): Promise<MonthlyPrayerTimes | null> {
   const monthFile = MONTH_FILES[month - 1];
-  const allowYearless = yearlessStaticYears().has(year);
-  for (const filePath of mosqueMonthlyFsCandidates(directory, monthFile, year, allowYearless)) {
+  for (const filePath of mosqueMonthlyFsCandidates(directory, monthFile, year)) {
     try {
       return await readJson<MonthlyPrayerTimes>(filePath);
     } catch (error) {
@@ -345,10 +335,7 @@ export async function loadFromRepoJson(
 ): Promise<DayTimetable> {
   const [ramadan, monthly] = await Promise.all([
     readStaticRamadan(directory),
-    // Prefer `{year}/{month}.json`; yearless month files only for yearlessYears.
-    publishedMonthlyYears().has(date.year)
-      ? readStaticMonth(directory, date.month, date.year)
-      : Promise.resolve(null),
+    readStaticMonth(directory, date.month, date.year),
   ]);
   return { monthly, ramadan };
 }

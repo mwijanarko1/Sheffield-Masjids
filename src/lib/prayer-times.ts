@@ -3,12 +3,13 @@ import {
   getMosqueDataFsDir,
   getMosqueMonthlyJsonUrl,
   mosqueMonthlyFsCandidates,
+  monthlyFolderYears,
+  FIRST_TIMETABLE_YEAR,
   getMosqueRamadanJsonUrl,
   resolveMosqueLocationForSlug,
   type MosqueLocation,
 } from '@/lib/mosque-data-path';
 import { inFlightReads } from '@/lib/in-flight';
-import timetableCoverage from '../../public/data/timetable-coverage.json';
 
 // Data path
 // ---------
@@ -16,12 +17,11 @@ import timetableCoverage from '../../public/data/timetable-coverage.json';
 // server-only CONVEX_URL and CONVEX_READ_SECRET. When Convex answers, its answer
 // is final: a month it does not have is unavailable, not a reason to read repo
 // JSON. Repo JSON on disk is the fallback only when Convex is not configured or
-// the call fails, and only for years in timetable-coverage.json (the month files
-// are not year-stamped).
+// the call fails. The month files repeat every year, from the first year on.
 // Browser (client components): our own /api/timetable route, which runs the
 // server path above. The browser never receives the Convex URL and never calls
 // Convex directly. The public /data JSON is the fallback if that route fails
-// (not when it answers 404), under the same year rule.
+// (not when it answers 404), under the same repeat rule.
 
 const PRAYER_TIMES_CACHE_TTL_MS = 10 * 60 * 1000;
 // Matches the 60s s-maxage on static-fallback responses so recovery is not delayed.
@@ -208,7 +208,7 @@ const monthlyPrayerTimesCache = new Map<string, TimedCacheEntry<MonthlyLoadResul
 const monthlyPrayerTimesInFlight = inFlightReads<MonthlyLoadResult>();
 
 function assertStaticYearCovered(year: number): void {
-  if (!timetableCoverage.years.includes(year)) {
+  if (year < FIRST_TIMETABLE_YEAR) {
     throw new Error(`No static timetable for ${year}.`);
   }
 }
@@ -524,15 +524,7 @@ export async function loadMonthlyPrayerTimesWithSource(
         const fs = await import('fs');
         const { readRepoFile } = await import('@/lib/read-repo-file');
         const directory = getMosqueDataFsDir(process.cwd(), safeSlug, mosqueLocation);
-        const yearlessYears = Array.isArray((timetableCoverage as { yearlessYears?: number[] }).yearlessYears)
-          ? new Set((timetableCoverage as { yearlessYears?: number[] }).yearlessYears)
-          : new Set([2026]);
-        const candidates = mosqueMonthlyFsCandidates(
-          directory,
-          monthFile,
-          year,
-          yearlessYears.has(year),
-        );
+        const candidates = mosqueMonthlyFsCandidates(directory, monthFile, year);
         let filePath: string | null = null;
         for (const candidate of candidates) {
           if (fs.existsSync(candidate)) {
@@ -568,15 +560,9 @@ export async function loadMonthlyPrayerTimesWithSource(
         throw new Error(`Prayer times for ${monthFile} ${year} are not available.`);
       }
       assertStaticYearCovered(year);
-      const yearlessYears = Array.isArray((timetableCoverage as { yearlessYears?: number[] }).yearlessYears)
-        ? new Set((timetableCoverage as { yearlessYears?: number[] }).yearlessYears)
-        : new Set([2026]);
-      const publicCandidates = [
-        getMosqueMonthlyJsonUrl(mosqueLocation, safeSlug, monthFile, year),
-        ...(yearlessYears.has(year)
-          ? [getMosqueMonthlyJsonUrl(mosqueLocation, safeSlug, monthFile)]
-          : []),
-      ];
+      const publicCandidates = monthlyFolderYears(year).map((folder) =>
+        getMosqueMonthlyJsonUrl(mosqueLocation, safeSlug, monthFile, folder),
+      );
       let response: Response | null = null;
       for (const publicUrl of publicCandidates) {
         const attempt = await fetchWithRetry(publicUrl);

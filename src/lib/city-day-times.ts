@@ -11,6 +11,7 @@ import type { IqamahTimeRange, MonthlyPrayerTimes, PrayerTime } from "@/types/pr
  * month document per mosque. Those documents are read in one query per data
  * revision and month, kept in the Cloudflare cache, and reused by every render.
  * A normal render costs one getDataRevision call. Seeding bumps the revision.
+ * A change to what the query returns needs a new key version: a deploy does not.
  */
 const CACHE_CONTROL = "public, max-age=604800";
 const MAX_MEMORY_ENTRIES = 20;
@@ -46,7 +47,7 @@ async function loadTimetables(slugs: string[], date: string, revision: number | 
   const ramadanSeason = month <= 4;
   const convex = getServerConvex();
   const key =
-    revision === null ? null : new URL(`/__data-cache/${year}-${month}/${revision}/${slugs.join(",")}`, getBaseUrl()).href;
+    revision === null ? null : new URL(`/__data-cache/v2/${year}-${month}/${revision}/${slugs.join(",")}`, getBaseUrl()).href;
 
   if (key) {
     const stored =

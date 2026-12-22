@@ -15,6 +15,7 @@ import {
   mutedTextForTheme,
   textColorForTheme,
 } from "@/lib/masjidly-theme";
+import { shiftMonth, type YearMonth } from "@/lib/published-date";
 import type { Mosque } from "@/types/prayer-times";
 import { buildMonthlyTimetableRowsAsync } from "@/features/calendar-export/lib/build-monthly-calendar-events";
 import type { MonthlyTimetableRow } from "@/features/calendar-export/types";
@@ -36,8 +37,8 @@ const MONTH_OPTIONS = [
 
 interface MasjidlyDayTimetableProps {
   mosque: Mosque;
-  selectedMonth?: number;
-  onSelectedMonthChange?: (month: number) => void;
+  selected: YearMonth;
+  onSelectedChange: (next: YearMonth) => void;
 }
 
 /**
@@ -46,24 +47,16 @@ interface MasjidlyDayTimetableProps {
  */
 export default function MasjidlyDayTimetable({
   mosque,
-  selectedMonth,
-  onSelectedMonthChange,
+  selected,
+  onSelectedChange,
 }: MasjidlyDayTimetableProps) {
   const { theme, uses24HourTime, asrPreference } = useMasjidlyTheme();
   const formatTime = (value: string) => uses24HourTime ? value : formatTo12Hour(value);
   const fg = textColorForTheme(theme);
   const fgMuted = mutedTextForTheme(theme);
 
-  const [internalMonth, setInternalMonth] = useState(
-    () => getDateInSheffield(new Date()).month,
-  );
-  const activeMonth = selectedMonth ?? internalMonth;
-  const setActiveMonth = onSelectedMonthChange ?? setInternalMonth;
-  const [currentYear] = useState(() => getDateInSheffield(new Date()).year);
-  const [today] = useState(() => {
-    const d = getDateInSheffield(new Date());
-    return { day: d.day, month: d.month };
-  });
+  const { year: activeYear, month: activeMonth } = selected;
+  const [today] = useState(() => getDateInSheffield(new Date()));
 
   const [rows, setRows] = useState<MonthlyTimetableRow[]>([]);
   const [selectedDay, setSelectedDay] = useState(today.day);
@@ -86,18 +79,18 @@ export default function MasjidlyDayTimetable({
         const data = await loadMonthlyPrayerTimes(
           mosque.slug,
           activeMonth,
-          currentYear,
+          activeYear,
         );
         const built = await buildMonthlyTimetableRowsAsync({
           slug: mosque.slug,
-          year: currentYear,
+          year: activeYear,
           monthlyData: data,
           selectedMonth: activeMonth,
           today,
         });
         if (!mounted) return;
         setRows(built);
-        setSelectedDay(activeMonth === today.month && built.some((row) => row.day === today.day)
+        setSelectedDay(activeYear === today.year && activeMonth === today.month && built.some((row) => row.day === today.day)
           ? today.day : (built[0]?.day ?? 1));
         if (built.length === 0) setError("Monthly timetable is not available for this mosque.");
       } catch {
@@ -111,7 +104,7 @@ export default function MasjidlyDayTimetable({
     return () => {
       mounted = false;
     };
-  }, [mosque.slug, activeMonth, currentYear]);
+  }, [mosque.slug, activeMonth, activeYear]);
 
   useEffect(() => {
     const el = stripRef.current?.querySelector<HTMLElement>(
@@ -127,7 +120,7 @@ export default function MasjidlyDayTimetable({
 
   const prayerStack = useMemo(() => {
     if (!selectedRow) return [];
-    const isFri = new Date(Date.UTC(currentYear, activeMonth - 1, selectedRow.day, 12)).getUTCDay() === 5;
+    const isFri = new Date(Date.UTC(activeYear, activeMonth - 1, selectedRow.day, 12)).getUTCDay() === 5;
     const iqamah = displayIqamah(
       {
         fajr: selectedRow.fajrIqamah,
@@ -184,21 +177,21 @@ export default function MasjidlyDayTimetable({
         iqamah: iqamah.isha,
       },
     ];
-  }, [selectedRow, currentYear, activeMonth, asrPreference]);
+  }, [selectedRow, activeYear, activeMonth, asrPreference]);
 
   // Needs the next day's Fajr, so the last day of a month has no night rows.
   const nextFajr = rows.find((row) => row.day === selectedDay + 1)?.fajrAdhan;
   const night = selectedRow && nextFajr ? nightTimes(selectedRow.maghribAdhan, nextFajr) : null;
 
   const currentDate = getDateInSheffield(now);
-  const viewingToday = currentYear === currentDate.year && activeMonth === currentDate.month && selectedDay === currentDate.day;
+  const viewingToday = activeYear === currentDate.year && activeMonth === currentDate.month && selectedDay === currentDate.day;
   const clock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Europe/London" }).format(now);
   const nextPrayerId = viewingToday ? prayerStack.find((row) => /^\d{2}:\d{2}$/.test(row.adhan) && row.adhan > clock)?.id : undefined;
 
   const monthName =
     MONTH_OPTIONS.find((m) => m.value === activeMonth)?.label ?? "Month";
 
-  const date = new Date(Date.UTC(currentYear, activeMonth - 1, selectedDay, 12));
+  const date = new Date(Date.UTC(activeYear, activeMonth - 1, selectedDay, 12));
   const selectedDateTitle = new Intl.DateTimeFormat("en-GB", {
     weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London",
   }).format(date);
@@ -226,7 +219,7 @@ export default function MasjidlyDayTimetable({
         <button
           type="button"
           aria-label="Previous month"
-          onClick={() => setActiveMonth(activeMonth === 1 ? 12 : activeMonth - 1)}
+          onClick={() => onSelectedChange(shiftMonth(selected, -1))}
           className="liquid-glass inline-flex h-10 w-10 items-center justify-center rounded-full"
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -234,12 +227,12 @@ export default function MasjidlyDayTimetable({
           </svg>
         </button>
         <div className="text-center text-base font-medium sm:text-lg">
-          {monthName} {currentYear}
+          {monthName} {activeYear}
         </div>
         <button
           type="button"
           aria-label="Next month"
-          onClick={() => setActiveMonth(activeMonth === 12 ? 1 : activeMonth + 1)}
+          onClick={() => onSelectedChange(shiftMonth(selected, 1))}
           className="liquid-glass inline-flex h-10 w-10 items-center justify-center rounded-full"
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -269,7 +262,7 @@ export default function MasjidlyDayTimetable({
                 weekday: "short",
                 timeZone: "UTC",
               })
-                .format(new Date(Date.UTC(currentYear, activeMonth - 1, row.day, 12, 0, 0)))
+                .format(new Date(Date.UTC(activeYear, activeMonth - 1, row.day, 12, 0, 0)))
                 .slice(0, 3)
                 .toUpperCase();
               return (

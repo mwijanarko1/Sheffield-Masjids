@@ -15,6 +15,14 @@ export function addDays(date: string, days: number): string {
   return day.toISOString().slice(0, 10);
 }
 
+export type YearMonth = { year: number; month: number };
+
+/** The month before or after, moving the year with it at either end. */
+export function shiftMonth({ year, month }: YearMonth, delta: 1 | -1): YearMonth {
+  const date = new Date(Date.UTC(year, month - 1 + delta, 1));
+  return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1 };
+}
+
 /** The date itself when it is a Friday, otherwise the Friday after it. */
 export function fridayFrom(date: string): string {
   return addDays(date, (5 - noon(date).getUTCDay() + 7) % 7);
