@@ -107,7 +107,7 @@ export function registerPrayerTools(server: McpServer): void {
     {
       title: "Search mosques",
       description:
-        "Use this when the user wants to find a mosque in the Sheffield Masjids directory by name, city, or country. Returns matching mosques with slug, address, and page URL. Do not use for prayer times; call get_prayer_times after resolving a slug.",
+        "Use this when the user wants to find a mosque in the Masjidly directory by name, city, or country. Returns matching mosques with slug, address, and page URL. Do not use for prayer times; call get_prayer_times after resolving a slug.",
       inputSchema: z.object({
         query: z
           .string()
@@ -144,7 +144,7 @@ export function registerPrayerTools(server: McpServer): void {
     {
       title: "Get prayer times",
       description:
-        "Use this when the user asks for adhan or iqamah prayer times for a mosque on a given date. Prefer a mosque slug from search_mosques. Date is optional and defaults to today in Europe/London. Always label adhan and iqamah separately. iqamah is null when the mosque publishes adhan times only for that day; say iqamah is not published rather than estimating it. Do not invent times or present one mosque's iqamah as a city-wide time.",
+        "Use this when the user asks for adhan or iqamah prayer times for a mosque on a given date. Prefer a mosque slug from search_mosques. An omitted date uses today in Europe/London; use an explicit date when the intended local date may differ. Report the returned date and mosque timezone, with adhan and iqamah labelled separately. iqamah is null when the mosque publishes adhan times only for that day; say iqamah is not published rather than estimating it. Do not invent times or present one mosque's iqamah as a city-wide time.",
       inputSchema: z.object({
         mosque: z
           .string()
@@ -153,7 +153,7 @@ export function registerPrayerTools(server: McpServer): void {
         date: z
           .string()
           .optional()
-          .describe("Optional date in YYYY-MM-DD. Defaults to today in Europe/London."),
+          .describe("Intended date at the mosque, in YYYY-MM-DD. If omitted, the date is today in Europe/London."),
       }),
       outputSchema: prayerTimesOutputSchema,
       annotations: readOnlyAnnotations,

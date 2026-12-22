@@ -1,4 +1,4 @@
-# OpenAI ChatGPT / Codex plugin
+# Masjidly for ChatGPT and Codex
 
 Remote MCP for published mosque prayer times.
 
@@ -12,13 +12,13 @@ Remote MCP for published mosque prayer times.
 
 ## Package
 
-Submit the contents of `openai-plugin/` as a ZIP from [platform.openai.com/plugins](https://platform.openai.com/plugins).
+The package ID stays `sheffield-masjids` for compatibility; the listing name is Masjidly. The package includes the Masjidly app icon and review cases. Before submission, record a demo of the connected plugin, supply the reviewer-accessible recording URL, and run the cases in ChatGPT. Zip the contents of `openai-plugin/` and upload the ZIP from [platform.openai.com/plugins](https://platform.openai.com/plugins).
 
 ## Domain verification
 
 1. Copy the challenge token from the OpenAI Plugins portal.
 2. Set `OPENAI_APPS_CHALLENGE_TOKEN` on the production host.
-3. Confirm `GET https://www.sheffieldmasjids.com/.well-known/openai-apps-challenge` returns the exact token as `text/plain`.
+3. Confirm `GET https://masjidly.com/.well-known/openai-apps-challenge` returns the exact token as `text/plain`.
 
 ## Local checks
 

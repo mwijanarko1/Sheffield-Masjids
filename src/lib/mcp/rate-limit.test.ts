@@ -60,7 +60,9 @@ test("both URL shapes use one shared budget and return the binding limit on 429"
     await withConvexEnv({ CONVEX_URL: fake.url, CONVEX_READ_SECRET: "integration-only" }, async () => {
       const accepted = await POST(initialize("/mcp"));
       assert.equal(accepted.status, 200);
-      assert.match(await accepted.text(), /sheffield-masjids/);
+      const handshake = await accepted.text();
+      assert.match(handshake, /"name"\s*:\s*"masjidly"/);
+      assert.match(handshake, /mosque timezone returned by the tool/);
       assert.equal(accepted.headers.get("ratelimit-remaining"), "0");
 
       const denied = await POST(initialize("/api/mcp"));

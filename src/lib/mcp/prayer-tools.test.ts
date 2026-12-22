@@ -91,9 +91,11 @@ test("get_prayer_times asks callers to search when mosque is unknown", async () 
   assert.match(result.error, /search_mosques/);
 });
 
-test("get_prayer_times returns adhan with null iqamah for an adhan-only published day", async () => {
-  const result = await getPrayerTimes({ mosque: "essalam-mosque", date: "2026-11-10" });
+test("get_prayer_times preserves the timezone and null iqamah of an international adhan-only timetable", async () => {
+  const result = await getPrayerTimes({ mosque: "singapore-mosques", date: "2026-12-22" });
   assert.ok(!("error" in result));
-  assert.equal(result.adhan.fajr, "05:56");
+  assert.equal(result.date, "2026-12-22");
+  assert.equal(result.timezone, "Asia/Singapore");
+  assert.equal(result.adhan.fajr, "05:39");
   assert.equal(result.iqamah, null);
 });
