@@ -13,13 +13,9 @@
  *   node scripts/indexnow-submit.mjs [--dry-run] [--ignore-failure]
  *                                    [--sitemap <url-or-file>] [--limit <n>]
  *                                    [--changed-within-days <n>]
- *                                    [--sitemap-env <VAR>]
  *
- * Routine deploys use --sitemap-env INDEXNOW_SITEMAP: only when the caller
- * supplies a sitemap of changed URLs via that environment variable does the
- * deploy ping IndexNow; otherwise it skips the submission entirely. Running
- * the script standalone (bun run indexnow) submits the full production
- * sitemap explicitly.
+ * Both the `deploy` script and a standalone run (bun run indexnow) submit the
+ * full production sitemap.
  *
  * A submission failure exits non-zero when run standalone. Pass
  * --ignore-failure (as the `deploy` script does) to warn and exit 0 so a
@@ -66,7 +62,6 @@ Options:
   --changed-within-days <n>
                        Only submit entries whose <lastmod> is within n days
                        (entries without <lastmod> are excluded).
-  --sitemap-env <VAR>  Use $VAR as the sitemap source; skip (exit 0) when unset.
   -h, --help           Show this help.`;
 
 function parseArgs(argv) {
@@ -76,7 +71,6 @@ function parseArgs(argv) {
     sitemapSource: DEFAULT_SITEMAP_SOURCE,
     limit: null,
     changedWithinDays: null,
-    sitemapEnv: null,
   };
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -122,9 +116,6 @@ function parseArgs(argv) {
         options.changedWithinDays = parsed;
         break;
       }
-      case "--sitemap-env":
-        options.sitemapEnv = value();
-        break;
       case "-h":
       case "--help":
         console.log(USAGE);
@@ -387,22 +378,6 @@ async function postBatch(payload) {
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
-
-  // Deploy mode: submit only a caller-supplied changed-URLs sitemap. With no
-  // sitemap supplied there is nothing new to announce, so skip quietly
-  // instead of resubmitting the whole site on every deploy.
-  if (options.sitemapEnv !== null) {
-    const supplied = process.env[options.sitemapEnv]?.trim();
-    if (!supplied) {
-      console.log(
-        `[indexnow] ${options.sitemapEnv} is not set; skipping IndexNow submission. ` +
-          `Set ${options.sitemapEnv} to a changed-URLs sitemap (file or URL) to ping on deploy, ` +
-          "or run `bun run indexnow` for a full-sitemap submission.",
-      );
-      return;
-    }
-    options.sitemapSource = supplied;
-  }
 
   const { key, keyLocation } = await resolveKey();
 
