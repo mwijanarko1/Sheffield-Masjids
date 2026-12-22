@@ -21,6 +21,7 @@ import type * as lib_mcpRateLimit from "../lib/mcpRateLimit.js";
 import type * as lib_pushTransport from "../lib/pushTransport.js";
 import type * as lib_rateLimitBuckets from "../lib/rateLimitBuckets.js";
 import type * as lib_readAccess from "../lib/readAccess.js";
+import type * as lib_repeatYearIqamah from "../lib/repeatYearIqamah.js";
 import type * as mosques from "../mosques.js";
 import type * as prayerTimes from "../prayerTimes.js";
 import type * as pushDelivery from "../pushDelivery.js";
@@ -50,6 +51,7 @@ declare const fullApi: ApiFromModules<{
   "lib/pushTransport": typeof lib_pushTransport;
   "lib/rateLimitBuckets": typeof lib_rateLimitBuckets;
   "lib/readAccess": typeof lib_readAccess;
+  "lib/repeatYearIqamah": typeof lib_repeatYearIqamah;
   mosques: typeof mosques;
   prayerTimes: typeof prayerTimes;
   pushDelivery: typeof pushDelivery;
