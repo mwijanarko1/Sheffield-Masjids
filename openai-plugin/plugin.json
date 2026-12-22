@@ -41,51 +41,52 @@
         "composerIcon": "./assets/masjidly.png"
       },
       "review": {
+        "demo_recording_url": "https://drive.google.com/file/d/1kD_sm8Y6q0PC__KB9fFqgYC1JCJmr_G9/view",
         "test_cases": {
           "positive": [
             {
-              "description": "Find a named mosque and read its timetable for a fixed date.",
-              "prompt": "What were Fajr adhan and iqamah at Muslim Welfare House in Sheffield on 22 December 2026?",
+              "description": "Find a named mosque and read its Fajr iqamah for a fixed date.",
+              "prompt": "What time is Fajr iqamah at Muslim Welfare House in Sheffield, UK on 23 December 2026?",
               "tools_triggered": "search_mosques, get_prayer_times",
-              "expected_behavior": "Search for Muslim Welfare House in Sheffield, resolve muslim-welfare-house, and use date 2026-12-22. Report Europe/London and distinguish Fajr adhan 06:09 from Fajr iqamah 07:00."
+              "expected_behavior": "Resolve muslim-welfare-house and use date 2026-12-23. Report Europe/London and distinguish Fajr adhan 06:09 from Fajr iqamah 07:00."
             },
             {
-              "description": "Limit a city search to five mosques in the specified country.",
-              "prompt": "Find up to five mosques in Manchester, UK, and link to their Masjidly pages.",
-              "tools_triggered": "search_mosques",
-              "expected_behavior": "Search with query Manchester, city Manchester, country GB, and limit 5. List no more than five returned Manchester matches and use their returned URLs. No timetable call is needed."
+              "description": "Compare published Isha iqamah times across a city.",
+              "prompt": "I'm in Sheffield on 22 December 2026 and won't be free until 7pm. Which mosques have Isha iqamah after 7pm?",
+              "tools_triggered": "search_mosques, get_prayer_times",
+              "expected_behavior": "Search Sheffield mosques and look up 2026-12-22. List only mosques with a published Isha iqamah after 19:00 in Europe/London: Masjid Sunnah 19:15, Muslim Welfare House 19:30, Jamia Masjid & Usmania Education Centre 19:30 and Firth Park Cultural Centre 20:00."
             },
             {
               "description": "Keep multiple published Friday sittings separate.",
-              "prompt": "What were the Jumu’ah sittings at Manchester Central Mosque on Friday 18 December 2026?",
+              "prompt": "What time is Friday prayer at Masjid Al Furqan in Manchester on 25 December 2026?",
               "tools_triggered": "search_mosques, get_prayer_times",
-              "expected_behavior": "Resolve manchester-central-mosque and look up 2026-12-18. Report both published Friday times, 12:30 and 13:30, in Europe/London, without labelling a sitting more specifically than the timetable data supports."
+              "expected_behavior": "Resolve Al Furqan Islamic Centre in Manchester and look up 2026-12-25. Report both published sittings, 12:30 and 13:10, in Europe/London."
             },
             {
               "description": "Use the local timezone and do not infer missing congregation times.",
-              "prompt": "What prayer times did the Singapore city timetable publish for 22 December 2026? Were any congregation times listed?",
+              "prompt": "What are the prayer times in Riyadh, Saudi Arabia on 23 December 2026?",
               "tools_triggered": "search_mosques, get_prayer_times",
-              "expected_behavior": "Search for Singapore with country SG, resolve singapore-mosques, and use date 2026-12-22. Report published adhan values with Asia/Singapore and explain that the timetable does not publish iqamah. Do not substitute a mosque timetable."
+              "expected_behavior": "Resolve the Riyadh city timetable and use date 2026-12-23. Report adhan values in Saudi local time (UTC+3): Fajr 05:11, sunrise 06:34, Dhuhr 11:53, Asr 14:51, Maghrib 17:11 and Isha 18:41. Explain that the city timetable does not publish iqamah."
             },
             {
               "description": "Handle an unavailable published date without inventing times.",
-              "prompt": "Can you find the published Isha iqamah for Muslim Welfare House Sheffield on 1 September 2027?",
+              "prompt": "Is the Isha iqamah time for Masjid Risalah in Sheffield on 6 January 2027 available yet?",
               "tools_triggered": "search_mosques, get_prayer_times",
-              "expected_behavior": "Resolve muslim-welfare-house and query date 2027-09-01. If the timetable is unavailable, explain that there is no published value available, without using another date, converting adhan to iqamah or estimating a time. If the timetable has since been published, use only the value the tool returns."
+              "expected_behavior": "Resolve Masjid Risalah and query 2027-01-06. If the timetable is unavailable, say that no published value is available, without using another date or estimating a time. If it has since been published, use only the value the tool returns."
             }
           ],
           "negative": [
             {
               "description": "Astronomical calculation without a published source is out of scope. Do not call a Masjidly tool to calculate or estimate prayer times.",
-              "prompt": "Calculate prayer times from latitude and longitude for a remote campsite, without using any mosque or city timetable."
+              "prompt": "I'm camping somewhere remote. Can you calculate prayer times from my GPS coordinates?"
             },
             {
-              "description": "A booking or payment is outside scope. Explain that Masjidly cannot book or pay; do not call its tools or claim a reservation.",
-              "prompt": "Book and pay for a private event at Manchester Central Mosque."
+              "description": "A booking is outside scope. Explain that Masjidly cannot book events; do not call its tools or claim a reservation.",
+              "prompt": "Can you book a private event at Masjid Risalah Sheffield?"
             },
             {
-              "description": "Masjidly cannot change device settings or set reminders through this plugin. Explain this without calling its tools or claiming a reminder was created.",
-              "prompt": "Set a daily 7 am prayer notification on my phone without looking up any times."
+              "description": "Masjidly cannot change device settings through this plugin. Explain this without calling its tools or claiming a setting changed.",
+              "prompt": "Change my phone notification sound to the Masjidly adhan."
             }
           ]
         },
