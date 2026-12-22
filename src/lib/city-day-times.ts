@@ -47,7 +47,7 @@ async function loadTimetables(slugs: string[], date: string, revision: number | 
   const ramadanSeason = month <= 4;
   const convex = getServerConvex();
   const key =
-    revision === null ? null : new URL(`/__data-cache/v2/${year}-${month}/${revision}/${slugs.join(",")}`, getBaseUrl()).href;
+    revision === null ? null : new URL(`/__data-cache/v3/${year}-${month}/${revision}/${slugs.join(",")}`, getBaseUrl()).href;
 
   if (key) {
     const stored =

@@ -31,7 +31,8 @@ import { getServerConvex } from "@/lib/convex-server";
 import { readRepoFile } from "@/lib/read-repo-file";
 import mosquesData from "../../public/data/mosques.json";
 import timetableCoverage from "../../public/data/timetable-coverage.json";
-import { getMosqueDataFsDir, mosqueMonthlyFsCandidates } from "@/lib/mosque-data-path";
+import { FIRST_TIMETABLE_YEAR, getMosqueDataFsDir, monthlyFolderYears } from "@/lib/mosque-data-path";
+import { remapRepeatedYearIqamah } from "@/lib/repeat-year-iqamah";
 import { getBaseUrl } from "@/lib/site";
 import type {
   DailyIqamahTimes,
@@ -256,9 +257,21 @@ async function readStaticMonth(
   year: number,
 ): Promise<MonthlyPrayerTimes | null> {
   const monthFile = MONTH_FILES[month - 1];
-  for (const filePath of mosqueMonthlyFsCandidates(directory, monthFile, year)) {
+  for (const folder of monthlyFolderYears(year)) {
+    const filePath =
+      folder === undefined
+        ? join(directory, `${monthFile}.json`)
+        : join(directory, String(folder), `${monthFile}.json`);
     try {
-      return await readJson<MonthlyPrayerTimes>(filePath);
+      const data = await readJson<MonthlyPrayerTimes>(filePath);
+      data.iqamah_times = remapRepeatedYearIqamah(
+        data.iqamah_times ?? [],
+        data.jummah_iqamah,
+        folder ?? FIRST_TIMETABLE_YEAR,
+        year,
+        month,
+      );
+      return data;
     } catch (error) {
       // SAFETY: Node fs errors are ErrnoException; ENOENT means try the next candidate.
       if (error instanceof Error && isMissingFile(error as NodeJS.ErrnoException)) continue;

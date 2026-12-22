@@ -1,6 +1,7 @@
 import { query, type QueryCtx } from "./_generated/server";
 import { v } from "convex/values";
 import { checkOptionalReadSecret, requireReadSecret } from "./lib/readAccess";
+import { remapRepeatedYearIqamah } from "./lib/repeatYearIqamah";
 
 const MOSQUE_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const VALID_MONTHS = new Set([
@@ -107,7 +108,14 @@ export const getMonthly = query({
     return {
       month: doc.monthDisplay,
       prayer_times: doc.prayerTimes,
-      iqamah_times: doc.iqamahTimes,
+      // A repeated year keeps source weekdays; remap Friday Dhuhr encoding.
+      iqamah_times: remapRepeatedYearIqamah(
+        doc.iqamahTimes,
+        doc.jummahIqamah,
+        doc.year,
+        year,
+        Array.from(VALID_MONTHS).indexOf(month) + 1,
+      ),
       jummah_iqamah: doc.jummahIqamah,
     };
   },
@@ -301,7 +309,13 @@ export const getCityMonth = query({
           monthly: doc && {
             month: doc.monthDisplay,
             prayer_times: doc.prayerTimes,
-            iqamah_times: doc.iqamahTimes,
+            iqamah_times: remapRepeatedYearIqamah(
+              doc.iqamahTimes,
+              doc.jummahIqamah,
+              doc.year,
+              year,
+              monthIndex + 1,
+            ),
             jummah_iqamah: doc.jummahIqamah,
           },
           ramadan: calendars

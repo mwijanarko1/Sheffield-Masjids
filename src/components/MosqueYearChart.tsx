@@ -6,6 +6,7 @@ import { buildMonthlyTimetableRows } from "@/features/calendar-export/lib/build-
 import { displayIqamah } from "@/lib/display-iqamah";
 import { isCityCalendar } from "@/lib/mosque-cities";
 import { FIRST_TIMETABLE_YEAR, getMosqueMonthlyJsonUrl, monthlyFolderYears } from "@/lib/mosque-data-path";
+import { remapRepeatedYearIqamah } from "@/lib/repeat-year-iqamah";
 import { formatTo12Hour, isValidTimeForMarkup } from "@/lib/prayer-times";
 import type { MonthlyPrayerTimes, Mosque } from "@/types/prayer-times";
 
@@ -118,7 +119,15 @@ async function loadYear(mosque: Mosque, year: number): Promise<Day[]> {
           const response = await fetch(getMosqueMonthlyJsonUrl(location, mosque.slug, name, folder));
           if (!response.ok) continue;
           // SAFETY: month files are repository-owned JSON checked by the seed guard.
-          return toDays((await response.json()) as MonthlyPrayerTimes, index + 1, year, mosque.slug);
+          const json = (await response.json()) as MonthlyPrayerTimes;
+          json.iqamah_times = remapRepeatedYearIqamah(
+            json.iqamah_times ?? [],
+            json.jummah_iqamah,
+            folder ?? FIRST_TIMETABLE_YEAR,
+            year,
+            index + 1,
+          );
+          return toDays(json, index + 1, year, mosque.slug);
         }
         return [];
       } catch {
