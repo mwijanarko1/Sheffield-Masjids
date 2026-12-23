@@ -1,0 +1,17 @@
+{
+  "surface": "Perplexity · Search",
+  "collected": "2026-12-23",
+  "result": "Blocked. Signed-out S1 returned 'Sign up and repeat your request.' with an empty source list and a sign-in dialog, once via a search URL and once via the home page input. No account was created and no sign-in was attempted. S2 to S5, A1 to A5, B1 and B2 were not attempted.",
+  "attempts": [
+    {
+      "prompt_id": "S1",
+      "route": "https://www.perplexity.ai/search?q=<prompt>",
+      "outcome": "sign-in gate, finished in 3s, no answer"
+    },
+    {
+      "prompt_id": "S1",
+      "route": "home page input, cookies set to only necessary",
+      "outcome": "sign-in gate, finished in 3s, no answer"
+    }
+  ]
+}
