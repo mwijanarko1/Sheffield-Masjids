@@ -21,3 +21,7 @@ Jumu'ah: not published as a dated monthly field on the website table; left blank
 gebedstijden HTML window (checked 2026-12-20). Mosque-specific iqamah for
 January was not independently verified in that window, so iqamah rows copy
 begins. Jan 19–31 are not published in the window yet.
+
+## January 2027 rolling refresh (2026-12-23)
+
+Extended `2027/january.json` through day 21 from the official gebedstijden table. Iqamah remains begins-only (same as days 1–18); Hissa sticky delays not applied to January rows.
