@@ -941,6 +941,20 @@
       "website": "https://www.airmyprayer.co.uk/ayl-5"
     },
     {
+      "id": "afecc-ayr",
+      "name": "AFECC Ayr (Al-Farooq Education and Community Centre)",
+      "address": "20 James St, Ayr KA8 0DH, United Kingdom",
+      "lat": 55.4650767,
+      "lng": -4.62379,
+      "slug": "afecc-ayr",
+      "citySlug": "ayr",
+      "cityName": "Ayr",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "isHidden": false,
+      "website": "https://www.afecc.co.uk/our-projects/afecc-ayr/"
+    },
+    {
       "id": "south-essex-islamic-trust",
       "name": "South Essex Islamic Trust",
       "address": "High Road, Vange, Basildon, Essex SS13 3BA, United Kingdom",
