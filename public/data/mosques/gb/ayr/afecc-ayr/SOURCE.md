@@ -1,13 +1,29 @@
 # AFECC Ayr (Al-Farooq Education and Community Centre)
 
 - Website: https://www.afecc.co.uk/our-projects/afecc-ayr/
-- Also mirrors the Ayrshire board on https://www.afecc.co.uk/prayer-times/kilmarnock-prayer-times/ (same begins/iqamah for 2026-12-24)
 - Address: 20 James St, Ayr KA8 0DH, United Kingdom
+- AthanPlus / Athan.app masjid: **Al-Farooq Education and Community Centre (Ayr)** (`masjid_id=zKz3GZLO`)
 
-## Source notes
+## Primary source (full months)
 
-The Ayr project page hero board is labelled **AFECC Ayrshire** and publishes **today only** (SSR daily table). Site-wide WordPress DPT (`wp-json/dpt/v1/prayertime?filter=year` / `get_monthly_timetable`) is **Glasgow** and differs from the Ayrshire board — do not use it for Ayr.
+Athan.app (AthanPlus) monthly widgets:
 
-Partial year by design: write the published day(s) from the Ayrshire board and re-scrape to refresh. Jumu'ah from the page “Jumu’ah Khutbah … at 12:30 PM”.
+```
+https://timing.athanplus.com/masjid/widgets/monthly?theme=1&masjid_id=zKz3GZLO&date={YYYY}-{MM}-01
+```
 
-Extracted 2026-12-24 from the live Ayr page board.
+Extractor: `scripts/extract-afecc-ayr-athanplus.py`
+
+- Begins: daily prayer table (12h afternoon times without AM/PM → +12).
+- Iqamah: sparse date anchors expanded forward (same pattern as other AthanPlus mosques); Maghrib jamat `Sunset` → same as Maghrib begins.
+- Jumu'ah: `td.jumuah` (e.g. `1:00 PM` → `13:00` in winter; `2:00 PM` → `14:00` in summer). Site hero “Khutbah at 12:30” is khutbah start, not the AthanPlus iqamah.
+
+Cross-check 2026-12-24 begins/Fajr jamat against the live Ayrshire board on the website (matched).
+
+Coverage written: full **2026** + full **2027**.
+
+## Do not use
+
+- Site-wide WordPress DPT year feed — **Glasgow**, not Ayr.
+- Ayrshire Central Mosque (Kilmarnock) MasjidBox / FB — different mosque.
+- Facebook `facebook.com/AFECCSCOTLAND` — no monthly timetable posts (checked 2026-12-24).
