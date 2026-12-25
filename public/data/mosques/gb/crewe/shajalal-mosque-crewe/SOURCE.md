@@ -1,13 +1,10 @@
 # Shajalal Mosque (Crewe)
 
 - **Registry slug:** `shajalal-mosque-crewe`
-- **Source (user-directed, #420):** https://prayersconnect.com/mosques/82697887-shajalal-mosque-crewe-england-united-kingdom
-- **Address:** 28 Electricity Street, Crewe, CW2 7EW, UK
-- **Coords:** 53.0939079, -2.4431197
-- **Extracted:** 2026-12-01 .. 2026-12-31 (31 days)
-- **Iqamah type mix in payload:** {'prediction': 124, 'record': 31}
-  - `record` = mosque-confirmed on PrayersConnect
-  - `prediction` = PrayersConnect estimate (often fixed offset / schedule)
-- **Adhan (`time`):** PrayersConnect `MuslimWorldLeague` + Hanafi Asr (not mosque PDF)
-- **Jumu'ah:** dual khutba times from `jummah1`/`jummah2` → `jummah_iqamah`
-- **Re-run:** `python3 scripts/extract-crewe-shajalal-prayersconnect.py`
+- **Official beginning-times sheet:** user-provided annual Crewe Shahjalal Masjid images (Electricity Street, CW2 7EW). No year printed on the sheet.
+- **Filed as:** yearless **2026** (all 12 months) and **`2027/`** (all 12 months), per request. Feb 29 on the sheet is omitted (neither year is a leap year).
+- **DST note:** the printed sheet jumps on **26 Mar** / **29 Oct** (as on the page). Those civil DST dates match 2028, not 2026/2027 — times are stored as printed, not remapped.
+- **Iqamah:** sheet has beginning columns only; iqamah currently = adhan pending Facebook jamat posts.
+- **Jumu'ah:** not on the sheet; `12:45 / 13:30` from prior PrayersConnect mosque record khutba fields.
+- **Facebook:** https://www.facebook.com/Crewe-Shajalal-Mosque-1616541218587558/
+- Vision extract: `vision-2028-extract.json` (filename keeps extract provenance; calendar filed for 2026/2027)
