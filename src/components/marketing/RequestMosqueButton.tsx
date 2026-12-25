@@ -114,7 +114,7 @@ export function RequestMosqueDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       {children}
-      <DialogContent showCloseButton={false} className="grid max-w-md" onCloseAutoFocus={onCloseAutoFocus}>
+      <DialogContent showCloseButton={false} className="grid max-h-[calc(100dvh-1.5rem)] max-w-md overflow-y-auto" onCloseAutoFocus={onCloseAutoFocus}>
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
           onReady={() => setScriptReady(true)}
@@ -162,6 +162,21 @@ export function RequestMosqueDialog({
             />
             <span className="mt-1 block text-sm text-white/60">
               A website or Facebook page where the mosque publishes its prayer times.
+            </span>
+          </label>
+          <label className="block">
+            Your email
+            <input
+              name="email"
+              type="email"
+              required
+              maxLength={254}
+              autoComplete="email"
+              placeholder="you@example.com"
+              className={FIELD}
+            />
+            <span className="mt-1 block text-sm text-white/60">
+              We will email you to confirm your request or ask a follow-up question.
             </span>
           </label>
           <div ref={setContainer} className="min-h-[65px]" />
