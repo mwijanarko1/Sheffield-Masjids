@@ -34,6 +34,7 @@ const mosqueRequestSubmission = z.object({
       message: "Enter a website starting with http:// or https://",
     }),
   city: z.string().trim().max(120).optional(),
+  email: z.email().max(254),
   "cf-turnstile-response": z.string().min(1).max(2048),
 });
 
@@ -94,7 +95,7 @@ export async function POST(request: Request): Promise<Response> {
     return failure(
       400,
       isMosqueRequest
-        ? "Check the mosque name and website, and complete the verification."
+        ? "Check the mosque name, website and email, and complete the verification."
         : "Check your name, email and message, and complete the verification.",
     );
   }
@@ -112,17 +113,18 @@ export async function POST(request: Request): Promise<Response> {
     const emailBinding = (env as CloudflareEmailEnv).EMAIL;
     if (isMosqueRequest) {
       // SAFETY: isMosqueRequest selected mosqueRequestSubmission, so parsed.data matches it.
-      const { mosqueName, website, city } = parsed.data as z.infer<typeof mosqueRequestSubmission>;
+      const { mosqueName, website, city, email } = parsed.data as z.infer<typeof mosqueRequestSubmission>;
       const cleanName = mosqueName.replace(/\s+/g, " ");
       await emailBinding.send({
         to: TO,
         from: FROM,
-        replyTo: FROM,
+        replyTo: email,
         subject: `Request a mosque: ${cleanName}`,
         text: [
           `Mosque requested: ${cleanName}`,
           city ? `City: ${city}` : null,
           `Website: ${website}`,
+          `Email: ${email}`,
           "",
           "Sent from the Request a mosque modal.",
         ]

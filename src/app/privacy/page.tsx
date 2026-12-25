@@ -51,10 +51,11 @@ export default function PrivacyPage() {
         <section id="contact-forms">
           <h2>Contact and Mosque Request Forms</h2>
           <p>
-            The contact form collects your name, email address and message. The request-a-mosque form collects the
-            mosque name, a website or Facebook page for the mosque, and, when you open it from a city page, that
-            city. We need your name, email address and message to respond to a contact form submission. We need
-            the mosque name and a link to check a mosque request. Please do not include sensitive information.
+            The contact form collects your name, email address and message. The request-a-mosque form collects your
+            email address, the mosque name, a website or Facebook page for the mosque, and, when you open it from a
+            city page, that city. We need your name, email address and message to respond to a contact form
+            submission. We need the mosque name and a link to check a mosque request, and your email address to
+            confirm the request or ask you a follow-up question. Please do not include sensitive information.
           </p>
           <p>
             To use a form you also send the technical information that comes with any web request, such as your IP
@@ -163,7 +164,7 @@ export default function PrivacyPage() {
         </section>
 
         <p className="pt-4 text-[10px] font-bold uppercase tracking-[0.2em] opacity-55">
-          Last updated: 18 December 2026
+          Last updated: 25 December 2026
         </p>
         <p>
           Adapted from templates by <a href="https://github.com/General-Legal/legal-templates">General Legal</a>,
