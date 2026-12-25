@@ -4415,6 +4415,20 @@
       "website": "http://www.masjideiqbal.com"
     },
     {
+      "id": "mcdougalls-prayer-hall",
+      "name": "McDougalls Prayer Hall",
+      "address": "McDougall Centre, Burlington Street, Manchester M15 6WP, United Kingdom",
+      "lat": 53.463589,
+      "lng": -2.238667,
+      "slug": "mcdougalls-prayer-hall",
+      "citySlug": "manchester",
+      "cityName": "Manchester",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "isHidden": false,
+      "website": "https://www.manchesterisoc.com/prayer-times/"
+    },
+    {
       "id": "nimrah-masjid",
       "name": "Nimrah Masjid (Levenshulme)",
       "address": "Levenshulme, Manchester M19 3AQ, United Kingdom",
