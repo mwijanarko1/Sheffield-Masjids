@@ -1,0 +1,42 @@
+{
+  "month": "JANUARY",
+  "prayer_times": [
+    {
+      "date": 1,
+      "fajr": "06:38",
+      "shurooq": "08:18",
+      "dhuhr": "12:21",
+      "asr": "14:27",
+      "maghrib": "16:17",
+      "isha": "17:54"
+    },
+    {
+      "date": 2,
+      "fajr": "06:38",
+      "shurooq": "08:18",
+      "dhuhr": "12:22",
+      "asr": "14:28",
+      "maghrib": "16:18",
+      "isha": "17:54"
+    }
+  ],
+  "iqamah_times": [
+    {
+      "date_range": "1",
+      "fajr": "07:00",
+      "dhuhr": "13:00",
+      "asr": "14:45",
+      "maghrib": "16:17",
+      "isha": "19:30"
+    },
+    {
+      "date_range": "2",
+      "fajr": "07:00",
+      "dhuhr": "13:00",
+      "asr": "14:45",
+      "maghrib": "16:18",
+      "isha": "19:30"
+    }
+  ],
+  "jummah_iqamah": "12:35"
+}
