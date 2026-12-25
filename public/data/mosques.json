@@ -9344,6 +9344,20 @@
       "isHidden": false,
       "kind": "city",
       "website": "https://awgatalsalat.com/calendar.php"
+    },
+    {
+      "id": "shajalal-mosque-crewe",
+      "name": "Shajalal Mosque",
+      "address": "28 Electricity Street, Crewe, CW2 7EW, United Kingdom",
+      "lat": 53.0939079,
+      "lng": -2.4431197,
+      "slug": "shajalal-mosque-crewe",
+      "citySlug": "crewe",
+      "cityName": "Crewe",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "isHidden": false,
+      "website": "https://www.facebook.com/Crewe-Shajalal-Mosque-1616541218587558/"
     }
   ]
 }
