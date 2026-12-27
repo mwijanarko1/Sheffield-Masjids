@@ -9372,6 +9372,20 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://www.facebook.com/Crewe-Shajalal-Mosque-1616541218587558/"
+    },
+    {
+      "id": "palmers-green-mosque",
+      "name": "Palmers Green Mosque",
+      "address": "30 Oakthorpe Road, London N13 5JL, United Kingdom",
+      "lat": 51.6152814,
+      "lng": -0.1047288,
+      "slug": "palmers-green-mosque",
+      "citySlug": "london",
+      "cityName": "London",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "isHidden": false,
+      "website": "https://mcec.org.uk"
     }
   ]
 }
