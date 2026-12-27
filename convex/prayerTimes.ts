@@ -46,12 +46,13 @@ function validateYear(year: number): number {
  * The timetable repeats every year: a year with no row of its own uses the newest
  * earlier one. Nothing exists before the first seeded year.
  */
-function findMonth(ctx: QueryCtx, mosqueSlug: string, month: string, year: number) {
+function findMonth(ctx: QueryCtx, mosqueSlug: string, month: string, year: number, exactYear = false) {
   return ctx.db
     .query("monthlyPrayerTimes")
-    .withIndex("by_mosque_month_year", (q) =>
-      q.eq("mosqueSlug", mosqueSlug).eq("month", month).lte("year", year),
-    )
+    .withIndex("by_mosque_month_year", (q) => {
+      const inMonth = q.eq("mosqueSlug", mosqueSlug).eq("month", month);
+      return exactYear ? inMonth.eq("year", year) : inMonth.lte("year", year);
+    })
     .order("desc")
     .first();
 }
@@ -93,6 +94,8 @@ export const getMonthly = query({
     mosqueSlug: v.string(),
     month: v.string(),
     year: v.optional(v.number()),
+    /** Only the requested year's own row, never a repeated earlier one. */
+    exactYear: v.optional(v.boolean()),
     readSecret: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
@@ -101,7 +104,7 @@ export const getMonthly = query({
     const month = validateMonth(args.month);
     const year = validateYear(args.year ?? new Date().getFullYear());
 
-    const doc = await findMonth(ctx, mosqueSlug, month, year);
+    const doc = await findMonth(ctx, mosqueSlug, month, year, args.exactYear);
 
     if (!doc) return null;
 

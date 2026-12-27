@@ -74,8 +74,8 @@ https://masjidly.com/mcp
 
 | Tool | Purpose |
 |------|---------|
-| `search_mosques` | Find mosques by name, city, or country |
-| `get_prayer_times` | Adhan + iqamah for a mosque on `YYYY-MM-DD`, returned with the mosque timezone. Omit the date to use today in Europe/London, or supply the intended local date explicitly. |
+| `search_mosques` | Find mosques by name, city, or country. Reports `totalMatches` and `hasMore`; page with `offset` |
+| `get_prayer_times` | Adhan + iqamah for a mosque on `YYYY-MM-DD`, returned with the mosque timezone. Omit the date to use today in Europe/London, or supply the intended local date explicitly. Returns only that year's published timetable. A name shared by several mosques returns candidates. |
 
 MCP serves public prayer times without authentication. Both paths share a per-IP quota of 20 HTTP requests per rolling minute and 100 per rolling hour. `429` responses include `Retry-After`. Production returns `503` with `Retry-After` if the shared Convex limiter is unavailable.
 
@@ -93,7 +93,7 @@ HTTP-only agents can resolve a slug from `GET /data/mosques.json`, then request:
 GET /api/prayer-times?mosque=madina-masjid-sheffield&date=2026-04-10
 ```
 
-`date` is optional and defaults to today in Europe/London. A `200` response has `adhan` and `iqamah` objects; `iqamah` is `null` on days whose published timetable has adhan times but no iqamah entry (adhan-only months), and is never filled in or calculated. A day with no published adhan row returns `404`. The endpoint reads published static timetable files, never Convex, caches successful responses, and applies a best-effort per-instance limit of 60 requests per minute per client IP. Production should also enforce the same rule at the hosting firewall for a globally consistent limit.
+`date` is optional and defaults to today in Europe/London. A `200` response has `adhan` and `iqamah` objects; `iqamah` is `null` on days whose published timetable has adhan times but no iqamah entry (adhan-only months), and is never filled in or calculated. On a Friday, a published Jumu'ah time that would be lost with a `null` `iqamah` is returned as a top-level `jummah`. A day with no published adhan row returns `404`. The endpoint reads published static timetable files, never Convex, caches successful responses, and applies a best-effort per-instance limit of 60 requests per minute per client IP. Production should also enforce the same rule at the hosting firewall for a globally consistent limit.
 
 ## Reporting API Problems
 

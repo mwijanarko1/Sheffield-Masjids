@@ -4,6 +4,9 @@ import {
   getPrayerTimes,
   isMcpToolError,
   searchMosques,
+  type McpPrayerTimesResult,
+  type McpSearchResult,
+  type McpToolError,
 } from "@/lib/mcp/prayer-tools";
 
 const mosqueSummarySchema = z.object({
@@ -17,6 +20,9 @@ const mosqueSummarySchema = z.object({
 
 const searchOutputSchema = z.object({
   count: z.number().int(),
+  totalMatches: z.number().int(),
+  returnedCount: z.number().int(),
+  hasMore: z.boolean(),
   mosques: z.array(mosqueSummarySchema),
 });
 
@@ -40,6 +46,7 @@ const prayerTimesOutputSchema = z.object({
     isha: z.string(),
     jummah: z.string().nullable(),
   }).nullable(),
+  jummah: z.string().optional(),
 });
 
 const readOnlyAnnotations = {
@@ -49,55 +56,19 @@ const readOnlyAnnotations = {
   idempotentHint: true,
 } as const;
 
-function toolResult(
-  data:
-    | { count: number; mosques: Array<{
-        slug: string;
-        name: string;
-        city: string;
-        country: string;
-        address: string;
-        url: string;
-      }> }
-    | {
-        mosque: {
-          slug: string;
-          name: string;
-          city: string;
-          country: string;
-          address: string;
-          url: string;
-        };
-        date: string;
-        timezone: string;
-        adhan: {
-          fajr: string;
-          sunrise: string;
-          dhuhr: string;
-          asr: string;
-          maghrib: string;
-          isha: string;
-        };
-        iqamah: {
-          fajr: string;
-          dhuhr: string;
-          asr: string;
-          maghrib: string;
-          isha: string;
-          jummah: string | null;
-        } | null;
-      },
-) {
+function toolResult(data: McpSearchResult | McpPrayerTimesResult) {
   return {
     structuredContent: data,
     content: [{ type: "text" as const, text: JSON.stringify(data, null, 2) }],
   };
 }
 
-function toolError(message: string) {
+// Text only: some clients check structured content against the success schema.
+function toolError({ error, candidates }: McpToolError) {
+  const text = candidates ? JSON.stringify({ error, candidates }, null, 2) : error;
   return {
     isError: true as const,
-    content: [{ type: "text" as const, text: message }],
+    content: [{ type: "text" as const, text }],
   };
 }
 
@@ -107,7 +78,7 @@ export function registerPrayerTools(server: McpServer): void {
     {
       title: "Search mosques",
       description:
-        "Use this when the user wants to find a mosque in the Masjidly directory by name, city, or country. Returns matching mosques with slug, address, and page URL. Do not use for prayer times; call get_prayer_times after resolving a slug.",
+        "Use this when the user wants to find a mosque in the Masjidly directory by name, city, or country. Returns matching mosques with slug, address, and page URL, plus totalMatches and hasMore. To compare every mosque in a city, repeat with a higher offset until hasMore is false. Do not use for prayer times; call get_prayer_times after resolving a slug.",
       inputSchema: z.object({
         query: z
           .string()
@@ -128,13 +99,19 @@ export function registerPrayerTools(server: McpServer): void {
           .max(50)
           .optional()
           .describe("Maximum matches to return. Defaults to 20."),
+        offset: z
+          .number()
+          .int()
+          .min(0)
+          .optional()
+          .describe("Number of matches to skip, for the next page. Defaults to 0."),
       }),
       outputSchema: searchOutputSchema,
       annotations: readOnlyAnnotations,
     },
-    async ({ query, city, country, limit }) => {
-      const result = await searchMosques({ query, city, country, limit });
-      if (isMcpToolError(result)) return toolError(result.error);
+    async ({ query, city, country, limit, offset }) => {
+      const result = await searchMosques({ query, city, country, limit, offset });
+      if (isMcpToolError(result)) return toolError(result);
       return toolResult(result);
     },
   );
@@ -144,7 +121,7 @@ export function registerPrayerTools(server: McpServer): void {
     {
       title: "Get prayer times",
       description:
-        "Use this when the user asks for adhan or iqamah prayer times for a mosque on a given date. Prefer a mosque slug from search_mosques. An omitted date uses today in Europe/London; use an explicit date when the intended local date may differ. Report the returned date and mosque timezone, with adhan and iqamah labelled separately. iqamah is null when the mosque publishes adhan times only for that day; say iqamah is not published rather than estimating it. Do not invent times or present one mosque's iqamah as a city-wide time.",
+        "Use this when the user asks for adhan or iqamah prayer times for a mosque on a given date. Prefer a mosque slug from search_mosques. An omitted date uses today in Europe/London; use an explicit date when the intended local date may differ. Report the returned date and mosque timezone, with adhan and iqamah labelled separately. iqamah is null when the mosque publishes no daily iqamah for that day; say daily iqamah is not published rather than estimating it. Jumu'ah times are only set on Fridays, in iqamah.jummah or, when iqamah is null, in the top-level jummah; report all published Jumu'ah sittings whenever either field provides them. Only the requested year's published timetable is returned; if it is not available, say so and do not substitute another year or date. If a name matches several mosques, ask which one. Do not invent times or present one mosque's iqamah as a city-wide time.",
       inputSchema: z.object({
         mosque: z
           .string()
@@ -160,7 +137,7 @@ export function registerPrayerTools(server: McpServer): void {
     },
     async ({ mosque, date }) => {
       const result = await getPrayerTimes({ mosque, date });
-      if (isMcpToolError(result)) return toolError(result.error);
+      if (isMcpToolError(result)) return toolError(result);
       return toolResult(result);
     },
   );

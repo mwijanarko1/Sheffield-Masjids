@@ -33,6 +33,7 @@ import mosquesData from "../../public/data/mosques.json";
 import timetableCoverage from "../../public/data/timetable-coverage.json";
 import { FIRST_TIMETABLE_YEAR, getMosqueDataFsDir, monthlyFolderYears } from "@/lib/mosque-data-path";
 import { remapRepeatedYearIqamah } from "@/lib/repeat-year-iqamah";
+import { isFriday } from "@/lib/published-date";
 import { getBaseUrl } from "@/lib/site";
 import type {
   DailyIqamahTimes,
@@ -109,6 +110,11 @@ export type PublishedPrayerTimes = {
    * (adhan-only months or days). Never filled in or calculated.
    */
   iqamah: DailyIqamahTimes | null;
+  /**
+   * The published Friday sitting when `iqamah` is null, so it is not lost with
+   * the missing daily rows. Otherwise read `iqamah.jummah`.
+   */
+  jummah?: string;
   /** "convex" normally; "published-static-data" when the repo JSON fallback answered. */
   source: PublishedDataSourceName;
 };
@@ -189,26 +195,35 @@ export function listPublishedMosques(): MosqueRecord[] {
   return publicMosques();
 }
 
-export function findPublishedMosque(slugOrName: string): MosqueRecord | null {
+/**
+ * The mosques a slug or name refers to: one for a slug or a unique name, several
+ * when mosques share the name, none when nothing matches.
+ */
+export function matchPublishedMosques(slugOrName: string): MosqueRecord[] {
   const needle = slugOrName.trim().toLowerCase();
-  if (!needle) return null;
+  if (!needle) return [];
 
   const mosques = publicMosques();
   if (SLUG_RE.test(needle)) {
     const bySlug = mosques.find(
       (mosque) => mosque.slug === needle || mosque.id === needle,
     );
-    if (bySlug) return bySlug;
+    if (bySlug) return [bySlug];
   }
 
-  const exactName = mosques.find((mosque) => mosque.name.toLowerCase() === needle);
-  if (exactName) return exactName;
+  const exactNames = mosques.filter((mosque) => mosque.name.toLowerCase() === needle);
+  if (exactNames.length > 0) return exactNames;
 
   const partial = mosques.filter((mosque) => mosque.name.toLowerCase().includes(needle));
-  return partial.length === 1 ? partial[0] : null;
+  return partial.length === 1 ? partial : [];
 }
 
-function summarizeMosque(mosque: MosqueRecord): PublishedMosqueSummary {
+export function findPublishedMosque(slugOrName: string): MosqueRecord | null {
+  const matches = matchPublishedMosques(slugOrName);
+  return matches.length === 1 ? matches[0] : null;
+}
+
+export function summarizeMosque(mosque: MosqueRecord): PublishedMosqueSummary {
   return {
     slug: mosque.slug,
     name: mosque.name,
@@ -255,9 +270,13 @@ async function readStaticMonth(
   directory: string,
   month: number,
   year: number,
+  exactYear: boolean,
 ): Promise<MonthlyPrayerTimes | null> {
   const monthFile = MONTH_FILES[month - 1];
-  for (const folder of monthlyFolderYears(year)) {
+  const folders = monthlyFolderYears(year).filter(
+    (folder) => !exactYear || (folder ?? FIRST_TIMETABLE_YEAR) === year,
+  );
+  for (const folder of folders) {
     const filePath =
       folder === undefined
         ? join(directory, `${monthFile}.json`)
@@ -311,7 +330,7 @@ function publishedMonthlyYears(): Set<number> {
 
 const getMonthlyRef = makeFunctionReference<
   "query",
-  { mosqueSlug: string; month: string; year?: number; readSecret?: string },
+  { mosqueSlug: string; month: string; year?: number; exactYear?: boolean; readSecret?: string },
   MonthlyPrayerTimes | null
 >("prayerTimes:getMonthly");
 
@@ -327,6 +346,7 @@ async function loadFromConvex(
   env: Record<string, string | undefined>,
   slug: string,
   date: { key: string; year: number; month: number },
+  exactYear: boolean,
 ): Promise<DayTimetable | null> {
   const convex = getServerConvex(env);
   if (!convex) return null;
@@ -335,6 +355,8 @@ async function loadFromConvex(
       mosqueSlug: slug,
       month: MONTH_FILES[date.month - 1],
       year: date.year,
+      // Left undefined (and so not sent) for callers that accept a repeated year.
+      exactYear: exactYear || undefined,
       ...convex.readArgs,
     }),
     convex.client.query(getRamadanRef, { mosqueSlug: slug, date: date.key, ...convex.readArgs }),
@@ -345,10 +367,11 @@ async function loadFromConvex(
 export async function loadFromRepoJson(
   directory: string,
   date: { year: number; month: number },
+  exactYear = false,
 ): Promise<DayTimetable> {
   const [ramadan, monthly] = await Promise.all([
     readStaticRamadan(directory),
-    readStaticMonth(directory, date.month, date.year),
+    readStaticMonth(directory, date.month, date.year, exactYear),
   ]);
   return { monthly, ramadan };
 }
@@ -356,6 +379,8 @@ export async function loadFromRepoJson(
 export async function getPublishedPrayerTimes(args: {
   mosque: string;
   date?: string | null;
+  /** Refuse a repeated earlier year's timetable for this date. */
+  exactYear?: boolean;
   projectRoot?: string;
   env?: Record<string, string | undefined>;
 }): Promise<PublishedPrayerTimes | PublishedLookupError> {
@@ -386,7 +411,7 @@ export async function getPublishedPrayerTimes(args: {
   let source: PublishedDataSourceName = "convex";
   let timetable: DayTimetable | null = null;
   try {
-    timetable = await loadFromConvex(args.env ?? process.env, mosque.slug, date);
+    timetable = await loadFromConvex(args.env ?? process.env, mosque.slug, date, args.exactYear ?? false);
   } catch (error) {
     console.warn(
       `Convex prayer-times read failed for ${mosque.slug} on ${date.key}; serving repo JSON fallback.`,
@@ -395,20 +420,23 @@ export async function getPublishedPrayerTimes(args: {
   }
   if (!timetable) {
     source = "published-static-data";
-    timetable = await loadFromRepoJson(directory, date);
+    timetable = await loadFromRepoJson(directory, date, args.exactYear);
   }
 
   const { monthly, ramadan } = timetable;
   let prayer: PrayerTime | undefined;
   let iqamah: DailyIqamahTimes | null = null;
+  let periodJummah: string | undefined;
 
   if (ramadan && date.key >= ramadan.gregorian_start && date.key <= ramadan.gregorian_end) {
     const day = ramadanDay(ramadan.gregorian_start, date.key);
     prayer = ramadan.prayer_times.find((row) => row.ramadan_day === day);
     iqamah = findIqamah(day, ramadan.iqamah_times ?? [], ramadan.jummah_iqamah, prayer);
+    periodJummah = ramadan.jummah_iqamah?.trim();
   } else if (monthly) {
     prayer = monthly.prayer_times.find((row) => row.date === date.day);
     iqamah = findIqamah(date.day, monthly.iqamah_times ?? [], monthly.jummah_iqamah, prayer);
+    periodJummah = monthly.jummah_iqamah?.trim();
   }
 
   // A published adhan row without an iqamah entry is returned with `iqamah: null`
@@ -434,6 +462,7 @@ export async function getPublishedPrayerTimes(args: {
       isha: prayer.isha,
     },
     iqamah,
+    jummah: !iqamah && isFriday(date.key) && periodJummah !== "-" ? periodJummah || undefined : undefined,
     source,
   };
 }

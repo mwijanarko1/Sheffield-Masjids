@@ -1,46 +1,42 @@
 import {
-  findPublishedMosque,
   getPublishedPrayerTimes,
   isPublishedLookupError,
   listPublishedMosques,
+  matchPublishedMosques,
+  summarizeMosque,
   type PublishedMosqueSummary,
   type PublishedPrayerTimes,
 } from "@/lib/published-prayer-times";
-import { getBaseUrl } from "@/lib/site";
 
 export type McpMosqueSummary = PublishedMosqueSummary;
-export type McpPrayerTimesResult = Omit<PublishedPrayerTimes, "source">;
-export type McpToolError = { error: string };
-
-function summarizeListedMosque(mosque: {
-  slug: string;
-  name: string;
-  address: string;
-  cityName?: string;
-  countryName?: string;
-}): McpMosqueSummary {
-  return {
-    slug: mosque.slug,
-    name: mosque.name,
-    city: mosque.cityName || "Sheffield",
-    country: mosque.countryName || "United Kingdom",
-    address: mosque.address,
-    url: `${getBaseUrl()}/mosques/${mosque.slug}`,
-  };
-}
+type PublishedIqamah = NonNullable<PublishedPrayerTimes["iqamah"]>;
+export type McpPrayerTimesResult = Omit<PublishedPrayerTimes, "source" | "iqamah"> & {
+  /** `jummah` is null on every day except Friday. */
+  iqamah: (Omit<PublishedIqamah, "jummah"> & { jummah: string | null }) | null;
+};
+export type McpToolError = { error: string; candidates?: McpMosqueSummary[] };
+export type McpSearchResult = {
+  count: number;
+  totalMatches: number;
+  returnedCount: number;
+  hasMore: boolean;
+  mosques: McpMosqueSummary[];
+};
 
 export async function searchMosques(args: {
   query: string;
   city?: string;
   country?: string;
   limit?: number;
-}): Promise<{ count: number; mosques: McpMosqueSummary[] } | McpToolError> {
+  offset?: number;
+}): Promise<McpSearchResult | McpToolError> {
   const query = args.query.trim();
   if (!query) return { error: "query is required." };
 
   const city = args.city?.trim().toLowerCase() || null;
   const country = args.country?.trim().toLowerCase() || null;
   const limit = Math.min(50, Math.max(1, Math.floor(args.limit ?? 20) || 20));
+  const offset = Math.max(0, Math.floor(args.offset ?? 0) || 0);
   const needle = query.toLowerCase();
 
   const matches = listPublishedMosques()
@@ -60,11 +56,16 @@ export async function searchMosques(args: {
         countryName.includes(needle) ||
         mosque.address.toLowerCase().includes(needle)
       );
-    })
-    .slice(0, limit)
-    .map(summarizeListedMosque);
+    });
+  const mosques = matches.slice(offset, offset + limit).map(summarizeMosque);
 
-  return { count: matches.length, mosques: matches };
+  return {
+    count: mosques.length,
+    totalMatches: matches.length,
+    returnedCount: mosques.length,
+    hasMore: offset + mosques.length < matches.length,
+    mosques,
+  };
 }
 
 export async function getPrayerTimes(args: {
@@ -75,30 +76,39 @@ export async function getPrayerTimes(args: {
   if (!mosqueInput) return { error: "mosque is required." };
 
   // Prefer resolving the mosque first so search guidance stays clear.
-  if (!findPublishedMosque(mosqueInput)) {
+  const candidates = matchPublishedMosques(mosqueInput);
+  if (candidates.length === 0) {
     return {
       error: `mosque not found for "${mosqueInput}". Use search_mosques first.`,
     };
   }
+  if (candidates.length > 1) {
+    return {
+      error: `"${mosqueInput}" matches ${candidates.length} mosques. Ask which one is meant, then call get_prayer_times with its slug.`,
+      candidates: candidates.map(summarizeMosque),
+    };
+  }
 
   const result = await getPublishedPrayerTimes({
-    mosque: mosqueInput,
+    mosque: candidates[0].slug,
     date: args.date,
+    exactYear: true,
   });
 
   if (isPublishedLookupError(result)) {
     return { error: result.error };
   }
 
-  const { source: _source, ...payload } = result;
-  return payload;
+  const { source: _source, iqamah, ...payload } = result;
+  const isFriday = new Date(`${result.date}T00:00:00Z`).getUTCDay() === 5;
+  return {
+    ...payload,
+    iqamah: iqamah && { ...iqamah, jummah: (isFriday && iqamah.jummah) || null },
+  };
 }
 
 export function isMcpToolError(
-  value:
-    | McpToolError
-    | { count: number; mosques: McpMosqueSummary[] }
-    | McpPrayerTimesResult,
+  value: McpToolError | McpSearchResult | McpPrayerTimesResult,
 ): value is McpToolError {
   return "error" in value;
 }
