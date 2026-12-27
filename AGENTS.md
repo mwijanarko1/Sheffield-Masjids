@@ -184,6 +184,10 @@ Default: do **not** run `npm` / `npx` (tell the user to run it), except when the
 
 **Not allowed:** any other `npm`/`npx` (`install`, `build`, `convex …`, random packages, etc.). Still require `/build` (or an explicit ask) for those.
 
+### Deploys
+
+A push to `main` goes live. `.github/workflows/deploy.yml` runs the checks, then deploys Convex and the Cloudflare Worker. Treat a push to `main` as a production deploy. Seeding prayer times stays a separate step.
+
 ---
 
 ## 7. Common Patterns (Reference)
