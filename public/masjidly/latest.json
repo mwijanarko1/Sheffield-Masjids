@@ -1,7 +1,7 @@
 {
   "android": {
-    "version": "1.5.4",
-    "versionCode": 20,
+    "version": "1.5.5",
+    "versionCode": 21,
     "url": "https://play.google.com/store/apps/details?id=com.mikhailspeaks.masjidly",
     "sha256": "",
     "minVersionCode": 1
@@ -11,7 +11,7 @@
     "build": 1,
     "appStoreUrl": "https://apps.apple.com/app/id6767841833"
   },
-  "pub_date": "2026-11-23T19:06:54Z",
+  "pub_date": "2026-12-27T00:17:58Z",
   "notes": {
     "en": "New update available",
     "ar": "\u062a\u062d\u062f\u064a\u062b \u062c\u062f\u064a\u062f \u0645\u062a\u0627\u062d",
