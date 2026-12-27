@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { FocusPhone, LockPhone, WidgetsPhone } from "@/components/marketing/AppMockups";
 import CompareSection from "@/components/marketing/CompareSection";
-import CountUp from "@/components/marketing/CountUp";
 import { FaqList, getFaqGroups, getFaqStats, getHomeFaqs } from "@/components/marketing/faqs";
 import HeroPhone from "@/components/marketing/HeroPhone";
 import HomeScreen from "@/components/marketing/HomeScreen";
@@ -238,13 +237,13 @@ export default async function HomePage() {
           </p>
           <ul className={story.counts}>
             <li>
-              <strong><CountUp value={realMosques.length} /></strong> mosques
+              <strong>{realMosques.length}</strong> mosques
             </li>
             <li>
-              <strong><CountUp value={cities.length} /></strong> cities covered
+              <strong>{cities.length}</strong> cities covered
             </li>
             <li>
-              <strong><CountUp value={countries.length} /></strong> countries
+              <strong>{countries.length}</strong> countries
             </li>
           </ul>
           <div className={story.ticker} aria-hidden>

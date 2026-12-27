@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, type ReactNode } from "react";
+import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { CalendarRange, Check, ChevronLeft, ChevronRight, Clock, Navigation2, Settings } from "lucide-react";
 import PrayerSunPhaseIcon from "@/components/PrayerSunPhaseIcon";
 import type { MasjidlyTimeTheme } from "@/lib/masjidly-theme";
@@ -9,7 +9,6 @@ import type { MasjidlyTimeTheme } from "@/lib/masjidly-theme";
 export type HeroPrayerItem = {
   id: string;
   label: string;
-  letter: string;
   adhan: string;
   iqamah: string | null;
   /** Replaces the iqamah line: the Duha window, or a second Jummah. */
@@ -79,6 +78,21 @@ export default function MasjidlyHomeHero({
 }: MasjidlyHomeHeroProps) {
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const selected = prayers[selectedIndex] ?? prayers[0];
+  const tabsId = useId();
+
+  // Arrow keys move between tabs; only the selected one is in the Tab order.
+  const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const count = prayers.length;
+    let next: number;
+    if (event.key === "ArrowRight") next = (index + 1) % count;
+    else if (event.key === "ArrowLeft") next = (index - 1 + count) % count;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = count - 1;
+    else return;
+    event.preventDefault();
+    onSelectPrayer(next);
+    document.getElementById(`${tabsId}-tab-${next}`)?.focus();
+  };
   const iqamahLine =
     showIqamahTime && selected && selected.id !== "sunrise" && selected.iqamah && selected.iqamah !== "-"
       ? `Iqamah: ${formatTime(selected.iqamah)}`
@@ -232,7 +246,12 @@ export default function MasjidlyHomeHero({
           </button>
         ) : null}
 
-        <div className="flex w-full max-w-lg flex-col items-center gap-1.5 text-center">
+        <div
+          id={`${tabsId}-panel`}
+          role="tabpanel"
+          aria-labelledby={`${tabsId}-tab-${selectedIndex}`}
+          className="flex w-full max-w-lg flex-col items-center gap-1.5 text-center"
+        >
           <div
             className="w-full text-[clamp(3.25rem,14vw,5.5rem)] font-sans font-light leading-none tabular-nums"
             style={{ textShadow: `0 5px 10px ${fg}1A` }}
@@ -247,17 +266,17 @@ export default function MasjidlyHomeHero({
               {detailLine}
             </div>
           ) : null}
-          {notice}
         </div>
+        {/* Outside the panel: it can hold a link, which comes before the tabs as it does on screen. */}
+        {notice ? <div className="mt-1.5 w-full max-w-lg text-center">{notice}</div> : null}
 
         <div className={`mt-auto flex w-full flex-col items-center gap-6 pb-2 ${embedded ? "pt-8" : "pt-16"}`}>
           <div className="font-heading text-[clamp(1.75rem,6vw,2.25rem)] font-bold">
             {selected?.label ?? ""}
           </div>
 
-          {/* Letter picker */}
           <div
-            className="flex w-full max-w-md items-center justify-center gap-3 overflow-x-auto px-2 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="grid w-full max-w-md grid-cols-3 gap-2 sm:max-w-xl sm:grid-cols-6"
             role="tablist"
             aria-label="Prayers"
           >
@@ -266,19 +285,19 @@ export default function MasjidlyHomeHero({
               return (
                 <button
                   key={prayer.id}
+                  id={`${tabsId}-tab-${index}`}
                   type="button"
                   role="tab"
                   aria-selected={selectedPrayer}
-                  aria-label={prayer.label}
+                  aria-controls={`${tabsId}-panel`}
+                  aria-describedby={selectedPrayer ? `${tabsId}-panel` : undefined}
+                  tabIndex={selectedPrayer ? 0 : -1}
                   onClick={() => onSelectPrayer(index)}
-                  className="min-h-9 min-w-7 px-1 text-xl transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-                  style={{
-                    color: fg,
-                    opacity: selectedPrayer ? 1 : 0.38,
-                    fontWeight: selectedPrayer ? 600 : 400,
-                  }}
+                  onKeyDown={(event) => onTabKeyDown(event, index)}
+                  className={`min-h-11 rounded-full border px-2 text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current ${selectedPrayer ? "border-current font-bold" : "border-transparent font-medium"}`}
+                  style={{ color: fg }}
                 >
-                  {prayer.letter}
+                  {prayer.label}
                 </button>
               );
             })}

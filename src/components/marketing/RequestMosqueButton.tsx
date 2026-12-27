@@ -13,6 +13,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { TURNSTILE_SITE_KEY } from "@/lib/site";
+import { FIELD, PRIMARY_BUTTON } from "./form-styles";
 
 type Turnstile = {
   render(element: HTMLElement, options: { sitekey: string; action: string }): string;
@@ -25,9 +26,6 @@ declare global {
     turnstile?: Turnstile;
   }
 }
-
-const FIELD =
-  "mt-1 w-full rounded-[10px] border border-white/25 bg-white/10 px-3 py-2 text-base text-white placeholder:text-white/50";
 
 interface RequestMosqueButtonProps {
   /** City the request is scoped to, shown in the dialog and email. */
@@ -159,8 +157,9 @@ export function RequestMosqueDialog({
               autoComplete="url"
               placeholder="https://example.org/prayer-times"
               className={FIELD}
+              aria-describedby="request-website-help"
             />
-            <span className="mt-1 block text-sm text-white/60">
+            <span id="request-website-help" className="mt-1 block text-sm text-white/80">
               A website or Facebook page where the mosque publishes its prayer times.
             </span>
           </label>
@@ -174,14 +173,16 @@ export function RequestMosqueDialog({
               autoComplete="email"
               placeholder="you@example.com"
               className={FIELD}
+              aria-describedby="request-email-help"
             />
-            <span className="mt-1 block text-sm text-white/60">
+            <span id="request-email-help" className="mt-1 block text-sm text-white/80">
               We will email you to confirm your request or ask a follow-up question.
             </span>
           </label>
-          <div ref={setContainer} className="min-h-[65px]" />
+          <p className="text-sm text-white/80">Cloudflare Turnstile checks that you are not a bot.</p>
+          <div ref={setContainer} />
           <div className="flex flex-wrap items-center gap-3">
-            <button type="submit" disabled={sending} className="liquid-glass min-h-11 rounded-full px-5 font-medium">
+            <button type="submit" disabled={sending} className={PRIMARY_BUTTON}>
               {sending ? "Sending" : "Send request"}
             </button>
             <DialogClose className="liquid-glass min-h-11 rounded-full px-5 font-medium">Cancel</DialogClose>

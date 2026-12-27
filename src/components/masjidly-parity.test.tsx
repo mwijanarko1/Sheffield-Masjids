@@ -12,7 +12,7 @@ const props: React.ComponentProps<typeof MasjidlyHomeHero> = {
   fg: "#FFFFFF", fgMuted: "#CCCCCC", skyTheme: "fajr",
   gregorianDate: "4 September 2026", hijriDate: "22 Rabi I 1448",
   onPrevDay: () => {}, onNextDay: () => {},
-  prayers: [{ id: "fajr", label: "Fajr", letter: "F", adhan: "05:02", iqamah: "05:30", theme: "fajr" }],
+  prayers: [{ id: "fajr", label: "Fajr", adhan: "05:02", iqamah: "05:30", theme: "fajr" }],
   selectedIndex: 0, onSelectPrayer: () => {}, showCountdown: false,
   onToggleCountdown: () => {}, countdownLabel: "Adhan in", countdownClock: "-5:00",
   isToday: true, selectedDate: "2026-09-04", onDateChange: () => {},

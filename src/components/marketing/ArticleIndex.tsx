@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import styles from "./pages.module.css";
+import { useUrlParam } from "@/lib/use-url-param";
 
 export type IndexRow = { slug: string; title: string; description: string; imageSrc?: string };
 export type IndexGroup = { id: string; title: string; rows: IndexRow[] };
@@ -12,8 +12,10 @@ const ALL = "all";
 
 /** An article index split into topic sections, with a topic chip bar and a search over titles and summaries. */
 export default function ArticleIndex({ basePath, groups }: { basePath: string; groups: IndexGroup[] }) {
-  const [topic, setTopic] = useState(ALL);
-  const [query, setQuery] = useState("");
+  const [topicParam, setTopic] = useUrlParam("topic");
+  const [queryParam, setQuery] = useUrlParam("q", "replace");
+  const topic = groups.some((group) => group.id === topicParam) ? topicParam : ALL;
+  const query = queryParam ?? "";
   const total = groups.reduce((sum, group) => sum + group.rows.length, 0);
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
 
@@ -53,7 +55,7 @@ export default function ArticleIndex({ basePath, groups }: { basePath: string; g
                 type="button"
                 className={`liquid-glass ${styles.chip}`}
                 aria-pressed={topic === chip.id}
-                onClick={() => setTopic(chip.id)}
+                onClick={() => setTopic(chip.id === ALL ? null : chip.id)}
               >
                 {chip.title} <span className={styles.chipCount}>{chip.count}</span>
               </button>

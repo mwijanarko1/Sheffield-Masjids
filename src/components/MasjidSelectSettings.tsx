@@ -42,8 +42,8 @@ function SectionCaption({
 }) {
   return (
     <h2
-      className="mb-2 text-[13px] font-semibold uppercase tracking-[0.04em]"
-      style={{ color, opacity: 0.52 }}
+      className="mb-2 text-base font-semibold"
+      style={{ color, opacity: 0.85 }}
     >
       {title}
     </h2>
@@ -253,7 +253,7 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
           <SettingsCard lightFg={lightFg}>
             <div className="space-y-1 px-3 py-2">
               <div className="px-1 py-2">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: fgMuted }}>
+                <p className="mb-2 text-sm font-semibold" style={{ color: fgMuted }}>
                   Country
                 </p>
                 <GlassSelect
@@ -270,7 +270,7 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
               {cityOptions.length > 0 ? (
                 <>
                   <div className="px-1 py-2">
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: fgMuted }}>
+                    <p className="mb-2 text-sm font-semibold" style={{ color: fgMuted }}>
                       City
                     </p>
                     <GlassSelect
@@ -287,7 +287,7 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
                 </>
               ) : null}
               <div className="px-1 py-2">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: fgMuted }}>
+                <p className="mb-2 text-sm font-semibold" style={{ color: fgMuted }}>
                   Mosque
                 </p>
                 <GlassSelect
@@ -388,7 +388,7 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
               <>
                 <Divider fg={fg} />
                 <div className="px-4 py-3">
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: fgMuted }}>
+                  <p className="mb-2 text-sm font-semibold" style={{ color: fgMuted }}>
                     Fixed prayer sky
                   </p>
                   <GlassSelect
@@ -411,7 +411,7 @@ export default function MasjidSelectSettings({ mosques }: MasjidSelectSettingsPr
           <div className="flex flex-col gap-2.5">
             <ContactAction
               title="Send feedback"
-              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Sheffield Masjids feedback")}`}
+              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Masjidly feedback")}`}
               fg={fg}
               lightFg={lightFg}
             />

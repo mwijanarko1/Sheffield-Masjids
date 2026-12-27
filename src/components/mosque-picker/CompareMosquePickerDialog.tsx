@@ -80,6 +80,9 @@ function Sheet({ mosques, home, selectedIds, onToggle }: Props) {
         {full ? <p className="pt-2 text-center text-[13px] font-medium opacity-70">Up to {MAX_COMPARE_MOSQUES} masjids</p> : null}
       </div>
 
+      <p role="status" className="px-5 text-center text-sm opacity-80">
+        {listed.length === 0 ? <span className="block py-6">No masjids match your search.</span> : null}
+      </p>
       <ul className="mt-2 min-h-0 flex-1 overflow-y-auto pb-6">
         {listed.map((mosque) => {
           const selected = selectedIds.includes(mosque.id);

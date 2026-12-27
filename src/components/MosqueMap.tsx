@@ -40,7 +40,8 @@ export default function MosqueMap({ mosque }: MosqueMapProps) {
   const externalMapUrl = `https://www.google.com/maps/search/?api=1&query=${mosque.lat},${mosque.lng}`;
 
   return (
-    <div className="flex h-[50vh] min-h-[280px] w-full max-h-[400px] flex-col sm:h-[360px] md:h-[400px]">
+    <div className={`flex w-full flex-col ${mapLoaded ? "h-[50vh] min-h-[280px] max-h-[400px] sm:h-[360px] md:h-[400px]" : ""}`}>
+      <p className="mb-3 shrink-0 break-words">{mosque.address}</p>
       {mapLoaded ? (
         <iframe
           className="min-h-0 flex-1"
@@ -60,7 +61,7 @@ export default function MosqueMap({ mosque }: MosqueMapProps) {
           }}
         />
       ) : (
-        <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-4 text-center">
+        <div className="flex flex-col items-start gap-3">
           <button
             type="button"
             onClick={() => setLoadedFor(mosque.id)}
@@ -68,7 +69,7 @@ export default function MosqueMap({ mosque }: MosqueMapProps) {
           >
             Show map
           </button>
-          <p className="max-w-sm text-xs text-white/60">
+          <p className="max-w-sm text-sm text-white/80">
             Showing the map shares your IP address and browser details with{" "}
             <a href="https://policies.google.com/privacy" className="underline">Google Maps</a>. If it cannot load,
             we use{" "}
@@ -81,7 +82,7 @@ export default function MosqueMap({ mosque }: MosqueMapProps) {
           </p>
         </div>
       )}
-      <div className="shrink-0 px-3 pt-2 text-center text-xs text-white/60">
+      <div className="shrink-0 pt-2 text-sm">
         <a
           href={externalMapUrl}
           target="_blank"

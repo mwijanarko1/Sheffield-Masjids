@@ -76,7 +76,7 @@ export function GlassSelect({
 
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
-  const [panelPos, setPanelPos] = React.useState({ top: 0, left: 0, width: 0 });
+  const [panelPos, setPanelPos] = React.useState<React.CSSProperties>({ top: 0, left: 0, width: 0 });
 
   const containerRef = React.useRef<HTMLDivElement>(null);
   const buttonRef = React.useRef<HTMLButtonElement>(null);
@@ -90,26 +90,88 @@ export function GlassSelect({
   const selected = options.find((o) => o.id === resolved);
   const filtered = React.useMemo(() => filterOptions(options, query), [options, query]);
   const showSearch = options.length >= searchMinOptions;
+  const listboxId = React.useId();
+  const [activeIndex, setActiveIndex] = React.useState(0);
+  const activeId = open && filtered[activeIndex] ? `${listboxId}-${activeIndex}` : undefined;
+
+  const openPanel = () => {
+    setActiveIndex(Math.max(0, options.findIndex((o) => o.id === resolved)));
+    setOpen(true);
+  };
+
+  const closeToTrigger = () => {
+    setOpen(false);
+    buttonRef.current?.focus();
+  };
+
+  const choose = (id: string) => {
+    onChange(id);
+    closeToTrigger();
+  };
+
+  // Shared by the trigger and the search field, whichever holds focus.
+  const onKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (!open) {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        openPanel();
+      }
+      return;
+    }
+    const onTrigger = event.currentTarget === buttonRef.current;
+    const last = filtered.length - 1;
+    let next: number | undefined;
+    if (event.key === "ArrowDown") next = Math.min(last, activeIndex + 1);
+    else if (event.key === "ArrowUp") next = Math.max(0, activeIndex - 1);
+    // In the search field, Home and End move the text cursor.
+    else if (onTrigger && event.key === "Home") next = 0;
+    else if (onTrigger && event.key === "End") next = last;
+    if (next !== undefined) {
+      event.preventDefault();
+      setActiveIndex(next);
+    } else if (event.key === "Enter" || (event.key === " " && onTrigger)) {
+      event.preventDefault();
+      if (filtered[activeIndex]) choose(filtered[activeIndex].id);
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      closeToTrigger();
+    } else if (event.key === "Tab") {
+      // The panel sits at the end of the body, so move on from the trigger.
+      closeToTrigger();
+    }
+  };
+
+  React.useEffect(() => {
+    if (activeId) document.getElementById(activeId)?.scrollIntoView({ block: "nearest" });
+  }, [activeId]);
 
   const updatePosition = React.useCallback(() => {
     const btn = buttonRef.current;
     if (!btn) return;
     const rect = btn.getBoundingClientRect();
-    const width = Math.min(Math.max(rect.width, (liquid ? 22 : 12) * 16), window.innerWidth - 16);
+    // The visual viewport is what pinch-zoom and an on-screen keyboard leave visible.
+    const view = window.visualViewport;
+    const viewLeft = view?.offsetLeft ?? 0;
+    const viewWidth = view?.width ?? window.innerWidth;
+    const width = Math.min(Math.max(rect.width, (liquid ? 22 : 12) * 16), viewWidth - 16);
     let left = rect.left;
     if (contentAlign === "center") {
       left = rect.left + rect.width / 2 - width / 2;
     } else if (contentAlign === "end") {
       left = rect.right - width;
     }
-    left = Math.min(Math.max(8, left), window.innerWidth - width - 8);
+    left = Math.min(Math.max(viewLeft + 8, left), viewLeft + viewWidth - width - 8);
     const below = rect.bottom + 6;
     const maxH = 20 * 16;
-    const top =
-      below + maxH > window.innerHeight - 8 && rect.top > maxH
-        ? Math.max(8, rect.top - maxH - 6)
-        : below;
-    setPanelPos({ top, left, width });
+    // The panel is never taller than the room on its side of the trigger.
+    const viewTop = view?.offsetTop ?? 0;
+    const roomBelow = viewTop + (view?.height ?? window.innerHeight) - 8 - below;
+    const roomAbove = rect.top - viewTop - 14;
+    if (roomBelow >= maxH || roomBelow >= roomAbove) {
+      setPanelPos({ top: below, left, width, maxHeight: Math.min(maxH, roomBelow) });
+    } else {
+      setPanelPos({ bottom: window.innerHeight - rect.top + 6, left, width, maxHeight: Math.min(maxH, roomAbove) });
+    }
   }, [contentAlign, liquid]);
 
   React.useLayoutEffect(() => {
@@ -118,7 +180,12 @@ export function GlassSelect({
     const onReposition = () => updatePosition();
     window.addEventListener("resize", onReposition);
     window.addEventListener("scroll", onReposition, true);
+    const view = window.visualViewport;
+    view?.addEventListener("resize", onReposition);
+    view?.addEventListener("scroll", onReposition);
     return () => {
+      view?.removeEventListener("resize", onReposition);
+      view?.removeEventListener("scroll", onReposition);
       window.removeEventListener("resize", onReposition);
       window.removeEventListener("scroll", onReposition, true);
     };
@@ -161,17 +228,12 @@ export function GlassSelect({
     ? createPortal(
         <div
           ref={panelRef}
-          role="listbox"
-          aria-label={ariaLabel}
           className={cn(
-            "fixed z-[300] overflow-hidden rounded-xl shadow-lg",
+            "fixed z-[300] flex flex-col overflow-hidden rounded-xl shadow-lg",
             contentClassName,
           )}
           style={{
-            top: panelPos.top,
-            left: panelPos.left,
-            width: panelPos.width,
-            maxHeight: "min(20rem, calc(100dvh - 1rem))",
+            ...panelPos,
             color: fg,
             ...surface,
           }}
@@ -186,7 +248,15 @@ export function GlassSelect({
                 ref={searchRef}
                 type="search"
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setActiveIndex(0);
+                }}
+                onKeyDown={onKeyDown}
+                role="combobox"
+                aria-expanded
+                aria-controls={listboxId}
+                aria-activedescendant={activeId}
                 placeholder={searchPlaceholder}
                 aria-label={searchPlaceholder}
                 className="h-11 w-full bg-transparent text-sm outline-none placeholder:opacity-70"
@@ -198,41 +268,40 @@ export function GlassSelect({
             </div>
           ) : null}
 
-          <ul className="max-h-60 overflow-y-auto overscroll-contain p-1" role="presentation">
+          <ul
+            id={listboxId}
+            role="listbox"
+            aria-label={ariaLabel}
+            className="max-h-60 min-h-0 overflow-y-auto overscroll-contain p-1"
+          >
             {filtered.length === 0 ? (
-              <li className="px-3 py-6 text-center text-sm" style={{ color: fgMuted }}>
+              <li role="presentation" className="px-3 py-6 text-center text-sm" style={{ color: fgMuted }}>
                 No matches.
               </li>
             ) : (
-              filtered.map((opt) => {
+              filtered.map((opt, index) => {
                 const isSelected = opt.id === resolved;
+                const isActive = index === activeIndex;
                 return (
-                  <li key={opt.id} role="option" aria-selected={isSelected}>
-                    <button
-                      type="button"
-                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2.5 text-left text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-[#47A6FF]/60"
-                      style={{
-                        color: fg,
-                        background: isSelected ? selectedBg : "transparent",
-                      }}
-                      onMouseEnter={(event) => {
-                        if (!isSelected) event.currentTarget.style.background = hoverBg;
-                      }}
-                      onMouseLeave={(event) => {
-                        event.currentTarget.style.background = isSelected ? selectedBg : "transparent";
-                      }}
-                      onClick={() => {
-                        onChange(opt.id);
-                        setOpen(false);
-                      }}
-                    >
-                      <Check
-                        className="h-4 w-4 shrink-0"
-                        style={{ color: fg, opacity: isSelected ? 1 : 0 }}
-                        aria-hidden
-                      />
-                      <span className="min-w-0 flex-1 whitespace-normal break-words">{opt.name}</span>
-                    </button>
+                  <li
+                    key={opt.id}
+                    id={`${listboxId}-${index}`}
+                    role="option"
+                    aria-selected={isSelected}
+                    className={cn(
+                      "flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2.5 text-left text-sm font-medium",
+                      isActive && "ring-2 ring-inset ring-[#47A6FF]/60",
+                    )}
+                    style={{ color: fg, background: isSelected ? selectedBg : isActive ? hoverBg : "transparent" }}
+                    onMouseEnter={() => setActiveIndex(index)}
+                    onClick={() => choose(opt.id)}
+                  >
+                    <Check
+                      className="h-4 w-4 shrink-0"
+                      style={{ color: fg, opacity: isSelected ? 1 : 0 }}
+                      aria-hidden
+                    />
+                    <span className="min-w-0 flex-1 whitespace-normal break-words">{opt.name}</span>
                   </li>
                 );
               })
@@ -252,9 +321,14 @@ export function GlassSelect({
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label={ariaLabel}
+        aria-controls={open ? listboxId : undefined}
+        aria-activedescendant={activeId}
         disabled={disabled}
+        onKeyDown={onKeyDown}
         onClick={() => {
-          if (!disabled) setOpen((prev) => !prev);
+          if (disabled) return;
+          if (open) setOpen(false);
+          else openPanel();
         }}
         className={cn(
           "flex h-10 w-full min-w-0 items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm font-medium shadow-sm",

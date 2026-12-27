@@ -215,6 +215,7 @@
 
 /* Row list: a large name, a quiet detail, a hairline. */
 .rows > li {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -238,6 +239,29 @@
 .rowName a {
   display: inline-block;
   padding-block: 4px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* One link covers the whole row, so the thumbnail and summary open it too. */
+.rowName a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.rowName small {
+  text-decoration: none;
+}
+
+.rows > li:has(.rowName a:hover) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.rows > li:has(.rowName a:focus-visible) {
+  outline: 3px solid #60efff;
+  outline-offset: -3px;
 }
 
 .rowName small {
@@ -254,6 +278,8 @@
 }
 
 .rows .rowAction {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -746,8 +772,7 @@
   min-width: 0;
 }
 
-.map {
-  overflow: hidden;
+.map iframe {
   border-radius: 24px;
 }
 

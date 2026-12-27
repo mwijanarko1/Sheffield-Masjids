@@ -1,22 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { loadMonthlyPrayerTimes } from "@/lib/prayer-times";
-import { cn } from "@/lib/utils";
+import { useUrlParam } from "@/lib/use-url-param";
 import { isFriday, shiftMonth, type YearMonth } from "@/lib/published-date";
-import { PublishedTime } from "@/components/TimeDisplay";
+import PrayerTimetable, { type TimetableDay } from "@/components/PrayerTimetable";
 import { MonthlyPrayerTimes, Mosque } from "@/types/prayer-times";
 import { buildMonthlyTimetableRows } from "@/features/calendar-export/lib/build-monthly-calendar-events";
 import { isCityCalendar } from "@/lib/mosque-cities";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-
 /** `data` is null when the month is not published. */
 export type LoadedMonth = { month: number; data: MonthlyPrayerTimes | null };
 
@@ -48,7 +39,11 @@ export default function MonthlyTimetable({
   initialMonth,
   today,
 }: MonthlyTimetableProps) {
-  const [active, setActive] = useState<YearMonth>({ year: today.year, month: initialMonth.month });
+  const [monthParam, setMonthParam] = useUrlParam("month", "push", "timetable");
+  const [, paramYear, paramMonth] = monthParam?.match(/^(20\d{2})-(0[1-9]|1[0-2])$/) ?? [];
+  const year = Number(paramYear ?? today.year);
+  const month = Number(paramMonth ?? initialMonth.month);
+  const active: YearMonth = useMemo(() => ({ year, month }), [year, month]);
   const [loaded, setLoaded] = useState<LoadedMonth & YearMonth>({ ...initialMonth, year: today.year });
   const hasLeftInitialMonth = useRef(false);
   const isLoading = loaded.year !== active.year || loaded.month !== active.month;
@@ -94,52 +89,65 @@ export default function MonthlyTimetable({
   // City calendars publish adhan only, so they have no iqamah line to label.
   const showIqamah = !isCityCalendar(mosque);
 
-  const goToPreviousMonth = () => {
-    setActive((shown) => shiftMonth(shown, -1));
-  };
-
-  const goToNextMonth = () => {
-    setActive((shown) => shiftMonth(shown, 1));
-  };
+  const goTo = (shown: YearMonth) => setMonthParam(`${shown.year}-${String(shown.month).padStart(2, "0")}`);
+  const goToPreviousMonth = () => goTo(shiftMonth(active, -1));
+  const goToNextMonth = () => goTo(shiftMonth(active, 1));
 
   const selectedMonthName =
     MONTH_OPTIONS.find((option) => option.value === active.month)?.label ?? "Month";
 
+  const timetableDays: TimetableDay[] = days.map((day) => {
+    const row = rowsByDay.get(day);
+    const friday = isFriday(`${active.year}-${String(active.month).padStart(2, "0")}-${String(day).padStart(2, "0")}`);
+    return {
+      key: `${active.month}-${day}`,
+      label: row?.dayLabel ?? `${day} ${selectedMonthName.slice(0, 3)}`,
+      isToday: row?.isToday ?? false,
+      entries: row
+        ? [
+            { name: "Fajr", adhan: row.fajrAdhan, iqamah: row.fajrIqamah },
+            { name: "Sunrise", adhan: row.sunrise },
+            { name: "Dhuhr", adhan: row.dhuhrAdhan, iqamah: row.dhuhrIqamah },
+            { name: "Asr", adhan: row.asrAdhan, iqamah: row.asrIqamah },
+            { name: "Maghrib", adhan: row.maghribAdhan, iqamah: row.maghribIqamah },
+            { name: "Isha", adhan: row.ishaAdhan, iqamah: row.ishaIqamah },
+          ]
+        : null,
+      // Jumu'ah can be published for a Friday that has no adhan row.
+      jummah: friday ? (row?.jummahIqamah ?? loaded.data?.jummah_iqamah ?? "") : undefined,
+    };
+  });
+
   return (
     <section
-      className="overflow-hidden rounded-xl border border-white/20 bg-gradient-to-b from-white/10 via-white/5 via-[15%] to-transparent text-[var(--theme-fg,#fff)] shadow-lg backdrop-blur-md sm:rounded-2xl sm:border-2 sm:shadow-xl xl:rounded-3xl"
+      className="text-[var(--theme-fg,#fff)]"
       aria-label="Monthly prayer timetable"
     >
-      <div className="px-4 pb-6 pt-6 md:px-6 md:pb-8 md:pt-8">
+      <div>
         <div className="mb-6 flex items-center justify-between gap-3 md:mb-8">
           <button
             type="button"
             onClick={goToPreviousMonth}
             aria-label="Previous month"
-            className="liquid-glass inline-flex min-h-11 min-w-11 items-center justify-center rounded-full touch-manipulation"
+            className="liquid-glass inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full touch-manipulation"
           >
             <svg className="h-5 w-5 md:h-6 md:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
 
-          <div className="text-center">
-            <span className="mb-2 inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--theme-text-muted)] shadow-sm">
-              Monthly Schedule
-            </span>
-            <h2 className="text-2xl font-black tracking-tight text-[var(--theme-fg,#fff)] md:text-3xl">
+          <div className="min-w-0 break-words text-center">
+            <h3 className="text-2xl font-bold md:text-3xl">
               {selectedMonthName} {active.year}
-            </h2>
-            <p className="mt-1 text-xs text-[var(--theme-text-muted)]">
-              {mosque.name}
-            </p>
+            </h3>
+            <p className="mt-1 text-sm">{mosque.name}</p>
           </div>
 
           <button
             type="button"
             onClick={goToNextMonth}
             aria-label="Next month"
-            className="liquid-glass inline-flex min-h-11 min-w-11 items-center justify-center rounded-full touch-manipulation"
+            className="liquid-glass inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full touch-manipulation"
           >
             <svg className="h-5 w-5 md:h-6 md:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -160,98 +168,11 @@ export default function MonthlyTimetable({
         )}
 
         {!isLoading && loaded.data && (
-          <div className="overflow-x-auto rounded-xl border border-white/20 bg-black/10">
-            <Table className="min-w-[1000px] text-sm text-[var(--theme-fg,#fff)] md:text-base">
-              <TableHeader className="bg-white/5">
-                <TableRow className="border-white/5 hover:bg-white/5">
-                  <TableHead className="h-10 text-[10px] font-bold uppercase tracking-wider text-[var(--theme-text-muted)]">Date</TableHead>
-                  <TableHead className="h-10 text-[10px] font-bold uppercase tracking-wider text-[var(--theme-text-muted)]">Fajr</TableHead>
-                  <TableHead className="h-10 text-[10px] font-bold uppercase tracking-wider text-[var(--theme-text-muted)]">Sunrise</TableHead>
-                  <TableHead className="h-10 text-[10px] font-bold uppercase tracking-wider text-[var(--theme-text-muted)]">Dhuhr</TableHead>
-                  <TableHead className="h-10 text-[10px] font-bold uppercase tracking-wider text-[var(--theme-text-muted)]">Asr</TableHead>
-                  <TableHead className="h-10 text-[10px] font-bold uppercase tracking-wider text-[var(--theme-text-muted)]">Maghrib</TableHead>
-                  <TableHead className="h-10 text-[10px] font-bold uppercase tracking-wider text-[var(--theme-text-muted)]">Isha</TableHead>
-                  <TableHead className="h-10 text-[10px] font-bold uppercase tracking-wider text-[var(--theme-text-muted)]">Jummah</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {days.map((day) => {
-                  const row = rowsByDay.get(day);
-                  const friday = isFriday(`${active.year}-${String(active.month).padStart(2, "0")}-${String(day).padStart(2, "0")}`);
-                  if (!row) {
-                    return (
-                      <TableRow key={`${active.month}-${day}`} className="h-12 border-white/5 hover:bg-white/10">
-                        <TableCell className="font-bold text-[var(--theme-fg,#fff)]/90">
-                          {day} {selectedMonthName.slice(0, 3)}
-                        </TableCell>
-                        <TableCell colSpan={friday ? 6 : 7} className="text-[var(--theme-text-muted)]">
-                          Not published
-                        </TableCell>
-                        {/* Jumu'ah can be published for a Friday that has no adhan row. */}
-                        {friday && (
-                          <TableCell className="font-mono tabular-nums">
-                            <PublishedTime time={loaded.data?.jummah_iqamah ?? ""} className="font-bold text-[var(--theme-accent-countdown)]" />
-                          </TableCell>
-                        )}
-                      </TableRow>
-                    );
-                  }
-                  return (
-                    <TableRow
-                      key={`${active.month}-${day}`}
-                      className={cn(
-                        "border-white/5 transition-colors h-12",
-                        row.isToday
-                          ? "bg-gradient-to-r from-[#47A6FF]/35 to-[#2E8DFF]/25 hover:brightness-105"
-                          : "hover:bg-white/10",
-                      )}
-                      aria-current={row.isToday ? "date" : undefined}
-                    >
-                      <TableCell className="font-bold text-[var(--theme-fg,#fff)]/90">{row.dayLabel}</TableCell>
-                      <TableCell className="font-mono tabular-nums">
-                        <div className="flex flex-col gap-0.5">
-                          <PublishedTime time={row.fajrAdhan} className="text-[var(--theme-fg,#fff)]/90" />
-                          {showIqamah && <PublishedTime time={row.fajrIqamah} className="text-[10px] text-[var(--theme-fg-muted)]" />}
-                        </div>
-                      </TableCell>
-                      <TableCell className="font-mono tabular-nums">
-                        <PublishedTime time={row.sunrise} className="text-[var(--theme-fg-muted)]" />
-                      </TableCell>
-                      <TableCell className="font-mono tabular-nums">
-                        <div className="flex flex-col gap-0.5">
-                          <PublishedTime time={row.dhuhrAdhan} className="text-[var(--theme-fg,#fff)]/90" />
-                          {showIqamah && <PublishedTime time={row.dhuhrIqamah} className="text-[10px] text-[var(--theme-fg-muted)]" />}
-                        </div>
-                      </TableCell>
-                      <TableCell className="font-mono tabular-nums">
-                        <div className="flex flex-col gap-0.5">
-                          <PublishedTime time={row.asrAdhan} className="text-[var(--theme-fg,#fff)]/90" />
-                          {showIqamah && <PublishedTime time={row.asrIqamah} className="text-[10px] text-[var(--theme-fg-muted)]" />}
-                        </div>
-                      </TableCell>
-                      <TableCell className="font-mono tabular-nums">
-                        <div className="flex flex-col gap-0.5">
-                          <PublishedTime time={row.maghribAdhan} className="text-[var(--theme-fg,#fff)]/90" />
-                          {showIqamah && <PublishedTime time={row.maghribIqamah} className="text-[10px] text-[var(--theme-fg-muted)]" />}
-                        </div>
-                      </TableCell>
-                      <TableCell className="font-mono tabular-nums">
-                        <div className="flex flex-col gap-0.5">
-                          <PublishedTime time={row.ishaAdhan} className="text-[var(--theme-fg,#fff)]/90" />
-                          {showIqamah && <PublishedTime time={row.ishaIqamah} className="text-[10px] text-[var(--theme-fg-muted)]" />}
-                        </div>
-                      </TableCell>
-                      <TableCell className="font-mono tabular-nums">
-                        {friday && (
-                          <PublishedTime time={row.jummahIqamah} className="font-bold text-[var(--theme-accent-countdown)]" />
-                        )}
-                      </TableCell>
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </div>
+          <PrayerTimetable
+            days={timetableDays}
+            showIqamah={showIqamah}
+            caption={`${mosque.name} prayer times, ${selectedMonthName} ${active.year}`}
+          />
         )}
       </div>
     </section>

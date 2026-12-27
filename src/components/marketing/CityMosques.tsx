@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import RequestMosqueButton from "./RequestMosqueButton";
 import styles from "./pages.module.css";
+import { useUrlParam } from "@/lib/use-url-param";
 
 type Props = {
   cityName: string;
@@ -13,7 +13,8 @@ type Props = {
 
 /** A city's mosques (or its city calendar), filtered as you type by name or address. */
 export default function CityMosques({ cityName, mosques }: Props) {
-  const [query, setQuery] = useState("");
+  const [param, setQuery] = useUrlParam("q", "replace");
+  const query = param ?? "";
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const matches = mosques.filter((mosque) => {
     const text = `${mosque.name} ${mosque.address}`.toLowerCase();

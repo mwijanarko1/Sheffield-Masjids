@@ -222,8 +222,9 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null, e
             }
         };
 
-        const dhuhrLabel = isFridaySelected ? "Jummah" : "Dhuhr";
         const jummahSlots = splitIqamahTimes(jummahSummaryTime ?? undefined);
+        // Without a published sitting, Friday's Zuhr adhan is not labelled Jummah.
+        const dhuhrLabel = isFridaySelected && jummahSlots[0] ? "Jummah" : "Dhuhr";
         const dhuhrAdhan = isFridaySelected ? (jummahSlots[0] ?? prayerTimes.dhuhr) : prayerTimes.dhuhr;
         const dhuhrIqamah = isFridaySelected ? null : getIq("Dhuhr");
         const secondJummah =
@@ -232,12 +233,12 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null, e
         const duhaLine = duha ? `Duha: ${formatTime(duha.start)} to ${formatTime(duha.end)}` : null;
 
         return [
-            { id: "fajr", label: "Fajr", letter: "F", adhan: prayerTimes.fajr, iqamah: getIq("Fajr"), theme: "fajr" },
-            { id: "sunrise", label: "Sunrise", letter: "S", adhan: prayerTimes.sunrise || "-", iqamah: null, note: duhaLine, theme: "sunrise" },
-            { id: "dhuhr", label: dhuhrLabel, letter: isFridaySelected ? "J" : "D", adhan: dhuhrAdhan, iqamah: dhuhrIqamah, note: secondJummah, theme: "dhuhr" },
-            { id: "asr", label: "Asr", letter: "A", adhan: prayerTimes.asr, iqamah: getIq("Asr"), theme: "asr" },
-            { id: "maghrib", label: "Maghrib", letter: "M", adhan: prayerTimes.maghrib, iqamah: getIq("Maghrib"), theme: "maghrib" },
-            { id: "isha", label: "Isha", letter: "I", adhan: prayerTimes.isha, iqamah: getIq("Isha"), theme: "isha" },
+            { id: "fajr", label: "Fajr", adhan: prayerTimes.fajr, iqamah: getIq("Fajr"), theme: "fajr" },
+            { id: "sunrise", label: "Sunrise", adhan: prayerTimes.sunrise || "-", iqamah: null, note: duhaLine, theme: "sunrise" },
+            { id: "dhuhr", label: dhuhrLabel, adhan: dhuhrAdhan, iqamah: dhuhrIqamah, note: secondJummah, theme: "dhuhr" },
+            { id: "asr", label: "Asr", adhan: prayerTimes.asr, iqamah: getIq("Asr"), theme: "asr" },
+            { id: "maghrib", label: "Maghrib", adhan: prayerTimes.maghrib, iqamah: getIq("Maghrib"), theme: "maghrib" },
+            { id: "isha", label: "Isha", adhan: prayerTimes.isha, iqamah: getIq("Isha"), theme: "isha" },
         ];
     }, [prayerTimes, iqamahTimes, mosque, selectedDate, isFridaySelected, jummahSummaryTime, asrPreference, showDuhaTime, showIqamahTime, uses24HourTime]);
 
@@ -398,7 +399,7 @@ export default function AppHomePage({ mosques, initialPrayerWidgetData = null, e
                 tabs={
                     embedded ? (
                         <div className="flex w-full flex-col items-center gap-3 text-center">
-                            {/* On Fridays the J letter already shows Jumu'ah. */}
+                            {/* On Fridays the Jummah tab already shows it. */}
                             {jummahSummaryTime && !isFridaySelected ? (
                                 <p>Jumu&apos;ah {splitIqamahTimes(jummahSummaryTime).map(formatTime).join(" and ")}</p>
                             ) : null}

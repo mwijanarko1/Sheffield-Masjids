@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { CalendarDays, Link, X } from "lucide-react";
 import {
   Dialog,
@@ -11,7 +11,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { GlassSelect } from "@/components/ui/glass-select";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { cn } from "@/lib/utils";
 import type { Mosque } from "@/types/prayer-times";
@@ -30,20 +29,22 @@ type CalendarExportRange = "month" | "year";
 
 type CityOption = { id: string; name: string };
 
-function buildCityOptions(mosques: Mosque[]): CityOption[] {
-  const bySlug = new Map<string, string>();
-  for (const m of mosques) {
-    if (!bySlug.has(m.citySlug)) {
-      bySlug.set(m.citySlug, m.cityName);
-    }
-  }
-  return Array.from(bySlug.entries())
-    .map(([id, name]) => ({ id, name }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+/** A city slug can exist in two countries, so a city is keyed by both. */
+function cityKeyOf(mosque: Mosque): string {
+  return `${mosque.countryCode}/${mosque.citySlug}`;
 }
 
-function mosquesInCity(mosques: Mosque[], citySlug: string): Mosque[] {
-  return mosques.filter((m) => m.citySlug === citySlug);
+function buildCityOptions(mosques: Mosque[]): CityOption[] {
+  const byKey = new Map<string, Mosque>(mosques.map((m) => [cityKeyOf(m), m]));
+  const names = Array.from(byKey.values(), (m) => m.cityName);
+  return Array.from(byKey, ([id, m]) => ({
+    id,
+    name: names.indexOf(m.cityName) === names.lastIndexOf(m.cityName) ? m.cityName : `${m.cityName}, ${m.countryName}`,
+  })).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function mosquesInCity(mosques: Mosque[], cityKey: string): Mosque[] {
+  return mosques.filter((m) => cityKeyOf(m) === cityKey);
 }
 
 export default function MonthlyCalendarExportModal({
@@ -57,18 +58,18 @@ export default function MonthlyCalendarExportModal({
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<CalendarExportMode>("iqamah");
   const [range, setRange] = useState<CalendarExportRange>("month");
-  const [copiedFeedUrl, setCopiedFeedUrl] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  /** Result of the last copy, tied to the choices it was made for. */
+  const [copy, setCopy] = useState<{ key: string; url: string; copied: boolean } | null>(null);
+  /** Only the latest copy may report back. Closing the dialog drops it. */
+  const attempt = useRef(0);
 
   const allMosques = mosques && mosques.length > 0 ? mosques : [mosque];
   const cityOptions = useMemo(() => buildCityOptions(allMosques), [allMosques]);
-  const [selectedCitySlug, setSelectedCitySlug] = useState(
-    () => mosque.citySlug ?? cityOptions[0]?.id ?? "sheffield",
-  );
+  const [selectedCity, setSelectedCity] = useState(() => cityKeyOf(mosque));
 
   const mosquesInSelectedCity = useMemo(
-    () => mosquesInCity(allMosques, selectedCitySlug),
-    [allMosques, selectedCitySlug],
+    () => mosquesInCity(allMosques, selectedCity),
+    [allMosques, selectedCity],
   );
 
   const mosqueOptions = useMemo(
@@ -80,13 +81,18 @@ export default function MonthlyCalendarExportModal({
   const selectedMosque =
     mosquesInSelectedCity.find((m) => m.id === selectedMosqueId) ?? mosquesInSelectedCity[0] ?? mosque;
 
-  const handleCityChange = (citySlug: string) => {
-    setSelectedCitySlug(citySlug);
-    const inCity = mosquesInCity(allMosques, citySlug);
+  const handleCityChange = (cityKey: string) => {
+    setSelectedCity(cityKey);
+    const inCity = mosquesInCity(allMosques, cityKey);
     if (inCity.length > 0) {
       setSelectedMosqueId(inCity[0].id);
     }
   };
+
+  const feedKey = [selectedMosque.slug, mode, range, year, month].join("|");
+  const copiedFeedUrl = copy?.key === feedKey && copy.copied;
+  /** The link to copy by hand, shown when the clipboard refused it. */
+  const uncopiedUrl = copy?.key === feedKey && !copy.copied ? copy.url : null;
 
   const buildFeedUrl = (): string => {
     const url = new URL("/api/calendar-feed", window.location.origin);
@@ -99,14 +105,18 @@ export default function MonthlyCalendarExportModal({
   };
 
   const handleSubscribe = async (provider: CalendarProvider) => {
-    setError(null);
+    setCopy(null);
+    const current = ++attempt.current;
     const feedUrl = buildFeedUrl();
-
-    try {
-      navigator.clipboard?.writeText(feedUrl).catch(() => undefined);
-    } catch {
-      // clipboard not available
-    }
+    // Start the write inside the click. Only a resolved write counts as copied.
+    const copied = (async () => {
+      try {
+        await navigator.clipboard.writeText(feedUrl);
+        return true;
+      } catch {
+        return false;
+      }
+    })();
 
     if (provider === "google") {
       window.open(
@@ -119,13 +129,15 @@ export default function MonthlyCalendarExportModal({
       window.location.href = feedUrl.replace(/^https?:\/\//, "webcal://");
       setOpen(false);
     } else {
-      setCopiedFeedUrl(true);
-      setTimeout(() => setCopiedFeedUrl(false), 2000);
+      const result = { key: feedKey, url: feedUrl, copied: await copied };
+      if (current !== attempt.current) return;
+      setCopy(result);
+      if (result.copied) setTimeout(() => setCopy((last) => (last === result ? null : last)), 2000);
     }
   };
 
   const providerBtnClass =
-    "liquid-glass flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-xs font-semibold";
+    "liquid-glass flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-sm font-semibold";
 
   const nativeSelectClass =
     "liquid-glass h-10 rounded-xl border-0 px-3 text-sm font-medium";
@@ -162,7 +174,13 @@ export default function MonthlyCalendarExportModal({
   );
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={(next) => {
+        if (!next) {
+          attempt.current += 1;
+          setCopy(null);
+        }
+        setOpen(next);
+      }}>
       <DialogTrigger asChild>
         <Button
           variant="outline"
@@ -176,7 +194,7 @@ export default function MonthlyCalendarExportModal({
 
       <DialogContent
         showCloseButton={false}
-        className="w-[calc(100vw-2rem)] max-w-sm overflow-hidden p-0 font-sans sm:w-full"
+        className="max-h-[calc(100dvh-1.5rem)] w-[calc(100vw-2rem)] max-w-sm overflow-y-auto p-0 font-sans sm:w-full"
       >
         <div className="relative px-5 pb-5 pt-6 sm:px-6 sm:pb-6 sm:pt-7">
           <DialogClose
@@ -196,87 +214,33 @@ export default function MonthlyCalendarExportModal({
           </DialogHeader>
 
           <div className="mt-5 flex flex-col gap-2.5">
-            {/* Mobile: OS-native pickers. Desktop: glass combobox. */}
-            <div className="sm:hidden flex flex-col gap-2.5">
-              {renderNativeSelect(cityOptions, selectedCitySlug, handleCityChange, "Select city")}
-              {renderNativeSelect(mosqueOptions, selectedMosqueId, setSelectedMosqueId, "Select mosque")}
-              <div className="flex gap-2">
-                {renderNativeSelect(
-                  rangeOptions,
-                  range,
-                  (value) => {
-                    if (value === "month" || value === "year") setRange(value);
-                  },
-                  "Select date range",
-                  "min-w-0 flex-1",
-                )}
-                {renderNativeSelect(
-                  modeOptions,
-                  mode,
-                  (value) => {
-                    if (value === "adhan" || value === "iqamah" || value === "both") {
-                      setMode(value);
-                    }
-                  },
-                  "Select prayer time mode",
-                  "min-w-0 flex-1",
-                )}
-              </div>
+            {renderNativeSelect(cityOptions, selectedCity, handleCityChange, "Select city")}
+            {renderNativeSelect(mosqueOptions, selectedMosque.id, setSelectedMosqueId, "Select mosque")}
+            <div className="flex gap-2">
+              {renderNativeSelect(
+                rangeOptions,
+                range,
+                (value) => {
+                  if (value === "month" || value === "year") setRange(value);
+                },
+                "Select date range",
+                "min-w-0 flex-1",
+              )}
+              {renderNativeSelect(
+                modeOptions,
+                mode,
+                (value) => {
+                  if (value === "adhan" || value === "iqamah" || value === "both") {
+                    setMode(value);
+                  }
+                },
+                "Select prayer time mode",
+                "min-w-0 flex-1",
+              )}
             </div>
-
-            <div className="hidden sm:flex sm:flex-col sm:gap-2.5">
-              <GlassSelect
-                liquid
-                options={cityOptions}
-                value={selectedCitySlug}
-                onChange={handleCityChange}
-                ariaLabel="Select city"
-                placeholder="Select city"
-                searchPlaceholder="Search cities…"
-              />
-              <GlassSelect
-                liquid
-                options={mosqueOptions}
-                value={selectedMosqueId}
-                onChange={setSelectedMosqueId}
-                ariaLabel="Select mosque"
-                placeholder="Select mosque"
-                searchPlaceholder="Search mosques…"
-              />
-              <div className="flex gap-2">
-                <GlassSelect
-                  liquid
-                  className="min-w-0 flex-1"
-                  options={[...rangeOptions]}
-                  value={range}
-                  onChange={(value) => {
-                    if (value === "month" || value === "year") setRange(value);
-                  }}
-                  ariaLabel="Select date range"
-                />
-                <GlassSelect
-                  liquid
-                  className="min-w-0 flex-1"
-                  options={[...modeOptions]}
-                  value={mode}
-                  onChange={(value) => {
-                    if (value === "adhan" || value === "iqamah" || value === "both") {
-                      setMode(value);
-                    }
-                  }}
-                  ariaLabel="Select prayer time mode"
-                />
-              </div>
-            </div>
-
-            {error && (
-              <p className="text-xs font-medium">
-                {error}
-              </p>
-            )}
           </div>
 
-          <div className="mt-5 flex gap-2">
+          <div className="mt-5 flex flex-col gap-2">
             <button
               type="button"
               onClick={() => handleSubscribe("google")}
@@ -288,7 +252,7 @@ export default function MonthlyCalendarExportModal({
                 <path fill="#4A90E2" d="M5.9 13.7c-.2-.6-.3-1.1-.3-1.7s.1-1.2.3-1.7L2.8 7.9C2.3 9 2 10 2 12s.3 3 .8 4.1l3.1-2.4z" />
                 <path fill="#FBBC05" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8C16.9 2.9 14.7 2 12 2 7.9 2 4.3 4.4 2.8 7.9l3.1 2.4c.9-2.5 3.3-4.4 6.1-4.4z" />
               </svg>
-              <span>Google</span>
+              <span>Google Calendar</span>
             </button>
             <button
               type="button"
@@ -298,7 +262,7 @@ export default function MonthlyCalendarExportModal({
               <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true">
                 <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.897-1.455 2.338-1.273 3.714 1.338.104 2.715-.69 3.56-1.702" />
               </svg>
-              <span>Apple</span>
+              <span>Apple Calendar</span>
             </button>
             <button
               type="button"
@@ -306,9 +270,21 @@ export default function MonthlyCalendarExportModal({
               className={providerBtnClass}
             >
               <Link className="h-4 w-4 shrink-0" />
-              <span>{copiedFeedUrl ? "Copied!" : "Copy URL"}</span>
+              <span aria-live="polite">{copiedFeedUrl ? "Copied" : "Copy calendar link"}</span>
             </button>
           </div>
+
+          {uncopiedUrl ? (
+            <label className="mt-3 block text-sm font-medium">
+              <span role="alert">Could not copy. Select the link and copy it.</span>
+              <input
+                readOnly
+                value={uncopiedUrl}
+                onFocus={(event) => event.target.select()}
+                className="mt-1 h-11 w-full rounded-xl border border-white/30 bg-black/20 px-3 text-sm"
+              />
+            </label>
+          ) : null}
 
           <p className="mt-3 text-center text-xs font-semibold text-white/80">
             Feed refreshes automatically. No app required.

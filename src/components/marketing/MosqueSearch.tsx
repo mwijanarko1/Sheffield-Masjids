@@ -14,7 +14,7 @@ export default function MosqueSearch({ defaultValue }: { defaultValue?: string }
         placeholder="Mosque or city"
         autoComplete="off"
       />
-      <button type="submit" className="liquid-glass">Find my mosque</button>
+      <button type="submit">Find my mosque</button>
     </form>
   );
 }

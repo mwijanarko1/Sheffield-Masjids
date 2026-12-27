@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import HomeScreen from "./HomeScreen";
+import HomeScreen, { slotFor } from "./HomeScreen";
 import Phone from "./Phone";
-import { SKY_NAMES, SkyLayers, type SkyName } from "./skies";
+import { SkyLayers, type SkyName } from "./skies";
 import type { DemoMosque } from "./PrayerDemo";
 import styles from "./marketing.module.css";
 
@@ -40,15 +40,7 @@ export default function HeroPhone({
 
   if (!mosque) return null;
 
-  const isFriday = mosque.isFriday ?? false;
-  const slot =
-    prayer === "dhuhr" && isFriday
-      ? { name: "Jummah", adhan: mosque.jummahAdhan ?? mosque.times.dhuhr.adhan, iqamah: null }
-      : {
-          name: SKY_NAMES[prayer],
-          adhan: mosque.times[prayer].adhan,
-          iqamah: mosque.times[prayer].iqamah,
-        };
+  const slot = slotFor(mosque, prayer);
 
   const choosePrayer = (next: SkyName) => {
     setPicked(true);

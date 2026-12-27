@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -33,9 +33,20 @@ export function PickerDialog({
   describedBy?: false;
   children: ReactNode;
 }) {
+  // These dialogs have no Radix trigger, so remember what opened them.
+  const opener = useRef<Element | null>(null);
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
+        onOpenAutoFocus={() => {
+          opener.current = document.activeElement;
+        }}
+        onCloseAutoFocus={(event) => {
+          if (!(opener.current instanceof HTMLElement) || !opener.current.isConnected) return;
+          event.preventDefault();
+          opener.current.focus();
+        }}
         {...(describedBy === false ? { "aria-describedby": undefined } : {})}
         showCloseButton={false}
         className={cn("w-[calc(100vw-2.25rem)] max-w-[420px] rounded-3xl p-0", className)}

@@ -615,6 +615,23 @@
   border-radius: 999px;
   font-size: 1rem;
   font-weight: 600;
+  /* The one filled action on the page; the store links stay glass. */
+  border: 0;
+  background: #fff;
+  color: #06122b;
+  cursor: pointer;
+}
+
+/* Keeps the whole placeholder visible beside the button on small phones. */
+@media (max-width: 379px) {
+  .search svg {
+    display: none;
+  }
+
+  .search button {
+    padding: 0 12px;
+    font-size: 0.9375rem;
+  }
 }
 
 .stores {

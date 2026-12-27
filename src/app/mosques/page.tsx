@@ -16,8 +16,10 @@ const directoryMetadata = pageMetadata(
   "/mosques",
 );
 
+const PAGE = 50;
+
 interface MosqueDirectoryProps {
-  searchParams: Promise<{ q?: string | string[] }>;
+  searchParams: Promise<{ q?: string | string[]; show?: string | string[] }>;
 }
 
 async function readQuery(searchParams: MosqueDirectoryProps["searchParams"]) {
@@ -33,6 +35,7 @@ export async function generateMetadata({ searchParams }: MosqueDirectoryProps): 
 
 export default async function MosqueDirectoryPage({ searchParams }: MosqueDirectoryProps) {
   const query = await readQuery(searchParams);
+  const show = Math.max(PAGE, Number((await searchParams).show) || PAGE);
   const mosques = await getMosques();
   const cities = getMosqueCities(mosques);
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -74,8 +77,9 @@ export default async function MosqueDirectoryPage({ searchParams }: MosqueDirect
             </h2>
             {matches.length === 0 ? <p className={styles.lead}>Try a shorter name, or the city.</p> : null}
             <ul className={styles.rows}>
-              {matches.slice(0, 50).map((mosque) => (
-                <li key={mosque.slug}>
+              {matches.slice(0, show).map((mosque, index) => (
+                // "Show more" lands on the first new row, so Tab carries on from there.
+                <li key={mosque.slug} id={index > 0 && index === show - PAGE ? "more" : undefined} className="scroll-mt-24">
                   <p className={styles.rowName}>
                     <Link href={`/mosques/${mosque.slug}`} prefetch={false}>{mosque.name}</Link>
                   </p>
@@ -87,8 +91,18 @@ export default async function MosqueDirectoryPage({ searchParams }: MosqueDirect
                 </li>
               ))}
             </ul>
-            {matches.length > 50 ? <p className={styles.lead}>Showing the first 50. Add a word to narrow the search.</p> : null}
+            {matches.length > show ? (
+              <p className={styles.lead}>Showing {show} of {matches.length}.</p>
+            ) : null}
             <div className={styles.actions}>
+              {matches.length > show ? (
+                <a
+                  href={`/mosques?${new URLSearchParams({ q: query, show: String(show + PAGE) }).toString()}#more`}
+                  className={`liquid-glass ${styles.button}`}
+                >
+                  Show more
+                </a>
+              ) : null}
               {matches.length === 0 ? (
                 <RequestMosqueButton className={`liquid-glass ${styles.button}`}>Request a mosque</RequestMosqueButton>
               ) : (

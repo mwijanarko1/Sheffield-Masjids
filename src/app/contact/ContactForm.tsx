@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { FIELD, PRIMARY_BUTTON } from "@/components/marketing/form-styles";
 
 type Turnstile = {
   render(element: HTMLElement, options: { sitekey: string; action: string }): string;
@@ -14,9 +15,6 @@ declare global {
     turnstile?: Turnstile;
   }
 }
-
-const FIELD =
-  "mt-1 w-full rounded-[10px] border border-neutral-400 bg-white px-3 py-2 text-base text-neutral-900";
 
 export default function ContactForm({ siteKey }: { siteKey: string }) {
   const container = useRef<HTMLDivElement>(null);
@@ -72,9 +70,9 @@ export default function ContactForm({ siteKey }: { siteKey: string }) {
       </label>
       <label className="block">
         Message
-        <textarea name="message" required maxLength={5000} rows={6} className={FIELD} />
+        <textarea name="message" required maxLength={5000} rows={6} className={FIELD} aria-describedby="contact-privacy" />
       </label>
-      <p className="text-sm">
+      <p id="contact-privacy" className="text-sm">
         We use your name, email and message to reply and to check what you report. Cloudflare Turnstile checks
         that you are not a bot, and we limit how often one visitor can send. See the{" "}
         <a href="/privacy#contact-forms" className="underline">
@@ -82,8 +80,8 @@ export default function ContactForm({ siteKey }: { siteKey: string }) {
         </a>
         .
       </p>
-      <div ref={container} className="min-h-[65px]" />
-      <button type="submit" disabled={sending} className="liquid-glass min-h-11 rounded-full px-5 font-medium">
+      <div ref={container} />
+      <button type="submit" disabled={sending} className={PRIMARY_BUTTON}>
         {sending ? "Sending" : "Send message"}
       </button>
       <p role="status">{notice}</p>

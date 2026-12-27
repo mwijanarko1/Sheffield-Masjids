@@ -77,7 +77,8 @@ type HeroEvent = {
 /** The displayed slots for one picker position, Jummah-aware as in `homePrayerPage`. */
 export function slotFor(mosque: DemoMosque, prayer: SkyName) {
   if (prayer === "dhuhr" && mosque.isFriday) {
-    return { name: "Jummah", adhan: mosque.jummahAdhan ?? mosque.times.dhuhr.adhan, iqamah: null };
+    // A Friday sitting is neither an adhan nor an iqamah, and Zuhr never stands in for it.
+    return { name: "Jummah", adhan: mosque.jummahAdhan ?? "Not published", iqamah: null };
   }
   return { name: SKY_NAMES[prayer], adhan: mosque.times[prayer].adhan, iqamah: mosque.times[prayer].iqamah };
 }
@@ -412,7 +413,7 @@ export default function HomeScreen({
       {orb}
 
       <div key={`${prayer}-${mosque.slug}`} className={styles.homeTimes}>
-        <strong>
+        <strong className={parseMinutes(slot.adhan) === null ? styles.unpublished : undefined}>
           <MeridiemTime value={slot.adhan} />
         </strong>
         <span className={styles.iqLine}>{subtitle}</span>
@@ -434,7 +435,9 @@ export default function HomeScreen({
                 data-on={name === prayer ? "" : undefined}
                 aria-pressed={decorative ? undefined : name === prayer}
                 aria-label={
-                  decorative ? undefined : `${displayName}, adhan ${slotFor(mosque, name).adhan}`
+                  decorative
+                    ? undefined
+                    : `${displayName}, ${displayName === "Jummah" ? "sitting" : "adhan"} ${slotFor(mosque, name).adhan}`
                 }
                 onClick={() => onPrayerChange?.(name)}
               >

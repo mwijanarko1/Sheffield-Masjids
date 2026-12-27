@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import styles from "./pages.module.css";
+import { useUrlParam } from "@/lib/use-url-param";
 
 export type CompareCountry = { name: string; cities: { href: string; name: string; mosques: number }[] };
 
@@ -10,7 +10,10 @@ const ALL = "all";
 
 /** Compare cities under their country, with a chip bar that narrows to one. Every link is in the server HTML. */
 export default function CompareCityIndex({ countries }: { countries: CompareCountry[] }) {
-  const [selected, setSelected] = useState(ALL);
+  const [param, setParam] = useUrlParam("country");
+  // City links read /compare/{country code}/{city}.
+  const codeOf = (country: CompareCountry) => country.cities[0]?.href.split("/")[2] ?? country.name;
+  const selected = countries.find((country) => codeOf(country) === param)?.name ?? ALL;
   const chips = [
     { name: ALL, label: "All", count: countries.reduce((sum, country) => sum + country.cities.length, 0) },
     ...countries.map((country) => ({ name: country.name, label: country.name, count: country.cities.length })),
@@ -26,7 +29,10 @@ export default function CompareCityIndex({ countries }: { countries: CompareCoun
               type="button"
               className={`liquid-glass ${styles.chip}`}
               aria-pressed={selected === chip.name}
-              onClick={() => setSelected(chip.name)}
+              onClick={() => {
+                const country = countries.find((item) => item.name === chip.name);
+                setParam(country ? codeOf(country) : null);
+              }}
             >
               {chip.label} <span className={styles.chipCount}>{chip.count}</span>
             </button>

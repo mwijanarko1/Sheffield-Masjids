@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { X } from "lucide-react";
 import { PickerDialog, PickerField, cityOptions, countryOptions } from "./shared";
 import type { Mosque } from "@/types/prayer-times";
 
@@ -33,7 +34,13 @@ function Form({ mosques, current, onContinue }: { mosques: Mosque[]; current: Mo
   return (
     <div className="flex flex-col gap-5 p-6">
       <div className="flex flex-col gap-2 text-center">
-        <DialogPrimitive.Title className="font-heading text-[23px] font-bold">Pick your mosque</DialogPrimitive.Title>
+        <DialogPrimitive.Close
+          aria-label="Cancel"
+          className="liquid-glass absolute right-2 top-2 flex size-11 items-center justify-center rounded-full"
+        >
+          <X size={19} strokeWidth={2} aria-hidden />
+        </DialogPrimitive.Close>
+        <DialogPrimitive.Title className="px-8 font-heading text-[23px] font-bold">Pick your mosque</DialogPrimitive.Title>
         <DialogPrimitive.Description className="text-base opacity-80">
           Select your country, city, and mosque. Some places publish one calendar per city; those are labelled “city
           prayer times”.
@@ -86,7 +93,7 @@ function Form({ mosques, current, onContinue }: { mosques: Mosque[]; current: Mo
         onClick={() => onContinue(selected)}
         className="w-full rounded-full border border-white/25 bg-gradient-to-b from-[#47A6FF] to-[#2E8DFF] py-4 text-base font-semibold text-white shadow-[0_8px_15px_rgba(71,166,255,0.35)]"
       >
-        Continue
+        Add mosque
       </button>
     </div>
   );

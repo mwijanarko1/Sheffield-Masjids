@@ -108,9 +108,14 @@ export default async function MosquePage({ params }: MosquePageProps) {
   ]);
 
   const cityCalendar = isCityCalendar(mosque);
+  // Many mosque names already carry their city; the heading need not repeat it.
+  const namesCity = mosque.name.toLowerCase().includes(mosque.cityName.toLowerCase());
+  const heading = cityCalendar
+    ? `${mosque.cityName} Prayer Times`
+    : `${mosque.name} Prayer Times${namesCity ? "" : ` in ${mosque.cityName}`}`;
   return (
     <MosqueSheet
-      title={cityCalendar ? `${mosque.cityName} Prayer Times` : `${mosque.name} Prayer Times in ${mosque.cityName}`}
+      title={heading}
       backHref={`/cities/${mosque.countryCode.toLowerCase()}/${mosque.citySlug}`}
       backLabel={cityCalendar ? `Prayer times in ${mosque.cityName}` : `Mosques in ${mosque.cityName}`}
       below={
@@ -119,12 +124,10 @@ export default async function MosquePage({ params }: MosquePageProps) {
             <p className={`${styles.lead} break-words`}>
               Official city timetable for {mosque.cityName}, {mosque.countryName}, published per city rather than per mosque.
             </p>
-          ) : (
-            <p className={`${styles.lead} break-words`}>{mosque.address}</p>
-          )}
+          ) : null}
           <div className={styles.actions}>
             <a href="#timetable" className={`liquid-glass ${styles.button}`}>
-              {mosque.name} monthly prayer timetable
+              Monthly timetable
             </a>
             {mosque.website && (
               <a
