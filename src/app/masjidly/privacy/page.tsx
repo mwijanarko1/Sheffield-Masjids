@@ -27,8 +27,15 @@ export default function MasjidlyPrivacyPage() {
           </li>
           <li>
             <strong>Location.</strong> With your permission, the app uses your device&apos;s location to suggest nearby
-            mosques and calculate Qibla direction. These features calculate on your device and do not send your
+            mosques, show where you are on the masjid map and calculate Qibla direction. We do not send your
             coordinates to our servers. You can choose a mosque manually instead.
+          </li>
+          <li>
+            <strong>Directions (iPhone and iPad).</strong> When you open directions to a mosque, the app sends your
+            current location and the mosque&apos;s location to Apple to get routes and travel times, and sends them
+            again to keep these current or if you leave the route. While you follow turn-by-turn directions, the app
+            keeps using your location, including when the screen is locked or you switch to another app. This stops
+            when you arrive or close directions. We do not receive or keep your route or location history.
           </li>
           <li>
             <strong>Notifications.</strong> The app schedules prayer reminders and supported iqamah change alerts
@@ -72,7 +79,8 @@ export default function MasjidlyPrivacyPage() {
         <p>
           We use service providers to deliver timetable data and app update information, and to handle support
           email. If you open a map, mosque website, or app store, that service handles your
-          request under its own privacy policy. We do not sell personal data or share it for targeted advertising.
+          request under its own privacy policy. The masjid map is provided by Apple on iPhone and iPad, and by Google
+          on Android. In-app directions on iPhone and iPad are provided by Apple. We do not sell personal data or share it for targeted advertising.
         </p>
         <p>
           Providers may process information outside the UK. Where a transfer is subject to UK data protection law,
@@ -106,7 +114,7 @@ export default function MasjidlyPrivacyPage() {
         </p>
       </section>
 
-      <p>Last updated: 18 December 2026</p>
+      <p>Last updated: 28 December 2026</p>
       <p>
         Adapted from a template by <a href="https://github.com/General-Legal/legal-templates">General Legal</a>,
         which has not reviewed this policy.
