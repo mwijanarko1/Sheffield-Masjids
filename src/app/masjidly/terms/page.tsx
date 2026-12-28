@@ -39,18 +39,6 @@ export default function MasjidlyTermsPage() {
       </section>
 
       <section>
-        <h2>Directions</h2>
-        <p>
-          YOUR USE OF THIS REAL TIME ROUTE GUIDANCE APPLICATION IS AT YOUR SOLE RISK. LOCATION DATA MAY NOT BE
-          ACCURATE.
-        </p>
-        <p>
-          Follow road signs and traffic laws, which take priority over any instruction from the app. Do not handle your
-          phone while driving. Routes and travel times come from Apple Maps.
-        </p>
-      </section>
-
-      <section>
         <h2>Content and Third-Party Services</h2>
         <p>
           Masjidly and third parties retain their respective rights in the app, branding, and timetable materials.
