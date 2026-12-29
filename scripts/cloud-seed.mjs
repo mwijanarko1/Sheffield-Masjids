@@ -131,7 +131,7 @@ async function github(path) {
   if (!response.ok) fail(`GitHub verification failed: HTTP ${response.status}`);
   return response.json();
 }
-async function verifyMain(sha) {
+export async function verifyMain(sha) {
   if (process.env.GITHUB_REPOSITORY !== REPO || process.env.GITHUB_REF !== "refs/heads/main" ||
       process.env.GITHUB_SHA !== sha || !process.env.GITHUB_TOKEN) fail("Only the canonical repository main branch may run this workflow");
   const branch = await github("branches/main");

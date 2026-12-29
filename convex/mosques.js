@@ -182,84 +182,93 @@ export const upsertCity = mutation({
   },
 });
 
+export const mosqueSeedFields = {
+  id: v.string(),
+  name: v.string(),
+  address: v.string(),
+  lat: v.number(),
+  lng: v.number(),
+  slug: v.string(),
+  citySlug: v.optional(v.string()),
+  cityName: v.optional(v.string()),
+  countryCode: v.optional(v.string()),
+  countryName: v.optional(v.string()),
+  timezone: v.optional(v.string()),
+  website: v.optional(v.string()),
+  isHidden: v.optional(v.boolean()),
+  kind: v.optional(v.union(v.literal("mosque"), v.literal("city"))),
+};
+
+/** Shared implementation; callers must authenticate before invoking. */
+export async function writeMosqueSeed(ctx, data) {
+  const existing = await ctx.db
+    .query("mosques")
+    .withIndex("by_slug", (q) => q.eq("slug", data.slug))
+    .unique();
+
+  const citySlug = data.citySlug ? normalizeCitySlug(data.citySlug) : DEFAULT_CITY.slug;
+  const doc = {
+    id: data.id,
+    name: data.name,
+    address: data.address,
+    lat: data.lat,
+    lng: data.lng,
+    slug: data.slug,
+    citySlug,
+    cityName: data.cityName ?? DEFAULT_CITY.name,
+    countryCode: data.countryCode ?? DEFAULT_CITY.countryCode,
+    countryName: data.countryName ?? DEFAULT_CITY.countryName,
+    timezone: data.timezone ?? DEFAULT_CITY.timezone,
+    website: data.website,
+    isHidden: data.isHidden ?? false,
+    // An omitted kind must not demote a stored "city" calendar to a mosque.
+    kind: data.kind ?? (existing?.kind === "city" ? "city" : "mosque"),
+    updatedAt: Date.now(),
+  };
+
+  if (existing) {
+    const keys = [
+      "id",
+      "name",
+      "address",
+      "lat",
+      "lng",
+      "slug",
+      "citySlug",
+      "cityName",
+      "countryCode",
+      "countryName",
+      "timezone",
+      "website",
+      "isHidden",
+      "kind",
+    ];
+    const unchanged = keys.every(
+      (key) => JSON.stringify(existing[key] ?? null) === JSON.stringify(doc[key] ?? null),
+    );
+    if (unchanged) {
+      // Skip timestamp/revision bumps when registry payload is identical (#192).
+      return { unchanged: existing._id };
+    }
+    await ctx.db.patch(existing._id, doc);
+    await bumpDataRevision(ctx);
+    return { updated: existing._id };
+  }
+
+  const inserted = await ctx.db.insert("mosques", doc);
+  await bumpDataRevision(ctx);
+  return { inserted };
+}
+
 export const upsert = mutation({
   args: {
-    id: v.string(),
-    name: v.string(),
-    address: v.string(),
-    lat: v.number(),
-    lng: v.number(),
-    slug: v.string(),
-    citySlug: v.optional(v.string()),
-    cityName: v.optional(v.string()),
-    countryCode: v.optional(v.string()),
-    countryName: v.optional(v.string()),
-    timezone: v.optional(v.string()),
-    website: v.optional(v.string()),
-    isHidden: v.optional(v.boolean()),
-    kind: v.optional(v.union(v.literal("mosque"), v.literal("city"))),
+    ...mosqueSeedFields,
     adminSecret: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     const { adminSecret, ...data } = args;
     requireAdmin(adminSecret);
-    const existing = await ctx.db
-      .query("mosques")
-      .withIndex("by_slug", (q) => q.eq("slug", data.slug))
-      .unique();
-
-    const citySlug = data.citySlug ? normalizeCitySlug(data.citySlug) : DEFAULT_CITY.slug;
-    const doc = {
-      id: data.id,
-      name: data.name,
-      address: data.address,
-      lat: data.lat,
-      lng: data.lng,
-      slug: data.slug,
-      citySlug,
-      cityName: data.cityName ?? DEFAULT_CITY.name,
-      countryCode: data.countryCode ?? DEFAULT_CITY.countryCode,
-      countryName: data.countryName ?? DEFAULT_CITY.countryName,
-      timezone: data.timezone ?? DEFAULT_CITY.timezone,
-      website: data.website,
-      isHidden: data.isHidden ?? false,
-      // An omitted kind must not demote a stored "city" calendar to a mosque.
-      kind: data.kind ?? (existing?.kind === "city" ? "city" : "mosque"),
-      updatedAt: Date.now(),
-    };
-
-    if (existing) {
-      const keys = [
-        "id",
-        "name",
-        "address",
-        "lat",
-        "lng",
-        "slug",
-        "citySlug",
-        "cityName",
-        "countryCode",
-        "countryName",
-        "timezone",
-        "website",
-        "isHidden",
-        "kind",
-      ];
-      const unchanged = keys.every(
-        (key) => JSON.stringify(existing[key] ?? null) === JSON.stringify(doc[key] ?? null),
-      );
-      if (unchanged) {
-        // Skip timestamp/revision bumps when registry payload is identical (#192).
-        return { unchanged: existing._id };
-      }
-      await ctx.db.patch(existing._id, doc);
-      await bumpDataRevision(ctx);
-      return { updated: existing._id };
-    }
-
-    const inserted = await ctx.db.insert("mosques", doc);
-    await bumpDataRevision(ctx);
-    return { inserted };
+    return writeMosqueSeed(ctx, data);
   },
 });
 
