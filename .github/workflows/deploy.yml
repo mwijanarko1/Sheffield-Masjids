@@ -48,6 +48,7 @@ jobs:
           bun run test:iqamah-push
           bun run test:mcp
           bun run test:seed-guard
+          node --test convex/lib/cloudSeedPolicy.test.ts scripts/cloud-seed.test.mjs
 
       - name: OpenNext Cloudflare build
         run: bunx opennextjs-cloudflare build
