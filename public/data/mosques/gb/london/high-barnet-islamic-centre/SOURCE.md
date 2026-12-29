@@ -1,0 +1,11 @@
+# High Barnet Islamic Centre (Darul Noor)
+
+Checked 29 December 2026 (Europe/London).
+
+- Official mosque: https://www.darulnoor.org.uk/
+- Annual timetable: https://www.darulnoor.org.uk/full-year-salah-timetable embeds https://time.my-masjid.com/sharescreen/cd832084-3f7c-4396-ad17-4c449b41eda3 . The rendered heading is "Yearly Calendar - 2026" and displays separate start and congregation columns.
+- Structured source: https://time.my-masjid.com/api/TimingsInfoScreen/GetMasjidMultipleTimings?GuidId=cd832084-3f7c-4396-ad17-4c449b41eda3 . The feed identifies High Barnet Islamic Centre, 1 Bath Place, EN5 5XE, London. Read the published programme directly; did not calculate times. The first visible January 1 row matches the structured feed.
+- Edition: 2026 only. The response contains 366 generic month/day rows; excluded 29 February because the displayed year is not a leap year. All remaining 365 dates are present, each with one adhan per prayer, shouruq and five explicit iqamah times. All are already local UK civil time. Confirmed clocks change on 29 March and 25 October from adjoining source rows. No 2027-labelled programme verified; do not treat repeated 2026 times as newly confirmed 2027 data.
+- Jumu'ah: current undated MyMasjid setting lists 12:10 start / 12:30 iqamah and 13:00 start / 13:20 iqamah. The official homepage refers to two sittings. These are not dated for past Fridays or 2027, and the year calendar has no dated Friday-sitting column. Leave monthly `jummah_iqamah` empty rather than assign current winter sittings to earlier months or to January 2027 without confirmation.
+- Address: https://www.darulnoor.org.uk/find-us and https://ratings.food.gov.uk/business/1876523/high-barnet-islamic-centre-soup-kitchen . Food Standards Agency establishment API (https://api.ratings.food.gov.uk/Establishments/1876523 , API v2) confirms the centre's soup kitchen at 1 Bath Place, EN5 5XE, latitude 51.656318, longitude -0.2010494. The MyMasjid feed has generic 54/-2 coordinates; not used. Grouped with London like other London borough mosques.
+- Checks: exact monthly day counts/order, HH:MM range, all five congregation fields no earlier than adhan, Dhuhr 10:00–15:00, no uniform adhan/iqamah rows, source DST boundary rows. No existing registry match for Barnet, Darul Noor, or Bath Place. 

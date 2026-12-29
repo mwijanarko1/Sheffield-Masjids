@@ -9386,6 +9386,21 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://mcec.org.uk"
+    },
+    {
+      "id": "high-barnet-islamic-centre",
+      "name": "High Barnet Islamic Centre (Darul Noor)",
+      "address": "1 Bath Place, Barnet, London EN5 5XE, United Kingdom",
+      "lat": 51.656318,
+      "lng": -0.2010494,
+      "slug": "high-barnet-islamic-centre",
+      "citySlug": "london",
+      "cityName": "London",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "timezone": "Europe/London",
+      "isHidden": false,
+      "website": "https://www.darulnoor.org.uk/"
     }
   ]
 }
