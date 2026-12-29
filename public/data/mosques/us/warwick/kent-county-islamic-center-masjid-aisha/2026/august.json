@@ -1,0 +1,26 @@
+{
+  "month": "AUGUST",
+  "prayer_times": [
+    {
+      "date": 31,
+      "fajr": "04:32",
+      "shurooq": "06:09",
+      "dhuhr": "12:47",
+      "asr": "16:29",
+      "asr_mithl2": "17:27",
+      "maghrib": "19:23",
+      "isha": "20:43"
+    }
+  ],
+  "iqamah_times": [
+    {
+      "date_range": "31",
+      "fajr": "05:15",
+      "dhuhr": "13:00",
+      "asr": "17:45",
+      "maghrib": "19:23",
+      "isha": "21:00"
+    }
+  ],
+  "jummah_iqamah": "Not published"
+}

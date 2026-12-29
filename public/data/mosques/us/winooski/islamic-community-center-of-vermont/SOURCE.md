@@ -1,0 +1,5 @@
+# Source: Islamic Community Center of Vermont, Winooski
+- Official website https://www.iccvermont.org/ explicitly links https://mawaqit.net/en/icc-winooski as "View Prayer Times" and "Prayer Times by MAWAQIT". The linked public display (ID 20347, ICCV, Winooski) includes the mosque's calendar and separate iqamaCalendar as used by the display client.
+- Retrieved 2026-12-29. The public display indexes calendar by current month and day; the calendar shifts on March 8 and November 1 (US DST transition dates in 2026). No explicit year field; restrict the imported data to December 29–31, 2026, the current display period only, rather than infer a full annual dataset or carry over January into 2027.
+- Prayer start and iqamah values copied exactly as supplied in 24-hour format. Official mosque home page says Jumu'ah 13:00 whereas linked Mawaqit display configuration says 11:56. No Friday iqamah imported until discrepancy resolved.
+- Address and coordinates from the mosque's own contact/directions section: https://maps.google.com/maps?q=44.493375,-73.1912084&z=15&output=embed

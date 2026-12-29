@@ -1,0 +1,6 @@
+# Source: Islamic Society of Delaware (Masjid Ibraheem)
+- Official webpage https://isdonline.org/ links a dated December 2026 timetable image: https://isdonline.org/wp-content/uploads/2026/12/ISDPrayerTimings2026-NovDec-pdf.jpg.
+- Retrieved 2026-12-29. Visually transcribed the 31 explicitly dated December rows (no OCR). All times rendered as mosque's listed times; the printed note specifies Iqama 15 minutes after adhan, except Maghrib 5 minutes after adhan; use explicit Fajr and Isha Iqama columns rather than offsets. Homepage separately confirms Dec 29 Dhuhr 12:05/12:20, Asr 14:35/14:50, Maghrib 16:48/16:53, Isha 18:45/19:00, Fajr 06:03/06:20.
+- The source notes Dhuhr prayers at 13:30 when Sunday School is in session. The file represents the normal published daily schedule, with date-specific Sunday School exceptions not supplied.
+- Friday prayers effective 11/6/2026 shown in the source: 12:00 adhan / 12:30 iqama and 13:10 adhan / 13:40 iqama. Use both iqama times. Homepage confirms them.
+- Address shown on the timetable itself. Coordinates from US Census Geocoder Public_AR_Current address match (28 Salem Church Rd, Newark DE 19713; approximate street-range location). No January 2027 source yet verified.
