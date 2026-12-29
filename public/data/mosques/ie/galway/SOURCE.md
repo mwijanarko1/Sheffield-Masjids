@@ -1,13 +1,13 @@
 # Galway mosques — sources (IE)
 
-Extractor: `scripts/extract-cork-galway.py` (2026-12-29). Europe/Dublin.
+Extractors: `scripts/extract-cork-galway.py` (API, 2026-12-29),
+`scripts/extract-galway-pdfs-vision.py` (PDFs, vision pass). Europe/Dublin.
 
 | Mosque | Slug | Source | Coverage |
 |--------|------|--------|----------|
-| Galway Islamic Cultural Centre (Riverside Mosque) | `galway-islamic-cultural-centre` | Own REST API `gicc.ie/wp-json/gicc/v1/public-prayer-times`; only `monthly`+`official` rows written | Sep–Dec 2026 |
+| Galway Islamic Cultural Centre (Riverside Mosque) | `galway-islamic-cultural-centre` | Sep–Dec: own REST API `monthly`+`official` rows (full adhan+iqamah). Jan–Aug: vision-extracted printed PDFs `gicc.ie/timetable/{Month}.pdf` ("Official Prayer Times for Galway by Galway Islamic Cultural Centre") — a distinct series from the API's provisional rows (e.g. January Fajr differs by 13 min); **adhan-only** as printed, March sheet's printed "+1h after summertime starts" instruction applied | Jan–Aug 2026 PDFs (`iqamah_times: []`) + Sep–Dec 2026 API official |
 
-Jan–Aug 2026 rows are `master/ramadan provisional` in the API and were
-excluded; 2027 returns 404. The API's Jan–Aug gap mirrors the site's PDF
-timetable naming (vision-deferred). Rejected: Connacht ICC and Maryam Mosque
-(no published official timetable; Maryam site timetable is commented out /
-calculated).
+Note the source-change boundary: 31 Aug (PDF) → 1 Sep (API) jumps at the
+series change. API Jan–Aug rows remain excluded as mosque-labelled
+`master/ramadan provisional`; 2027 API returns 404. Rejected: Connacht ICC
+and Maryam Mosque (no published official timetable).
