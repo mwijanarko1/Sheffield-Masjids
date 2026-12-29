@@ -11,7 +11,10 @@ these entries are `countryCode: IE`.
 | Shaheed Bilal Masjid (Shuhada Foundation) | `shaheed-bilal-masjid` | Own-site SSR monthly HTML table | Dec 2026 only |
 | Islamic Cultural Centre of Ireland (Clonskeagh) | `islamic-cultural-centre-of-ireland` | Adhan table + iqamah rules in homepage bundle; post-midnight Isha outputs capped at the bundle's own 22:45 cap | Jan–Dec 2026 |
 | Islamic Cultural Centre Swords | `islamic-cultural-centre-swords` | Own-site SSR today table + Jumu'ah page (no monthly endpoint) | 29 Dec 2026 only |
+| Jamia Masjid Al-Mustafa | `jamia-masjid-al-mustafa` | Vision-extracted Ramadan 2026 sheet (islamiccentre.ie PDF); **adhan-only**, no jamaat printed | 18 Feb–19 Mar 2026 only (partial Feb/Mar files; `jummah_iqamah` 13:00 = first Jumu'ah prayer printed on sheet) |
 
-Rejected: Al-Mustafa Islamic Centre Blanchardstown (PDF-only, vision-deferred),
+Extractor for Al-Mustafa: `scripts/extract-ramadan-sheets-vision.py` (2026-12-29).
+
+Rejected:
 Dublin Abdulmecid (no live timetable), Dawateislami Faizan-e-Madinah (empty
 prayer page), Finglas Muslim Community (no official site/embed).

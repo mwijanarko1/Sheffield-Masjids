@@ -9851,6 +9851,66 @@
       "timezone": "Europe/London",
       "isHidden": false,
       "website": "https://hulljamemasjid.org/"
+    },
+    {
+      "id": "bournemouth-islamic-centre",
+      "name": "Bournemouth Islamic Centre & Central Mosque",
+      "address": "4 St Stephen's Road, Bournemouth BH2 6JJ, United Kingdom",
+      "lat": 50.7218726,
+      "lng": -1.8800433,
+      "slug": "bournemouth-islamic-centre",
+      "citySlug": "bournemouth",
+      "cityName": "Bournemouth",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "timezone": "Europe/London",
+      "isHidden": false,
+      "website": "https://www.biccm.org.uk"
+    },
+    {
+      "id": "nimfa-mosque-belfast",
+      "name": "NIMFA Mosque",
+      "address": "7 Rugby Road, Belfast BT7 1PS, United Kingdom",
+      "lat": 54.5833642,
+      "lng": -5.9303605,
+      "slug": "nimfa-mosque-belfast",
+      "citySlug": "belfast",
+      "cityName": "Belfast",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "timezone": "Europe/London",
+      "isHidden": false,
+      "website": "https://nimfa.co.uk"
+    },
+    {
+      "id": "jamia-masjid-al-mustafa",
+      "name": "Jamia Masjid Al-Mustafa",
+      "address": "8 Coolmine Industrial Estate, Blanchardstown, Dublin 15, Ireland",
+      "lat": 53.3842475,
+      "lng": -6.3997752,
+      "slug": "jamia-masjid-al-mustafa",
+      "citySlug": "dublin",
+      "cityName": "Dublin",
+      "countryCode": "IE",
+      "countryName": "Ireland",
+      "timezone": "Europe/Dublin",
+      "isHidden": false,
+      "website": "https://www.islamiccentre.ie"
+    },
+    {
+      "id": "waterford-muslim-society",
+      "name": "Waterford Muslim Society",
+      "address": "1 Viewmount Park, Farranshoneen, Waterford, X91 PNR4, Ireland",
+      "lat": 52.2441246,
+      "lng": -7.0781479,
+      "slug": "waterford-muslim-society",
+      "citySlug": "waterford",
+      "cityName": "Waterford",
+      "countryCode": "IE",
+      "countryName": "Ireland",
+      "timezone": "Europe/Dublin",
+      "isHidden": false,
+      "website": "https://mymasjidscreen.com/mosques/819"
     }
   ]
 }
