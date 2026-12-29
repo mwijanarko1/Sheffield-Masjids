@@ -1,0 +1,7 @@
+# Source
+
+Checked 29 December 2026. Official mosque https://icnl.ca/ and dated daily timetable https://icnl.ca/prayer-times. Full day panels at /prayer-times?day=2026-12-29, /prayer-times?day=2026-12-30, /prayer-times?day=2026-12-31 and /prayer-times?day=2027-01-01 through /prayer-times?day=2027-01-31 publish Gregorian date, Shurooq, and each prayer's adhan and iqamah. December includes only the four complete daily panels verified; January includes all 31 days. The mosque states that adhan follows ISNA method and Asr Hanafi, and that the mosque sets iqamah. No calculation or extrapolation by Masjidly. Data transcribed as local America/St_Johns 24-hour civil times.
+
+Friday daily HTML replaces Dhuhr with Jumu'ah khutbah (12:40) and iqamah (13:00). Friday Dhuhr adhan itself is taken from the mosque's official 2027 annual PDF (January page read visually, https://pub-94cfb17866e24d158175e3018c4b22a8.r2.dev/timetables/e65fe2d2-bd0b-46f8-bfcf-f6e7a96e8e32.pdf); the rest of the fields follow the live dated HTML, which differs by one minute in Fajr from the printed edition. The source PDF explicitly lists Friday 13:00 iqamah. January Jumu'ah at 13:00. Source PDF has no sunrise column; only days with sunrise directly observed on HTML panels included. 
+
+Address verified at https://icnl.ca/contact (10 Paton Street, St. John's, NL A1B 3E7). Coordinates are mosque-specific structured geo data from https://prayersconnect.com/mosques/12499039-islamic-center-of-new-foundland-st-johns-newfoundland-and-labrador-canada, matching address. 

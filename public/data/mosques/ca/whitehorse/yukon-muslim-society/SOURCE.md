@@ -1,0 +1,7 @@
+# Source
+
+Verified 29 December 2026. Yukon Muslim Society's official website https://yukonmuslims.com/home/ publishes its dated daily beginning times (not congregation times). The same site's installed Daily Prayer Time for Mosques plugin defines the public monthly timetable AJAX operation in https://yukonmuslims.com/wp-content/plugins/daily-prayer-time-for-mosques/Assets/js/dpt.js . The December response https://yukonmuslims.com/wp-admin/admin-ajax.php?action=get_monthly_timetable&month=12&display=all explicitly dates every row December 1–31, 2026. The 29 December row was cross-checked against all six times shown in the official home-page header: 8:51 am, 11:12 am, 2:03 pm, 2:54 pm, 4:53 pm, 6:23 pm. Local America/Whitehorse timezone (UTC−07 year round). Converted the published 12-hour strings to 24-hour only.
+
+The monthly response has unlabelled duplicate cells equal to every beginning time; because the official daily table shows only 'Begins', these are not confirmed congregation times. No iqamah or Jumu'ah values imported. January endpoint currently returns explicitly dated January 2026 only; do not relabel it as 2027 or extrapolate. Refresh when the official source publishes 2027. 
+
+Identity/address: https://yukonmuslims.com/about-us/ and https://yukonmuslims.com/plan-your-visit/ — 2178 2nd Avenue, Whitehorse, YT Y1A 5N6, Canada. Location: OpenStreetMap mosque building (way 1082829360), centre as reported by https://mapcarta.com/W1082829360 .
