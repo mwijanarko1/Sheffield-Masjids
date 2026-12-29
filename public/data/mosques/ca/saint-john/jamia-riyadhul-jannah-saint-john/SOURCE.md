@@ -1,0 +1,7 @@
+# Source
+
+Checked 29 December 2026. Official mosque https://jrjsj.ca/ embeds https://timing.athanplus.com/masjid/widgets/embed?theme=3&masjid_id=QL0MqnAZ&color=007d3a&header=no. The widget links to the official monthly tables https://timing.athanplus.com/masjid/widgets/monthly?theme=1&masjid_id=QL0MqnAZ (December 2026) and https://timing.athanplus.com/masjid/widgets/monthly?theme=1&masjid_id=QL0MqnAZ&action=next&date=2026-12-01 (January 2027). Explicit weekdays and dated month navigation confirm the years. Source rows converted to 24-hour local America/Moncton civil time. Daily source corroborates monthly adhan and congregational schedule on December 29 and its rolling dates (December 29 through January 4).
+
+The source's monthly iqamah table has dated changes; expanded into individual days, with entire iqamah row omitted when its published time is before that day's adhan (December 19–20 Fajr; January 31 Asr). Monthly Maghrib says Sunset but rolling widget gives exact Maghrib iqamah three minutes after adhan; only the explicit rolling dates carry numeric Maghrib iqamah, to avoid assuming an offset or using sunset as a fabricated exact time. Monthly schedule explicitly publishes Jumu'ah at 2:15 PM in both months. Future iqamahs subject to mosque updates.
+
+Address confirmed by both site and widget: 910 Fairville Blvd, Saint John, NB E2M 5T5. Coordinates from mosque-specific geo structured data at https://prayersconnect.com/mosques/12426688-jamia-riyadhul-jannah-saint-john-new-brunswick-canada, corroborating that exact address.

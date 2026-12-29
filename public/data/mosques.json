@@ -233,6 +233,21 @@
       "website": "https://centres.macnet.ca/alsalamcentre/"
     },
     {
+      "id": "dar-as-salam-mosque-charlottetown",
+      "slug": "dar-as-salam-mosque-charlottetown",
+      "name": "Dar As-Salam Mosque",
+      "address": "15 MacAleer Drive, Charlottetown, PE C1E 2A1, Canada",
+      "lat": 46.2789204,
+      "lng": -63.1373385,
+      "citySlug": "charlottetown",
+      "cityName": "Charlottetown",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "timezone": "America/Halifax",
+      "website": "https://muslimpei.com/",
+      "isHidden": false
+    },
+    {
       "id": "darul-hadith-edmonton",
       "name": "Darul-Hadith Edmonton",
       "address": "7708a Wagner Road NW",
@@ -321,6 +336,21 @@
       "timezone": "America/Toronto",
       "isHidden": false,
       "website": "https://cio-oic.com"
+    },
+    {
+      "id": "ummah-masjid-halifax",
+      "slug": "ummah-masjid-halifax",
+      "name": "Ummah Masjid & Community Centre",
+      "address": "2510 St Matthias St, Halifax, NS B3L 0A9, Canada",
+      "lat": 44.65058,
+      "lng": -63.5982,
+      "citySlug": "halifax",
+      "cityName": "Halifax",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "timezone": "America/Halifax",
+      "website": "https://www.ummahmasjid.ca/",
+      "isHidden": false
     },
     {
       "id": "kitchener-masjid",
@@ -488,6 +518,36 @@
       "website": "https://org.thebcma.com/richmond"
     },
     {
+      "id": "jamia-riyadhul-jannah-saint-john",
+      "slug": "jamia-riyadhul-jannah-saint-john",
+      "name": "Jamia Riyadhul Jannah Saint John",
+      "address": "910 Fairville Blvd, Saint John, NB E2M 5T5, Canada",
+      "lat": 45.24996,
+      "lng": -66.10274,
+      "citySlug": "saint-john",
+      "cityName": "Saint John",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "timezone": "America/Moncton",
+      "website": "https://jrjsj.ca/",
+      "isHidden": false
+    },
+    {
+      "id": "prairie-muslim-association",
+      "name": "Prairie Muslim Association",
+      "address": "3350 Fairlight Dr, Saskatoon, SK S7M 5H9, Canada",
+      "lat": 52.12729,
+      "lng": -106.72639,
+      "slug": "prairie-muslim-association",
+      "citySlug": "saskatoon",
+      "cityName": "Saskatoon",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "timezone": "America/Regina",
+      "isHidden": false,
+      "website": "https://saskatoonmosque.com/"
+    },
+    {
       "id": "islamic-foundation-toronto",
       "name": "Islamic Foundation of Toronto",
       "address": "441 Nugget Ave, Scarborough, ON M1S 5E1, Canada",
@@ -516,6 +576,21 @@
       "timezone": "America/Toronto",
       "isHidden": false,
       "website": "https://masjidomarfarooq.com/"
+    },
+    {
+      "id": "islamic-center-newfoundland-labrador",
+      "slug": "islamic-center-newfoundland-labrador",
+      "name": "Islamic Center of Newfoundland and Labrador",
+      "address": "10 Paton Street, St. John's, NL A1B 3E7, Canada",
+      "lat": 47.5661,
+      "lng": -52.73819,
+      "citySlug": "st-johns",
+      "cityName": "St. John's",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "timezone": "America/St_Johns",
+      "website": "https://icnl.ca/",
+      "isHidden": false
     },
     {
       "id": "masjid-ur-rahmah-surrey",
@@ -576,6 +651,36 @@
       "timezone": "America/Toronto",
       "isHidden": false,
       "website": "https://centres.macnet.ca/masjidtoronto/"
+    },
+    {
+      "id": "yukon-muslim-society",
+      "name": "Yukon Muslim Society (Whitehorse Mosque)",
+      "address": "2178 2nd Avenue, Whitehorse, YT Y1A 5N6, Canada",
+      "lat": 60.72464,
+      "lng": -135.05685,
+      "slug": "yukon-muslim-society",
+      "citySlug": "whitehorse",
+      "cityName": "Whitehorse",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "timezone": "America/Whitehorse",
+      "isHidden": false,
+      "website": "https://yukonmuslims.com/home/"
+    },
+    {
+      "id": "winnipeg-central-mosque",
+      "name": "Winnipeg Central Mosque",
+      "address": "715 Ellice Ave, Winnipeg, MB R3G 0B3, Canada",
+      "lat": 49.89333,
+      "lng": -97.16451,
+      "slug": "winnipeg-central-mosque",
+      "citySlug": "winnipeg",
+      "cityName": "Winnipeg",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "timezone": "America/Winnipeg",
+      "isHidden": false,
+      "website": "https://www.winnipegmosque.org/"
     },
     {
       "id": "geneva-central-mosque",

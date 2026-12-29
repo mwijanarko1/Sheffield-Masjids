@@ -1,0 +1,76 @@
+{
+  "month": "DECEMBER",
+  "prayer_times": [
+    {
+      "date": 28,
+      "fajr": "06:14",
+      "shurooq": "07:47",
+      "dhuhr": "12:03",
+      "asr": "14:33",
+      "maghrib": "16:18",
+      "isha": "17:52"
+    },
+    {
+      "date": 29,
+      "fajr": "06:15",
+      "shurooq": "07:48",
+      "dhuhr": "12:04",
+      "asr": "14:34",
+      "maghrib": "16:18",
+      "isha": "17:52"
+    },
+    {
+      "date": 30,
+      "fajr": "06:15",
+      "shurooq": "07:48",
+      "dhuhr": "12:04",
+      "asr": "14:35",
+      "maghrib": "16:19",
+      "isha": "17:53"
+    },
+    {
+      "date": 31,
+      "fajr": "06:15",
+      "shurooq": "07:48",
+      "dhuhr": "12:05",
+      "asr": "14:35",
+      "maghrib": "16:20",
+      "isha": "17:54"
+    }
+  ],
+  "iqamah_times": [
+    {
+      "date_range": "28",
+      "fajr": "06:45",
+      "dhuhr": "13:00",
+      "asr": "14:40",
+      "maghrib": "16:23",
+      "isha": "19:30"
+    },
+    {
+      "date_range": "29",
+      "fajr": "06:45",
+      "dhuhr": "13:00",
+      "asr": "14:40",
+      "maghrib": "16:23",
+      "isha": "19:30"
+    },
+    {
+      "date_range": "30",
+      "fajr": "06:45",
+      "dhuhr": "13:00",
+      "asr": "14:40",
+      "maghrib": "16:24",
+      "isha": "19:30"
+    },
+    {
+      "date_range": "31",
+      "fajr": "06:45",
+      "dhuhr": "13:00",
+      "asr": "14:40",
+      "maghrib": "16:25",
+      "isha": "19:30"
+    }
+  ],
+  "jummah_iqamah": ""
+}
