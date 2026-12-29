@@ -1,0 +1,11 @@
+# Islamic Society of Fargo Moorhead
+
+- Official mosque website: https://www.islamnd.org/
+- Official homepage loads a Masjidal prayer widget; the same provider’s legacy public monthly widget identifies this exact mosque, address and official domain. Legacy monthly HTML: https://timing.athanplus.com/masjid/widgets/monthly?theme=1&masjid_id=MA5ZQzdr&date=2027-01-01. The newer widget API returned 403 in this environment. Do not import Jan 6–31 while the legacy feed shows fixed iqamah times earlier than the corresponding adhan.
+- Exact-date timetable feed: https://masjidal.com/api/v1/time/range?masjid_id=MA5ZQzdr&masjid_detail=yes&from_date=2026-12-01&to_date=2027-01-31
+- Retrieved 2026-12-29. Dates are local Gregorian dates in America/Chicago. Separate source `salah` and `iqamah` arrays are matched by exact date; source time strings converted to 24-hour without recalculation.
+- Coverage: December 2026 (31 dates), January 2027 (5 dates).
+- The explicit JSON iqamah values are retained, including Maghrib, rather than the older HTML widget’s generic “Sunset” caption.
+- Jumu’ah as returned by the mosque’s provider.
+- Address-verified coordinates: US Census Geocoder, Public Address Ranges - Current benchmark; 601 28TH ST S, FARGO, ND, 58103.
+- Excluded dates with congregation before adhan: [('2027-01-06', ['maghrib']), ('2027-01-07', ['maghrib']), ('2027-01-08', ['maghrib']), ('2027-01-09', ['maghrib']), ('2027-01-10', ['maghrib']), ('2027-01-11', ['maghrib']), ('2027-01-12', ['maghrib']), ('2027-01-13', ['maghrib']), ('2027-01-14', ['maghrib']), ('2027-01-15', ['asr', 'maghrib']), ('2027-01-16', ['asr', 'maghrib']), ('2027-01-17', ['asr', 'maghrib']), ('2027-01-18', ['asr', 'maghrib']), ('2027-01-19', ['asr', 'maghrib']), ('2027-01-20', ['asr', 'maghrib']), ('2027-01-21', ['asr', 'maghrib']), ('2027-01-22', ['asr', 'maghrib']), ('2027-01-23', ['asr', 'maghrib']), ('2027-01-24', ['asr', 'maghrib', 'isha']), ('2027-01-25', ['asr', 'maghrib', 'isha']), ('2027-01-26', ['asr', 'maghrib', 'isha']), ('2027-01-27', ['asr', 'maghrib', 'isha']), ('2027-01-28', ['asr', 'maghrib', 'isha']), ('2027-01-29', ['asr', 'maghrib', 'isha']), ('2027-01-30', ['asr', 'maghrib', 'isha']), ('2027-01-31', ['asr', 'maghrib', 'isha'])].
