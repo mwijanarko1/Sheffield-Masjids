@@ -121,9 +121,9 @@ const FOOTER_BADGES = [
   { name: "SaaS Cubes", href: "https://saascubes.com", src: "https://saascubes.com/images/badges/badge-light.png", width: 175, height: 54 },
   { name: "Web Review", href: "https://web-review.com/go/masjidly.com", src: "https://web-review.com/badge.png", width: 200, height: 54 },
   { name: "TechTrendin", href: "https://www.techtrendin.com", src: "https://www.techtrendin.com/badges/featured-dark.png", width: 176, height: 53 },
-  { name: "Newly Startup", href: "https://newlystartup.com/", src: "https://newlystartup.com/wp-content/uploads/2026/11/newly-startup-rocket-mark.svg", width: 42, height: 42, dataLd: "42e234471ec8b25268f7e8577a5a91f3" },
+  { name: "Newly Startup", href: "https://newlystartup.com/", src: "https://newlystartup.com/wp-content/uploads/2026/11/newly-startup-rocket-mark.svg", width: 42, height: 42, dataLd: "e740c383c86ef9142aa95a3aecdee2b1" },
   { name: "SubmitBy", href: "https://submitby.ai/projects/7ab05f01-f60d-4315-831d-9291cf85772c", src: "https://submitby.ai/badges/chip-dark.svg", width: 128, height: 28, dataSubmitby: "8dba4b701f65f654e5bf78421d4140d35074824d9a433183ce5ae7e778cbf995" },
-  { name: "Post Your Build Ideas", href: "https://postyourbuildideas.com/launches/for/masjidly.com?ref=badge", src: "https://postyourbuildideas.com/badge/for/masjidly.com.svg?theme=dark", width: 258, height: 54 },
+  { name: "Post Your Build Ideas", href: "https://postyourbuildideas.com/launches/masjidly?ref=badge", src: "https://postyourbuildideas.com/badge/masjidly.svg?theme=dark", width: 258, height: 54 },
   { name: "Hype Star", href: "https://hypestar.org/?utm_source=supporter_badge&utm_medium=referral&utm_campaign=hype_star_badge", src: "https://hypestar.org/badges/support-hype-star-dark-v2.svg", width: 140, height: 24 },
   { name: "VibeToYou", href: "https://vibetoyou.com", src: "https://vibetoyou.com/images/badge-dark.svg", width: 186, height: 56 },
 ];
