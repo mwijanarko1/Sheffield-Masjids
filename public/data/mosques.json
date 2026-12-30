@@ -2387,6 +2387,21 @@
       "isHidden": false
     },
     {
+      "id": "dar-el-eman-islamic-center",
+      "name": "Dar El-Eman Islamic Center",
+      "address": "301 S Center St, Arlington, TX 76010, United States",
+      "lat": 32.73355,
+      "lng": -97.10872,
+      "slug": "dar-el-eman-islamic-center",
+      "citySlug": "arlington",
+      "cityName": "Arlington",
+      "countryCode": "US",
+      "countryName": "United States",
+      "timezone": "America/Chicago",
+      "isHidden": false,
+      "website": "https://dareleman.org/"
+    },
+    {
       "id": "dar-ul-isra",
       "name": "Dar Ul Isra Mosque",
       "address": "21-23 Wyverne Road, Cathays, Cardiff CF24 4BG, United Kingdom",
