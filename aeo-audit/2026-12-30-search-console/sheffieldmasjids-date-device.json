@@ -1,0 +1,3175 @@
+{
+ "rows": [
+  {
+   "keys": [
+    "2026-10-30",
+    "MOBILE"
+   ],
+   "clicks": 57,
+   "impressions": 519,
+   "ctr": 0.10982658959537572,
+   "position": 5.895953757225434
+  },
+  {
+   "keys": [
+    "2026-11-27",
+    "MOBILE"
+   ],
+   "clicks": 40,
+   "impressions": 320,
+   "ctr": 0.125,
+   "position": 5.509375
+  },
+  {
+   "keys": [
+    "2026-12-11",
+    "MOBILE"
+   ],
+   "clicks": 39,
+   "impressions": 4439,
+   "ctr": 0.00878576255913494,
+   "position": 8.891867537733724
+  },
+  {
+   "keys": [
+    "2026-11-06",
+    "MOBILE"
+   ],
+   "clicks": 35,
+   "impressions": 308,
+   "ctr": 0.11363636363636363,
+   "position": 5.298701298701299
+  },
+  {
+   "keys": [
+    "2026-12-25",
+    "MOBILE"
+   ],
+   "clicks": 34,
+   "impressions": 1294,
+   "ctr": 0.02627511591962906,
+   "position": 7.562596599690881
+  },
+  {
+   "keys": [
+    "2026-10-09",
+    "MOBILE"
+   ],
+   "clicks": 31,
+   "impressions": 566,
+   "ctr": 0.054770318021201414,
+   "position": 4.03886925795053
+  },
+  {
+   "keys": [
+    "2026-09-25",
+    "MOBILE"
+   ],
+   "clicks": 29,
+   "impressions": 466,
+   "ctr": 0.06223175965665236,
+   "position": 4.873390557939914
+  },
+  {
+   "keys": [
+    "2026-09-04",
+    "MOBILE"
+   ],
+   "clicks": 27,
+   "impressions": 444,
+   "ctr": 0.060810810810810814,
+   "position": 5.774774774774775
+  },
+  {
+   "keys": [
+    "2026-09-11",
+    "MOBILE"
+   ],
+   "clicks": 26,
+   "impressions": 435,
+   "ctr": 0.059770114942528735,
+   "position": 5.857471264367816
+  },
+  {
+   "keys": [
+    "2026-11-13",
+    "MOBILE"
+   ],
+   "clicks": 26,
+   "impressions": 395,
+   "ctr": 0.06582278481012659,
+   "position": 6.2126582278481015
+  },
+  {
+   "keys": [
+    "2026-09-18",
+    "MOBILE"
+   ],
+   "clicks": 24,
+   "impressions": 353,
+   "ctr": 0.0679886685552408,
+   "position": 5.682719546742209
+  },
+  {
+   "keys": [
+    "2026-10-23",
+    "MOBILE"
+   ],
+   "clicks": 24,
+   "impressions": 500,
+   "ctr": 0.048,
+   "position": 4.568
+  },
+  {
+   "keys": [
+    "2026-10-29",
+    "MOBILE"
+   ],
+   "clicks": 24,
+   "impressions": 215,
+   "ctr": 0.11162790697674418,
+   "position": 4.874418604651163
+  },
+  {
+   "keys": [
+    "2026-11-20",
+    "MOBILE"
+   ],
+   "clicks": 22,
+   "impressions": 289,
+   "ctr": 0.07612456747404844,
+   "position": 5.1280276816609
+  },
+  {
+   "keys": [
+    "2026-09-03",
+    "MOBILE"
+   ],
+   "clicks": 21,
+   "impressions": 229,
+   "ctr": 0.09170305676855896,
+   "position": 5.4803493449781655
+  },
+  {
+   "keys": [
+    "2026-10-02",
+    "MOBILE"
+   ],
+   "clicks": 21,
+   "impressions": 277,
+   "ctr": 0.07581227436823104,
+   "position": 4.140794223826715
+  },
+  {
+   "keys": [
+    "2026-11-04",
+    "MOBILE"
+   ],
+   "clicks": 21,
+   "impressions": 168,
+   "ctr": 0.125,
+   "position": 5.863095238095238
+  },
+  {
+   "keys": [
+    "2026-10-16",
+    "MOBILE"
+   ],
+   "clicks": 20,
+   "impressions": 343,
+   "ctr": 0.05830903790087463,
+   "position": 4.65597667638484
+  },
+  {
+   "keys": [
+    "2026-12-10",
+    "MOBILE"
+   ],
+   "clicks": 20,
+   "impressions": 3179,
+   "ctr": 0.0062912865681031774,
+   "position": 9.401698647373388
+  },
+  {
+   "keys": [
+    "2026-12-13",
+    "MOBILE"
+   ],
+   "clicks": 20,
+   "impressions": 2498,
+   "ctr": 0.008006405124099279,
+   "position": 9.188150520416333
+  },
+  {
+   "keys": [
+    "2026-12-03",
+    "MOBILE"
+   ],
+   "clicks": 18,
+   "impressions": 181,
+   "ctr": 0.09944751381215469,
+   "position": 6.2707182320441985
+  },
+  {
+   "keys": [
+    "2026-12-04",
+    "MOBILE"
+   ],
+   "clicks": 18,
+   "impressions": 390,
+   "ctr": 0.046153846153846156,
+   "position": 6.466666666666667
+  },
+  {
+   "keys": [
+    "2026-12-08",
+    "MOBILE"
+   ],
+   "clicks": 18,
+   "impressions": 2025,
+   "ctr": 0.008888888888888889,
+   "position": 9.217283950617285
+  },
+  {
+   "keys": [
+    "2026-09-05",
+    "MOBILE"
+   ],
+   "clicks": 17,
+   "impressions": 221,
+   "ctr": 0.07692307692307693,
+   "position": 4.9411764705882355
+  },
+  {
+   "keys": [
+    "2026-10-24",
+    "MOBILE"
+   ],
+   "clicks": 17,
+   "impressions": 345,
+   "ctr": 0.04927536231884058,
+   "position": 4.3304347826086955
+  },
+  {
+   "keys": [
+    "2026-11-03",
+    "MOBILE"
+   ],
+   "clicks": 17,
+   "impressions": 204,
+   "ctr": 0.08333333333333333,
+   "position": 5.995098039215686
+  },
+  {
+   "keys": [
+    "2026-12-21",
+    "MOBILE"
+   ],
+   "clicks": 17,
+   "impressions": 1054,
+   "ctr": 0.016129032258064516,
+   "position": 7.347248576850095
+  },
+  {
+   "keys": [
+    "2026-12-22",
+    "MOBILE"
+   ],
+   "clicks": 17,
+   "impressions": 1037,
+   "ctr": 0.01639344262295082,
+   "position": 7.342333654773385
+  },
+  {
+   "keys": [
+    "2026-09-07",
+    "MOBILE"
+   ],
+   "clicks": 16,
+   "impressions": 228,
+   "ctr": 0.07017543859649122,
+   "position": 7.364035087719298
+  },
+  {
+   "keys": [
+    "2026-09-22",
+    "MOBILE"
+   ],
+   "clicks": 16,
+   "impressions": 204,
+   "ctr": 0.0784313725490196,
+   "position": 5.205882352941177
+  },
+  {
+   "keys": [
+    "2026-10-03",
+    "MOBILE"
+   ],
+   "clicks": 16,
+   "impressions": 214,
+   "ctr": 0.07476635514018691,
+   "position": 5.663551401869159
+  },
+  {
+   "keys": [
+    "2026-10-31",
+    "MOBILE"
+   ],
+   "clicks": 16,
+   "impressions": 214,
+   "ctr": 0.07476635514018691,
+   "position": 4.785046728971963
+  },
+  {
+   "keys": [
+    "2026-11-07",
+    "MOBILE"
+   ],
+   "clicks": 16,
+   "impressions": 199,
+   "ctr": 0.08040201005025126,
+   "position": 6.050251256281407
+  },
+  {
+   "keys": [
+    "2026-12-07",
+    "MOBILE"
+   ],
+   "clicks": 16,
+   "impressions": 1728,
+   "ctr": 0.009259259259259259,
+   "position": 9.849537037037036
+  },
+  {
+   "keys": [
+    "2026-12-12",
+    "MOBILE"
+   ],
+   "clicks": 16,
+   "impressions": 3057,
+   "ctr": 0.005233889434085705,
+   "position": 8.869152764147858
+  },
+  {
+   "keys": [
+    "2026-12-14",
+    "MOBILE"
+   ],
+   "clicks": 16,
+   "impressions": 2602,
+   "ctr": 0.006149116064565719,
+   "position": 9.16564181398924
+  },
+  {
+   "keys": [
+    "2026-12-18",
+    "MOBILE"
+   ],
+   "clicks": 16,
+   "impressions": 1422,
+   "ctr": 0.011251758087201125,
+   "position": 7.858649789029536
+  },
+  {
+   "keys": [
+    "2026-09-14",
+    "MOBILE"
+   ],
+   "clicks": 15,
+   "impressions": 181,
+   "ctr": 0.08287292817679558,
+   "position": 6.276243093922652
+  },
+  {
+   "keys": [
+    "2026-09-23",
+    "MOBILE"
+   ],
+   "clicks": 15,
+   "impressions": 163,
+   "ctr": 0.09202453987730061,
+   "position": 3.7791411042944785
+  },
+  {
+   "keys": [
+    "2026-09-27",
+    "MOBILE"
+   ],
+   "clicks": 15,
+   "impressions": 270,
+   "ctr": 0.05555555555555555,
+   "position": 3.914814814814815
+  },
+  {
+   "keys": [
+    "2026-09-28",
+    "MOBILE"
+   ],
+   "clicks": 15,
+   "impressions": 281,
+   "ctr": 0.05338078291814947,
+   "position": 3.323843416370107
+  },
+  {
+   "keys": [
+    "2026-10-04",
+    "MOBILE"
+   ],
+   "clicks": 15,
+   "impressions": 220,
+   "ctr": 0.06818181818181818,
+   "position": 5.013636363636364
+  },
+  {
+   "keys": [
+    "2026-10-08",
+    "MOBILE"
+   ],
+   "clicks": 15,
+   "impressions": 286,
+   "ctr": 0.05244755244755245,
+   "position": 4.0874125874125875
+  },
+  {
+   "keys": [
+    "2026-12-19",
+    "MOBILE"
+   ],
+   "clicks": 15,
+   "impressions": 1235,
+   "ctr": 0.012145748987854251,
+   "position": 7.523886639676113
+  },
+  {
+   "keys": [
+    "2026-10-07",
+    "MOBILE"
+   ],
+   "clicks": 14,
+   "impressions": 223,
+   "ctr": 0.06278026905829596,
+   "position": 4.632286995515695
+  },
+  {
+   "keys": [
+    "2026-10-25",
+    "MOBILE"
+   ],
+   "clicks": 14,
+   "impressions": 384,
+   "ctr": 0.036458333333333336,
+   "position": 4.3671875
+  },
+  {
+   "keys": [
+    "2026-10-26",
+    "MOBILE"
+   ],
+   "clicks": 14,
+   "impressions": 266,
+   "ctr": 0.05263157894736842,
+   "position": 4.571428571428571
+  },
+  {
+   "keys": [
+    "2026-11-21",
+    "MOBILE"
+   ],
+   "clicks": 14,
+   "impressions": 178,
+   "ctr": 0.07865168539325842,
+   "position": 4.775280898876405
+  },
+  {
+   "keys": [
+    "2026-12-09",
+    "MOBILE"
+   ],
+   "clicks": 14,
+   "impressions": 3009,
+   "ctr": 0.004652708541043536,
+   "position": 9.807244931871054
+  },
+  {
+   "keys": [
+    "2026-12-23",
+    "MOBILE"
+   ],
+   "clicks": 14,
+   "impressions": 759,
+   "ctr": 0.01844532279314888,
+   "position": 7.761528326745718
+  },
+  {
+   "keys": [
+    "2026-09-06",
+    "MOBILE"
+   ],
+   "clicks": 13,
+   "impressions": 188,
+   "ctr": 0.06914893617021277,
+   "position": 5.9361702127659575
+  },
+  {
+   "keys": [
+    "2026-09-12",
+    "MOBILE"
+   ],
+   "clicks": 13,
+   "impressions": 265,
+   "ctr": 0.04905660377358491,
+   "position": 5.022641509433963
+  },
+  {
+   "keys": [
+    "2026-09-15",
+    "MOBILE"
+   ],
+   "clicks": 13,
+   "impressions": 158,
+   "ctr": 0.08227848101265822,
+   "position": 4.772151898734178
+  },
+  {
+   "keys": [
+    "2026-09-17",
+    "MOBILE"
+   ],
+   "clicks": 13,
+   "impressions": 173,
+   "ctr": 0.07514450867052024,
+   "position": 5.508670520231214
+  },
+  {
+   "keys": [
+    "2026-09-24",
+    "MOBILE"
+   ],
+   "clicks": 13,
+   "impressions": 275,
+   "ctr": 0.04727272727272727,
+   "position": 4.596363636363636
+  },
+  {
+   "keys": [
+    "2026-10-01",
+    "MOBILE"
+   ],
+   "clicks": 13,
+   "impressions": 219,
+   "ctr": 0.0593607305936073,
+   "position": 3.9406392694063928
+  },
+  {
+   "keys": [
+    "2026-10-10",
+    "MOBILE"
+   ],
+   "clicks": 13,
+   "impressions": 280,
+   "ctr": 0.04642857142857143,
+   "position": 2.992857142857143
+  },
+  {
+   "keys": [
+    "2026-10-13",
+    "MOBILE"
+   ],
+   "clicks": 13,
+   "impressions": 254,
+   "ctr": 0.051181102362204724,
+   "position": 4.031496062992126
+  },
+  {
+   "keys": [
+    "2026-10-22",
+    "MOBILE"
+   ],
+   "clicks": 13,
+   "impressions": 206,
+   "ctr": 0.06310679611650485,
+   "position": 4.626213592233009
+  },
+  {
+   "keys": [
+    "2026-10-27",
+    "MOBILE"
+   ],
+   "clicks": 13,
+   "impressions": 217,
+   "ctr": 0.059907834101382486,
+   "position": 4.5852534562211975
+  },
+  {
+   "keys": [
+    "2026-11-02",
+    "MOBILE"
+   ],
+   "clicks": 13,
+   "impressions": 167,
+   "ctr": 0.07784431137724551,
+   "position": 5.712574850299402
+  },
+  {
+   "keys": [
+    "2026-11-05",
+    "MOBILE"
+   ],
+   "clicks": 13,
+   "impressions": 131,
+   "ctr": 0.09923664122137404,
+   "position": 5.66412213740458
+  },
+  {
+   "keys": [
+    "2026-11-09",
+    "MOBILE"
+   ],
+   "clicks": 13,
+   "impressions": 163,
+   "ctr": 0.07975460122699386,
+   "position": 5.846625766871166
+  },
+  {
+   "keys": [
+    "2026-11-10",
+    "MOBILE"
+   ],
+   "clicks": 13,
+   "impressions": 152,
+   "ctr": 0.08552631578947369,
+   "position": 5.993421052631579
+  },
+  {
+   "keys": [
+    "2026-11-26",
+    "MOBILE"
+   ],
+   "clicks": 13,
+   "impressions": 164,
+   "ctr": 0.07926829268292683,
+   "position": 5.7073170731707314
+  },
+  {
+   "keys": [
+    "2026-09-13",
+    "MOBILE"
+   ],
+   "clicks": 12,
+   "impressions": 342,
+   "ctr": 0.03508771929824561,
+   "position": 4.994152046783626
+  },
+  {
+   "keys": [
+    "2026-09-26",
+    "MOBILE"
+   ],
+   "clicks": 12,
+   "impressions": 224,
+   "ctr": 0.05357142857142857,
+   "position": 4.941964285714286
+  },
+  {
+   "keys": [
+    "2026-10-11",
+    "MOBILE"
+   ],
+   "clicks": 12,
+   "impressions": 184,
+   "ctr": 0.06521739130434782,
+   "position": 3.6793478260869565
+  },
+  {
+   "keys": [
+    "2026-10-18",
+    "MOBILE"
+   ],
+   "clicks": 12,
+   "impressions": 241,
+   "ctr": 0.04979253112033195,
+   "position": 5.253112033195021
+  },
+  {
+   "keys": [
+    "2026-10-19",
+    "MOBILE"
+   ],
+   "clicks": 12,
+   "impressions": 263,
+   "ctr": 0.045627376425855515,
+   "position": 4.813688212927756
+  },
+  {
+   "keys": [
+    "2026-11-08",
+    "MOBILE"
+   ],
+   "clicks": 12,
+   "impressions": 189,
+   "ctr": 0.06349206349206349,
+   "position": 7.08994708994709
+  },
+  {
+   "keys": [
+    "2026-11-11",
+    "MOBILE"
+   ],
+   "clicks": 12,
+   "impressions": 147,
+   "ctr": 0.08163265306122448,
+   "position": 7.4353741496598635
+  },
+  {
+   "keys": [
+    "2026-11-14",
+    "MOBILE"
+   ],
+   "clicks": 12,
+   "impressions": 182,
+   "ctr": 0.06593406593406594,
+   "position": 5.406593406593407
+  },
+  {
+   "keys": [
+    "2026-12-06",
+    "MOBILE"
+   ],
+   "clicks": 12,
+   "impressions": 1269,
+   "ctr": 0.009456264775413711,
+   "position": 11.85973207249803
+  },
+  {
+   "keys": [
+    "2026-10-06",
+    "MOBILE"
+   ],
+   "clicks": 11,
+   "impressions": 160,
+   "ctr": 0.06875,
+   "position": 5.4625
+  },
+  {
+   "keys": [
+    "2026-10-12",
+    "MOBILE"
+   ],
+   "clicks": 11,
+   "impressions": 225,
+   "ctr": 0.04888888888888889,
+   "position": 4.826666666666666
+  },
+  {
+   "keys": [
+    "2026-12-24",
+    "MOBILE"
+   ],
+   "clicks": 11,
+   "impressions": 583,
+   "ctr": 0.018867924528301886,
+   "position": 7.898799313893654
+  },
+  {
+   "keys": [
+    "2026-09-08",
+    "MOBILE"
+   ],
+   "clicks": 10,
+   "impressions": 210,
+   "ctr": 0.047619047619047616,
+   "position": 6.642857142857143
+  },
+  {
+   "keys": [
+    "2026-09-19",
+    "MOBILE"
+   ],
+   "clicks": 10,
+   "impressions": 198,
+   "ctr": 0.050505050505050504,
+   "position": 5.732323232323233
+  },
+  {
+   "keys": [
+    "2026-10-05",
+    "MOBILE"
+   ],
+   "clicks": 10,
+   "impressions": 191,
+   "ctr": 0.05235602094240838,
+   "position": 6.0942408376963355
+  },
+  {
+   "keys": [
+    "2026-11-19",
+    "MOBILE"
+   ],
+   "clicks": 10,
+   "impressions": 231,
+   "ctr": 0.04329004329004329,
+   "position": 5.086580086580087
+  },
+  {
+   "keys": [
+    "2026-12-01",
+    "MOBILE"
+   ],
+   "clicks": 10,
+   "impressions": 193,
+   "ctr": 0.05181347150259067,
+   "position": 8.756476683937823
+  },
+  {
+   "keys": [
+    "2026-12-02",
+    "MOBILE"
+   ],
+   "clicks": 10,
+   "impressions": 205,
+   "ctr": 0.04878048780487805,
+   "position": 7.0390243902439025
+  },
+  {
+   "keys": [
+    "2026-12-15",
+    "MOBILE"
+   ],
+   "clicks": 10,
+   "impressions": 953,
+   "ctr": 0.01049317943336831,
+   "position": 8.72507869884575
+  },
+  {
+   "keys": [
+    "2026-12-26",
+    "MOBILE"
+   ],
+   "clicks": 10,
+   "impressions": 411,
+   "ctr": 0.024330900243309004,
+   "position": 7.4939172749391725
+  },
+  {
+   "keys": [
+    "2026-09-09",
+    "MOBILE"
+   ],
+   "clicks": 9,
+   "impressions": 156,
+   "ctr": 0.057692307692307696,
+   "position": 7.243589743589744
+  },
+  {
+   "keys": [
+    "2026-09-16",
+    "MOBILE"
+   ],
+   "clicks": 9,
+   "impressions": 137,
+   "ctr": 0.06569343065693431,
+   "position": 5.8321167883211675
+  },
+  {
+   "keys": [
+    "2026-09-20",
+    "MOBILE"
+   ],
+   "clicks": 9,
+   "impressions": 196,
+   "ctr": 0.04591836734693878,
+   "position": 6.1938775510204085
+  },
+  {
+   "keys": [
+    "2026-09-30",
+    "MOBILE"
+   ],
+   "clicks": 9,
+   "impressions": 217,
+   "ctr": 0.041474654377880185,
+   "position": 4.576036866359447
+  },
+  {
+   "keys": [
+    "2026-10-15",
+    "MOBILE"
+   ],
+   "clicks": 9,
+   "impressions": 168,
+   "ctr": 0.05357142857142857,
+   "position": 6.982142857142857
+  },
+  {
+   "keys": [
+    "2026-10-20",
+    "MOBILE"
+   ],
+   "clicks": 9,
+   "impressions": 147,
+   "ctr": 0.061224489795918366,
+   "position": 4.802721088435375
+  },
+  {
+   "keys": [
+    "2026-10-28",
+    "MOBILE"
+   ],
+   "clicks": 9,
+   "impressions": 150,
+   "ctr": 0.06,
+   "position": 6.033333333333333
+  },
+  {
+   "keys": [
+    "2026-11-15",
+    "MOBILE"
+   ],
+   "clicks": 9,
+   "impressions": 161,
+   "ctr": 0.055900621118012424,
+   "position": 6.22360248447205
+  },
+  {
+   "keys": [
+    "2026-11-23",
+    "MOBILE"
+   ],
+   "clicks": 9,
+   "impressions": 130,
+   "ctr": 0.06923076923076923,
+   "position": 6.1923076923076925
+  },
+  {
+   "keys": [
+    "2026-12-20",
+    "MOBILE"
+   ],
+   "clicks": 9,
+   "impressions": 1134,
+   "ctr": 0.007936507936507936,
+   "position": 7.494708994708994
+  },
+  {
+   "keys": [
+    "2026-12-27",
+    "MOBILE"
+   ],
+   "clicks": 9,
+   "impressions": 398,
+   "ctr": 0.022613065326633167,
+   "position": 7.432160804020101
+  },
+  {
+   "keys": [
+    "2026-09-10",
+    "MOBILE"
+   ],
+   "clicks": 8,
+   "impressions": 201,
+   "ctr": 0.03980099502487562,
+   "position": 7
+  },
+  {
+   "keys": [
+    "2026-10-21",
+    "MOBILE"
+   ],
+   "clicks": 8,
+   "impressions": 156,
+   "ctr": 0.05128205128205128,
+   "position": 5.551282051282051
+  },
+  {
+   "keys": [
+    "2026-11-01",
+    "MOBILE"
+   ],
+   "clicks": 8,
+   "impressions": 116,
+   "ctr": 0.06896551724137931,
+   "position": 5.75
+  },
+  {
+   "keys": [
+    "2026-11-12",
+    "MOBILE"
+   ],
+   "clicks": 8,
+   "impressions": 182,
+   "ctr": 0.04395604395604396,
+   "position": 6.065934065934066
+  },
+  {
+   "keys": [
+    "2026-11-28",
+    "MOBILE"
+   ],
+   "clicks": 8,
+   "impressions": 176,
+   "ctr": 0.045454545454545456,
+   "position": 8
+  },
+  {
+   "keys": [
+    "2026-11-29",
+    "MOBILE"
+   ],
+   "clicks": 8,
+   "impressions": 246,
+   "ctr": 0.032520325203252036,
+   "position": 10.902439024390244
+  },
+  {
+   "keys": [
+    "2026-11-30",
+    "MOBILE"
+   ],
+   "clicks": 8,
+   "impressions": 197,
+   "ctr": 0.04060913705583756,
+   "position": 11.959390862944163
+  },
+  {
+   "keys": [
+    "2026-12-17",
+    "MOBILE"
+   ],
+   "clicks": 8,
+   "impressions": 789,
+   "ctr": 0.010139416983523447,
+   "position": 8.474017743979722
+  },
+  {
+   "keys": [
+    "2026-09-29",
+    "MOBILE"
+   ],
+   "clicks": 7,
+   "impressions": 202,
+   "ctr": 0.034653465346534656,
+   "position": 4.262376237623762
+  },
+  {
+   "keys": [
+    "2026-10-17",
+    "MOBILE"
+   ],
+   "clicks": 7,
+   "impressions": 358,
+   "ctr": 0.019553072625698324,
+   "position": 4.016759776536313
+  },
+  {
+   "keys": [
+    "2026-11-17",
+    "MOBILE"
+   ],
+   "clicks": 7,
+   "impressions": 158,
+   "ctr": 0.04430379746835443,
+   "position": 5.651898734177215
+  },
+  {
+   "keys": [
+    "2026-11-22",
+    "MOBILE"
+   ],
+   "clicks": 7,
+   "impressions": 127,
+   "ctr": 0.05511811023622047,
+   "position": 5.68503937007874
+  },
+  {
+   "keys": [
+    "2026-09-21",
+    "MOBILE"
+   ],
+   "clicks": 6,
+   "impressions": 173,
+   "ctr": 0.03468208092485549,
+   "position": 6.167630057803469
+  },
+  {
+   "keys": [
+    "2026-10-14",
+    "MOBILE"
+   ],
+   "clicks": 6,
+   "impressions": 173,
+   "ctr": 0.03468208092485549,
+   "position": 8
+  },
+  {
+   "keys": [
+    "2026-11-18",
+    "MOBILE"
+   ],
+   "clicks": 6,
+   "impressions": 163,
+   "ctr": 0.03680981595092025,
+   "position": 6.368098159509202
+  },
+  {
+   "keys": [
+    "2026-11-24",
+    "MOBILE"
+   ],
+   "clicks": 6,
+   "impressions": 152,
+   "ctr": 0.039473684210526314,
+   "position": 5.9868421052631575
+  },
+  {
+   "keys": [
+    "2026-11-25",
+    "MOBILE"
+   ],
+   "clicks": 6,
+   "impressions": 124,
+   "ctr": 0.04838709677419355,
+   "position": 8
+  },
+  {
+   "keys": [
+    "2026-12-05",
+    "MOBILE"
+   ],
+   "clicks": 6,
+   "impressions": 479,
+   "ctr": 0.012526096033402923,
+   "position": 10.434237995824635
+  },
+  {
+   "keys": [
+    "2026-12-16",
+    "MOBILE"
+   ],
+   "clicks": 6,
+   "impressions": 745,
+   "ctr": 0.008053691275167786,
+   "position": 8.714093959731542
+  },
+  {
+   "keys": [
+    "2026-11-16",
+    "MOBILE"
+   ],
+   "clicks": 5,
+   "impressions": 145,
+   "ctr": 0.034482758620689655,
+   "position": 5.558620689655172
+  },
+  {
+   "keys": [
+    "2026-09-06",
+    "DESKTOP"
+   ],
+   "clicks": 3,
+   "impressions": 90,
+   "ctr": 0.03333333333333333,
+   "position": 24.555555555555557
+  },
+  {
+   "keys": [
+    "2026-10-26",
+    "DESKTOP"
+   ],
+   "clicks": 3,
+   "impressions": 135,
+   "ctr": 0.022222222222222223,
+   "position": 30.637037037037036
+  },
+  {
+   "keys": [
+    "2026-10-30",
+    "DESKTOP"
+   ],
+   "clicks": 3,
+   "impressions": 58,
+   "ctr": 0.05172413793103448,
+   "position": 8.206896551724139
+  },
+  {
+   "keys": [
+    "2026-11-25",
+    "DESKTOP"
+   ],
+   "clicks": 3,
+   "impressions": 130,
+   "ctr": 0.023076923076923078,
+   "position": 38.292307692307695
+  },
+  {
+   "keys": [
+    "2026-12-14",
+    "DESKTOP"
+   ],
+   "clicks": 3,
+   "impressions": 606,
+   "ctr": 0.0049504950495049506,
+   "position": 17.453795379537954
+  },
+  {
+   "keys": [
+    "2026-12-25",
+    "DESKTOP"
+   ],
+   "clicks": 3,
+   "impressions": 79,
+   "ctr": 0.0379746835443038,
+   "position": 9.291139240506329
+  },
+  {
+   "keys": [
+    "2026-12-28",
+    "MOBILE"
+   ],
+   "clicks": 3,
+   "impressions": 306,
+   "ctr": 0.00980392156862745,
+   "position": 7.5
+  },
+  {
+   "keys": [
+    "2026-09-04",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 151,
+   "ctr": 0.013245033112582781,
+   "position": 23.410596026490065
+  },
+  {
+   "keys": [
+    "2026-09-08",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 119,
+   "ctr": 0.01680672268907563,
+   "position": 29.6218487394958
+  },
+  {
+   "keys": [
+    "2026-09-11",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 156,
+   "ctr": 0.01282051282051282,
+   "position": 24.192307692307693
+  },
+  {
+   "keys": [
+    "2026-09-17",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 73,
+   "ctr": 0.0273972602739726,
+   "position": 21.15068493150685
+  },
+  {
+   "keys": [
+    "2026-09-20",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 124,
+   "ctr": 0.016129032258064516,
+   "position": 25.258064516129032
+  },
+  {
+   "keys": [
+    "2026-10-02",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 60,
+   "ctr": 0.03333333333333333,
+   "position": 31.05
+  },
+  {
+   "keys": [
+    "2026-10-09",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 66,
+   "ctr": 0.030303030303030304,
+   "position": 15.772727272727273
+  },
+  {
+   "keys": [
+    "2026-10-13",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 119,
+   "ctr": 0.01680672268907563,
+   "position": 33.621848739495796
+  },
+  {
+   "keys": [
+    "2026-10-28",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 78,
+   "ctr": 0.02564102564102564,
+   "position": 20.256410256410255
+  },
+  {
+   "keys": [
+    "2026-11-01",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 54,
+   "ctr": 0.037037037037037035,
+   "position": 19.814814814814813
+  },
+  {
+   "keys": [
+    "2026-11-05",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 42,
+   "ctr": 0.047619047619047616,
+   "position": 16.30952380952381
+  },
+  {
+   "keys": [
+    "2026-11-06",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 75,
+   "ctr": 0.02666666666666667,
+   "position": 19.92
+  },
+  {
+   "keys": [
+    "2026-11-14",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 40,
+   "ctr": 0.05,
+   "position": 20.1
+  },
+  {
+   "keys": [
+    "2026-11-26",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 160,
+   "ctr": 0.0125,
+   "position": 37.60625
+  },
+  {
+   "keys": [
+    "2026-12-11",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 847,
+   "ctr": 0.0023612750885478157,
+   "position": 17.105076741440378
+  },
+  {
+   "keys": [
+    "2026-12-12",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 789,
+   "ctr": 0.0025348542458808617,
+   "position": 17.892268694550065
+  },
+  {
+   "keys": [
+    "2026-12-21",
+    "DESKTOP"
+   ],
+   "clicks": 2,
+   "impressions": 156,
+   "ctr": 0.01282051282051282,
+   "position": 11.288461538461538
+  },
+  {
+   "keys": [
+    "2026-09-07",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 135,
+   "ctr": 0.007407407407407408,
+   "position": 29.555555555555557
+  },
+  {
+   "keys": [
+    "2026-09-09",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 102,
+   "ctr": 0.00980392156862745,
+   "position": 35.254901960784316
+  },
+  {
+   "keys": [
+    "2026-09-14",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 70,
+   "ctr": 0.014285714285714285,
+   "position": 28.814285714285713
+  },
+  {
+   "keys": [
+    "2026-09-15",
+    "TABLET"
+   ],
+   "clicks": 1,
+   "impressions": 1,
+   "ctr": 1,
+   "position": 2
+  },
+  {
+   "keys": [
+    "2026-09-18",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 108,
+   "ctr": 0.009259259259259259,
+   "position": 25.5
+  },
+  {
+   "keys": [
+    "2026-09-22",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 133,
+   "ctr": 0.007518796992481203,
+   "position": 20.353383458646615
+  },
+  {
+   "keys": [
+    "2026-09-25",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 54,
+   "ctr": 0.018518518518518517,
+   "position": 11.277777777777779
+  },
+  {
+   "keys": [
+    "2026-09-25",
+    "TABLET"
+   ],
+   "clicks": 1,
+   "impressions": 7,
+   "ctr": 0.14285714285714285,
+   "position": 5.285714285714286
+  },
+  {
+   "keys": [
+    "2026-09-26",
+    "TABLET"
+   ],
+   "clicks": 1,
+   "impressions": 2,
+   "ctr": 0.5,
+   "position": 1
+  },
+  {
+   "keys": [
+    "2026-09-27",
+    "TABLET"
+   ],
+   "clicks": 1,
+   "impressions": 2,
+   "ctr": 0.5,
+   "position": 1
+  },
+  {
+   "keys": [
+    "2026-10-08",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 113,
+   "ctr": 0.008849557522123894,
+   "position": 28.23008849557522
+  },
+  {
+   "keys": [
+    "2026-10-11",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 93,
+   "ctr": 0.010752688172043012,
+   "position": 31.35483870967742
+  },
+  {
+   "keys": [
+    "2026-10-14",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 168,
+   "ctr": 0.005952380952380952,
+   "position": 35.26190476190476
+  },
+  {
+   "keys": [
+    "2026-10-15",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 151,
+   "ctr": 0.006622516556291391,
+   "position": 37.86092715231788
+  },
+  {
+   "keys": [
+    "2026-10-18",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 186,
+   "ctr": 0.005376344086021506,
+   "position": 26.870967741935484
+  },
+  {
+   "keys": [
+    "2026-10-21",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 145,
+   "ctr": 0.006896551724137931,
+   "position": 35.46206896551724
+  },
+  {
+   "keys": [
+    "2026-10-22",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 109,
+   "ctr": 0.009174311926605505,
+   "position": 34.06422018348624
+  },
+  {
+   "keys": [
+    "2026-10-23",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 148,
+   "ctr": 0.006756756756756757,
+   "position": 22.39864864864865
+  },
+  {
+   "keys": [
+    "2026-10-25",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 184,
+   "ctr": 0.005434782608695652,
+   "position": 32.244565217391305
+  },
+  {
+   "keys": [
+    "2026-10-29",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 53,
+   "ctr": 0.018867924528301886,
+   "position": 22.60377358490566
+  },
+  {
+   "keys": [
+    "2026-11-02",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 91,
+   "ctr": 0.01098901098901099,
+   "position": 12.32967032967033
+  },
+  {
+   "keys": [
+    "2026-11-04",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 56,
+   "ctr": 0.017857142857142856,
+   "position": 21.482142857142858
+  },
+  {
+   "keys": [
+    "2026-11-07",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 56,
+   "ctr": 0.017857142857142856,
+   "position": 22.285714285714285
+  },
+  {
+   "keys": [
+    "2026-11-08",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 56,
+   "ctr": 0.017857142857142856,
+   "position": 20.839285714285715
+  },
+  {
+   "keys": [
+    "2026-11-12",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 59,
+   "ctr": 0.01694915254237288,
+   "position": 22.152542372881356
+  },
+  {
+   "keys": [
+    "2026-11-13",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 94,
+   "ctr": 0.010638297872340425,
+   "position": 17.170212765957448
+  },
+  {
+   "keys": [
+    "2026-11-18",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 76,
+   "ctr": 0.013157894736842105,
+   "position": 25.092105263157894
+  },
+  {
+   "keys": [
+    "2026-11-19",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 97,
+   "ctr": 0.010309278350515464,
+   "position": 35.608247422680414
+  },
+  {
+   "keys": [
+    "2026-11-20",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 133,
+   "ctr": 0.007518796992481203,
+   "position": 37.26315789473684
+  },
+  {
+   "keys": [
+    "2026-11-24",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 139,
+   "ctr": 0.007194244604316547,
+   "position": 31.381294964028775
+  },
+  {
+   "keys": [
+    "2026-11-27",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 85,
+   "ctr": 0.011764705882352941,
+   "position": 38.68235294117647
+  },
+  {
+   "keys": [
+    "2026-11-30",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 137,
+   "ctr": 0.0072992700729927005,
+   "position": 35.86131386861314
+  },
+  {
+   "keys": [
+    "2026-12-02",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 104,
+   "ctr": 0.009615384615384616,
+   "position": 31.71153846153846
+  },
+  {
+   "keys": [
+    "2026-12-07",
+    "TABLET"
+   ],
+   "clicks": 1,
+   "impressions": 22,
+   "ctr": 0.045454545454545456,
+   "position": 7.818181818181818
+  },
+  {
+   "keys": [
+    "2026-12-10",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 781,
+   "ctr": 0.0012804097311139564,
+   "position": 17.747759282970552
+  },
+  {
+   "keys": [
+    "2026-12-12",
+    "TABLET"
+   ],
+   "clicks": 1,
+   "impressions": 33,
+   "ctr": 0.030303030303030304,
+   "position": 7.878787878787879
+  },
+  {
+   "keys": [
+    "2026-12-13",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 702,
+   "ctr": 0.0014245014245014246,
+   "position": 19.54985754985755
+  },
+  {
+   "keys": [
+    "2026-12-17",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 208,
+   "ctr": 0.004807692307692308,
+   "position": 20.221153846153847
+  },
+  {
+   "keys": [
+    "2026-12-20",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 131,
+   "ctr": 0.007633587786259542,
+   "position": 15.541984732824428
+  },
+  {
+   "keys": [
+    "2026-12-25",
+    "TABLET"
+   ],
+   "clicks": 1,
+   "impressions": 8,
+   "ctr": 0.125,
+   "position": 5.5
+  },
+  {
+   "keys": [
+    "2026-12-28",
+    "DESKTOP"
+   ],
+   "clicks": 1,
+   "impressions": 49,
+   "ctr": 0.02040816326530612,
+   "position": 8.816326530612244
+  },
+  {
+   "keys": [
+    "2026-09-03",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 136,
+   "ctr": 0,
+   "position": 32.330882352941174
+  },
+  {
+   "keys": [
+    "2026-09-04",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 4.5
+  },
+  {
+   "keys": [
+    "2026-09-05",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 63,
+   "ctr": 0,
+   "position": 33.26984126984127
+  },
+  {
+   "keys": [
+    "2026-09-05",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 3.5
+  },
+  {
+   "keys": [
+    "2026-09-08",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "keys": [
+    "2026-09-09",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "keys": [
+    "2026-09-10",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 76,
+   "ctr": 0,
+   "position": 32.30263157894737
+  },
+  {
+   "keys": [
+    "2026-09-10",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "2026-09-11",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 10.5
+  },
+  {
+   "keys": [
+    "2026-09-12",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 131,
+   "ctr": 0,
+   "position": 32.18320610687023
+  },
+  {
+   "keys": [
+    "2026-09-12",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 6.5
+  },
+  {
+   "keys": [
+    "2026-09-13",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 157,
+   "ctr": 0,
+   "position": 26.38216560509554
+  },
+  {
+   "keys": [
+    "2026-09-13",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "keys": [
+    "2026-09-15",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 90,
+   "ctr": 0,
+   "position": 29.72222222222222
+  },
+  {
+   "keys": [
+    "2026-09-16",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 85,
+   "ctr": 0,
+   "position": 37.1764705882353
+  },
+  {
+   "keys": [
+    "2026-09-16",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 4
+  },
+  {
+   "keys": [
+    "2026-09-19",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 131,
+   "ctr": 0,
+   "position": 25.519083969465647
+  },
+  {
+   "keys": [
+    "2026-09-19",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 4.333333333333334
+  },
+  {
+   "keys": [
+    "2026-09-20",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "keys": [
+    "2026-09-21",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 63,
+   "ctr": 0,
+   "position": 23.3015873015873
+  },
+  {
+   "keys": [
+    "2026-09-23",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 54,
+   "ctr": 0,
+   "position": 28.40740740740741
+  },
+  {
+   "keys": [
+    "2026-09-24",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 107,
+   "ctr": 0,
+   "position": 27.457943925233646
+  },
+  {
+   "keys": [
+    "2026-09-24",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "keys": [
+    "2026-09-26",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 39,
+   "ctr": 0,
+   "position": 27.128205128205128
+  },
+  {
+   "keys": [
+    "2026-09-27",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 52,
+   "ctr": 0,
+   "position": 20.25
+  },
+  {
+   "keys": [
+    "2026-09-28",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 47,
+   "ctr": 0,
+   "position": 10.553191489361701
+  },
+  {
+   "keys": [
+    "2026-09-28",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "keys": [
+    "2026-09-29",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 23,
+   "ctr": 0,
+   "position": 17.652173913043477
+  },
+  {
+   "keys": [
+    "2026-09-29",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
+    "2026-09-30",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 43,
+   "ctr": 0,
+   "position": 33.46511627906977
+  },
+  {
+   "keys": [
+    "2026-10-01",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 37,
+   "ctr": 0,
+   "position": 14.567567567567568
+  },
+  {
+   "keys": [
+    "2026-10-01",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 7,
+   "ctr": 0,
+   "position": 9.428571428571429
+  },
+  {
+   "keys": [
+    "2026-10-03",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 61,
+   "ctr": 0,
+   "position": 33.52459016393443
+  },
+  {
+   "keys": [
+    "2026-10-04",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 75,
+   "ctr": 0,
+   "position": 32.8
+  },
+  {
+   "keys": [
+    "2026-10-04",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "keys": [
+    "2026-10-05",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 290,
+   "ctr": 0,
+   "position": 31.93103448275862
+  },
+  {
+   "keys": [
+    "2026-10-05",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 4.666666666666666
+  },
+  {
+   "keys": [
+    "2026-10-06",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 305,
+   "ctr": 0,
+   "position": 29.00655737704918
+  },
+  {
+   "keys": [
+    "2026-10-07",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 250,
+   "ctr": 0,
+   "position": 30.048
+  },
+  {
+   "keys": [
+    "2026-10-07",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 2
+  },
+  {
+   "keys": [
+    "2026-10-08",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 2
+  },
+  {
+   "keys": [
+    "2026-10-09",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "keys": [
+    "2026-10-10",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 51,
+   "ctr": 0,
+   "position": 19.745098039215687
+  },
+  {
+   "keys": [
+    "2026-10-12",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 95,
+   "ctr": 0,
+   "position": 16.957894736842107
+  },
+  {
+   "keys": [
+    "2026-10-16",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 147,
+   "ctr": 0,
+   "position": 42.197278911564624
+  },
+  {
+   "keys": [
+    "2026-10-16",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "2026-10-17",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 127,
+   "ctr": 0,
+   "position": 40.90551181102362
+  },
+  {
+   "keys": [
+    "2026-10-18",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "keys": [
+    "2026-10-19",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 239,
+   "ctr": 0,
+   "position": 29.16317991631799
+  },
+  {
+   "keys": [
+    "2026-10-19",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "keys": [
+    "2026-10-20",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 185,
+   "ctr": 0,
+   "position": 27.7027027027027
+  },
+  {
+   "keys": [
+    "2026-10-20",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 2
+  },
+  {
+   "keys": [
+    "2026-10-21",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "keys": [
+    "2026-10-22",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 2
+  },
+  {
+   "keys": [
+    "2026-10-23",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 1.5
+  },
+  {
+   "keys": [
+    "2026-10-24",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 109,
+   "ctr": 0,
+   "position": 40.28440366972477
+  },
+  {
+   "keys": [
+    "2026-10-24",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "keys": [
+    "2026-10-25",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "keys": [
+    "2026-10-27",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 71,
+   "ctr": 0,
+   "position": 19.028169014084508
+  },
+  {
+   "keys": [
+    "2026-10-27",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 2
+  },
+  {
+   "keys": [
+    "2026-10-28",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "2026-10-30",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "keys": [
+    "2026-10-31",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 41,
+   "ctr": 0,
+   "position": 13.634146341463415
+  },
+  {
+   "keys": [
+    "2026-10-31",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 4.166666666666666
+  },
+  {
+   "keys": [
+    "2026-11-01",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 3
+  },
+  {
+   "keys": [
+    "2026-11-03",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 50,
+   "ctr": 0,
+   "position": 15.06
+  },
+  {
+   "keys": [
+    "2026-11-03",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 5.5
+  },
+  {
+   "keys": [
+    "2026-11-04",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 1.5
+  },
+  {
+   "keys": [
+    "2026-11-05",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 4.5
+  },
+  {
+   "keys": [
+    "2026-11-06",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 5.5
+  },
+  {
+   "keys": [
+    "2026-11-07",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 4
+  },
+  {
+   "keys": [
+    "2026-11-08",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "2026-11-09",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 70,
+   "ctr": 0,
+   "position": 18.885714285714286
+  },
+  {
+   "keys": [
+    "2026-11-10",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 75,
+   "ctr": 0,
+   "position": 26.4
+  },
+  {
+   "keys": [
+    "2026-11-10",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "keys": [
+    "2026-11-11",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 54,
+   "ctr": 0,
+   "position": 29.14814814814815
+  },
+  {
+   "keys": [
+    "2026-11-13",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 7.666666666666667
+  },
+  {
+   "keys": [
+    "2026-11-15",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 71,
+   "ctr": 0,
+   "position": 21.704225352112676
+  },
+  {
+   "keys": [
+    "2026-11-16",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 60,
+   "ctr": 0,
+   "position": 25.3
+  },
+  {
+   "keys": [
+    "2026-11-17",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 58,
+   "ctr": 0,
+   "position": 25.948275862068964
+  },
+  {
+   "keys": [
+    "2026-11-17",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 4.333333333333334
+  },
+  {
+   "keys": [
+    "2026-11-18",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 2.5
+  },
+  {
+   "keys": [
+    "2026-11-20",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 8.666666666666668
+  },
+  {
+   "keys": [
+    "2026-11-21",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 100,
+   "ctr": 0,
+   "position": 33.31
+  },
+  {
+   "keys": [
+    "2026-11-22",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 78,
+   "ctr": 0,
+   "position": 29.256410256410255
+  },
+  {
+   "keys": [
+    "2026-11-22",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 2
+  },
+  {
+   "keys": [
+    "2026-11-23",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 88,
+   "ctr": 0,
+   "position": 33.96590909090909
+  },
+  {
+   "keys": [
+    "2026-11-23",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 4
+  },
+  {
+   "keys": [
+    "2026-11-24",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "keys": [
+    "2026-11-27",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
+    "2026-11-28",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 89,
+   "ctr": 0,
+   "position": 37.30337078651685
+  },
+  {
+   "keys": [
+    "2026-11-28",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 3
+  },
+  {
+   "keys": [
+    "2026-11-29",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 135,
+   "ctr": 0,
+   "position": 32.34814814814815
+  },
+  {
+   "keys": [
+    "2026-11-29",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "2026-12-01",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 108,
+   "ctr": 0,
+   "position": 27.083333333333332
+  },
+  {
+   "keys": [
+    "2026-12-01",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "2026-12-02",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "keys": [
+    "2026-12-03",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 82,
+   "ctr": 0,
+   "position": 25.20731707317073
+  },
+  {
+   "keys": [
+    "2026-12-03",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "keys": [
+    "2026-12-04",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 109,
+   "ctr": 0,
+   "position": 30.495412844036696
+  },
+  {
+   "keys": [
+    "2026-12-04",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 5.666666666666667
+  },
+  {
+   "keys": [
+    "2026-12-05",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 303,
+   "ctr": 0,
+   "position": 29.537953795379536
+  },
+  {
+   "keys": [
+    "2026-12-05",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 7.5
+  },
+  {
+   "keys": [
+    "2026-12-06",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 591,
+   "ctr": 0,
+   "position": 28.174280879864636
+  },
+  {
+   "keys": [
+    "2026-12-06",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 21,
+   "ctr": 0,
+   "position": 6.619047619047619
+  },
+  {
+   "keys": [
+    "2026-12-07",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 678,
+   "ctr": 0,
+   "position": 23.67699115044248
+  },
+  {
+   "keys": [
+    "2026-12-08",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 681,
+   "ctr": 0,
+   "position": 21.674008810572687
+  },
+  {
+   "keys": [
+    "2026-12-08",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 20,
+   "ctr": 0,
+   "position": 9.55
+  },
+  {
+   "keys": [
+    "2026-12-09",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 763,
+   "ctr": 0,
+   "position": 20.516382699868938
+  },
+  {
+   "keys": [
+    "2026-12-09",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 30,
+   "ctr": 0,
+   "position": 9.6
+  },
+  {
+   "keys": [
+    "2026-12-10",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 24,
+   "ctr": 0,
+   "position": 8.541666666666668
+  },
+  {
+   "keys": [
+    "2026-12-11",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 26,
+   "ctr": 0,
+   "position": 9.692307692307692
+  },
+  {
+   "keys": [
+    "2026-12-13",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 29,
+   "ctr": 0,
+   "position": 8.89655172413793
+  },
+  {
+   "keys": [
+    "2026-12-14",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 15,
+   "ctr": 0,
+   "position": 9.2
+  },
+  {
+   "keys": [
+    "2026-12-15",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 325,
+   "ctr": 0,
+   "position": 23.44923076923077
+  },
+  {
+   "keys": [
+    "2026-12-15",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "keys": [
+    "2026-12-16",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 193,
+   "ctr": 0,
+   "position": 10.787564766839377
+  },
+  {
+   "keys": [
+    "2026-12-16",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 7,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "2026-12-17",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 14.166666666666666
+  },
+  {
+   "keys": [
+    "2026-12-18",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 202,
+   "ctr": 0,
+   "position": 17.613861386138613
+  },
+  {
+   "keys": [
+    "2026-12-18",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "keys": [
+    "2026-12-19",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 157,
+   "ctr": 0,
+   "position": 15.89171974522293
+  },
+  {
+   "keys": [
+    "2026-12-19",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 13,
+   "ctr": 0,
+   "position": 11.23076923076923
+  },
+  {
+   "keys": [
+    "2026-12-20",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 9,
+   "ctr": 0,
+   "position": 6.111111111111111
+  },
+  {
+   "keys": [
+    "2026-12-21",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 15,
+   "ctr": 0,
+   "position": 10.133333333333333
+  },
+  {
+   "keys": [
+    "2026-12-22",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 132,
+   "ctr": 0,
+   "position": 16.113636363636363
+  },
+  {
+   "keys": [
+    "2026-12-22",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 15,
+   "ctr": 0,
+   "position": 6.733333333333333
+  },
+  {
+   "keys": [
+    "2026-12-23",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 124,
+   "ctr": 0,
+   "position": 15.733870967741936
+  },
+  {
+   "keys": [
+    "2026-12-23",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 16,
+   "ctr": 0,
+   "position": 8.5
+  },
+  {
+   "keys": [
+    "2026-12-24",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 76,
+   "ctr": 0,
+   "position": 12.171052631578947
+  },
+  {
+   "keys": [
+    "2026-12-24",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 7,
+   "ctr": 0,
+   "position": 6.857142857142857
+  },
+  {
+   "keys": [
+    "2026-12-26",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 51,
+   "ctr": 0,
+   "position": 13.490196078431373
+  },
+  {
+   "keys": [
+    "2026-12-26",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "keys": [
+    "2026-12-27",
+    "DESKTOP"
+   ],
+   "clicks": 0,
+   "impressions": 41,
+   "ctr": 0,
+   "position": 14.170731707317072
+  },
+  {
+   "keys": [
+    "2026-12-27",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 3.5
+  },
+  {
+   "keys": [
+    "2026-12-28",
+    "TABLET"
+   ],
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 7.75
+  }
+ ],
+ "responseAggregationType": "byProperty"
+}

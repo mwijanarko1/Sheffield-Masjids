@@ -1,0 +1,282 @@
+{
+ "/": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-30T12:53:48Z",
+  "googleCanonical": "https://masjidly.com/",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/birmingham-central-mosque": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-13T17:08:17Z",
+  "googleCanonical": "https://masjidly.com/mosques/birmingham-central-mosque",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/glasgow-central-mosque": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-29T12:58:40Z",
+  "googleCanonical": "https://masjidly.com/mosques/glasgow-central-mosque",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/ras-al-khaimah-mosques": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-26T13:25:50Z",
+  "googleCanonical": "https://masjidly.com/mosques/ras-al-khaimah-mosques",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/glasgow-central-mosque/timetable": {
+  "coverageState": "Page with redirect",
+  "verdict": "NEUTRAL",
+  "lastCrawlTime": "2026-12-30T03:08:42Z",
+  "googleCanonical": "https://masjidly.com/mosques/glasgow-central-mosque",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/green-lane-masjid": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-13T03:58:47Z",
+  "googleCanonical": "https://masjidly.com/mosques/green-lane-masjid",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/timetable": {
+  "coverageState": "Page with redirect",
+  "verdict": "NEUTRAL",
+  "lastCrawlTime": "2026-12-29T07:44:58Z",
+  "googleCanonical": "https://web.masjidly.com/timetable",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/compare": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-26T21:53:34Z",
+  "googleCanonical": "https://masjidly.com/compare",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/masjid-eesa-ibn-maryam": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-21T20:03:39Z",
+  "googleCanonical": "https://masjidly.com/mosques/masjid-eesa-ibn-maryam",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/glasgow-mena-centre": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-24T18:42:02Z",
+  "googleCanonical": "https://masjidly.com/mosques/glasgow-mena-centre",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/umm-al-quwain-mosques": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-13T10:16:44Z",
+  "googleCanonical": "https://masjidly.com/mosques/umm-al-quwain-mosques",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/newton-mearns-islamic-centre": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-13T08:14:02Z",
+  "googleCanonical": "https://masjidly.com/mosques/newton-mearns-islamic-centre",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/icco-mississauga": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-13T10:06:08Z",
+  "googleCanonical": "https://masjidly.com/mosques/icco-mississauga",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/afecc-glasgow": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-22T06:35:51Z",
+  "googleCanonical": "https://masjidly.com/mosques/afecc-glasgow",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/al-furqan-mosque-glasgow": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-26T16:47:16Z",
+  "googleCanonical": "https://masjidly.com/mosques/al-furqan-mosque-glasgow",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/masjidly": {
+  "coverageState": "Page with redirect",
+  "verdict": "NEUTRAL",
+  "lastCrawlTime": "2026-12-28T03:59:14Z",
+  "googleCanonical": "https://masjidly.com/",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/alfurqan-islamic-centre": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-23T10:00:34Z",
+  "googleCanonical": "https://masjidly.com/mosques/alfurqan-islamic-centre",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/lozells-central-mosque/timetable": {
+  "coverageState": "Page with redirect",
+  "verdict": "NEUTRAL",
+  "lastCrawlTime": "2026-12-23T00:35:28Z",
+  "googleCanonical": "https://masjidly.com/mosques/lozells-central-mosque",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/masjid-e-salaam-preston": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-30T10:38:41Z",
+  "googleCanonical": "https://masjidly.com/mosques/masjid-e-salaam-preston",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/cities/ae/sharjah": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-19T03:01:33Z",
+  "googleCanonical": "https://masjidly.com/cities/ae/sharjah",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/madina-masjid-levenshulme": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-21T20:45:40Z",
+  "googleCanonical": "https://masjidly.com/mosques/madina-masjid-levenshulme",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/islamic-center-naperville": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-18T20:26:34Z",
+  "googleCanonical": "https://masjidly.com/mosques/islamic-center-naperville",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/tawfiq-masjid-and-centre": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-13T01:13:47Z",
+  "googleCanonical": "https://masjidly.com/mosques/tawfiq-masjid-and-centre",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/umm-al-quwain-mosques/timetable": {
+  "coverageState": "Page with redirect",
+  "verdict": "NEUTRAL",
+  "lastCrawlTime": "2026-12-20T18:21:53Z",
+  "googleCanonical": "https://masjidly.com/mosques/umm-al-quwain-mosques",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/islamic-institute-of-orange-county": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-13T08:20:45Z",
+  "googleCanonical": "https://masjidly.com/mosques/islamic-institute-of-orange-county",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/de-blauwe-moskee": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-13T09:35:28Z",
+  "googleCanonical": "https://masjidly.com/mosques/de-blauwe-moskee",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/muslim-community-center-of-greater-san-diego": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-28T03:09:04Z",
+  "googleCanonical": "https://masjidly.com/mosques/muslim-community-center-of-greater-san-diego",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/masjid-at-taqwa-edmonton": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-13T02:30:46Z",
+  "googleCanonical": "https://masjidly.com/mosques/masjid-at-taqwa-edmonton",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/pearland-islamic-center": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-30T10:13:43Z",
+  "googleCanonical": "https://masjidly.com/mosques/pearland-islamic-center",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/huda-masjid-community-centre/timetable": {
+  "coverageState": "Page with redirect",
+  "verdict": "NEUTRAL",
+  "lastCrawlTime": "2026-12-23T05:40:24Z",
+  "googleCanonical": "https://masjidly.com/mosques/huda-masjid-community-centre",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/muslim-community-center-chicago": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-17T16:07:57Z",
+  "googleCanonical": "https://masjidly.com/mosques/muslim-community-center-chicago",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/cities/ca/ottawa": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-28T21:55:27Z",
+  "googleCanonical": "https://masjidly.com/cities/ca/ottawa",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/islamic-center-of-mckinney": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-13T02:38:50Z",
+  "googleCanonical": "https://masjidly.com/mosques/islamic-center-of-mckinney",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/masjid-e-hamza-birmingham": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-26T01:32:57Z",
+  "googleCanonical": "https://masjidly.com/mosques/masjid-e-hamza-birmingham",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/memphis-islamic-center": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-13T10:12:30Z",
+  "googleCanonical": "https://masjidly.com/mosques/memphis-islamic-center",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/cities/gb/newcastle-upon-tyne": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-13T11:17:02Z",
+  "googleCanonical": "https://masjidly.com/cities/gb/newcastle-upon-tyne",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/islamic-center-greater-toledo": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-13T14:20:04Z",
+  "googleCanonical": "https://masjidly.com/mosques/islamic-center-greater-toledo",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/south-birmingham-central-masjid": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-13T03:48:24Z",
+  "googleCanonical": "https://masjidly.com/mosques/south-birmingham-central-masjid",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/mosques/surrey-jamea-masjid": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-29T02:10:40Z",
+  "googleCanonical": "https://masjidly.com/mosques/surrey-jamea-masjid",
+  "pageFetchState": "SUCCESSFUL"
+ },
+ "/cities/ca/montreal": {
+  "coverageState": "Submitted and indexed",
+  "verdict": "PASS",
+  "lastCrawlTime": "2026-12-19T05:20:51Z",
+  "googleCanonical": "https://masjidly.com/cities/ca/montreal",
+  "pageFetchState": "SUCCESSFUL"
+ }
+}
