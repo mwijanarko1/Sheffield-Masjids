@@ -35,10 +35,14 @@ import {
   getPrayerTimesForDate,
 } from "@/lib/prayer-times";
 import type { Mosque } from "@/types/prayer-times";
-import { MASJIDLY_WEB_APP_URL, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
+import { MASJIDLY_WEB_APP_URL, SITE_TITLE } from "@/lib/site";
 import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = pageMetadata(SITE_TITLE, SITE_DESCRIPTION, "/");
+export const metadata: Metadata = pageMetadata(
+  SITE_TITLE,
+  "Adhan and iqamah times from your local masjid, in Sheffield and beyond. Free prayer times app for iPhone and Android.",
+  "/",
+);
 
 export const revalidate = 3600;
 

@@ -23,6 +23,14 @@ async function getCity(params: CityPageProps["params"]) {
 export async function generateMetadata({ params }: CityPageProps): Promise<Metadata> {
   const city = await getCity(params);
   if (!city) return { title: "City Not Found", robots: { index: false, follow: false } };
+  // "Prayer times sheffield" searches land on the homepage; this page is the better answer.
+  if (city.href === "/cities/gb/sheffield") {
+    return pageMetadata(
+      "Prayer Times in Sheffield: Adhan & Iqamah",
+      `Sheffield prayer times from ${describeEntries(city.mosques)}: adhan, iqamah and Jumu'ah, with monthly timetables and addresses.`,
+      city.href,
+    );
+  }
   const cityOnly = city.mosques.every(isCityCalendar);
   // A bare city name is ambiguous abroad (Nottingham is in two countries) and repeats a city calendar's title.
   const place = city.href.startsWith("/cities/gb/") ? city.name : `${city.name}, ${city.countryName}`;

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { cache } from 'react';
 import type { Metadata } from "next";
 import { notFound } from 'next/navigation';
 import AppHomePage from '@/components/AppHomePage';
@@ -16,7 +16,9 @@ import {
   getIqamahTimesForSpecificDate,
   getPrayerTimesForDate,
   loadMonthlyPrayerTimes,
+  formatTo12Hour,
 } from '@/lib/prayer-times';
+import { displayIqamah } from '@/lib/display-iqamah';
 import type { DailyIqamahTimes, DailyPrayerTimes, Mosque } from '@/types/prayer-times';
 import { pageMetadata } from "@/lib/page-metadata";
 
@@ -28,17 +30,20 @@ interface MosquePageProps {
 
 export const dynamic = "force-dynamic";
 
-async function getInitialPrayerWidgetData(mosque: Mosque): Promise<{
+type TodayTimes = {
   prayerTimes: DailyPrayerTimes;
   iqamahTimes: DailyIqamahTimes;
   selectedDate: string;
-} | null> {
+};
+
+// Cached so the search description and the page share one read.
+const getInitialPrayerWidgetData = cache(async (slug: string): Promise<TodayTimes | null> => {
   try {
     const { year, month, day } = getDateInSheffield(new Date());
     const selectedDate = new Date(Date.UTC(year, month - 1, day, 12, 0, 0, 0));
     const [prayerTimes, iqamahTimes] = await Promise.all([
-      getPrayerTimesForDate(mosque.slug, selectedDate),
-      getIqamahTimesForSpecificDate(mosque.slug, selectedDate),
+      getPrayerTimesForDate(slug, selectedDate),
+      getIqamahTimesForSpecificDate(slug, selectedDate),
     ]);
 
     return {
@@ -47,9 +52,35 @@ async function getInitialPrayerWidgetData(mosque: Mosque): Promise<{
       selectedDate: selectedDate.toISOString(),
     };
   } catch (error) {
-    console.error(`Could not prepare initial prayer widget data for ${mosque.slug}:`, error);
+    console.error(`Could not prepare initial prayer widget data for ${slug}:`, error);
     return null;
   }
+});
+
+/**
+ * The published times for one day, for the search description. It names the date
+ * so an old search snippet cannot pass for today's times.
+ */
+function timesDescription(mosque: Mosque, { prayerTimes, iqamahTimes, selectedDate }: TodayTimes): string | null {
+  const date = new Date(selectedDate);
+  const iqamah = displayIqamah(iqamahTimes, prayerTimes);
+  const isTime = (value: string) => /^\d{1,2}:\d{2}$/.test(value.trim());
+  const prayers = ["fajr", "dhuhr", "asr", "maghrib", "isha"] as const;
+  const hasIqamah = !isCityCalendar(mosque) && prayers.some((prayer) => isTime(iqamah[prayer]));
+  const source = hasIqamah ? iqamah : prayerTimes;
+  // As on the page: on Friday, Jumu'ah replaces the Dhuhr jamaat, published or not.
+  const friday = hasIqamah && date.getUTCDay() === 5;
+  const jummah = iqamah.jummah?.match(/\d{1,2}:\d{2}/g);
+  const listed = prayers.flatMap((prayer) => {
+    if (prayer === "dhuhr" && friday) return jummah ? [`Jumu'ah ${jummah.map(formatTo12Hour).join(" and ")}`] : [];
+    if (!isTime(source[prayer])) return [];
+    return [`${prayer[0].toUpperCase()}${prayer.slice(1)} ${formatTo12Hour(source[prayer])}`];
+  });
+  if (listed.length === 0) return null;
+
+  const place = isCityCalendar(mosque) ? mosque.cityName : mosque.name;
+  const day = date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  return `${place} ${hasIqamah ? "iqamah" : "adhan"} times, ${day}: ${listed.join(", ")}.`;
 }
 
 async function getInitialMonth(mosque: Mosque, { year, month }: { year: number; month: number }): Promise<LoadedMonth> {
@@ -85,9 +116,11 @@ export async function generateMetadata({
       ? mosque.name
       : `${mosque.name} · ${mosque.cityName} Prayer Times`
     : `${mosque.name} Prayer Times in ${mosque.cityName}`;
-  const description = cityCalendar
+  const todayTimes = await getInitialPrayerWidgetData(mosque.slug);
+  const fallback = cityCalendar
     ? `Adhan prayer times for ${mosque.cityName}, ${mosque.countryName}, from the official city timetable, with monthly schedules.`
     : `Adhan and iqamah times for ${mosque.name} in ${mosque.cityName}: today's adhan, monthly timetable, and address.`;
+  const description = (todayTimes && timesDescription(mosque, todayTimes)) || fallback;
 
   return pageMetadata(title, description, `/mosques/${mosque.slug}`);
 }
@@ -103,7 +136,7 @@ export default async function MosquePage({ params }: MosquePageProps) {
   const today = getDateInSheffield(new Date());
   // Together, so both share one in-flight month read even when it is unpublished.
   const [initialPrayerWidgetData, initialMonth] = await Promise.all([
-    getInitialPrayerWidgetData(mosque),
+    getInitialPrayerWidgetData(mosque.slug),
     getInitialMonth(mosque, today),
   ]);
 

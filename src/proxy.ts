@@ -147,6 +147,8 @@ function routeByHost(request: NextRequest, host: string): NextResponse | null {
       url.pathname = '/compare/cities';
       return NextResponse.rewrite(url);
     }
+    // Google knows this address and it returned 404.
+    if (pathname === '/mobile/support') return redirect(`${siteOrigin}/contact`);
     if (pathname === '/compare/cities') return redirect(`${siteOrigin}/compare${search}`);
     const appPath = WEB_APP_PATHS.get(pathname);
     return appPath ? redirect(`${webOrigin}${appPath}${search}`) : null;
