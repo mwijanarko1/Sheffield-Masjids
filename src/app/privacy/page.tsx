@@ -104,6 +104,10 @@ export default function PrivacyPage() {
             may use cookies or browser storage under their own policies.
           </p>
           <p>
+            The directory badges in the website footer are images loaded from those directories. Loading them sends each
+            directory your IP address and the address of our site, even if you do not click a badge.
+          </p>
+          <p>
             Where enabled, website analytics measure visits and page performance, including pages viewed, referrers,
             and load times. The analytics do not use cookies or browser storage or track you across websites.
             We do not use advertising cookies.
@@ -164,7 +168,7 @@ export default function PrivacyPage() {
         </section>
 
         <p className="pt-4 text-[10px] font-bold uppercase tracking-[0.2em] opacity-55">
-          Last updated: 25 December 2026
+          Last updated: 30 December 2026
         </p>
         <p>
           Adapted from templates by <a href="https://github.com/General-Legal/legal-templates">General Legal</a>,
