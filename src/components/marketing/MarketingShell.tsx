@@ -106,6 +106,20 @@ export function SiteNav({ fullReload = false }: { fullReload?: boolean } = {}) {
   );
 }
 
+/**
+ * Directory listings that ask for a link back. Their checkers look for these exact URLs,
+ * and the link must be followed, so no `nofollow`.
+ */
+const FOOTER_BADGES = [
+  { name: "Fazier", href: "https://fazier.com/launches/masjidly.com", src: "https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light", width: 182, height: 43 },
+  { name: "Twelve Tools", href: "https://twelve.tools", src: "https://twelve.tools/badge0-dark.svg", width: 200, height: 54 },
+  { name: "Startup Fame", href: "https://startupfa.me/s/masjidly?utm_source=masjidly.com", src: "https://startupfa.me/badges/featured-badge-small.webp", width: 224, height: 36 },
+  { name: "TheSaaSDir", href: "https://thesaasdir.com/product/masjidly?ref=badge", src: "https://thesaasdir.com/badge/masjidly.svg", width: 182, height: 46 },
+  { name: "SumoDir", href: "https://sumodir.com", src: "https://sumodir.com/badge.png", width: 200, height: 54 },
+  { name: "DodoDirectory", href: "https://dododirectory.com", src: "https://dododirectory.com/badge-dark.png", width: 200, height: 54 },
+  { name: "SaaSBison", href: "https://saasbison.com", src: "https://saasbison.com/badge.png", width: 200, height: 54, onWhite: true },
+];
+
 function SiteFooter({ fullReload }: { fullReload: boolean }) {
   return (
     <footer className={styles.footer}>
@@ -137,6 +151,24 @@ function SiteFooter({ fullReload }: { fullReload: boolean }) {
             Masjidly
           </text>
         </svg>
+
+        <ul className={styles.footerBadges}>
+          {FOOTER_BADGES.map((badge) => (
+            <li key={badge.href}>
+              <a href={badge.href} target="_blank" rel="noopener dofollow">
+                {/* eslint-disable-next-line @next/next/no-img-element -- served by the directory, which checks for its own URL */}
+                <img
+                  src={badge.src}
+                  alt={`Featured on ${badge.name}`}
+                  width={badge.width}
+                  height={badge.height}
+                  className={badge.onWhite ? styles.footerBadgeOnWhite : undefined}
+                  loading="lazy"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
 
         <div className={styles.footerBase}>
           <p>© {new Date().getFullYear()} Masjidly. All rights reserved.</p>

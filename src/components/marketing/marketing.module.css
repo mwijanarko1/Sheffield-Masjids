@@ -860,6 +860,26 @@
   user-select: none;
 }
 
+.footerBadges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+/* Each directory ships its own size. One height keeps the row even. */
+.footerBadges img {
+  width: auto;
+  height: 36px;
+}
+
+/* For art that is black on transparent, with no dark version. */
+.footerBadges img.footerBadgeOnWhite {
+  border-radius: 6px;
+  background: #fff;
+}
+
 .footerBase {
   display: flex;
   flex-wrap: wrap;
