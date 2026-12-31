@@ -1,0 +1,16 @@
+{
+  "month": "DECEMBER",
+  "prayer_times": [
+    {
+      "date": 31,
+      "fajr": "05:28",
+      "shurooq": "07:01",
+      "dhuhr": "11:50",
+      "asr": "14:08",
+      "maghrib": "16:29",
+      "isha": "17:56"
+    }
+  ],
+  "iqamah_times": [],
+  "jummah_iqamah": ""
+}
