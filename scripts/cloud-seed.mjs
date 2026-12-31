@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { findSuspiciousMonthlyTimes } from "./lib/monthly-times-guard.ts";
-import { checkedCityMonth } from "../convex/lib/cloudSeedPolicy.ts";
+import { checkedCityMonth, assertUniqueCityRegistryIdentity } from "../convex/lib/cloudSeedPolicy.ts";
 
 const MONTHS = "january february march april may june july august september october november december".split(" ");
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -87,6 +87,7 @@ export function makePlan(root, { slugs, year, months, sha, allowCities = false }
     if (matches.length !== 1) fail(`${slug}: expected one registry entry`);
     const mosque = registryEntry(matches[0], slug, allowCities);
     const isCity = mosque.kind === "city";
+    assertUniqueCityRegistryIdentity(mosque, registry);
     if (isCity && !months?.trim()) fail("City seed requires explicit month names");
     const base = `public/data/mosques/${mosque.countryCode.toLowerCase()}/${mosque.citySlug}/${slug}`;
     const files = [];

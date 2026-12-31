@@ -17,8 +17,11 @@ human approval. No new reusable secret is stored or copied to a machine.
   arbitrary URL, API function name or path is accepted.
 - A single internal transaction checks existing identities/coverage and can
   only upsert visible mosque registry records and exact-year monthly rows.
-  A city timetable can be updated only for an existing, visible city whose
-  identity and metadata match the registry. No city registry writes or
+  A city timetable can be updated only for a visible city whose identity and
+  metadata match the registry. A new city may be inserted only from the exact
+  deployed main registry, with canonical citySlug-mosques ID, published source,
+  no existing slug/ID/city collision or orphan timetable, and a complete
+  dated adhan-only month. Existing city metadata is immutable. No city
   iqamah-change alerts are made. Mosque notifications and idempotency are
   unchanged. The workflow cannot
   delete records, seed entire DB, access admin, articles, feedback, devices,

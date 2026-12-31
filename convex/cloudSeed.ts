@@ -5,7 +5,8 @@ import { mosqueSeedFields, writeMosqueSeed } from "./mosques";
 import { monthlySeedFields, writeMonthlySeed } from "./seed";
 import { findSuspiciousMonthlyTimes } from "../scripts/lib/monthly-times-guard";
 import {
-  assertNoCoverageLoss, assertSeedRegistryIdentity, checkedCityMonth, checkedMonth, checkedMosque, requireSeedIdentity,
+  assertNoCoverageLoss, assertNewCityIdentity, assertSeedRegistryIdentity, assertUniqueCityRegistryIdentity,
+  checkedCityMonth, checkedMonth, checkedMosque, requireSeedIdentity,
   SEED_ACTOR, SEED_ACTOR_ID, SEED_PROD, SEED_REPO, SEED_WORKFLOW,
   validateSeedTargets,
 } from "./lib/cloudSeedPolicy";
@@ -72,6 +73,7 @@ export const run = action({
       const matches = registry.mosques.filter((m:{slug?:string})=>m.slug===target.slug);
       if (matches.length!==1) throw new Error("Registry entry missing or duplicated");
       const mosque=checkedMosque(matches[0],target.slug,true);
+      assertUniqueCityRegistryIdentity(mosque,registry.mosques);
       const base="public/data/mosques/"+mosque.countryCode.toLowerCase()+"/"+mosque.citySlug+"/"+mosque.slug;
       const files:SeedFile[]=[];
       for (const month of target.months) {
@@ -109,10 +111,20 @@ export const writeVerifiedBatch = internalMutation({
     const year=entries[0].files[0]?.year;
     if (year === undefined) throw new Error("Seed batch has no files");
     validateSeedTargets(year,entries.map(e=>({slug:e.mosque.slug,months:e.files.map(f=>f.month)})));
+    const newCities = new Set<string>();
     for (const {mosque,files} of entries) {
       const checked=checkedMosque(mosque,mosque.slug,true);
       const old=await ctx.db.query("mosques").withIndex("by_slug",q=>q.eq("slug",mosque.slug)).unique();
-      assertSeedRegistryIdentity(checked,old);
+      if (checked.kind==="city" && !old) {
+        const byId=await ctx.db.query("mosques").withIndex("by_mosque_id",q=>q.eq("id",checked.id)).first();
+        const citySlugCollision=await ctx.db.query("mosques").withIndex("by_city_slug",q=>q.eq("citySlug",checked.citySlug))
+          .filter(q=>q.and(q.eq(q.field("kind"),"city"),q.eq(q.field("countryCode"),checked.countryCode))).first();
+        const orphan=await ctx.db.query("monthlyPrayerTimes").withIndex("by_mosque_month_year",q=>q.eq("mosqueSlug",checked.slug)).first();
+        assertNewCityIdentity(checked,Boolean(byId || citySlugCollision),Boolean(orphan));
+        newCities.add(mosque.slug);
+      } else {
+        assertSeedRegistryIdentity(checked,old);
+      }
       for (const f of files) {
         if (f.mosqueSlug!==mosque.slug || f.year!==year) throw new Error("Seed file identity mismatch");
         const data=(checked.kind==="city" ? checkedCityMonth : checkedMonth)({
@@ -126,8 +138,9 @@ export const writeVerifiedBatch = internalMutation({
       }
     }
     for (const {mosque,files} of entries) {
-      // An autonomous city seed may update timetable rows, never the city registry.
-      if (mosque.kind!=="city") await writeMosqueSeed(ctx,mosque);
+      // Existing city metadata is immutable. New cities are inserted only
+      // after the entire batch passes collision, identity and timetable checks.
+      if (mosque.kind!=="city" || newCities.has(mosque.slug)) await writeMosqueSeed(ctx,mosque);
       for (const f of files) await writeMonthlySeed(ctx,f,"cloud-seed-"+runId+"-"+mosque.slug,mosque.kind!=="city");
     }
   },
