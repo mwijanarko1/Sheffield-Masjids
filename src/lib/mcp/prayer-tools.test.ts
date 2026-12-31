@@ -110,7 +110,8 @@ test("get_prayer_times requires the requested year in repository timetables", as
   const published = await getPrayerTimes({ mosque, date: "2027-01-01" });
   if ("error" in published) assert.fail(published.error);
   assert.equal(published.date, "2027-01-01");
-  assert.equal(published.adhan.fajr, "06:03");
+  // Kajang uses the published JAKIM SGR01 zone timetable.
+  assert.equal(published.adhan.fajr, "06:06");
 
   const missing = await getPrayerTimes({ mosque, date: "2028-01-01" });
   assert.ok("error" in missing);

@@ -58,7 +58,7 @@ export type SeedMonth = { month: string; prayer_times: PrayerRow[]; iqamah_times
 export type SeedMosque = {
   id: string; slug: string; name: string; address: string; lat: number; lng: number;
   citySlug: string; cityName: string; countryCode: string; countryName: string;
-  timezone?: string; website?: string; isHidden?: boolean; kind?: "mosque";
+  timezone?: string; website?: string; isHidden?: boolean; kind?: "mosque" | "city";
 };
 
 function nonempty(value: unknown): value is string { return typeof value === "string" && value.trim().length > 0; }
@@ -69,7 +69,7 @@ function checkFields(row: unknown, required: string[], optional: string[]): asse
   if (!record(row) || required.some(k => !(k in row)) ||
       Object.keys(row).some(k => !required.includes(k) && !optional.includes(k))) throw new Error("Unexpected seed fields");
 }
-export function checkedMosque(value: unknown, slug: string): SeedMosque {
+export function checkedMosque(value: unknown, slug: string, allowCities = false): SeedMosque {
   checkFields(value, ["id","slug","name","address","lat","lng","citySlug","cityName","countryCode","countryName"], ["timezone","website","isHidden","kind"]);
   if (value.id !== slug || value.slug !== slug || !validSeedSlug(slug) ||
       typeof value.citySlug !== "string" || !validSeedSlug(value.citySlug) ||
@@ -77,7 +77,7 @@ export function checkedMosque(value: unknown, slug: string): SeedMosque {
       ![value.name,value.address,value.cityName,value.countryName].every(nonempty) ||
       typeof value.lat !== "number" || !Number.isFinite(value.lat) || Math.abs(value.lat) > 90 ||
       typeof value.lng !== "number" || !Number.isFinite(value.lng) || Math.abs(value.lng) > 180 ||
-      (value.kind !== undefined && value.kind !== "mosque") ||
+      (value.kind !== undefined && value.kind !== "mosque" && !(allowCities && value.kind === "city")) ||
       (value.isHidden !== undefined && value.isHidden !== false) ||
       (value.timezone !== undefined && !nonempty(value.timezone)) ||
       (value.countryCode !== "GB" && !nonempty(value.timezone)) ||
@@ -85,6 +85,18 @@ export function checkedMosque(value: unknown, slug: string): SeedMosque {
   new Intl.DateTimeFormat("en", { timeZone: typeof value.timezone === "string" ? value.timezone : "Europe/London" });
   // All required and optional fields have been individually checked above.
   return value as SeedMosque;
+}
+export function assertSeedRegistryIdentity(next: SeedMosque, old: Partial<SeedMosque> | null): void {
+  if (next.kind === "city") {
+    const fields = ["id","slug","name","address","lat","lng","citySlug","cityName",
+      "countryCode","countryName","timezone","website"] as const;
+    if (!old || old.kind !== "city" || old.isHidden ||
+        fields.some(field => next[field] !== old[field])) throw new Error("Live city identity mismatch");
+    return;
+  }
+  if (old && (old.id !== next.id || old.kind === "city" || old.isHidden)) {
+    throw new Error("Live mosque identity mismatch");
+  }
 }
 const adhanFields = ["fajr","shurooq","dhuhr","asr","maghrib","isha"];
 const iqamahFields = ["fajr","dhuhr","asr","isha"];
@@ -122,6 +134,23 @@ export function checkedMonth(value: unknown, year: number, month: string): SeedM
   // All nested rows and fields have been validated, then typed by the internal
   // Convex argument validator before the transaction.
   return value as SeedMonth;
+}
+export function checkedCityMonth(value: unknown, year: number, month: string): SeedMonth {
+  const data = checkedMonth(value, year, month);
+  if (data.iqamah_times.length || data.jummah_iqamah !== "" ||
+      data.prayer_times.length !== dayBounds(year, month)) {
+    throw new Error("City seed requires a complete adhan-only month");
+  }
+  const hhmm = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+  for (const row of data.prayer_times) {
+    const times = [row.fajr, row.shurooq, row.dhuhr, row.asr, row.maghrib, row.isha];
+    if (!times.every((time, index) => hhmm.test(time) && (index === 0 || times[index - 1] < time)) ||
+        (row.asr_mithl2 !== undefined &&
+          (!hhmm.test(row.asr_mithl2) || row.asr_mithl2 < row.asr || row.asr_mithl2 >= row.maghrib))) {
+      throw new Error("Invalid city adhan times");
+    }
+  }
+  return data;
 }
 function iqDays(rows: {date_range:string}[]): Set<number> {
   const out = new Set<number>();

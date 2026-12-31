@@ -2,11 +2,11 @@ import { execFileSync } from "node:child_process";
 import { ConvexHttpClient } from "convex/browser";
 import { makeFunctionReference } from "convex/server";
 import { makePlan, verifyMain, verifyExact, refuseCoverageLoss } from "./cloud-seed.mjs";
-import { SEED_ACTOR, SEED_AUDIENCE, SEED_PROD, SEED_REPO } from "../convex/lib/cloudSeedPolicy.ts";
+import { assertSeedRegistryIdentity, SEED_ACTOR, SEED_AUDIENCE, SEED_PROD, SEED_REPO } from "../convex/lib/cloudSeedPolicy.ts";
 
 const sha=execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim();
 const plan=makePlan(process.cwd(),{slugs:process.env.SEED_SLUGS,year:process.env.SEED_YEAR,
-  months:process.env.SEED_MONTHS,sha});
+  months:process.env.SEED_MONTHS,sha,allowCities:true});
 const targets=plan.entries.map(({mosque,files})=>({slug:mosque.slug,months:files.map(f=>f.month)}));
 const probe=process.env.SEED_MODE==="identity-test";
 
@@ -19,8 +19,14 @@ async function main() {
   const query=(name,args)=>reader.query(makeFunctionReference(name),args);
   const exact=(slug,month,year)=>query("prayerTimes:getMonthly",{mosqueSlug:slug,month,year,exactYear:true});
   if (!probe) {
+    const liveCities=plan.entries.some(({mosque})=>mosque.kind==="city") ? await query("mosques:list",{}) : [];
     for (const {mosque,files} of plan.entries) {
-      for (const {month,days} of files) refuseCoverageLoss(days,await exact(mosque.slug,month,plan.year),plan.year,month);
+      if(mosque.kind==="city") assertSeedRegistryIdentity(mosque,liveCities.find(m=>m.slug===mosque.slug) ?? null);
+      for (const {month,days} of files) {
+        const prior=await exact(mosque.slug,month,plan.year);
+        if(mosque.kind==="city" && prior?.jummah_iqamah) throw new Error("Refusing loss of existing Jumu'ah coverage");
+        refuseCoverageLoss(days,prior,plan.year,month);
+      }
     }
   }
   // Request a fresh, audience-bound ephemeral workload token just before use.
@@ -51,7 +57,7 @@ async function main() {
     const actual=live.find(m=>m.slug===mosque.slug);
     if(!actual || actual.isHidden || Object.keys(mosque).some(k=>JSON.stringify(actual[k])!==JSON.stringify(mosque[k]))) throw new Error("Registry mismatch");
   }
-  console.log("All selected exact-year data and mosque entries verified.");
+  console.log("All selected exact-year data and registry entries verified.");
 }
 main().catch(error=>{
   // Convex-auth errors return a generic client message, but never print the
