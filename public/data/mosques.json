@@ -292,7 +292,7 @@
       "cityName": "Barrington Hills",
       "countryCode": "US",
       "countryName": "United States",
-      "timezone": "America/New_York",
+      "timezone": "America/Chicago",
       "isHidden": false,
       "website": "https://aifcenter.org"
     },
@@ -2907,7 +2907,7 @@
       "cityName": "SeaTac",
       "countryCode": "US",
       "countryName": "United States",
-      "timezone": "America/New_York",
+      "timezone": "America/Los_Angeles",
       "isHidden": false,
       "website": "https://www.emasseattle.org"
     },
@@ -4022,7 +4022,7 @@
       "cityName": "Alameda",
       "countryCode": "US",
       "countryName": "United States",
-      "timezone": "America/New_York",
+      "timezone": "America/Los_Angeles",
       "isHidden": false,
       "website": "https://www.icabayarea.org"
     },
@@ -4037,7 +4037,7 @@
       "cityName": "Little Elm",
       "countryCode": "US",
       "countryName": "United States",
-      "timezone": "America/New_York",
+      "timezone": "America/Chicago",
       "isHidden": false,
       "website": "https://www.aubreymasjid.org"
     },
@@ -4112,7 +4112,7 @@
       "cityName": "Kent",
       "countryCode": "US",
       "countryName": "United States",
-      "timezone": "America/New_York",
+      "timezone": "America/Los_Angeles",
       "isHidden": false,
       "website": "https://islamiccenterofkent.org/"
     },
@@ -4172,7 +4172,7 @@
       "cityName": "Mckinney",
       "countryCode": "US",
       "countryName": "United States",
-      "timezone": "America/New_York",
+      "timezone": "America/Chicago",
       "isHidden": false,
       "website": "https://www.mckinneymasjid.org"
     },
@@ -4262,7 +4262,7 @@
       "cityName": "Lomita",
       "countryCode": "US",
       "countryName": "United States",
-      "timezone": "America/New_York",
+      "timezone": "America/Los_Angeles",
       "isHidden": false,
       "website": "https://www.masjidalnoor.org"
     },
@@ -6562,7 +6562,7 @@
       "cityName": "Fridley",
       "countryCode": "US",
       "countryName": "United States",
-      "timezone": "America/New_York",
+      "timezone": "America/Chicago",
       "isHidden": false,
       "website": "https://www.masjidalisraa.org"
     },
@@ -6620,7 +6620,7 @@
       "cityName": "Manor",
       "countryCode": "US",
       "countryName": "United States",
-      "timezone": "America/New_York",
+      "timezone": "America/Chicago",
       "isHidden": false,
       "website": "https://alnoormcc.org"
     },
@@ -6665,7 +6665,7 @@
       "cityName": "Aurora",
       "countryCode": "US",
       "countryName": "United States",
-      "timezone": "America/New_York",
+      "timezone": "America/Denver",
       "isHidden": false,
       "website": "https://coislamiccenter.com"
     },
