@@ -126,6 +126,8 @@ const FOOTER_BADGES = [
   { name: "Post Your Build Ideas", href: "https://postyourbuildideas.com/launches/masjidly?ref=badge", src: "https://postyourbuildideas.com/badge/masjidly.svg?theme=dark", width: 258, height: 54 },
   { name: "Hype Star", href: "https://hypestar.org/?utm_source=supporter_badge&utm_medium=referral&utm_campaign=hype_star_badge", src: "https://hypestar.org/badges/support-hype-star-dark-v2.svg", width: 140, height: 24 },
   { name: "VibeToYou", href: "https://vibetoyou.com", src: "https://vibetoyou.com/images/badge-dark.svg", width: 186, height: 56 },
+  { name: "ConfettiSaaS", href: "https://confettisaas.com/saas/masjidly-com?ref=badge", src: "https://confettisaas.com/badge-dark.svg", width: 250, height: 54 },
+  { name: "AlterBase", href: "https://alterbase.co/tool/masjidly", src: "https://alterbase.co/badge/alterbase-v1-dark.svg", width: 200, height: 50 },
 ];
 
 function SiteFooter({ fullReload }: { fullReload: boolean }) {
