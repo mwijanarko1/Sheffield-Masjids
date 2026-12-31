@@ -11574,6 +11574,20 @@
       "website": "https://wittonislamiccentre.org.uk"
     },
     {
+      "id": "wolverhampton-central-mosque",
+      "name": "Wolverhampton Central Mosque (Jaamia Masjid Aqsa)",
+      "address": "197 Waterloo Road, Wolverhampton WV1 4RA, United Kingdom",
+      "lat": 52.59607,
+      "lng": -2.12996,
+      "slug": "wolverhampton-central-mosque",
+      "citySlug": "wolverhampton",
+      "cityName": "Wolverhampton",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "isHidden": false,
+      "website": "https://jamiamasjid.com/?page_id=209"
+    },
+    {
       "id": "wybourn-islamic-centre",
       "name": "Wybourn Islamic Centre",
       "address": "139 Maltravers Rd, Sheffield S2 5AD, United Kingdom",
