@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { findSuspiciousMonthlyTimes } from "./lib/monthly-times-guard.ts";
+import { checkedCityMonth } from "../convex/lib/cloudSeedPolicy.ts";
 
 const MONTHS = "january february march april may june july august september october november december".split(" ");
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -36,13 +37,13 @@ function load(root, relative) {
   if (!lstatSync(filename).isFile()) fail(`${relative}: not a regular file`);
   return JSON.parse(readFileSync(filename, "utf8"));
 }
-function registryEntry(m, slug) {
+function registryEntry(m, slug, allowCities) {
   const required = ["id", "name", "address", "lat", "lng", "slug", "citySlug", "cityName", "countryCode", "countryName"];
   object(m, [...required, "timezone", "website", "isHidden", "kind"], required, slug);
   if (m.id !== slug || m.slug !== slug || !SLUG.test(m.citySlug) || !/^[A-Z]{2}$/.test(m.countryCode) ||
       ![m.name, m.address, m.cityName, m.countryName].every(nonempty) ||
       !Number.isFinite(m.lat) || Math.abs(m.lat) > 90 || !Number.isFinite(m.lng) || Math.abs(m.lng) > 180 ||
-      (m.kind !== undefined && m.kind !== "mosque") || m.isHidden === true ||
+      (m.kind !== undefined && m.kind !== "mosque" && !(allowCities && m.kind === "city")) || m.isHidden === true ||
       (m.isHidden !== undefined && typeof m.isHidden !== "boolean") ||
       (m.website !== undefined && typeof m.website !== "string") ||
       (m.countryCode !== "GB" && !nonempty(m.timezone))) fail(`${slug}: invalid or hidden mosque registry entry`);
@@ -74,7 +75,7 @@ function daySet(data, year, month, label) {
   }
   return { adhan: [...adhan].sort((a,b) => a-b), iqamah: [...iqamah].sort((a,b) => a-b) };
 }
-export function makePlan(root, { slugs, year, months, sha }) {
+export function makePlan(root, { slugs, year, months, sha, allowCities = false }) {
   const selected = csv(slugs, SLUG, 10, "slugs (1 to 10)");
   if (selected.some(s => s.length > 64) || !/^202[6-8]$/.test(year) || !/^[a-f0-9]{40}$/.test(sha)) fail("Invalid slug, explicit year or commit SHA");
   const exactYear = Number(year);
@@ -84,19 +85,22 @@ export function makePlan(root, { slugs, year, months, sha }) {
   const entries = selected.map(slug => {
     const matches = registry.filter(m => m.slug === slug);
     if (matches.length !== 1) fail(`${slug}: expected one registry entry`);
-    const mosque = registryEntry(matches[0], slug);
+    const mosque = registryEntry(matches[0], slug, allowCities);
+    const isCity = mosque.kind === "city";
+    if (isCity && !months?.trim()) fail("City seed requires explicit month names");
     const base = `public/data/mosques/${mosque.countryCode.toLowerCase()}/${mosque.citySlug}/${slug}`;
     const files = [];
     for (const month of MONTHS.filter(m => chosen.includes(m))) {
       const dated = `${base}/${year}/${month}.json`;
       const yearless = `${base}/${month}.json`;
       const relative = existsSync(join(root, dated)) ? dated :
-        coverage.yearlessYears.length === 1 && coverage.yearlessYears[0] === exactYear && existsSync(join(root, yearless)) ? yearless : null;
+        !isCity && coverage.yearlessYears.length === 1 && coverage.yearlessYears[0] === exactYear && existsSync(join(root, yearless)) ? yearless : null;
       if (!relative) {
         if (months?.trim()) fail(`${slug}/${year}/${month}: exact-year file missing`);
         continue;
       }
       const data = load(root, relative);
+      if (isCity) checkedCityMonth(data, exactYear, month);
       object(data, ["month", "prayer_times", "iqamah_times", "jummah_iqamah"], ["month", "prayer_times", "iqamah_times", "jummah_iqamah"], relative);
       if (data.month !== month.toUpperCase() || typeof data.jummah_iqamah !== "string") fail(`${relative}: incorrect month or Jumu'ah field`);
       const days = daySet(data, exactYear, month, relative);

@@ -128,7 +128,7 @@ export const monthlySeedFields = {
 type MonthlySeedData = { [K in keyof typeof monthlySeedFields]: Infer<(typeof monthlySeedFields)[K]> };
 
 /** Shared implementation; callers must authenticate before invoking. */
-export async function writeMonthlySeed(ctx: MutationCtx, data: MonthlySeedData, publishEventId?: string) {
+export async function writeMonthlySeed(ctx: MutationCtx, data: MonthlySeedData, publishEventId?: string, notifyIqamah = true) {
   // Input-size guard
   if (data.prayerTimes.length > 31) {
     throw new Error("prayerTimes exceeds maximum of 31 entries");
@@ -171,6 +171,7 @@ export async function writeMonthlySeed(ctx: MutationCtx, data: MonthlySeedData, 
     data.year <= upcomingYear &&
     (!served || data.year >= served.year);
   const shouldNotify =
+    notifyIqamah &&
     reachesNextOccurrence &&
     hasMeaningfulMonthlyIqamahChange(prevSnap, {
       year: upcomingYear,

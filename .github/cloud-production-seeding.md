@@ -17,7 +17,10 @@ human approval. No new reusable secret is stored or copied to a machine.
   arbitrary URL, API function name or path is accepted.
 - A single internal transaction checks existing identities/coverage and can
   only upsert visible mosque registry records and exact-year monthly rows.
-  It retains existing seed notification/idempotency behavior. It cannot
+  A city timetable can be updated only for an existing, visible city whose
+  identity and metadata match the registry. No city registry writes or
+  iqamah-change alerts are made. Mosque notifications and idempotency are
+  unchanged. The workflow cannot
   delete records, seed entire DB, access admin, articles, feedback, devices,
   Ramadan or DST mutations, or write to dev.
 - Existing admin-key routes remain unchanged. The old protected workflow is
@@ -34,9 +37,11 @@ human approval. No new reusable secret is stored or copied to a machine.
 Merge the verified mosque data PR and wait for successful main CI/CD. Dispatch
 **Autonomous mosque seed** from main as the installed dedicated GitHub App.
 Inputs: 1–10 slugs, exact source year (2026–2028), optional comma-separated
-month names. Blank months select only existing exact-year files. Use mode
-identity-test to confirm the authenticated identity and exact published
-source without writes, or production for targeted seeding.
+month names. City targets require explicit months, year-folder files, all
+days, and adhan only (no iqamah or Jumu'ah). Blank months are for individual
+mosque targets only. Use mode identity-test to confirm the authenticated
+identity and exact published source without writes, or production for targeted
+seeding.
 
 Run exact-year preflight and repository seed guard before any write. The
 server repeats checks against current main and existing coverage. Client

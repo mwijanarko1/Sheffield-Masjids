@@ -15,7 +15,7 @@ function fixture(t) {
   put("public/data/mosques.json",{mosques:[registry]});
   put("public/data/timetable-coverage.json",{yearlessYears:[2026]});
   const month = (year,value) => put(`public/data/mosques/gb/test/test-mosque/${year ? year+"/" : ""}january.json`,value);
-  const plan = (year,months="january",slugs="test-mosque") => makePlan(root,{slugs,year,months,sha});
+  const plan = (year,months="january",slugs="test-mosque",allowCities=false) => makePlan(root,{slugs,year,months,sha,allowCities});
   return {month,plan,put};
 }
 test("partial exact-year plan preserves the intended dates",t=>{
@@ -28,6 +28,19 @@ test("prior-year files cannot satisfy a later seed; 2026 yearless is valid",t=>{
   assert.equal(plan("2026").entries[0].files[0].data.prayer_times.length,1);
   assert.throws(()=>plan("2027"),/exact-year file missing/);
   assert.throws(()=>plan("2027",""),/no exact-year months/);
+});
+test("city preflight requires explicit opt-in, explicit month and a dated full adhan-only file",t=>{
+  const {month,plan,put}=fixture(t);
+  put("public/data/mosques.json",{mosques:[{...registry,kind:"city"}]});
+  const full=data(...Array.from({length:31},(_,i)=>i+1));
+  month("",full);
+  assert.throws(()=>plan("2026"),/registry entry/);
+  assert.throws(()=>plan("2026","january","test-mosque",true),/exact-year file missing/);
+  month("2027",data(1));
+  assert.throws(()=>plan("2027","january","test-mosque",true),/complete adhan-only/);
+  month("2027",full);
+  assert.throws(()=>plan("2027","","test-mosque",true),/explicit month/);
+  assert.equal(plan("2027","january","test-mosque",true).entries[0].files[0].days.adhan.length,31);
 });
 test("reject missing selected month, unexpected slug, injections and duplicate days",t=>{
   const {month,plan}=fixture(t); month("2027",data(1));

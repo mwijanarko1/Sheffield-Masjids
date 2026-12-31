@@ -5,7 +5,7 @@ import { mosqueSeedFields, writeMosqueSeed } from "./mosques";
 import { monthlySeedFields, writeMonthlySeed } from "./seed";
 import { findSuspiciousMonthlyTimes } from "../scripts/lib/monthly-times-guard";
 import {
-  assertNoCoverageLoss, checkedMonth, checkedMosque, requireSeedIdentity,
+  assertNoCoverageLoss, assertSeedRegistryIdentity, checkedCityMonth, checkedMonth, checkedMosque, requireSeedIdentity,
   SEED_ACTOR, SEED_ACTOR_ID, SEED_PROD, SEED_REPO, SEED_WORKFLOW,
   validateSeedTargets,
 } from "./lib/cloudSeedPolicy";
@@ -71,16 +71,16 @@ export const run = action({
     for (const target of args.targets) {
       const matches = registry.mosques.filter((m:{slug?:string})=>m.slug===target.slug);
       if (matches.length!==1) throw new Error("Registry entry missing or duplicated");
-      const mosque=checkedMosque(matches[0],target.slug);
+      const mosque=checkedMosque(matches[0],target.slug,true);
       const base="public/data/mosques/"+mosque.countryCode.toLowerCase()+"/"+mosque.citySlug+"/"+mosque.slug;
       const files:SeedFile[]=[];
       for (const month of target.months) {
         let data=await rawJson(args.sha,base+"/"+args.year+"/"+month+".json",80_000,true);
-        if (data===null && Array.isArray(coverage?.yearlessYears) &&
+        if (mosque.kind!=="city" && data===null && Array.isArray(coverage?.yearlessYears) &&
             coverage.yearlessYears.length===1 && coverage.yearlessYears[0]===args.year) {
           data=await rawJson(args.sha,base+"/"+month+".json",80_000);
         }
-        const checked=checkedMonth(data,args.year,month);
+        const checked=(mosque.kind==="city" ? checkedCityMonth : checkedMonth)(data,args.year,month);
         if(findSuspiciousMonthlyTimes(checked).length) throw new Error("Suspicious repository timetable");
         files.push({mosqueSlug:mosque.slug,month,year:args.year,monthDisplay:checked.month,
           prayerTimes:checked.prayer_times,iqamahTimes:checked.iqamah_times,jummahIqamah:checked.jummah_iqamah});
@@ -110,21 +110,25 @@ export const writeVerifiedBatch = internalMutation({
     if (year === undefined) throw new Error("Seed batch has no files");
     validateSeedTargets(year,entries.map(e=>({slug:e.mosque.slug,months:e.files.map(f=>f.month)})));
     for (const {mosque,files} of entries) {
-      checkedMosque(mosque,mosque.slug);
+      const checked=checkedMosque(mosque,mosque.slug,true);
       const old=await ctx.db.query("mosques").withIndex("by_slug",q=>q.eq("slug",mosque.slug)).unique();
-      if (old && (old.id!==mosque.id || old.kind==="city" || old.isHidden)) throw new Error("Live mosque identity mismatch");
+      assertSeedRegistryIdentity(checked,old);
       for (const f of files) {
         if (f.mosqueSlug!==mosque.slug || f.year!==year) throw new Error("Seed file identity mismatch");
-        const data=checkedMonth({month:f.monthDisplay,prayer_times:f.prayerTimes,iqamah_times:f.iqamahTimes,jummah_iqamah:f.jummahIqamah},f.year,f.month);
+        const data=(checked.kind==="city" ? checkedCityMonth : checkedMonth)({
+          month:f.monthDisplay,prayer_times:f.prayerTimes,iqamah_times:f.iqamahTimes,jummah_iqamah:f.jummahIqamah,
+        },f.year,f.month);
         if(findSuspiciousMonthlyTimes(data).length) throw new Error("Suspicious repository timetable");
         const prior=await ctx.db.query("monthlyPrayerTimes").withIndex("by_mosque_month_year",q=>
           q.eq("mosqueSlug",mosque.slug).eq("month",f.month).eq("year",f.year)).unique();
+        if (checked.kind==="city" && prior?.jummahIqamah) throw new Error("Refusing loss of existing Jumu'ah coverage");
         assertNoCoverageLoss(f,prior);
       }
     }
     for (const {mosque,files} of entries) {
-      await writeMosqueSeed(ctx,mosque);
-      for (const f of files) await writeMonthlySeed(ctx,f,"cloud-seed-"+runId+"-"+mosque.slug);
+      // An autonomous city seed may update timetable rows, never the city registry.
+      if (mosque.kind!=="city") await writeMosqueSeed(ctx,mosque);
+      for (const f of files) await writeMonthlySeed(ctx,f,"cloud-seed-"+runId+"-"+mosque.slug,mosque.kind!=="city");
     }
   },
 });

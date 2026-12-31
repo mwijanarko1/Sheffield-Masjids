@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   SEED_ACTOR, SEED_ACTOR_ID, SEED_ISSUER, SEED_OWNER_ID, SEED_PROD, SEED_REPO,
   SEED_REPO_ID, SEED_WORKFLOW, requireSeedIdentity, validateSeedTargets, checkedMosque,
-  checkedMonth, assertNoCoverageLoss,
+  checkedMonth, checkedCityMonth, assertNoCoverageLoss, assertSeedRegistryIdentity,
 } from "./cloudSeedPolicy.ts";
 const sha="a".repeat(40);
 const approved={issuer:SEED_ISSUER,repository:SEED_REPO,repository_id:SEED_REPO_ID,
@@ -43,6 +43,36 @@ test("monthly shape rejects duplicate/invalid dates and unknown fields",()=>{
   assert.throws(()=>checkedMonth({...x,prayer_times:[day,day]},2027,"january"));
   assert.throws(()=>checkedMonth({...x,prayer_times:[{...day,date:32}]},2027,"january"));
   assert.throws(()=>checkedMonth({...x,adminSecret:"abc"},2027,"january"));
+});
+test("only the opted-in route accepts cities, and it cannot create or change city records",()=>{
+  const city={id:"test",slug:"test",name:"Test",address:"123 Main St",lat:1,lng:2,
+    citySlug:"city",cityName:"City",countryCode:"US",countryName:"United States",timezone:"America/New_York",
+    website:"https://example.com/timetable",isHidden:false,kind:"city"} as const;
+  assert.throws(()=>checkedMosque(city,"test"));
+  const next=checkedMosque(city,"test",true);
+  assert.throws(()=>checkedMosque({...city,isHidden:true},"test",true));
+  assert.doesNotThrow(()=>assertSeedRegistryIdentity(next,city));
+  assert.throws(()=>assertSeedRegistryIdentity(next,null),/Live city identity mismatch/);
+  assert.throws(()=>assertSeedRegistryIdentity(next,{...city,kind:"mosque"}));
+  assert.throws(()=>assertSeedRegistryIdentity(next,{...city,kind:undefined}));
+  assert.throws(()=>assertSeedRegistryIdentity(next,{...city,isHidden:true}));
+  for(const key of ["id","slug","name","address","lat","lng","citySlug","cityName","countryCode","countryName","timezone","website"] as const) {
+    assert.throws(()=>assertSeedRegistryIdentity(next,{...city,[key]:undefined}),key);
+  }
+  assert.throws(()=>assertSeedRegistryIdentity({...next,kind:"mosque"},city),/Live mosque identity mismatch/);
+  assert.doesNotThrow(()=>assertSeedRegistryIdentity({...next,kind:"mosque"},null));
+});
+test("city timetable requires every day with valid ordered local adhan times and no congregation data",()=>{
+  const day={date:1,fajr:"06:00",shurooq:"08:00",dhuhr:"12:00",asr:"14:00",maghrib:"16:00",isha:"18:00"};
+  const days=Array.from({length:31},(_,i)=>({...day,date:i+1}));
+  const month={month:"JANUARY",prayer_times:days,iqamah_times:[],jummah_iqamah:""};
+  assert.doesNotThrow(()=>checkedCityMonth(month,2027,"january"));
+  assert.throws(()=>checkedCityMonth({...month,prayer_times:days.slice(1)},2027,"january"),/complete adhan-only/);
+  assert.throws(()=>checkedCityMonth({...month,prayer_times:[{...day,fajr:"7:99"},...days.slice(1)]},2027,"january"),/Invalid city adhan/);
+  assert.throws(()=>checkedCityMonth({...month,prayer_times:[{...day,fajr:"08:01"},...days.slice(1)]},2027,"january"),/Invalid city adhan/);
+  assert.throws(()=>checkedCityMonth({...month,jummah_iqamah:"12:30"},2027,"january"),/complete adhan-only/);
+  const iqamah={date_range:"1",fajr:"06:30",dhuhr:"12:10",asr:"14:10",isha:"18:10"};
+  assert.throws(()=>checkedCityMonth({...month,iqamah_times:[iqamah]},2027,"january"),/complete adhan-only/);
 });
 test("cannot silently lose existing exact-year adhan or iqamah days",()=>{
   const old={prayerTimes:[{date:1},{date:2}],iqamahTimes:[{date_range:"1-2"}]};
