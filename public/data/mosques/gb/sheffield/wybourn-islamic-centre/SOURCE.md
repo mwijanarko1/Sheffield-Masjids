@@ -52,3 +52,15 @@ The homepage does not publish sunrise. Sunrise, all other dates and the
 remaining monthly files were not reverified by these daily corrections.
 
 As of 11 December 2026 the dated API returns HTTP 404, so unobserved December days cannot be bulk-corrected from that feed. Keep applying homepage cards day by day.
+
+## Isha jamaat correction, 31 December 2026
+
+Two fresh homepage reads at 22:08:56 and 22:09:08 GMT on 31 December
+published Isha begins **18:15** and iqamah **18:45**, versus 18:30 iqamah in
+production. These are current-day cards with no explicit calendar label;
+Fajr 06:11, Asr 13:42 and Maghrib 16:00 begins matched the existing December
+31 row (rather than January 1's Asr 13:43 and Maghrib 16:01). This follows
+the same daily-observation method recorded above. Corrected only December
+31 Isha iqamah. No future dates, other fields or sunrise inferred. The
+separate dated API returned HTTP 404 for December 31 and January 2027.
+The older MasjidBox directory is not a reliable current source.
