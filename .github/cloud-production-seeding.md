@@ -17,8 +17,11 @@ human approval. No new reusable secret is stored or copied to a machine.
   arbitrary URL, API function name or path is accepted.
 - A single internal transaction checks existing identities/coverage and can
   only upsert visible mosque registry records and exact-year monthly rows.
-  A city timetable can be updated only for an existing, visible city whose
-  identity and metadata match the registry. No city registry writes or
+  A city timetable can be updated only for a visible city whose identity and
+  metadata match the registry. A new city may be inserted only from the exact
+  deployed main registry, with canonical citySlug-mosques ID, published source,
+  no existing slug/ID/city collision or orphan timetable, and a complete
+  dated adhan-only month. Existing city metadata is immutable. No city
   iqamah-change alerts are made. Mosque notifications and idempotency are
   unchanged. The workflow cannot
   delete records, seed entire DB, access admin, articles, feedback, devices,
@@ -51,3 +54,25 @@ registry fields, with exactYear:true. Afterwards check public dated API/page.
 No calculated or invented prayer times, fallback-year data, source anomalies,
 missing-month deletion, Ramadan, dev or full seed. Standard GitHub public
 ubuntu-latest runners only, no paid usage.
+
+## Durable dispatch relay
+
+The existing single-repository GitHub App may be used from an environment
+named autonomous-seed-dispatch, limited to the main branch. Configure the
+CLARA_SEED_APP_ID environment variable and CLARA_SEED_APP_PRIVATE_KEY
+environment secret in repository settings. Do not commit or comment any key.
+The relay workflow accepts only new comments on issue #489 from the verified
+repository owner (immutable account ID), with the exact command format:
+
+    masjidly-seed <current deployed main SHA> <year> <comma-separated months> <comma-separated slugs, max 10> production
+
+The final word may instead be identity-test (no writes). The relay validates
+the exact repository, caller, current deployed main SHA, source files, and
+absence of an outstanding seed run; mints a short-lived installation token
+restricted to this repository and Actions write; dispatches only the original
+seed-autonomous.yml with expected_sha pinned to the approved commit (an
+intervening push causes the original entry point to reject); revokes that token; and never echoes comment text or
+secrets. The original workflow still verifies exact bot identity and all
+source, coverage and production checks. Wait for each seed run to succeed
+before submitting another comment. Restrict the secret environment to main,
+and revoke the App key or disable the relay workflow to stop dispatches.

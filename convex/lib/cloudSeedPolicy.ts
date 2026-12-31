@@ -16,6 +16,9 @@ export function validSeedSlug(value: string): boolean {
 export function validSeedSha(value: string): boolean {
   return shaPattern.test(value);
 }
+export function requireExpectedSeedSha(expected: string | undefined, actual: string): void {
+  if (expected && (!validSeedSha(expected) || expected !== actual)) throw new Error("Expected seed commit mismatch");
+}
 
 // The Convex provider validates signature, audience, issuer and expiry before
 // an identity is returned. These signed claims restrict the trusted workload.
@@ -96,6 +99,29 @@ export function assertSeedRegistryIdentity(next: SeedMosque, old: Partial<SeedMo
   }
   if (old && (old.id !== next.id || old.kind === "city" || old.isHidden)) {
     throw new Error("Live mosque identity mismatch");
+  }
+}
+// Only call this for a city that is absent from the live slug index. The
+// server obtains the collision flags inside the same transaction that writes
+// the reviewed, deployed main registry row and exact yearly timetable.
+export function assertNewCityIdentity(next: SeedMosque, collision: boolean, orphanMonth = false): void {
+  checkedMosque(next, next.slug, true);
+  if (next.kind !== "city" || next.isHidden !== false ||
+      next.slug !== next.citySlug + "-mosques" || !nonempty(next.timezone) ||
+      !nonempty(next.website) || collision || orphanMonth) {
+    throw new Error("Invalid or conflicting new city identity");
+  }
+  const url = new URL(next.website);
+  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) {
+    throw new Error("Invalid new city source URL");
+  }
+}
+export function assertUniqueCityRegistryIdentity(next: SeedMosque, registry: Partial<SeedMosque>[]): void {
+  if (next.kind !== "city") return;
+  if (registry.filter(row => row.id === next.id).length !== 1 ||
+      registry.filter(row => row.kind === "city" && row.countryCode === next.countryCode &&
+        row.citySlug === next.citySlug).length !== 1) {
+    throw new Error("Duplicate city registry identity");
   }
 }
 const adhanFields = ["fajr","shurooq","dhuhr","asr","maghrib","isha"];
