@@ -9,11 +9,28 @@
       "asr": "15:12",
       "maghrib": "17:31",
       "isha": "18:43"
+    },
+    {
+      "date": 31,
+      "fajr": "06:16",
+      "shurooq": "07:29",
+      "dhuhr": "12:31",
+      "asr": "15:12",
+      "maghrib": "17:31",
+      "isha": "18:44"
     }
   ],
   "iqamah_times": [
     {
       "date_range": "30",
+      "fajr": "06:30",
+      "dhuhr": "14:00",
+      "asr": "16:00",
+      "maghrib": "17:41",
+      "isha": "20:00"
+    },
+    {
+      "date_range": "31",
       "fajr": "06:30",
       "dhuhr": "14:00",
       "asr": "16:00",
