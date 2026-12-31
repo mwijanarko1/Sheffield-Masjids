@@ -150,6 +150,22 @@
       "website": "https://adelaidecitymosque.org.au/"
     },
     {
+      "id": "adrar-mosques",
+      "slug": "adrar-mosques",
+      "name": "Adrar Prayer Times",
+      "address": "Adrar, Algeria",
+      "lat": 27.87429,
+      "lng": -0.29388,
+      "citySlug": "adrar",
+      "cityName": "Adrar",
+      "countryCode": "DZ",
+      "countryName": "Algeria",
+      "timezone": "Africa/Algiers",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://marw.gov.dz/index.php/en/node/1501"
+    },
+    {
       "id": "afecc-ayr",
       "name": "AFECC Ayr (Al-Farooq Education and Community Centre)",
       "address": "20 James St, Ayr KA8 0DH, United Kingdom",
@@ -235,6 +251,38 @@
       "timezone": "Asia/Dubai",
       "isHidden": false,
       "website": "https://www.awqaf.gov.ae/prayer-times?lang=en",
+      "kind": "city"
+    },
+    {
+      "id": "aktau-mosques",
+      "name": "Aktau Prayer Times",
+      "address": "Aktau, Kazakhstan",
+      "lat": 43.635379,
+      "lng": 51.169135,
+      "slug": "aktau-mosques",
+      "citySlug": "aktau",
+      "cityName": "Aktau",
+      "countryCode": "KZ",
+      "countryName": "Kazakhstan",
+      "timezone": "Asia/Aqtau",
+      "isHidden": false,
+      "website": "https://www.muftyat.kz/en/namaz_times/",
+      "kind": "city"
+    },
+    {
+      "id": "aktobe-mosques",
+      "name": "Aktobe Prayer Times",
+      "address": "Aktobe, Kazakhstan",
+      "lat": 50.300377,
+      "lng": 57.154555,
+      "slug": "aktobe-mosques",
+      "citySlug": "aktobe",
+      "cityName": "Aktobe",
+      "countryCode": "KZ",
+      "countryName": "Kazakhstan",
+      "timezone": "Asia/Aqtobe",
+      "isHidden": false,
+      "website": "https://www.muftyat.kz/en/namaz_times/",
       "kind": "city"
     },
     {
@@ -1052,6 +1100,22 @@
       "website": "https://alfurqanmcr.org"
     },
     {
+      "id": "algiers-mosques",
+      "slug": "algiers-mosques",
+      "name": "Algiers Prayer Times",
+      "address": "Algiers, Algeria",
+      "lat": 36.73225,
+      "lng": 3.08746,
+      "citySlug": "algiers",
+      "cityName": "Algiers",
+      "countryCode": "DZ",
+      "countryName": "Algeria",
+      "timezone": "Africa/Algiers",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://marw.gov.dz/index.php/en/node/1501"
+    },
+    {
       "id": "alhidaya-croydon-masjid",
       "name": "Alhidaya Croydon Masjid",
       "address": "177 Brigstock Road, Thornton Heath, London CR7 7JP, United Kingdom",
@@ -1078,6 +1142,22 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://almaktoummosque.org"
+    },
+    {
+      "id": "almaty-mosques",
+      "name": "Almaty Prayer Times",
+      "address": "Almaty, Kazakhstan",
+      "lat": 43.238293,
+      "lng": 76.945465,
+      "slug": "almaty-mosques",
+      "citySlug": "almaty",
+      "cityName": "Almaty",
+      "countryCode": "KZ",
+      "countryName": "Kazakhstan",
+      "timezone": "Asia/Almaty",
+      "isHidden": false,
+      "website": "https://www.muftyat.kz/en/namaz_times/",
+      "kind": "city"
     },
     {
       "id": "alnur-masjid-louisville",
@@ -1182,6 +1262,22 @@
       "isHidden": false,
       "kind": "city",
       "website": "https://namazvakitleri.diyanet.gov.tr/en-US"
+    },
+    {
+      "id": "annaba-mosques",
+      "slug": "annaba-mosques",
+      "name": "Annaba Prayer Times",
+      "address": "Annaba, Algeria",
+      "lat": 36.9,
+      "lng": 7.76667,
+      "citySlug": "annaba",
+      "cityName": "Annaba",
+      "countryCode": "DZ",
+      "countryName": "Algeria",
+      "timezone": "Africa/Algiers",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://marw.gov.dz/index.php/en/node/1501"
     },
     {
       "id": "antalya-mosques",
@@ -1291,6 +1387,22 @@
       "website": "https://www.esa.gov.eg/praytimes.aspx"
     },
     {
+      "id": "astana-mosques",
+      "name": "Astana Prayer Times",
+      "address": "Astana, Kazakhstan",
+      "lat": 51.133333,
+      "lng": 71.433333,
+      "slug": "astana-mosques",
+      "citySlug": "astana",
+      "cityName": "Astana",
+      "countryCode": "KZ",
+      "countryName": "Kazakhstan",
+      "timezone": "Asia/Almaty",
+      "isHidden": false,
+      "website": "https://www.muftyat.kz/en/namaz_times/",
+      "kind": "city"
+    },
+    {
       "id": "aswan-mosques",
       "name": "Aswan Prayer Times",
       "address": "Aswan, Egypt",
@@ -1334,6 +1446,22 @@
       "timezone": "Europe/Athens",
       "isHidden": false,
       "website": "https://www.mosqueofathens.gov.gr/"
+    },
+    {
+      "id": "atyrau-mosques",
+      "name": "Atyrau Prayer Times",
+      "address": "Atyrau, Kazakhstan",
+      "lat": 47.116667,
+      "lng": 51.883333,
+      "slug": "atyrau-mosques",
+      "citySlug": "atyrau",
+      "cityName": "Atyrau",
+      "countryCode": "KZ",
+      "countryName": "Kazakhstan",
+      "timezone": "Asia/Atyrau",
+      "isHidden": false,
+      "website": "https://www.muftyat.kz/en/namaz_times/",
+      "kind": "city"
     },
     {
       "id": "azhar-academy",
@@ -1394,6 +1522,38 @@
       "website": "https://www.baitulmukarramjamemasjid.com"
     },
     {
+      "id": "bajram-curri-mosques",
+      "name": "Bajram Curri Prayer Times",
+      "address": "Bajram Curri, Albania",
+      "lat": 42.3576,
+      "lng": 20.0753,
+      "slug": "bajram-curri-mosques",
+      "citySlug": "bajram-curri",
+      "cityName": "Bajram Curri",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11207/prayer-time-for-bajramcurri"
+    },
+    {
+      "id": "baku-mosques",
+      "name": "Baku Prayer Times",
+      "address": "Baku, Azerbaijan",
+      "lat": 40.37767,
+      "lng": 49.89201,
+      "slug": "baku-mosques",
+      "citySlug": "baku",
+      "cityName": "Baku",
+      "countryCode": "AZ",
+      "countryName": "Azerbaijan",
+      "timezone": "Asia/Baku",
+      "isHidden": false,
+      "website": "https://qafqazislam.com/index.php?lang=en&sectionid=123",
+      "kind": "city"
+    },
+    {
       "id": "balikpapan-mosques",
       "name": "Balikpapan Prayer Times",
       "address": "Balikpapan, Indonesia",
@@ -1408,6 +1568,22 @@
       "isHidden": false,
       "kind": "city",
       "website": "https://bimasislam.kemenag.go.id/jadwalshalat"
+    },
+    {
+      "id": "balykchy-mosques",
+      "name": "Balykchy Prayer Times",
+      "address": "Balykchy, Kyrgyzstan",
+      "lat": 42.46017,
+      "lng": 76.18709,
+      "slug": "balykchy-mosques",
+      "citySlug": "balykchy",
+      "cityName": "Balykchy",
+      "countryCode": "KG",
+      "countryName": "Kyrgyzstan",
+      "timezone": "Asia/Bishkek",
+      "isHidden": false,
+      "website": "https://muftiyat.kg/kg/calendar/6/",
+      "kind": "city"
     },
     {
       "id": "banda-aceh-mosques",
@@ -1442,6 +1618,22 @@
       "kind": "city"
     },
     {
+      "id": "bandar-seri-begawan-mosques",
+      "name": "Bandar Seri Begawan Prayer Times",
+      "address": "Bandar Seri Begawan, Brunei",
+      "lat": 4.89035,
+      "lng": 114.94006,
+      "slug": "bandar-seri-begawan-mosques",
+      "citySlug": "bandar-seri-begawan",
+      "cityName": "Bandar Seri Begawan",
+      "countryCode": "BN",
+      "countryName": "Brunei",
+      "timezone": "Asia/Brunei",
+      "isHidden": false,
+      "website": "https://www.mora.gov.bn/Lists/WaktuSolat/waktusolat.aspx",
+      "kind": "city"
+    },
+    {
       "id": "bandung-mosques",
       "name": "Bandung Prayer Times",
       "address": "Bandung, Indonesia",
@@ -1455,6 +1647,22 @@
       "timezone": "Asia/Jakarta",
       "isHidden": false,
       "website": "https://bimasislam.kemenag.go.id/jadwalshalat",
+      "kind": "city"
+    },
+    {
+      "id": "bangar-mosques",
+      "name": "Bangar Prayer Times",
+      "address": "Bangar, Brunei",
+      "lat": 4.70861,
+      "lng": 115.07167,
+      "slug": "bangar-mosques",
+      "citySlug": "bangar",
+      "cityName": "Bangar",
+      "countryCode": "BN",
+      "countryName": "Brunei",
+      "timezone": "Asia/Brunei",
+      "isHidden": false,
+      "website": "https://www.mora.gov.bn/Lists/WaktuSolat/waktusolat.aspx",
       "kind": "city"
     },
     {
@@ -1551,6 +1759,38 @@
       "website": "https://www.bathgatemosque.com"
     },
     {
+      "id": "batken-mosques",
+      "name": "Batken Prayer Times",
+      "address": "Batken, Kyrgyzstan",
+      "lat": 40.0604,
+      "lng": 70.81929,
+      "slug": "batken-mosques",
+      "citySlug": "batken",
+      "cityName": "Batken",
+      "countryCode": "KG",
+      "countryName": "Kyrgyzstan",
+      "timezone": "Asia/Bishkek",
+      "isHidden": false,
+      "website": "https://muftiyat.kg/kg/calendar/57/",
+      "kind": "city"
+    },
+    {
+      "id": "batna-mosques",
+      "slug": "batna-mosques",
+      "name": "Batna Prayer Times",
+      "address": "Batna, Algeria",
+      "lat": 35.55597,
+      "lng": 6.17414,
+      "citySlug": "batna",
+      "cityName": "Batna",
+      "countryCode": "DZ",
+      "countryName": "Algeria",
+      "timezone": "Africa/Algiers",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://marw.gov.dz/index.php/en/node/1501"
+    },
+    {
       "id": "bd5-masjid",
       "name": "BD5 Masjid",
       "address": "49 Hastings Street, Bradford, BD5 9PQ, United Kingdom",
@@ -1577,6 +1817,22 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://beestonmuslimcentre.co.uk/"
+    },
+    {
+      "id": "bejaia-mosques",
+      "slug": "bejaia-mosques",
+      "name": "B\u00e9ja\u00efa Prayer Times",
+      "address": "B\u00e9ja\u00efa, Algeria",
+      "lat": 36.75587,
+      "lng": 5.08433,
+      "citySlug": "bejaia",
+      "cityName": "B\u00e9ja\u00efa",
+      "countryCode": "DZ",
+      "countryName": "Algeria",
+      "timezone": "Africa/Algiers",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://marw.gov.dz/index.php/en/node/1501"
     },
     {
       "id": "belfast-islamic-centre",
@@ -1624,6 +1880,22 @@
       "isHidden": false,
       "kind": "city",
       "website": "https://www.esa.gov.eg/praytimes.aspx"
+    },
+    {
+      "id": "berat-mosques",
+      "name": "Berat Prayer Times",
+      "address": "Berat, Albania",
+      "lat": 40.70222,
+      "lng": 19.95833,
+      "slug": "berat-mosques",
+      "citySlug": "berat",
+      "cityName": "Berat",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11217/prayer-time-for-berat"
     },
     {
       "id": "bihac-mosques",
@@ -1744,6 +2016,22 @@
       "kind": "city"
     },
     {
+      "id": "bishkek-mosques",
+      "name": "Bishkek Prayer Times",
+      "address": "Bishkek, Kyrgyzstan",
+      "lat": 42.87,
+      "lng": 74.59,
+      "slug": "bishkek-mosques",
+      "citySlug": "bishkek",
+      "cityName": "Bishkek",
+      "countryCode": "KG",
+      "countryName": "Kyrgyzstan",
+      "timezone": "Asia/Bishkek",
+      "isHidden": false,
+      "website": "https://muftiyat.kg/kg/calendar/1/",
+      "kind": "city"
+    },
+    {
       "id": "bishopbriggs-islamic-community-centre",
       "name": "Bishopbriggs Islamic Community Centre",
       "address": "173 Auchinairn Road, Bishopbriggs, Glasgow G64 1NG, United Kingdom",
@@ -1772,6 +2060,22 @@
       "website": "https://bishopswaymosque.co.uk/"
     },
     {
+      "id": "biskra-mosques",
+      "slug": "biskra-mosques",
+      "name": "Biskra Prayer Times",
+      "address": "Biskra, Algeria",
+      "lat": 34.85038,
+      "lng": 5.72805,
+      "citySlug": "biskra",
+      "cityName": "Biskra",
+      "countryCode": "DZ",
+      "countryName": "Algeria",
+      "timezone": "Africa/Algiers",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://marw.gov.dz/index.php/en/node/1501"
+    },
+    {
       "id": "blackhall-mosque",
       "name": "Blackhall Mosque",
       "address": "Hill Road, Edinburgh EH4 2AJ, United Kingdom",
@@ -1784,6 +2088,22 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://asmuk.org/blackhall-mosque"
+    },
+    {
+      "id": "blida-mosques",
+      "slug": "blida-mosques",
+      "name": "Blida Prayer Times",
+      "address": "Blida, Algeria",
+      "lat": 36.47004,
+      "lng": 2.8277,
+      "citySlug": "blida",
+      "cityName": "Blida",
+      "countryCode": "DZ",
+      "countryName": "Algeria",
+      "timezone": "Africa/Algiers",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://marw.gov.dz/index.php/en/node/1501"
     },
     {
       "id": "bmjm-dundee",
@@ -1986,6 +2306,22 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://masjidfarooqeazam.org.uk"
+    },
+    {
+      "id": "burrel-mosques",
+      "name": "Burrel Prayer Times",
+      "address": "Burrel, Albania",
+      "lat": 41.60833,
+      "lng": 20.01111,
+      "slug": "burrel-mosques",
+      "citySlug": "burrel",
+      "cityName": "Burrel",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11221/prayer-time-for-burrel"
     },
     {
       "id": "bursa-mosques",
@@ -2206,6 +2542,22 @@
       "timezone": "Europe/London",
       "isHidden": false,
       "website": "https://colchestermosque.co.uk/"
+    },
+    {
+      "id": "constantine-mosques",
+      "slug": "constantine-mosques",
+      "name": "Constantine Prayer Times",
+      "address": "Constantine, Algeria",
+      "lat": 36.365,
+      "lng": 6.61472,
+      "citySlug": "constantine",
+      "cityName": "Constantine",
+      "countryCode": "DZ",
+      "countryName": "Algeria",
+      "timezone": "Africa/Algiers",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://marw.gov.dz/index.php/en/node/1501"
     },
     {
       "id": "cork-islamic-cultural-centre",
@@ -2689,6 +3041,22 @@
       "website": "https://diyanetamerica.org/"
     },
     {
+      "id": "djelfa-mosques",
+      "slug": "djelfa-mosques",
+      "name": "Djelfa Prayer Times",
+      "address": "Djelfa, Algeria",
+      "lat": 34.67279,
+      "lng": 3.263,
+      "citySlug": "djelfa",
+      "cityName": "Djelfa",
+      "countryCode": "DZ",
+      "countryName": "Algeria",
+      "timezone": "Africa/Algiers",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://marw.gov.dz/index.php/en/node/1501"
+    },
+    {
       "id": "doboj-mosques",
       "name": "Doboj Prayer Times",
       "address": "Doboj, Bosnia and Herzegovina",
@@ -2764,6 +3132,22 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://www.dundeeislamicsociety.com"
+    },
+    {
+      "id": "durres-mosques",
+      "name": "Durr\u00ebs Prayer Times",
+      "address": "Durr\u00ebs, Albania",
+      "lat": 41.31333,
+      "lng": 19.44583,
+      "slug": "durres-mosques",
+      "citySlug": "durres",
+      "cityName": "Durr\u00ebs",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11206/prayer-time-for-durres"
     },
     {
       "id": "east-london-mosque",
@@ -2854,6 +3238,22 @@
       "website": "https://www.esa.gov.eg/praytimes.aspx"
     },
     {
+      "id": "elbasan-mosques",
+      "name": "Elbasan Prayer Times",
+      "address": "Elbasan, Albania",
+      "lat": 41.11111,
+      "lng": 20.08056,
+      "slug": "elbasan-mosques",
+      "citySlug": "elbasan",
+      "cityName": "Elbasan",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11205/prayer-time-for-elbasan"
+    },
+    {
       "id": "elland-masjid-huddersfield",
       "name": "Elland Masjid",
       "address": "26 and 34 Elizabeth St, Elland, HX5 0JH",
@@ -2880,6 +3280,22 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://emca.org.uk"
+    },
+    {
+      "id": "erseke-mosques",
+      "name": "Ersek\u00eb Prayer Times",
+      "address": "Ersek\u00eb, Albania",
+      "lat": 40.333,
+      "lng": 20.683,
+      "slug": "erseke-mosques",
+      "citySlug": "erseke",
+      "cityName": "Ersek\u00eb",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11211/prayer-time-for-erseke"
     },
     {
       "id": "essalam-mosque",
@@ -3041,6 +3457,22 @@
       "website": "https://utislamiccenter.org/"
     },
     {
+      "id": "fier-mosques",
+      "name": "Fier Prayer Times",
+      "address": "Fier, Albania",
+      "lat": 40.725,
+      "lng": 19.55722,
+      "slug": "fier-mosques",
+      "citySlug": "fier",
+      "cityName": "Fier",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11216/prayer-time-for-fier"
+    },
+    {
       "id": "finsbury-park-mosque",
       "name": "Finsbury Park Mosque",
       "address": "7-11 St Thomas's Road, London N4 2QH, United Kingdom",
@@ -3112,6 +3544,22 @@
       "kind": "city"
     },
     {
+      "id": "fuvahmulah-mosques",
+      "name": "Fuvahmulah Prayer Times",
+      "address": "Fuvahmulah, Maldives",
+      "lat": -0.295556,
+      "lng": 73.424722,
+      "slug": "fuvahmulah-mosques",
+      "citySlug": "fuvahmulah",
+      "cityName": "Fuvahmulah",
+      "countryCode": "MV",
+      "countryName": "Maldives",
+      "isHidden": false,
+      "website": "https://fuvahmulah.gov.mv/en/service/mosque-religious-services/prayer-times",
+      "timezone": "Indian/Maldives",
+      "kind": "city"
+    },
+    {
       "id": "galway-islamic-cultural-centre",
       "name": "Galway Islamic Cultural Centre",
       "address": "13 Sandyview Drive, Riverside, Galway, H91 KR22, Ireland",
@@ -3139,6 +3587,22 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://www.gambianmasjid.com"
+    },
+    {
+      "id": "ganja-mosques",
+      "name": "Ganja Prayer Times",
+      "address": "Ganja, Azerbaijan",
+      "lat": 40.68157,
+      "lng": 46.36134,
+      "slug": "ganja-mosques",
+      "citySlug": "ganja",
+      "cityName": "Ganja",
+      "countryCode": "AZ",
+      "countryName": "Azerbaijan",
+      "timezone": "Asia/Baku",
+      "isHidden": false,
+      "website": "https://qafqazislam.com/index.php?lang=en&sectionid=123",
+      "kind": "city"
     },
     {
       "id": "gaziantep-mosques",
@@ -3245,6 +3709,22 @@
       "timezone": "Europe/London",
       "isHidden": false,
       "website": "https://masjidghousia.org"
+    },
+    {
+      "id": "gjirokaster-mosques",
+      "name": "Gjirokast\u00ebr Prayer Times",
+      "address": "Gjirokast\u00ebr, Albania",
+      "lat": 40.067,
+      "lng": 20.133,
+      "slug": "gjirokaster-mosques",
+      "citySlug": "gjirokaster",
+      "cityName": "Gjirokast\u00ebr",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11213/prayer-time-for-gjirokaster"
     },
     {
       "id": "glasgow-central-mosque",
@@ -5102,6 +5582,38 @@
       "website": "https://www.e-solat.gov.my"
     },
     {
+      "id": "karaganda-mosques",
+      "name": "Karaganda Prayer Times",
+      "address": "Karaganda, Kazakhstan",
+      "lat": 49.806406,
+      "lng": 73.085485,
+      "slug": "karaganda-mosques",
+      "citySlug": "karaganda",
+      "cityName": "Karaganda",
+      "countryCode": "KZ",
+      "countryName": "Kazakhstan",
+      "timezone": "Asia/Almaty",
+      "isHidden": false,
+      "website": "https://www.muftyat.kz/en/namaz_times/",
+      "kind": "city"
+    },
+    {
+      "id": "karakol-mosques",
+      "name": "Karakol Prayer Times",
+      "address": "Karakol, Kyrgyzstan",
+      "lat": 42.49047,
+      "lng": 78.39197,
+      "slug": "karakol-mosques",
+      "citySlug": "karakol",
+      "cityName": "Karakol",
+      "countryCode": "KG",
+      "countryName": "Kyrgyzstan",
+      "timezone": "Asia/Bishkek",
+      "isHidden": false,
+      "website": "https://muftiyat.kg/kg/calendar/7/",
+      "kind": "city"
+    },
+    {
       "id": "kendari-mosques",
       "name": "Kendari Prayer Times",
       "address": "Kendari, Indonesia",
@@ -5271,6 +5783,22 @@
       "website": "https://namazvakitleri.diyanet.gov.tr/en-US"
     },
     {
+      "id": "korce-mosques",
+      "name": "Kor\u00e7\u00eb Prayer Times",
+      "address": "Kor\u00e7\u00eb, Albania",
+      "lat": 40.617,
+      "lng": 20.767,
+      "slug": "korce-mosques",
+      "citySlug": "korce",
+      "cityName": "Kor\u00e7\u00eb",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11219/prayer-time-for-korce"
+    },
+    {
       "id": "kota-kinabalu-mosques",
       "name": "Kota Kinabalu Prayer Times",
       "address": "Kota Kinabalu, Malaysia",
@@ -5299,6 +5827,38 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://mecfoundation.org.uk/"
+    },
+    {
+      "id": "kruje-mosques",
+      "name": "Kruj\u00eb Prayer Times",
+      "address": "Kruj\u00eb, Albania",
+      "lat": 41.51083,
+      "lng": 19.7925,
+      "slug": "kruje-mosques",
+      "citySlug": "kruje",
+      "cityName": "Kruj\u00eb",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11215/prayer-time-for-kruje"
+    },
+    {
+      "id": "kuala-belait-mosques",
+      "name": "Kuala Belait Prayer Times",
+      "address": "Kuala Belait, Brunei",
+      "lat": 4.58361,
+      "lng": 114.2312,
+      "slug": "kuala-belait-mosques",
+      "citySlug": "kuala-belait",
+      "cityName": "Kuala Belait",
+      "countryCode": "BN",
+      "countryName": "Brunei",
+      "timezone": "Asia/Brunei",
+      "isHidden": false,
+      "website": "https://www.mora.gov.bn/Lists/WaktuSolat/waktusolat.aspx",
+      "kind": "city"
     },
     {
       "id": "kuala-lumpur-mosques",
@@ -5396,6 +5956,22 @@
       "website": "https://awgatalsalat.com/calendar.php"
     },
     {
+      "id": "kyzyl-kyya-mosques",
+      "name": "Kyzyl-Kyya Prayer Times",
+      "address": "Kyzyl-Kyya, Kyrgyzstan",
+      "lat": 40.25684,
+      "lng": 72.12793,
+      "slug": "kyzyl-kyya-mosques",
+      "citySlug": "kyzyl-kyya",
+      "cityName": "Kyzyl-Kyya",
+      "countryCode": "KG",
+      "countryName": "Kyrgyzstan",
+      "timezone": "Asia/Bishkek",
+      "isHidden": false,
+      "website": "https://muftiyat.kg/kg/calendar/61/",
+      "kind": "city"
+    },
+    {
       "id": "lakemba-mosque",
       "name": "Lakemba Mosque (Imam Ali bin Abi Taleb Mosque)",
       "address": "64-68 Wangee Rd, Lakemba NSW 2195, Australia",
@@ -5439,6 +6015,22 @@
       "website": "https://lancasterisoc.org/"
     },
     {
+      "id": "lankaran-mosques",
+      "name": "Lankaran Prayer Times",
+      "address": "Lankaran, Azerbaijan",
+      "lat": 38.75428,
+      "lng": 48.85062,
+      "slug": "lankaran-mosques",
+      "citySlug": "lankaran",
+      "cityName": "Lankaran",
+      "countryCode": "AZ",
+      "countryName": "Azerbaijan",
+      "timezone": "Asia/Baku",
+      "isHidden": false,
+      "website": "https://qafqazislam.com/index.php?lang=en&sectionid=123",
+      "kind": "city"
+    },
+    {
       "id": "leagrave-hall-masjid-luton",
       "name": "Leagrave Hall Masjid",
       "address": "145 High Street, Luton, LU4 9LE, United Kingdom",
@@ -5479,6 +6071,22 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://leedsic.com"
+    },
+    {
+      "id": "librazhd-mosques",
+      "name": "Librazhd Prayer Times",
+      "address": "Librazhd, Albania",
+      "lat": 41.183,
+      "lng": 20.317,
+      "slug": "librazhd-mosques",
+      "citySlug": "librazhd",
+      "cityName": "Librazhd",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/20102/prayer-time-for-librazhd"
     },
     {
       "id": "lincoln-green-mosque",
@@ -5551,6 +6159,22 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://www.lozellscentralmosque.co.uk/"
+    },
+    {
+      "id": "lushnje-mosques",
+      "name": "Lushnj\u00eb Prayer Times",
+      "address": "Lushnj\u00eb, Albania",
+      "lat": 40.933,
+      "lng": 19.7,
+      "slug": "lushnje-mosques",
+      "citySlug": "lushnje",
+      "cityName": "Lushnj\u00eb",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11209/prayer-time-for-lushnje"
     },
     {
       "id": "luxor-mosques",
@@ -6042,6 +6666,22 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://manaratfoundation.org.uk/"
+    },
+    {
+      "id": "manas-mosques",
+      "name": "Manas Prayer Times",
+      "address": "Manas, Kyrgyzstan",
+      "lat": 40.94498,
+      "lng": 72.99313,
+      "slug": "manas-mosques",
+      "citySlug": "manas",
+      "cityName": "Manas",
+      "countryCode": "KG",
+      "countryName": "Kyrgyzstan",
+      "timezone": "Asia/Bishkek",
+      "isHidden": false,
+      "website": "https://muftiyat.kg/kg/calendar/42/",
+      "kind": "city"
     },
     {
       "id": "manchester-central-mosque",
@@ -8272,6 +8912,22 @@
       "website": "https://mezquitadegranada.com/"
     },
     {
+      "id": "mingachevir-mosques",
+      "name": "Mingachevir Prayer Times",
+      "address": "Mingachevir, Azerbaijan",
+      "lat": 40.76422,
+      "lng": 47.06227,
+      "slug": "mingachevir-mosques",
+      "citySlug": "mingachevir",
+      "cityName": "Mingachevir",
+      "countryCode": "AZ",
+      "countryName": "Azerbaijan",
+      "timezone": "Asia/Baku",
+      "isHidden": false,
+      "website": "https://qafqazislam.com/index.php?lang=en&sectionid=123",
+      "kind": "city"
+    },
+    {
       "id": "minya-mosques",
       "name": "Minya Prayer Times",
       "address": "Minya, Egypt",
@@ -8344,6 +9000,22 @@
       "timezone": "America/Toronto",
       "isHidden": false,
       "website": "https://www.imamwarch.ca/"
+    },
+    {
+      "id": "mostaganem-mosques",
+      "slug": "mostaganem-mosques",
+      "name": "Mostaganem Prayer Times",
+      "address": "Mostaganem, Algeria",
+      "lat": 35.93115,
+      "lng": 0.08918,
+      "citySlug": "mostaganem",
+      "cityName": "Mostaganem",
+      "countryCode": "DZ",
+      "countryName": "Algeria",
+      "timezone": "Africa/Algiers",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://marw.gov.dz/index.php/en/node/1501"
     },
     {
       "id": "mostar-mosques",
@@ -8550,6 +9222,22 @@
       "timezone": "Asia/Riyadh",
       "isHidden": false,
       "website": "https://ummulqura.org.sa/en/prayer-times/najran",
+      "kind": "city"
+    },
+    {
+      "id": "naryn-mosques",
+      "name": "Naryn Prayer Times",
+      "address": "Naryn, Kyrgyzstan",
+      "lat": 41.4283,
+      "lng": 75.9957,
+      "slug": "naryn-mosques",
+      "citySlug": "naryn",
+      "cityName": "Naryn",
+      "countryCode": "KG",
+      "countryName": "Kyrgyzstan",
+      "timezone": "Asia/Bishkek",
+      "isHidden": false,
+      "website": "https://muftiyat.kg/kg/calendar/30/",
       "kind": "city"
     },
     {
@@ -8802,6 +9490,38 @@
       "website": "https://aicom.com.au/"
     },
     {
+      "id": "oran-mosques",
+      "slug": "oran-mosques",
+      "name": "Oran Prayer Times",
+      "address": "Oran, Algeria",
+      "lat": 35.69906,
+      "lng": -0.63588,
+      "citySlug": "oran",
+      "cityName": "Oran",
+      "countryCode": "DZ",
+      "countryName": "Algeria",
+      "timezone": "Africa/Algiers",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://marw.gov.dz/index.php/en/node/1501"
+    },
+    {
+      "id": "osh-mosques",
+      "name": "Osh Prayer Times",
+      "address": "Osh, Kyrgyzstan",
+      "lat": 40.52828,
+      "lng": 72.7985,
+      "slug": "osh-mosques",
+      "citySlug": "osh",
+      "cityName": "Osh",
+      "countryCode": "KG",
+      "countryName": "Kyrgyzstan",
+      "timezone": "Asia/Bishkek",
+      "isHidden": false,
+      "website": "https://muftiyat.kg/kg/calendar/2/",
+      "kind": "city"
+    },
+    {
       "id": "ottawa-mosque",
       "name": "Ottawa Mosque",
       "address": "251 Northwestern Ave, Ottawa, ON K1Z 6H5, Canada",
@@ -8940,6 +9660,22 @@
       "website": "https://mawaqit.net/en/park-royal-community-centre-london-nw10-6hf-united-kingdom"
     },
     {
+      "id": "pavlodar-mosques",
+      "name": "Pavlodar Prayer Times",
+      "address": "Pavlodar, Kazakhstan",
+      "lat": 52.315556,
+      "lng": 76.956389,
+      "slug": "pavlodar-mosques",
+      "citySlug": "pavlodar",
+      "cityName": "Pavlodar",
+      "countryCode": "KZ",
+      "countryName": "Kazakhstan",
+      "timezone": "Asia/Almaty",
+      "isHidden": false,
+      "website": "https://www.muftyat.kz/en/namaz_times/",
+      "kind": "city"
+    },
+    {
       "id": "pearland-islamic-center",
       "name": "Pearland Islamic Center",
       "address": "1530 Garden Rd, Pearland, TX 77581",
@@ -8971,6 +9707,38 @@
       "kind": "city"
     },
     {
+      "id": "permet-mosques",
+      "name": "P\u00ebrmet Prayer Times",
+      "address": "P\u00ebrmet, Albania",
+      "lat": 40.233,
+      "lng": 20.35,
+      "slug": "permet-mosques",
+      "citySlug": "permet",
+      "cityName": "P\u00ebrmet",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11218/prayer-time-for-permet"
+    },
+    {
+      "id": "peshkopi-mosques",
+      "name": "Peshkopi Prayer Times",
+      "address": "Peshkopi, Albania",
+      "lat": 41.68333,
+      "lng": 20.42806,
+      "slug": "peshkopi-mosques",
+      "citySlug": "peshkopi",
+      "cityName": "Peshkopi",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11214/prayer-time-for-peshkopi"
+    },
+    {
       "id": "piety-mosque",
       "name": "Piety Mosque",
       "address": "19 Greenbank Avenue, Plymouth PL4 8PS, United Kingdom",
@@ -8984,6 +9752,22 @@
       "timezone": "Europe/London",
       "isHidden": false,
       "website": "https://piety.org.uk/"
+    },
+    {
+      "id": "pogradec-mosques",
+      "name": "Pogradec Prayer Times",
+      "address": "Pogradec, Albania",
+      "lat": 40.9,
+      "lng": 20.65,
+      "slug": "pogradec-mosques",
+      "citySlug": "pogradec",
+      "cityName": "Pogradec",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11220/prayer-time-for-pogradec"
     },
     {
       "id": "pontianak-mosques",
@@ -9286,6 +10070,22 @@
       "website": "https://roselanemasjid.co.uk/"
     },
     {
+      "id": "rreshen-mosques",
+      "name": "Rr\u00ebshen Prayer Times",
+      "address": "Rr\u00ebshen, Albania",
+      "lat": 41.767,
+      "lng": 19.883,
+      "slug": "rreshen-mosques",
+      "citySlug": "rreshen",
+      "cityName": "Rr\u00ebshen",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11208/prayer-time-for-rreshen"
+    },
+    {
       "id": "rustaq-mosques",
       "name": "Rustaq Prayer Times",
       "address": "Rustaq, Oman",
@@ -9469,6 +10269,22 @@
       "website": "https://vaktija.ba"
     },
     {
+      "id": "sarande-mosques",
+      "name": "Sarand\u00eb Prayer Times",
+      "address": "Sarand\u00eb, Albania",
+      "lat": 39.875,
+      "lng": 20.01,
+      "slug": "sarande-mosques",
+      "citySlug": "sarande",
+      "cityName": "Sarand\u00eb",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11212/prayer-time-for-sarande"
+    },
+    {
       "id": "scarborough-islamic-centre",
       "name": "Scarborough Islamic Centre",
       "address": "Unit 62, Roscoe Street, Scarborough YO12 7BY, United Kingdom",
@@ -9513,6 +10329,22 @@
       "kind": "city"
     },
     {
+      "id": "semey-mosques",
+      "name": "Semey Prayer Times",
+      "address": "Semey, Kazakhstan",
+      "lat": 50.404976,
+      "lng": 80.249235,
+      "slug": "semey-mosques",
+      "citySlug": "semey",
+      "cityName": "Semey",
+      "countryCode": "KZ",
+      "countryName": "Kazakhstan",
+      "timezone": "Asia/Almaty",
+      "isHidden": false,
+      "website": "https://www.muftyat.kz/en/namaz_times/",
+      "kind": "city"
+    },
+    {
       "id": "serang-mosques",
       "name": "Serang Prayer Times",
       "address": "Serang, Indonesia",
@@ -9543,6 +10375,38 @@
       "isHidden": false,
       "kind": "city",
       "website": "https://www.e-solat.gov.my"
+    },
+    {
+      "id": "setif-mosques",
+      "slug": "setif-mosques",
+      "name": "S\u00e9tif Prayer Times",
+      "address": "S\u00e9tif, Algeria",
+      "lat": 36.19112,
+      "lng": 5.41373,
+      "citySlug": "setif",
+      "cityName": "S\u00e9tif",
+      "countryCode": "DZ",
+      "countryName": "Algeria",
+      "timezone": "Africa/Algiers",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://marw.gov.dz/index.php/en/node/1501"
+    },
+    {
+      "id": "sfax-mosques",
+      "slug": "sfax-mosques",
+      "name": "Sfax Prayer Times",
+      "address": "Sfax, Tunisia",
+      "lat": 34.733,
+      "lng": 10.75,
+      "citySlug": "sfax",
+      "cityName": "Sfax",
+      "countryCode": "TN",
+      "countryName": "Tunisia",
+      "timezone": "Africa/Tunis",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://www.meteo.tn/fr/heures-prieres"
     },
     {
       "id": "shah-jalal-masjid-burnley",
@@ -9690,6 +10554,38 @@
       "website": "https://ummahcenter.mosqueprayertimes.org"
     },
     {
+      "id": "shkoder-mosques",
+      "name": "Shkod\u00ebr Prayer Times",
+      "address": "Shkod\u00ebr, Albania",
+      "lat": 42.06806,
+      "lng": 19.51194,
+      "slug": "shkoder-mosques",
+      "citySlug": "shkoder",
+      "cityName": "Shkod\u00ebr",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11204/prayer-time-for-shkoder"
+    },
+    {
+      "id": "shymkent-mosques",
+      "name": "Shymkent Prayer Times",
+      "address": "Shymkent, Kazakhstan",
+      "lat": 42.368009,
+      "lng": 69.612769,
+      "slug": "shymkent-mosques",
+      "citySlug": "shymkent",
+      "cityName": "Shymkent",
+      "countryCode": "KZ",
+      "countryName": "Kazakhstan",
+      "timezone": "Asia/Almaty",
+      "isHidden": false,
+      "website": "https://www.muftyat.kz/en/namaz_times/",
+      "kind": "city"
+    },
+    {
       "id": "singapore-mosques",
       "name": "Singapore Prayer Times",
       "address": "Singapore, Singapore",
@@ -9795,6 +10691,22 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://www.somerstownmosque.com/prayer-times/"
+    },
+    {
+      "id": "sousse-mosques",
+      "slug": "sousse-mosques",
+      "name": "Sousse Prayer Times",
+      "address": "Sousse, Tunisia",
+      "lat": 35.833,
+      "lng": 10.639,
+      "citySlug": "sousse",
+      "cityName": "Sousse",
+      "countryCode": "TN",
+      "countryName": "Tunisia",
+      "timezone": "Africa/Tunis",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://www.meteo.tn/fr/heures-prieres"
     },
     {
       "id": "south-birmingham-central-masjid",
@@ -10049,6 +10961,22 @@
       "website": "https://www.taiyabahmasjid.com"
     },
     {
+      "id": "talas-mosques",
+      "name": "Talas Prayer Times",
+      "address": "Talas, Kyrgyzstan",
+      "lat": 42.52256,
+      "lng": 72.2417,
+      "slug": "talas-mosques",
+      "citySlug": "talas",
+      "cityName": "Talas",
+      "countryCode": "KG",
+      "countryName": "Kyrgyzstan",
+      "timezone": "Asia/Bishkek",
+      "isHidden": false,
+      "website": "https://muftiyat.kg/kg/calendar/5/",
+      "kind": "city"
+    },
+    {
       "id": "tallaght-mosque",
       "name": "Tallaght Mosque (Muslim Association of Ireland)",
       "address": "Unit 1, Greenhills Business Centre, Greenhills Road, Tallaght, Dublin 24, D24 W985, Ireland",
@@ -10093,6 +11021,22 @@
       "timezone": "Australia/Sydney",
       "isHidden": false,
       "website": "https://isb.org.au/"
+    },
+    {
+      "id": "taraz-mosques",
+      "name": "Taraz Prayer Times",
+      "address": "Taraz, Kazakhstan",
+      "lat": 42.883333,
+      "lng": 71.366667,
+      "slug": "taraz-mosques",
+      "citySlug": "taraz",
+      "cityName": "Taraz",
+      "countryCode": "KZ",
+      "countryName": "Kazakhstan",
+      "timezone": "Asia/Almaty",
+      "isHidden": false,
+      "website": "https://www.muftyat.kz/en/namaz_times/",
+      "kind": "city"
     },
     {
       "id": "tarbiya-institute",
@@ -10240,6 +11184,70 @@
       "website": "https://mcclou.org/"
     },
     {
+      "id": "tirane-mosques",
+      "name": "Tirana Prayer Times",
+      "address": "Tirana, Albania",
+      "lat": 41.32833,
+      "lng": 19.81806,
+      "slug": "tirane-mosques",
+      "citySlug": "tirane",
+      "cityName": "Tirana",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11203/prayer-time-for-tirane"
+    },
+    {
+      "id": "tizi-ouzou-mosques",
+      "slug": "tizi-ouzou-mosques",
+      "name": "Tizi Ouzou Prayer Times",
+      "address": "Tizi Ouzou, Algeria",
+      "lat": 36.71182,
+      "lng": 4.04591,
+      "citySlug": "tizi-ouzou",
+      "cityName": "Tizi Ouzou",
+      "countryCode": "DZ",
+      "countryName": "Algeria",
+      "timezone": "Africa/Algiers",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://marw.gov.dz/index.php/en/node/1501"
+    },
+    {
+      "id": "tlemcen-mosques",
+      "slug": "tlemcen-mosques",
+      "name": "Tlemcen Prayer Times",
+      "address": "Tlemcen, Algeria",
+      "lat": 34.87833,
+      "lng": -1.315,
+      "citySlug": "tlemcen",
+      "cityName": "Tlemcen",
+      "countryCode": "DZ",
+      "countryName": "Algeria",
+      "timezone": "Africa/Algiers",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://marw.gov.dz/index.php/en/node/1501"
+    },
+    {
+      "id": "tokmok-mosques",
+      "name": "Tokmok Prayer Times",
+      "address": "Tokmok, Kyrgyzstan",
+      "lat": 42.84194,
+      "lng": 75.30149,
+      "slug": "tokmok-mosques",
+      "citySlug": "tokmok",
+      "cityName": "Tokmok",
+      "countryCode": "KG",
+      "countryName": "Kyrgyzstan",
+      "timezone": "Asia/Bishkek",
+      "isHidden": false,
+      "website": "https://muftiyat.kg/kg/calendar/22/",
+      "kind": "city"
+    },
+    {
       "id": "travnik-mosques",
       "name": "Travnik Prayer Times",
       "address": "Travnik, Bosnia and Herzegovina",
@@ -10256,6 +11264,22 @@
       "website": "https://vaktija.ba"
     },
     {
+      "id": "tunis-mosques",
+      "slug": "tunis-mosques",
+      "name": "Tunis Prayer Times",
+      "address": "Tunis, Tunisia",
+      "lat": 36.8,
+      "lng": 10.183,
+      "citySlug": "tunis",
+      "cityName": "Tunis",
+      "countryCode": "TN",
+      "countryName": "Tunisia",
+      "timezone": "Africa/Tunis",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://www.meteo.tn/fr/heures-prieres"
+    },
+    {
       "id": "turners-road-masjid",
       "name": "Turners Road Masjid",
       "address": "11 Bangla Close, rear of 40 Turners Road, London E3 4YD, United Kingdom",
@@ -10268,6 +11292,22 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://turnersroadmasjid.org/"
+    },
+    {
+      "id": "tutong-mosques",
+      "name": "Tutong Prayer Times",
+      "address": "Tutong, Brunei",
+      "lat": 4.80278,
+      "lng": 114.64917,
+      "slug": "tutong-mosques",
+      "citySlug": "tutong",
+      "cityName": "Tutong",
+      "countryCode": "BN",
+      "countryName": "Brunei",
+      "timezone": "Asia/Brunei",
+      "isHidden": false,
+      "website": "https://www.mora.gov.bn/Lists/WaktuSolat/waktusolat.aspx",
+      "kind": "city"
     },
     {
       "id": "tuzla-mosques",
@@ -10388,6 +11428,22 @@
       "countryName": "United Kingdom",
       "isHidden": false,
       "website": "https://batleysalaahtimes.com"
+    },
+    {
+      "id": "vlore-mosques",
+      "name": "Vlor\u00eb Prayer Times",
+      "address": "Vlor\u00eb, Albania",
+      "lat": 40.467,
+      "lng": 19.483,
+      "slug": "vlore-mosques",
+      "citySlug": "vlore",
+      "cityName": "Vlor\u00eb",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "timezone": "Europe/Tirane",
+      "isHidden": false,
+      "kind": "city",
+      "website": "https://namazvakitleri.diyanet.gov.tr/en-US/11210/prayer-time-for-vlore"
     },
     {
       "id": "wakefield-central-mosque",

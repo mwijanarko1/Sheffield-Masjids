@@ -1,0 +1,2010 @@
+{
+  "sourcePolicy": "Published dated city timetables; no iqamah assumptions, no astronomical calculation or reuse of prior years. Authority-prescribed district offsets are applied only where explicitly documented.",
+  "cities": {
+    "adrar-mosques": {
+      "path": "public/data/mosques/dz/adrar/adrar-mosques/2027/january.json",
+      "source": {
+        "url": "https://marw.gov.dz/media/calendrier/1448/Adrar.pdf",
+        "year": 2027,
+        "months": [
+          "january"
+        ],
+        "pages": [
+          8,
+          9
+        ],
+        "type": "official-visual-pdf",
+        "baseCity": "adrar",
+        "geoSource": "https://www.geonames.org/2508813/",
+        "dates": "2027-01-01/2027-01-31",
+        "extraction": "Directly read ministry PDF visually; no OCR. Column الزوال is the base Dhuhr; offset column labels explicitly call it الظهر."
+      },
+      "sha256": "61a752031d32026eed1ab2bc3b797b9b7cb3417b3ab2cc7790972066e575d132",
+      "country": "DZ",
+      "city": "Adrar",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "aktau-mosques": {
+      "path": "public/data/mosques/kz/aktau/aktau-mosques/2027/january.json",
+      "source": "https://api.muftyat.kz/prayer-times/2027/43.635379/51.169135",
+      "sourceEvidence": "Dated calendar returned exact official named city and coordinates (Ақтау қаласы), national QMDB method; documented at https://namaz.muftyat.kz/kk/namaz/api/.",
+      "geodata": "https://api.muftyat.kz/cities/?search=%D0%90%D2%9B%D1%82%D0%B0%D1%83+%D2%9B%D0%B0%D0%BB%D0%B0%D1%81%D1%8B",
+      "year": 2027,
+      "month": "january",
+      "sha256": "7461abff3617b96f36a8513e87bb3d3f5f0691346ea92b52225cfedd3e90b58b",
+      "country": "KZ",
+      "city": "Aktau",
+      "dates": "2027-01-01 through 2027-01-31",
+      "additionalExact2027Months": [
+        {
+          "month": "april",
+          "path": "public/data/mosques/kz/aktau/aktau-mosques/2027/april.json",
+          "sha256": "b558d0fb3d9f3c8412cac96b56fa0b996cee6486e69d48ef6dcf920b9ab0e574",
+          "rows": 30
+        },
+        {
+          "month": "august",
+          "path": "public/data/mosques/kz/aktau/aktau-mosques/2027/august.json",
+          "sha256": "699b92d95674938a4fe771f4115dd4614ee20e92bf2b1f7c3ad70b2fda8d5787",
+          "rows": 31
+        },
+        {
+          "month": "december",
+          "path": "public/data/mosques/kz/aktau/aktau-mosques/2027/december.json",
+          "sha256": "68e49061d9163ffada2cf677e542caafe93335295ac4d1813561557faf9d7b57",
+          "rows": 31
+        },
+        {
+          "month": "february",
+          "path": "public/data/mosques/kz/aktau/aktau-mosques/2027/february.json",
+          "sha256": "90bf0fd8d4c16ca0f9d273d7f08f1b23071c0407f8b39483079e08c8fb11533c",
+          "rows": 28
+        },
+        {
+          "month": "july",
+          "path": "public/data/mosques/kz/aktau/aktau-mosques/2027/july.json",
+          "sha256": "b09bc7093121b2ef24060d42d9df2a1ab31746cf563b6edbf7a261e4ec53e4f4",
+          "rows": 31
+        },
+        {
+          "month": "june",
+          "path": "public/data/mosques/kz/aktau/aktau-mosques/2027/june.json",
+          "sha256": "899dda4be78a015b7a075a0abcfb208cc0f916f7def84d30d5793d133f2a7042",
+          "rows": 30
+        },
+        {
+          "month": "march",
+          "path": "public/data/mosques/kz/aktau/aktau-mosques/2027/march.json",
+          "sha256": "88d134d0840ada2632ce6014268c021db14fe5d693ec7b6f079db1fe1ada7fb7",
+          "rows": 31
+        },
+        {
+          "month": "may",
+          "path": "public/data/mosques/kz/aktau/aktau-mosques/2027/may.json",
+          "sha256": "8ab9d4f491bf9633afba3981ea88050de76c36ac33fc9085c3f8183aed435e89",
+          "rows": 31
+        },
+        {
+          "month": "november",
+          "path": "public/data/mosques/kz/aktau/aktau-mosques/2027/november.json",
+          "sha256": "ca26d5f356c5a90f61c5f383cac7762d9d56391fca9c052416c3da32c08af8a0",
+          "rows": 30
+        },
+        {
+          "month": "october",
+          "path": "public/data/mosques/kz/aktau/aktau-mosques/2027/october.json",
+          "sha256": "92f8cb082ed1cbf0795470b0633277c1506cdf47a8484ada7fa0e7297a2fffa9",
+          "rows": 31
+        },
+        {
+          "month": "september",
+          "path": "public/data/mosques/kz/aktau/aktau-mosques/2027/september.json",
+          "sha256": "0a607753e5260ce7761e6ddcb0d1222557d92ac83dfeb351235bab7a1c10ebb2",
+          "rows": 30
+        }
+      ]
+    },
+    "aktobe-mosques": {
+      "path": "public/data/mosques/kz/aktobe/aktobe-mosques/2027/january.json",
+      "source": "https://api.muftyat.kz/prayer-times/2027/50.300377/57.154555",
+      "sourceEvidence": "Dated calendar returned exact official named city and coordinates (Ақтөбе қаласы), national QMDB method; documented at https://namaz.muftyat.kz/kk/namaz/api/.",
+      "geodata": "https://api.muftyat.kz/cities/?search=%D0%90%D2%9B%D1%82%D3%A9%D0%B1%D0%B5+%D2%9B%D0%B0%D0%BB%D0%B0%D1%81%D1%8B",
+      "year": 2027,
+      "month": "january",
+      "sha256": "2031a35c5b4ee39f4a9f33f6df3a3332b77219ec5c17dd4e7155cee350775042",
+      "country": "KZ",
+      "city": "Aktobe",
+      "dates": "2027-01-01 through 2027-01-31",
+      "additionalExact2027Months": [
+        {
+          "month": "april",
+          "path": "public/data/mosques/kz/aktobe/aktobe-mosques/2027/april.json",
+          "sha256": "68813352838920b626b41203878f64f093c00dea9e14705a5b4d9882cd47ebdc",
+          "rows": 30
+        },
+        {
+          "month": "august",
+          "path": "public/data/mosques/kz/aktobe/aktobe-mosques/2027/august.json",
+          "sha256": "4cc7993a15fd01356ba87a2f332ca825689ab60bd1d8c24c49045441dcdbfd5f",
+          "rows": 31
+        },
+        {
+          "month": "december",
+          "path": "public/data/mosques/kz/aktobe/aktobe-mosques/2027/december.json",
+          "sha256": "d77f7897b3b7aec5c640667cefab56293b8b113ad82b800e5b003f0c03b936ad",
+          "rows": 31
+        },
+        {
+          "month": "february",
+          "path": "public/data/mosques/kz/aktobe/aktobe-mosques/2027/february.json",
+          "sha256": "cb9f377fe60e1b091d4a99b11c620dd275e8d0e432430e7d2669ecc2feb821fa",
+          "rows": 28
+        },
+        {
+          "month": "july",
+          "path": "public/data/mosques/kz/aktobe/aktobe-mosques/2027/july.json",
+          "sha256": "001a425dfe1453538d045b07620eebd0c03e71b7dc6054e5918d991a686c3e5a",
+          "rows": 31
+        },
+        {
+          "month": "june",
+          "path": "public/data/mosques/kz/aktobe/aktobe-mosques/2027/june.json",
+          "sha256": "81685030380f53eae4c02449af0b2e11ac4f46f92dc09a0e5402551ed571f9fa",
+          "rows": 30
+        },
+        {
+          "month": "march",
+          "path": "public/data/mosques/kz/aktobe/aktobe-mosques/2027/march.json",
+          "sha256": "0522a169786c1f7340e1edd3628080a2a97fa6f22ec8daa1a4577ebf87475f22",
+          "rows": 31
+        },
+        {
+          "month": "may",
+          "path": "public/data/mosques/kz/aktobe/aktobe-mosques/2027/may.json",
+          "sha256": "c81a67f622844035ed02cf4b65f11d58e4788835fe1973194b0870750baf24bc",
+          "rows": 31
+        },
+        {
+          "month": "november",
+          "path": "public/data/mosques/kz/aktobe/aktobe-mosques/2027/november.json",
+          "sha256": "4ee7d1e754b075934476abb7c37c1b437b4495bdacedea2395d79156eb320477",
+          "rows": 30
+        },
+        {
+          "month": "october",
+          "path": "public/data/mosques/kz/aktobe/aktobe-mosques/2027/october.json",
+          "sha256": "3bdc614c7645500561df09bd8ec7b65fdf765c67c308a2bdbe8951effa714971",
+          "rows": 31
+        },
+        {
+          "month": "september",
+          "path": "public/data/mosques/kz/aktobe/aktobe-mosques/2027/september.json",
+          "sha256": "efc95d47f2bb38afde662ed8ba8d9dd96968279b72c945d6c519a9beb3a9a8cd",
+          "rows": 30
+        }
+      ]
+    },
+    "algiers-mosques": {
+      "path": "public/data/mosques/dz/algiers/algiers-mosques/2027/january.json",
+      "source": {
+        "url": "https://marw.gov.dz/media/calendrier/1448/Alger.pdf",
+        "year": 2027,
+        "months": [
+          "january"
+        ],
+        "pages": [
+          8,
+          9
+        ],
+        "type": "official-visual-pdf",
+        "baseCity": "algiers",
+        "geoSource": "https://www.geonames.org/2507480/",
+        "dates": "2027-01-01/2027-01-31",
+        "extraction": "Directly read ministry PDF visually; no OCR. Column الزوال is the base Dhuhr; offset column labels explicitly call it الظهر."
+      },
+      "sha256": "75b68553b1413ffd8eb132a15108eab953ef15ca437b39c2cfab1e4c1f19a409",
+      "country": "DZ",
+      "city": "Algiers",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "almaty-mosques": {
+      "path": "public/data/mosques/kz/almaty/almaty-mosques/2027/january.json",
+      "source": "https://api.muftyat.kz/prayer-times/2027/43.238293/76.945465",
+      "sourceEvidence": "Dated calendar returned exact official named city and coordinates (Алматы қаласы), national QMDB method; documented at https://namaz.muftyat.kz/kk/namaz/api/.",
+      "geodata": "https://api.muftyat.kz/cities/?search=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B+%D2%9B%D0%B0%D0%BB%D0%B0%D1%81%D1%8B",
+      "year": 2027,
+      "month": "january",
+      "sha256": "f5b337407dd6a5a7a97c3ebb4086f1565daa2d29a6c8cf2fee02d0569a17ca38",
+      "country": "KZ",
+      "city": "Almaty",
+      "dates": "2027-01-01 through 2027-01-31",
+      "additionalExact2027Months": [
+        {
+          "month": "april",
+          "path": "public/data/mosques/kz/almaty/almaty-mosques/2027/april.json",
+          "sha256": "9cad47aa94c46e4c303f0caadeadda1647a2456e7bd2ea8e14c7a2756041c0cf",
+          "rows": 30
+        },
+        {
+          "month": "august",
+          "path": "public/data/mosques/kz/almaty/almaty-mosques/2027/august.json",
+          "sha256": "9c1ab7c350dbcecbdcee227ca5e259ffbeda843d1a66d858a5757a2614a38145",
+          "rows": 31
+        },
+        {
+          "month": "december",
+          "path": "public/data/mosques/kz/almaty/almaty-mosques/2027/december.json",
+          "sha256": "8d54842038fc332d0d9e025093af56ca5592d4e7c15b70712d56f1c805ad5030",
+          "rows": 31
+        },
+        {
+          "month": "february",
+          "path": "public/data/mosques/kz/almaty/almaty-mosques/2027/february.json",
+          "sha256": "ab1ccbb8e7accab15297d9899f50cc7dfcb60662fb8f39637eb8947acfc2b434",
+          "rows": 28
+        },
+        {
+          "month": "july",
+          "path": "public/data/mosques/kz/almaty/almaty-mosques/2027/july.json",
+          "sha256": "932f1c4538eaa39ea3fa3d4399aceca873f64c1cf4d1989ca4787d62cb7155e6",
+          "rows": 31
+        },
+        {
+          "month": "june",
+          "path": "public/data/mosques/kz/almaty/almaty-mosques/2027/june.json",
+          "sha256": "6adf7fc48998cbea80935fb4af91e03eabc47c43be00c3e364fe19d0f631b500",
+          "rows": 30
+        },
+        {
+          "month": "march",
+          "path": "public/data/mosques/kz/almaty/almaty-mosques/2027/march.json",
+          "sha256": "c93c63cdea7a09aa1dd3c40c6ca4de2a2c722c99909d2fb5dfe0b5c1cea9d2a5",
+          "rows": 31
+        },
+        {
+          "month": "may",
+          "path": "public/data/mosques/kz/almaty/almaty-mosques/2027/may.json",
+          "sha256": "4caf91e6924bfd87c3b9e8a4b69aebffbf15d43dc3f029b45a0ba386b33c4303",
+          "rows": 31
+        },
+        {
+          "month": "november",
+          "path": "public/data/mosques/kz/almaty/almaty-mosques/2027/november.json",
+          "sha256": "1a35a05ac6e6a887e52d4233d82ad0fa6d8973ead14e21478d7376a933baacca",
+          "rows": 30
+        },
+        {
+          "month": "october",
+          "path": "public/data/mosques/kz/almaty/almaty-mosques/2027/october.json",
+          "sha256": "612c5622f90764422e04946340e1fbd65c617cf83513ba14f2b5db5a02eb5bcc",
+          "rows": 31
+        },
+        {
+          "month": "september",
+          "path": "public/data/mosques/kz/almaty/almaty-mosques/2027/september.json",
+          "sha256": "37c61424ca259819d0bb7a07d7ca640cdfff24bc9d597b0241f3b77acf2e44bc",
+          "rows": 30
+        }
+      ]
+    },
+    "annaba-mosques": {
+      "path": "public/data/mosques/dz/annaba/annaba-mosques/2027/january.json",
+      "source": {
+        "url": "https://marw.gov.dz/media/calendrier/1448/Alger.pdf",
+        "year": 2027,
+        "months": [
+          "january"
+        ],
+        "pages": [
+          8,
+          9
+        ],
+        "type": "official-visual-pdf-with-published-city-offsets",
+        "baseCity": "algiers",
+        "geoSource": "https://www.geonames.org/2506999/",
+        "dates": "2027-01-01/2027-01-31",
+        "extraction": "Directly read ministry PDF visually; no OCR. Column الزوال is the base Dhuhr; offset column labels explicitly call it الظهر.",
+        "signedMinuteOffsets": {
+          "fieldOrder": [
+            "fajr",
+            "shurooq",
+            "dhuhr",
+            "asr",
+            "maghrib",
+            "isha"
+          ],
+          "jan1to8": [
+            -18,
+            -18,
+            -18,
+            -19,
+            -19,
+            -19
+          ],
+          "jan9to31": [
+            -18,
+            -18,
+            -18,
+            -19,
+            -19,
+            -18
+          ]
+        }
+      },
+      "sha256": "80fb7b5f53d95b33128592bd5b23dce5c28ea424dd8f37437bc5340ed95d0a6f",
+      "country": "DZ",
+      "city": "Annaba",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "astana-mosques": {
+      "path": "public/data/mosques/kz/astana/astana-mosques/2027/january.json",
+      "source": "https://api.muftyat.kz/prayer-times/2027/51.133333/71.433333",
+      "sourceEvidence": "Dated calendar returned exact official named city and coordinates (Астана қаласы), national QMDB method; documented at https://namaz.muftyat.kz/kk/namaz/api/.",
+      "geodata": "https://api.muftyat.kz/cities/?search=%D0%90%D1%81%D1%82%D0%B0%D0%BD%D0%B0+%D2%9B%D0%B0%D0%BB%D0%B0%D1%81%D1%8B",
+      "year": 2027,
+      "month": "january",
+      "sha256": "15c969a5f75b3bf6afb660a94c0762f64b398a216500b77707c71f2e880c6e98",
+      "country": "KZ",
+      "city": "Astana",
+      "dates": "2027-01-01 through 2027-01-31",
+      "additionalExact2027Months": [
+        {
+          "month": "april",
+          "path": "public/data/mosques/kz/astana/astana-mosques/2027/april.json",
+          "sha256": "e450788f31d78e24f58e3ff0a37001142570e1a9a6811739123f32e87fe7c3b8",
+          "rows": 30
+        },
+        {
+          "month": "august",
+          "path": "public/data/mosques/kz/astana/astana-mosques/2027/august.json",
+          "sha256": "d883ae74d1b407c14c7eb3887ba9bb41bc9e854fd3c63827192c9495ce77605a",
+          "rows": 31
+        },
+        {
+          "month": "december",
+          "path": "public/data/mosques/kz/astana/astana-mosques/2027/december.json",
+          "sha256": "a5f9f38d5e4748fb5a5a4f44021bcbe6848ce74e363be22771e2b061e0ba73e4",
+          "rows": 31
+        },
+        {
+          "month": "february",
+          "path": "public/data/mosques/kz/astana/astana-mosques/2027/february.json",
+          "sha256": "56b5273262c8289599bb89e63411588c61c958167d6adbd357165bc1f12541cd",
+          "rows": 28
+        },
+        {
+          "month": "july",
+          "path": "public/data/mosques/kz/astana/astana-mosques/2027/july.json",
+          "sha256": "13c51bde94053354de41b02cffb4f66012e8f81eb303a7a787d044b63924a527",
+          "rows": 31
+        },
+        {
+          "month": "june",
+          "path": "public/data/mosques/kz/astana/astana-mosques/2027/june.json",
+          "sha256": "07684c5951d52f2b8d9af73c9e80552077e9d01dde6032762d1a5aba29942961",
+          "rows": 30
+        },
+        {
+          "month": "march",
+          "path": "public/data/mosques/kz/astana/astana-mosques/2027/march.json",
+          "sha256": "a4730c612062d029adab8a434da6afd9a9f5a94f74d44c454e38884dd04e2188",
+          "rows": 31
+        },
+        {
+          "month": "may",
+          "path": "public/data/mosques/kz/astana/astana-mosques/2027/may.json",
+          "sha256": "b15084a701c9e0ca9ce1b5d808c9fd0e0e47249f9ab7d884eb4ce7cea69d86fe",
+          "rows": 31
+        },
+        {
+          "month": "november",
+          "path": "public/data/mosques/kz/astana/astana-mosques/2027/november.json",
+          "sha256": "fafc2b294fd610344a6b5c8fefbe23a0bc994cbd4684a466e1dfdda11d31bf09",
+          "rows": 30
+        },
+        {
+          "month": "october",
+          "path": "public/data/mosques/kz/astana/astana-mosques/2027/october.json",
+          "sha256": "ead76bfa5a48406f1ea56ece7551252a07995c592fd3c5f7eaa796d1bb3c7220",
+          "rows": 31
+        },
+        {
+          "month": "september",
+          "path": "public/data/mosques/kz/astana/astana-mosques/2027/september.json",
+          "sha256": "c50ce9fd148a461a218ea5ac2b77890652f90c4c0ec051960a5f001152a2c4d6",
+          "rows": 30
+        }
+      ]
+    },
+    "atyrau-mosques": {
+      "path": "public/data/mosques/kz/atyrau/atyrau-mosques/2027/january.json",
+      "source": "https://api.muftyat.kz/prayer-times/2027/47.116667/51.883333",
+      "sourceEvidence": "Dated calendar returned exact official named city and coordinates (Атырау қаласы), national QMDB method; documented at https://namaz.muftyat.kz/kk/namaz/api/.",
+      "geodata": "https://api.muftyat.kz/cities/?search=%D0%90%D1%82%D1%8B%D1%80%D0%B0%D1%83+%D2%9B%D0%B0%D0%BB%D0%B0%D1%81%D1%8B",
+      "year": 2027,
+      "month": "january",
+      "sha256": "d90c0c53934f12d2c3ccbe687586bf0eb478f4203582414c1ac83029d904fddd",
+      "country": "KZ",
+      "city": "Atyrau",
+      "dates": "2027-01-01 through 2027-01-31",
+      "additionalExact2027Months": [
+        {
+          "month": "april",
+          "path": "public/data/mosques/kz/atyrau/atyrau-mosques/2027/april.json",
+          "sha256": "3058924c9197e98f9dd339cadf1f0c4d3e025635c4943723a60a20d132a0350a",
+          "rows": 30
+        },
+        {
+          "month": "august",
+          "path": "public/data/mosques/kz/atyrau/atyrau-mosques/2027/august.json",
+          "sha256": "a7f92a2440a0f16306fd5073365c55de83c64c383fcff85a35dd2965ba1ac8f6",
+          "rows": 31
+        },
+        {
+          "month": "december",
+          "path": "public/data/mosques/kz/atyrau/atyrau-mosques/2027/december.json",
+          "sha256": "9f2fcb951146c425965cfaf7ac0b970f68442be2e427b94bfdd6dbe282671334",
+          "rows": 31
+        },
+        {
+          "month": "february",
+          "path": "public/data/mosques/kz/atyrau/atyrau-mosques/2027/february.json",
+          "sha256": "730c77c7e21d181b0764a9666ff9a2ccde89ead5ed2c1e766b5def998c273c03",
+          "rows": 28
+        },
+        {
+          "month": "july",
+          "path": "public/data/mosques/kz/atyrau/atyrau-mosques/2027/july.json",
+          "sha256": "4746b493fb286871543d285559af44c209c53525d9cb647e07dbbd0d2953765d",
+          "rows": 31
+        },
+        {
+          "month": "june",
+          "path": "public/data/mosques/kz/atyrau/atyrau-mosques/2027/june.json",
+          "sha256": "677c5096f7f80ced7f2c058431b3d883b38e97329aeb450e2b5b56d2eb1ad5bc",
+          "rows": 30
+        },
+        {
+          "month": "march",
+          "path": "public/data/mosques/kz/atyrau/atyrau-mosques/2027/march.json",
+          "sha256": "ddb8d99b60836c6574accaccbffa37ae4e3812f32ef61992ae1e6daf54480f33",
+          "rows": 31
+        },
+        {
+          "month": "may",
+          "path": "public/data/mosques/kz/atyrau/atyrau-mosques/2027/may.json",
+          "sha256": "d053c3c7e8a525233c73d0379083cf6204143773c9d24a625385d2093e9ee919",
+          "rows": 31
+        },
+        {
+          "month": "november",
+          "path": "public/data/mosques/kz/atyrau/atyrau-mosques/2027/november.json",
+          "sha256": "4607d67a118e5d96f0547e1476ac6f49130fa3da82724dbd9eb494840a94d484",
+          "rows": 30
+        },
+        {
+          "month": "october",
+          "path": "public/data/mosques/kz/atyrau/atyrau-mosques/2027/october.json",
+          "sha256": "e87f3650529abbd3f67c32a2f414af95b9376cd2fe7436bd2be10341654a9e41",
+          "rows": 31
+        },
+        {
+          "month": "september",
+          "path": "public/data/mosques/kz/atyrau/atyrau-mosques/2027/september.json",
+          "sha256": "73e61dba6c6de3d4792319a07021810c5dc07ce6501306f736dffa748dd74545",
+          "rows": 30
+        }
+      ]
+    },
+    "bajram-curri-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11207/prayer-time-for-bajramcurri",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-bajramcurri-11207&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://mapcarta.com/Bajram_Curri",
+      "source_title": "Bajram curri Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/bajram-curri/bajram-curri-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "b6809791cb387bbb9875e43db6fd82842f61d1c0b9ace4e96de2166fcc8fba36",
+      "country": "AL",
+      "city": "Bajram Curri",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "baku-mosques": {
+      "path": "public/data/mosques/az/baku/baku-mosques/2027/january.json",
+      "source": "https://qafqazislam.com/teqvim/2027/Baki/1.jpg",
+      "sourceEvidence": "Caucasus Muslims Board, Bakı Yanvar 2027. Read all rows visually. Used Sübh and Maghrib adhan, not separate Imsak/sunset columns; calendar Maghrib convention is 15–16 minutes after sunset.",
+      "geodata": "https://download.geonames.org/export/dump/AZ.zip GeoNames 587084",
+      "year": 2027,
+      "month": "january",
+      "sha256": "1c316eee6bcaf0355b1c52a3569baf721a814766f451257bb080d50718b1ebc1",
+      "country": "AZ",
+      "city": "Baku",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "balykchy-mosques": {
+      "path": "public/data/mosques/kg/balykchy/balykchy-mosques/2027/january.json",
+      "source": "https://muftiyat.kg/kg/api/v1/calendar/6/?start=01-01-2027&end=31-01-2027",
+      "sourceEvidence": "National Muftiyat named-location ID 6 (Балыкчы), exact Gregorian dates 1–31 January; documented at https://muftiyat.kg/kg/calendar/api/.",
+      "geodata": "https://download.geonames.org/export/dump/KG.zip GeoNames 1527004",
+      "year": 2027,
+      "month": "january",
+      "sha256": "b1b762dd77a2926270cf8b750185cc3f07b0c9f0b4138f834316df5136640d79",
+      "country": "KG",
+      "city": "Balykchy",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "bandar-seri-begawan-mosques": {
+      "path": "public/data/mosques/bn/bandar-seri-begawan/bandar-seri-begawan-mosques/2027/january.json",
+      "source": "https://www.mora.gov.bn/wp-content/uploads/2026/12/Taqwim-2027.pdf#page=3",
+      "sourceEvidence": "Ministry annual 2027 Taqwim, Brunei-Muara district seat. Suboh / Syuruk / Zohor / Asar / Maghrib / Isyak; Ministry directs +0 minutes for Brunei-Muara. All rows read visually from the January image.",
+      "geodata": "https://download.geonames.org/export/dump/BN.zip GeoNames 1820906",
+      "year": 2027,
+      "month": "january",
+      "sha256": "3b62fd14ac5735d32b7ee2314959d1d2a632cb2f2286ab0ee9a31f02f8107607",
+      "country": "BN",
+      "city": "Bandar Seri Begawan",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "bangar-mosques": {
+      "path": "public/data/mosques/bn/bangar/bangar-mosques/2027/january.json",
+      "source": "https://www.mora.gov.bn/wp-content/uploads/2026/12/Taqwim-2027.pdf#page=3",
+      "sourceEvidence": "Ministry annual 2027 Taqwim, Temburong district seat. Suboh / Syuruk / Zohor / Asar / Maghrib / Isyak; Ministry directs +0 minutes for Temburong. All rows read visually from the January image.",
+      "geodata": "https://download.geonames.org/export/dump/BN.zip GeoNames 1820903",
+      "year": 2027,
+      "month": "january",
+      "sha256": "3b62fd14ac5735d32b7ee2314959d1d2a632cb2f2286ab0ee9a31f02f8107607",
+      "country": "BN",
+      "city": "Bangar",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "batken-mosques": {
+      "path": "public/data/mosques/kg/batken/batken-mosques/2027/january.json",
+      "source": "https://muftiyat.kg/kg/api/v1/calendar/57/?start=01-01-2027&end=31-01-2027",
+      "sourceEvidence": "National Muftiyat named-location ID 57 (Баткен), exact Gregorian dates 1–31 January; documented at https://muftiyat.kg/kg/calendar/api/.",
+      "geodata": "https://download.geonames.org/export/dump/KG.zip GeoNames 1528735",
+      "year": 2027,
+      "month": "january",
+      "sha256": "c25fbbbfe14bd911ab4768989c24d5d175c4fa2808fac04f18a821af14a39e05",
+      "country": "KG",
+      "city": "Batken",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "batna-mosques": {
+      "path": "public/data/mosques/dz/batna/batna-mosques/2027/january.json",
+      "source": {
+        "url": "https://marw.gov.dz/media/calendrier/1448/Djelfa.pdf",
+        "year": 2027,
+        "months": [
+          "january"
+        ],
+        "pages": [
+          8,
+          9
+        ],
+        "type": "official-visual-pdf-with-published-city-offsets",
+        "baseCity": "djelfa",
+        "geoSource": "https://www.geonames.org/2505572/",
+        "dates": "2027-01-01/2027-01-31",
+        "extraction": "Directly read ministry PDF visually; no OCR. Column الزوال is the base Dhuhr; offset column labels explicitly call it الظهر.",
+        "signedMinuteOffsets": {
+          "fieldOrder": [
+            "fajr",
+            "shurooq",
+            "dhuhr",
+            "asr",
+            "maghrib",
+            "isha"
+          ],
+          "jan1to8": [
+            -10,
+            -9,
+            -11,
+            -13,
+            -13,
+            -12
+          ],
+          "jan9to31": [
+            -10,
+            -9,
+            -11,
+            -13,
+            -13,
+            -12
+          ]
+        }
+      },
+      "sha256": "16654b953aab7e4d225e15cd6e848539cca8a2a52619c96fd0621f32af91ae7c",
+      "country": "DZ",
+      "city": "Batna",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "bejaia-mosques": {
+      "path": "public/data/mosques/dz/bejaia/bejaia-mosques/2027/january.json",
+      "source": {
+        "url": "https://marw.gov.dz/media/calendrier/1448/Alger.pdf",
+        "year": 2027,
+        "months": [
+          "january"
+        ],
+        "pages": [
+          8,
+          9
+        ],
+        "type": "official-visual-pdf-with-published-city-offsets",
+        "baseCity": "algiers",
+        "geoSource": "https://www.geonames.org/2505329/",
+        "dates": "2027-01-01/2027-01-31",
+        "extraction": "Directly read ministry PDF visually; no OCR. Column الزوال is the base Dhuhr; offset column labels explicitly call it الظهر.",
+        "signedMinuteOffsets": {
+          "fieldOrder": [
+            "fajr",
+            "shurooq",
+            "dhuhr",
+            "asr",
+            "maghrib",
+            "isha"
+          ],
+          "jan1to8": [
+            -8,
+            -8,
+            -8,
+            -8,
+            -8,
+            -8
+          ],
+          "jan9to31": [
+            -8,
+            -8,
+            -8,
+            -8,
+            -8,
+            -8
+          ]
+        }
+      },
+      "sha256": "8593317be982494ce769ce9126d88638b7d0c00060997d2ffa230095035e55ac",
+      "country": "DZ",
+      "city": "Béjaïa",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "berat-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11217/prayer-time-for-berat",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-berat-11217&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Berat",
+      "source_title": "Berat Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/berat/berat-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "a8717efca5ce3ea29cb85b2ae9f8b89b03f773e9983b32bd80097560d31846a1",
+      "country": "AL",
+      "city": "Berat",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "bishkek-mosques": {
+      "path": "public/data/mosques/kg/bishkek/bishkek-mosques/2027/january.json",
+      "source": "https://muftiyat.kg/kg/api/v1/calendar/1/?start=01-01-2027&end=31-01-2027",
+      "sourceEvidence": "National Muftiyat named-location ID 1 (Бишкек), exact Gregorian dates 1–31 January; documented at https://muftiyat.kg/kg/calendar/api/.",
+      "geodata": "https://download.geonames.org/export/dump/KG.zip GeoNames 1528675",
+      "year": 2027,
+      "month": "january",
+      "sha256": "b33fe5b7d46d12d7bf8a034513af24cc89d266beaf69bf18854cea8e9e28ae86",
+      "country": "KG",
+      "city": "Bishkek",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "biskra-mosques": {
+      "path": "public/data/mosques/dz/biskra/biskra-mosques/2027/january.json",
+      "source": {
+        "url": "https://marw.gov.dz/media/calendrier/1448/Djelfa.pdf",
+        "year": 2027,
+        "months": [
+          "january"
+        ],
+        "pages": [
+          8,
+          9
+        ],
+        "type": "official-visual-pdf-with-published-city-offsets",
+        "baseCity": "djelfa",
+        "geoSource": "https://www.geonames.org/2503826/",
+        "dates": "2027-01-01/2027-01-31",
+        "extraction": "Directly read ministry PDF visually; no OCR. Column الزوال is the base Dhuhr; offset column labels explicitly call it الظهر.",
+        "signedMinuteOffsets": {
+          "fieldOrder": [
+            "fajr",
+            "shurooq",
+            "dhuhr",
+            "asr",
+            "maghrib",
+            "isha"
+          ],
+          "jan1to8": [
+            -9,
+            -9,
+            -9,
+            -10,
+            -10,
+            -10
+          ],
+          "jan9to31": [
+            -9,
+            -9,
+            -9,
+            -10,
+            -10,
+            -10
+          ]
+        }
+      },
+      "sha256": "3acc7c6090b5a64d7d09a3593642d1f9e317b36ee23250c585718c0f83dd95cd",
+      "country": "DZ",
+      "city": "Biskra",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "blida-mosques": {
+      "path": "public/data/mosques/dz/blida/blida-mosques/2027/january.json",
+      "source": {
+        "url": "https://marw.gov.dz/media/calendrier/1448/Alger.pdf",
+        "year": 2027,
+        "months": [
+          "january"
+        ],
+        "pages": [
+          8,
+          9
+        ],
+        "type": "official-visual-pdf-with-published-city-offsets",
+        "baseCity": "algiers",
+        "geoSource": "https://www.geonames.org/2503769/",
+        "dates": "2027-01-01/2027-01-31",
+        "extraction": "Directly read ministry PDF visually; no OCR. Column الزوال is the base Dhuhr; offset column labels explicitly call it الظهر.",
+        "signedMinuteOffsets": {
+          "fieldOrder": [
+            "fajr",
+            "shurooq",
+            "dhuhr",
+            "asr",
+            "maghrib",
+            "isha"
+          ],
+          "jan1to8": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "jan9to31": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      "sha256": "51baac9548e8d9014311c5c521b03d4f8f090220b66f5c9874651bef29f05bdf",
+      "country": "DZ",
+      "city": "Blida",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "burrel-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11221/prayer-time-for-burrel",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-burrel-11221&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Burrel",
+      "source_title": "Burrel Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/burrel/burrel-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "79e6393d8d434a98ef35e71dd1bd489623fb12d9816919db6e315c7b0fb806da",
+      "country": "AL",
+      "city": "Burrel",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "constantine-mosques": {
+      "path": "public/data/mosques/dz/constantine/constantine-mosques/2027/january.json",
+      "source": {
+        "url": "https://marw.gov.dz/media/calendrier/1448/Alger.pdf",
+        "year": 2027,
+        "months": [
+          "january"
+        ],
+        "pages": [
+          8,
+          9
+        ],
+        "type": "official-visual-pdf-with-published-city-offsets",
+        "baseCity": "algiers",
+        "geoSource": "https://www.geonames.org/2501152/",
+        "dates": "2027-01-01/2027-01-31",
+        "extraction": "Directly read ministry PDF visually; no OCR. Column الزوال is the base Dhuhr; offset column labels explicitly call it الظهر.",
+        "signedMinuteOffsets": {
+          "fieldOrder": [
+            "fajr",
+            "shurooq",
+            "dhuhr",
+            "asr",
+            "maghrib",
+            "isha"
+          ],
+          "jan1to8": [
+            -14,
+            -15,
+            -14,
+            -13,
+            -13,
+            -13
+          ],
+          "jan9to31": [
+            -14,
+            -14,
+            -14,
+            -13,
+            -13,
+            -13
+          ]
+        }
+      },
+      "sha256": "28bced6d172686f419cc515594e38c1a8c56e318b43020d40e03a33becce7118",
+      "country": "DZ",
+      "city": "Constantine",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "djelfa-mosques": {
+      "path": "public/data/mosques/dz/djelfa/djelfa-mosques/2027/january.json",
+      "source": {
+        "url": "https://marw.gov.dz/media/calendrier/1448/Djelfa.pdf",
+        "year": 2027,
+        "months": [
+          "january"
+        ],
+        "pages": [
+          8,
+          9
+        ],
+        "type": "official-visual-pdf",
+        "baseCity": "djelfa",
+        "geoSource": "https://www.geonames.org/2500017/",
+        "dates": "2027-01-01/2027-01-31",
+        "extraction": "Directly read ministry PDF visually; no OCR. Column الزوال is the base Dhuhr; offset column labels explicitly call it الظهر."
+      },
+      "sha256": "e0a9bc248c2e7dbbbab966df5bc5d8bdf7c00af03fedf9e51dce465c86c31cc9",
+      "country": "DZ",
+      "city": "Djelfa",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "durres-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11206/prayer-time-for-durres",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-durres-11206&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Durr%C3%ABs",
+      "source_title": "Durres Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/durres/durres-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "1922331ea43cbbee05614fdd771521f58d2c78cce13280019f6f9b37095c542d",
+      "country": "AL",
+      "city": "Durrës",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "elbasan-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11205/prayer-time-for-elbasan",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-elbasan-11205&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Elbasan",
+      "source_title": "Elbasan Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/elbasan/elbasan-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "944c22755fa1e91175810ee74c37896b295f94b30f689162ea910dcc1bab8d7e",
+      "country": "AL",
+      "city": "Elbasan",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "erseke-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11211/prayer-time-for-erseke",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-erseke-11211&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Ersek%C3%AB",
+      "source_title": "Erseke Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/erseke/erseke-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "db18844a9bc2811f4fe38aa532dbbf972f93dbac4790d14de7626aa13bd5f1f4",
+      "country": "AL",
+      "city": "Ersekë",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "fier-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11216/prayer-time-for-fier",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-fier-11216&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Fier",
+      "source_title": "Fier Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/fier/fier-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "dcf5cca407f4cf4504961ede039afa400bbcc067c6924a9ee1eea1b2a3150a49",
+      "country": "AL",
+      "city": "Fier",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "fuvahmulah-mosques": {
+      "source": "https://fuvahmulah.gov.mv/en/service/mosque-religious-services/prayer-times?date=2027-01-01",
+      "publisher": "Fuvahmulah City Council",
+      "coordinateSource": "https://www.atollsofmaldives.gov.mv/atolls/Fuvahmulah-%28Gnaviyani-Atoll%29/Fuvahmulah-%28I%29-%28ADF%2CH%29/287",
+      "path": "public/data/mosques/mv/fuvahmulah/fuvahmulah-mosques/2027/january.json",
+      "sha256": "c5e88480b00dabdbce8512979b36fc7f3fb0e59e8eff49d5d6a6bca8d94a259b",
+      "country": "MV",
+      "city": "Fuvahmulah",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "ganja-mosques": {
+      "path": "public/data/mosques/az/ganja/ganja-mosques/2027/january.json",
+      "source": "https://qafqazislam.com/teqvim/2027/Gence/1.jpg",
+      "sourceEvidence": "Caucasus Muslims Board, Gəncə Yanvar 2027. All rows visually transcribed; use Sübh and Maghrib adhan, not separate Imsak or sunset columns.",
+      "geodata": "https://download.geonames.org/export/dump/AZ.zip GeoNames 586523",
+      "year": 2027,
+      "month": "january",
+      "sha256": "de9a6728451ed3622b2a37b43d35277e60184869a4da4864350cd7bda0e59ca0",
+      "country": "AZ",
+      "city": "Ganja",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "gjirokaster-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11213/prayer-time-for-gjirokaster",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-gjirokaster-11213&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Gjirokast%C3%ABr",
+      "source_title": "Gjirokaster Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/gjirokaster/gjirokaster-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "363bb851cb8e6248bcf1f2ae3fe30d543edbae90a311fad9f102361dfe856bd8",
+      "country": "AL",
+      "city": "Gjirokastër",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "karaganda-mosques": {
+      "path": "public/data/mosques/kz/karaganda/karaganda-mosques/2027/january.json",
+      "source": "https://api.muftyat.kz/prayer-times/2027/49.806406/73.085485",
+      "sourceEvidence": "Dated calendar returned exact official named city and coordinates (Қарағанды қаласы), national QMDB method; documented at https://namaz.muftyat.kz/kk/namaz/api/.",
+      "geodata": "https://api.muftyat.kz/cities/?search=%D2%9A%D0%B0%D1%80%D0%B0%D2%93%D0%B0%D0%BD%D0%B4%D1%8B+%D2%9B%D0%B0%D0%BB%D0%B0%D1%81%D1%8B",
+      "year": 2027,
+      "month": "january",
+      "sha256": "722e3b9287205b13906b6829ce7c64722819af440b087aedcdd6cb27587cf12c",
+      "country": "KZ",
+      "city": "Karaganda",
+      "dates": "2027-01-01 through 2027-01-31",
+      "additionalExact2027Months": [
+        {
+          "month": "april",
+          "path": "public/data/mosques/kz/karaganda/karaganda-mosques/2027/april.json",
+          "sha256": "d881be2e9e914f0e2e0dfb654249a66b4e2e861a2627f8dc6bbde86e8a934745",
+          "rows": 30
+        },
+        {
+          "month": "august",
+          "path": "public/data/mosques/kz/karaganda/karaganda-mosques/2027/august.json",
+          "sha256": "2daf150363673a692731d225597941424d8cc69288c2bcf3c0d74c8110f07bd9",
+          "rows": 31
+        },
+        {
+          "month": "december",
+          "path": "public/data/mosques/kz/karaganda/karaganda-mosques/2027/december.json",
+          "sha256": "aaa4502b9b5685c95f55c5342a1507d43d500011d098d8488b781bb228f173d9",
+          "rows": 31
+        },
+        {
+          "month": "february",
+          "path": "public/data/mosques/kz/karaganda/karaganda-mosques/2027/february.json",
+          "sha256": "7f5adbd239b5b19516ffd68269db1e957ca01209dc2270f87f6732607b159332",
+          "rows": 28
+        },
+        {
+          "month": "july",
+          "path": "public/data/mosques/kz/karaganda/karaganda-mosques/2027/july.json",
+          "sha256": "e3631ee9a3b7b3e71d5a62bba5ceb8115581dd32b6b07529303dbf3e63c9c94e",
+          "rows": 31
+        },
+        {
+          "month": "june",
+          "path": "public/data/mosques/kz/karaganda/karaganda-mosques/2027/june.json",
+          "sha256": "f3c764edcf30c43b1b7b3164eb232a54efdb96e18249ca9668fb3968840211af",
+          "rows": 30
+        },
+        {
+          "month": "march",
+          "path": "public/data/mosques/kz/karaganda/karaganda-mosques/2027/march.json",
+          "sha256": "515457241a869c8df21f8f57527ee1fae48194fb3e7fe13ce644a55b8676ac63",
+          "rows": 31
+        },
+        {
+          "month": "may",
+          "path": "public/data/mosques/kz/karaganda/karaganda-mosques/2027/may.json",
+          "sha256": "4a8aeca8f32d3b50b351cb21ffa47955aa4a90e7baddf395fb12b91f22d6d4bf",
+          "rows": 31
+        },
+        {
+          "month": "november",
+          "path": "public/data/mosques/kz/karaganda/karaganda-mosques/2027/november.json",
+          "sha256": "886127a742a7c89f08e8cecea7b44e7099ea532a2bff70aa131c472cd467f162",
+          "rows": 30
+        },
+        {
+          "month": "october",
+          "path": "public/data/mosques/kz/karaganda/karaganda-mosques/2027/october.json",
+          "sha256": "d599dd25b9e2f6015280c4a25ab576ab62d8d241c71be2bea921f18ce8514b5b",
+          "rows": 31
+        },
+        {
+          "month": "september",
+          "path": "public/data/mosques/kz/karaganda/karaganda-mosques/2027/september.json",
+          "sha256": "9f8f845f13fd6579ff99853aef5218e6adb90396c26ea3cee375919c4ef8c735",
+          "rows": 30
+        }
+      ]
+    },
+    "karakol-mosques": {
+      "path": "public/data/mosques/kg/karakol/karakol-mosques/2027/january.json",
+      "source": "https://muftiyat.kg/kg/api/v1/calendar/7/?start=01-01-2027&end=31-01-2027",
+      "sourceEvidence": "National Muftiyat named-location ID 7 (Каракол), exact Gregorian dates 1–31 January; documented at https://muftiyat.kg/kg/calendar/api/.",
+      "geodata": "https://download.geonames.org/export/dump/KG.zip GeoNames 1528121",
+      "year": 2027,
+      "month": "january",
+      "sha256": "8d093e265f3ce38924f7c369d4c6b7cf448e9fc3c8fe4193afb0e560c3b258ed",
+      "country": "KG",
+      "city": "Karakol",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "korce-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11219/prayer-time-for-korce",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-korce-11219&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Kor%C3%A7%C3%AB",
+      "source_title": "Korçe Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/korce/korce-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "ad5e52c2da94a44be4f69044d6d8e49500110a17883ea873fa980250190f3a23",
+      "country": "AL",
+      "city": "Korçë",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "kruje-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11215/prayer-time-for-kruje",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-kruje-11215&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Kruj%C3%AB",
+      "source_title": "Kruje Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/kruje/kruje-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "629f1a1958dff07e0060c63a3b43af33e0e1113b2a4bb480ac51a8e0c934c2a7",
+      "country": "AL",
+      "city": "Krujë",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "kuala-belait-mosques": {
+      "path": "public/data/mosques/bn/kuala-belait/kuala-belait-mosques/2027/january.json",
+      "source": "https://www.mora.gov.bn/wp-content/uploads/2026/12/Taqwim-2027.pdf#page=3",
+      "sourceEvidence": "Ministry annual 2027 Taqwim, Belait district seat. Suboh / Syuruk / Zohor / Asar / Maghrib / Isyak; Ministry directs +3 minutes for Belait. All rows read visually from the January image.",
+      "geodata": "https://download.geonames.org/export/dump/BN.zip GeoNames 1820491",
+      "year": 2027,
+      "month": "january",
+      "sha256": "2741af9e22884fdf8c0998089d69490c94c5870753eafce1468ce868752a3175",
+      "country": "BN",
+      "city": "Kuala Belait",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "kyzyl-kyya-mosques": {
+      "path": "public/data/mosques/kg/kyzyl-kyya/kyzyl-kyya-mosques/2027/january.json",
+      "source": "https://muftiyat.kg/kg/api/v1/calendar/61/?start=01-01-2027&end=31-01-2027",
+      "sourceEvidence": "National Muftiyat named-location ID 61 (Кызыл-Кыя), exact Gregorian dates 1–31 January; documented at https://muftiyat.kg/kg/calendar/api/.",
+      "geodata": "https://download.geonames.org/export/dump/KG.zip GeoNames 1527719",
+      "year": 2027,
+      "month": "january",
+      "sha256": "65a6b414a0c0e53baa153397ac9435e5cf1a675d68821686308d5ad202380b29",
+      "country": "KG",
+      "city": "Kyzyl-Kyya",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "lankaran-mosques": {
+      "path": "public/data/mosques/az/lankaran/lankaran-mosques/2027/january.json",
+      "source": "https://qafqazislam.com/teqvim/2027/Lenkeran/1.jpg",
+      "sourceEvidence": "Caucasus Muslims Board, Lənkəran Yanvar 2027. All rows visually transcribed; use Sübh and Maghrib adhan, not separate Imsak or sunset columns.",
+      "geodata": "https://download.geonames.org/export/dump/AZ.zip GeoNames 147622",
+      "year": 2027,
+      "month": "january",
+      "sha256": "7c846894666c6e36346782c9cf06a5809e0aa73646bf3f92369bf553f8eabf72",
+      "country": "AZ",
+      "city": "Lankaran",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "librazhd-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/20102/prayer-time-for-librazhd",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-librazhd-20102&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Librazhd",
+      "source_title": "Librazhd Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/librazhd/librazhd-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "44ac7a7ac01b415ae70ec8b99797115c7a22861be32e8f1f2048b0ce3601f3de",
+      "country": "AL",
+      "city": "Librazhd",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "lushnje-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11209/prayer-time-for-lushnje",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-lushnje-11209&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Lushnj%C3%AB",
+      "source_title": "Lushnje Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/lushnje/lushnje-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "8be326b56c846c326f99d815e0d5ee679007749a0f7bc713eb6637b09c1a8638",
+      "country": "AL",
+      "city": "Lushnjë",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "manas-mosques": {
+      "path": "public/data/mosques/kg/manas/manas-mosques/2027/january.json",
+      "source": "https://muftiyat.kg/kg/api/v1/calendar/42/?start=01-01-2027&end=31-01-2027",
+      "sourceEvidence": "National Muftiyat named-location ID 42 (Манас ш.), exact Gregorian dates 1–31 January; documented at https://muftiyat.kg/kg/calendar/api/.",
+      "geodata": "https://download.geonames.org/export/dump/KG.zip GeoNames 1528249",
+      "year": 2027,
+      "month": "january",
+      "sha256": "403d35a6b481e5d6579d73970bfc39a6743c99e886b651123095acf0a438e118",
+      "country": "KG",
+      "city": "Manas",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "mingachevir-mosques": {
+      "path": "public/data/mosques/az/mingachevir/mingachevir-mosques/2027/january.json",
+      "source": "https://qafqazislam.com/teqvim/2027/Mingecevir/1.jpg",
+      "sourceEvidence": "Caucasus Muslims Board, Mingəçevir Yanvar 2027. All rows visually transcribed; use Sübh and Maghrib adhan, not separate Imsak or sunset columns.",
+      "geodata": "https://download.geonames.org/export/dump/AZ.zip GeoNames 585514",
+      "year": 2027,
+      "month": "january",
+      "sha256": "3bbca592c2c3afe09bf0c38ca220268959b5c2a477f1ff99dbd8b6a4a6541566",
+      "country": "AZ",
+      "city": "Mingachevir",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "mostaganem-mosques": {
+      "path": "public/data/mosques/dz/mostaganem/mostaganem-mosques/2027/january.json",
+      "source": {
+        "url": "https://marw.gov.dz/media/calendrier/1448/Alger.pdf",
+        "year": 2027,
+        "months": [
+          "january"
+        ],
+        "pages": [
+          8,
+          9
+        ],
+        "type": "official-visual-pdf-with-published-city-offsets",
+        "baseCity": "algiers",
+        "geoSource": "https://www.geonames.org/2487134/",
+        "dates": "2027-01-01/2027-01-31",
+        "extraction": "Directly read ministry PDF visually; no OCR. Column الزوال is the base Dhuhr; offset column labels explicitly call it الظهر.",
+        "signedMinuteOffsets": {
+          "fieldOrder": [
+            "fajr",
+            "shurooq",
+            "dhuhr",
+            "asr",
+            "maghrib",
+            "isha"
+          ],
+          "jan1to8": [
+            11,
+            10,
+            12,
+            15,
+            15,
+            14
+          ],
+          "jan9to31": [
+            12,
+            11,
+            12,
+            14,
+            14,
+            13
+          ]
+        }
+      },
+      "sha256": "0ffafccf94b537e688d09f984b94386518daa8a35e08ce721aeadc4b71cdf901",
+      "country": "DZ",
+      "city": "Mostaganem",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "naryn-mosques": {
+      "path": "public/data/mosques/kg/naryn/naryn-mosques/2027/january.json",
+      "source": "https://muftiyat.kg/kg/api/v1/calendar/30/?start=01-01-2027&end=31-01-2027",
+      "sourceEvidence": "National Muftiyat named-location ID 30 (Нарын), exact Gregorian dates 1–31 January; documented at https://muftiyat.kg/kg/calendar/api/.",
+      "geodata": "https://download.geonames.org/export/dump/KG.zip GeoNames 1527592",
+      "year": 2027,
+      "month": "january",
+      "sha256": "57c574d177f5b020db4824916c69d0229588afdc8e82a29f27b95f869eb44788",
+      "country": "KG",
+      "city": "Naryn",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "oran-mosques": {
+      "path": "public/data/mosques/dz/oran/oran-mosques/2027/january.json",
+      "source": {
+        "url": "https://marw.gov.dz/media/calendrier/1448/Alger.pdf",
+        "year": 2027,
+        "months": [
+          "january"
+        ],
+        "pages": [
+          8,
+          9
+        ],
+        "type": "official-visual-pdf-with-published-city-offsets",
+        "baseCity": "algiers",
+        "geoSource": "https://www.geonames.org/2485926/",
+        "dates": "2027-01-01/2027-01-31",
+        "extraction": "Directly read ministry PDF visually; no OCR. Column الزوال is the base Dhuhr; offset column labels explicitly call it الظهر.",
+        "signedMinuteOffsets": {
+          "fieldOrder": [
+            "fajr",
+            "shurooq",
+            "dhuhr",
+            "asr",
+            "maghrib",
+            "isha"
+          ],
+          "jan1to8": [
+            14,
+            12,
+            15,
+            18,
+            18,
+            17
+          ],
+          "jan9to31": [
+            15,
+            13,
+            15,
+            18,
+            18,
+            17
+          ]
+        }
+      },
+      "sha256": "70987d90a69c16f3eda1cd5be9f821154ecabef34a1c14efe75a3ef4ddd8fc69",
+      "country": "DZ",
+      "city": "Oran",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "osh-mosques": {
+      "path": "public/data/mosques/kg/osh/osh-mosques/2027/january.json",
+      "source": "https://muftiyat.kg/kg/api/v1/calendar/2/?start=01-01-2027&end=31-01-2027",
+      "sourceEvidence": "National Muftiyat named-location ID 2 (Ош шаары), exact Gregorian dates 1–31 January; documented at https://muftiyat.kg/kg/calendar/api/.",
+      "geodata": "https://download.geonames.org/export/dump/KG.zip GeoNames 1527534",
+      "year": 2027,
+      "month": "january",
+      "sha256": "f447ac51d1fea472c6f1e2ccdcabdaeb3c02a6ff164f2a6b7910dc9aa10ca01c",
+      "country": "KG",
+      "city": "Osh",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "pavlodar-mosques": {
+      "path": "public/data/mosques/kz/pavlodar/pavlodar-mosques/2027/january.json",
+      "source": "https://api.muftyat.kz/prayer-times/2027/52.315556/76.956389",
+      "sourceEvidence": "Dated calendar returned exact official named city and coordinates (Павлодар қаласы), national QMDB method; documented at https://namaz.muftyat.kz/kk/namaz/api/.",
+      "geodata": "https://api.muftyat.kz/cities/?search=%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B4%D0%B0%D1%80+%D2%9B%D0%B0%D0%BB%D0%B0%D1%81%D1%8B",
+      "year": 2027,
+      "month": "january",
+      "sha256": "315b9ffafb7cbc6bdcaae785514bfdecfe4b600e8c03e5a3eb5b38fa60a09f1f",
+      "country": "KZ",
+      "city": "Pavlodar",
+      "dates": "2027-01-01 through 2027-01-31",
+      "additionalExact2027Months": [
+        {
+          "month": "april",
+          "path": "public/data/mosques/kz/pavlodar/pavlodar-mosques/2027/april.json",
+          "sha256": "1959a4032827ccd25a11039f782417935dcafcbb2313cdc78829899ad8139616",
+          "rows": 30
+        },
+        {
+          "month": "august",
+          "path": "public/data/mosques/kz/pavlodar/pavlodar-mosques/2027/august.json",
+          "sha256": "4be2c1844fd14c86a98409b2f099e12f903148397c933ca54a72a80419d730b4",
+          "rows": 31
+        },
+        {
+          "month": "december",
+          "path": "public/data/mosques/kz/pavlodar/pavlodar-mosques/2027/december.json",
+          "sha256": "e8570c216ddf124a759d81de80db7272b1918bd54a99b6b81a652122238858e1",
+          "rows": 31
+        },
+        {
+          "month": "february",
+          "path": "public/data/mosques/kz/pavlodar/pavlodar-mosques/2027/february.json",
+          "sha256": "a6b18a426bff72bf92991a13cbf575cb71eae546c84c9e2fa6ef03b3f6d0dc18",
+          "rows": 28
+        },
+        {
+          "month": "july",
+          "path": "public/data/mosques/kz/pavlodar/pavlodar-mosques/2027/july.json",
+          "sha256": "0ef575d8272ec15a421209f06e5bdc534e206fd3ef7ea457c2111777fbb1cde4",
+          "rows": 31
+        },
+        {
+          "month": "june",
+          "path": "public/data/mosques/kz/pavlodar/pavlodar-mosques/2027/june.json",
+          "sha256": "ca440819b306bf2fd3c9b103d5209d3d0c4311960fd56247a6dd429daf58f172",
+          "rows": 30
+        },
+        {
+          "month": "march",
+          "path": "public/data/mosques/kz/pavlodar/pavlodar-mosques/2027/march.json",
+          "sha256": "5c9d97675e5c869a65d3e00b47ee29f00368a1c89dae4b521970c7247eb93e87",
+          "rows": 31
+        },
+        {
+          "month": "may",
+          "path": "public/data/mosques/kz/pavlodar/pavlodar-mosques/2027/may.json",
+          "sha256": "ff85b5d52f0b44ffe79cc15d35c0a9eec85b54e4e0770ab8965ba54f7dd2fb9d",
+          "rows": 31
+        },
+        {
+          "month": "november",
+          "path": "public/data/mosques/kz/pavlodar/pavlodar-mosques/2027/november.json",
+          "sha256": "caf06e92195e1f852c35265470031996a0b0150ed99153f78fb517953d573042",
+          "rows": 30
+        },
+        {
+          "month": "october",
+          "path": "public/data/mosques/kz/pavlodar/pavlodar-mosques/2027/october.json",
+          "sha256": "950f4f4213473a13fef8d8d026d42656c6b22670d05b13ffba1d807292bc65bd",
+          "rows": 31
+        },
+        {
+          "month": "september",
+          "path": "public/data/mosques/kz/pavlodar/pavlodar-mosques/2027/september.json",
+          "sha256": "9ac5245fe77d9c935809988b83646f9db656d74f8715a52e9c56006c32d605f2",
+          "rows": 30
+        }
+      ]
+    },
+    "permet-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11218/prayer-time-for-permet",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-permet-11218&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/P%C3%ABrmet",
+      "source_title": "Permet Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/permet/permet-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "e45849824994fedc7403aff2a951a725975444e668a4b4190192a6f281a6d472",
+      "country": "AL",
+      "city": "Përmet",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "peshkopi-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11214/prayer-time-for-peshkopi",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-peshkopi-11214&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Peshkopi",
+      "source_title": "Peshkopi Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/peshkopi/peshkopi-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "4509773eb0f9270192ebc260f0ba4dfd82fd1792b6b8b20a2efb73ce9e969ca1",
+      "country": "AL",
+      "city": "Peshkopi",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "pogradec-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11220/prayer-time-for-pogradec",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-pogradec-11220&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Pogradec",
+      "source_title": "Pogradec Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/pogradec/pogradec-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "e40dc07c2223c3677de0aa183d024e7c333f761d6560fd7bdf36796e25487d02",
+      "country": "AL",
+      "city": "Pogradec",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "rreshen-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11208/prayer-time-for-rreshen",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-rreshen-11208&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Rr%C3%ABshen",
+      "source_title": "Rreshen Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/rreshen/rreshen-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "11e908e58e2bcb6f062131859437b5168e2060fd48f9ff5662326cc04bbf49b9",
+      "country": "AL",
+      "city": "Rrëshen",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "sarande-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11212/prayer-time-for-sarande",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-sarande-11212&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Sarand%C3%AB",
+      "source_title": "Sarande Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/sarande/sarande-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "66cda997378abcb2166d298f393a3db530466e404e530033b86c39359a404c84",
+      "country": "AL",
+      "city": "Sarandë",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "semey-mosques": {
+      "path": "public/data/mosques/kz/semey/semey-mosques/2027/january.json",
+      "source": "https://api.muftyat.kz/prayer-times/2027/50.404976/80.249235",
+      "sourceEvidence": "Dated calendar returned exact official named city and coordinates (Семей қаласы), national QMDB method; documented at https://namaz.muftyat.kz/kk/namaz/api/.",
+      "geodata": "https://api.muftyat.kz/cities/?search=%D0%A1%D0%B5%D0%BC%D0%B5%D0%B9+%D2%9B%D0%B0%D0%BB%D0%B0%D1%81%D1%8B",
+      "year": 2027,
+      "month": "january",
+      "sha256": "bd489c34e628364aa366d4cfe02a981a3a11032410a877801d9180f98a70c286",
+      "country": "KZ",
+      "city": "Semey",
+      "dates": "2027-01-01 through 2027-01-31",
+      "additionalExact2027Months": [
+        {
+          "month": "april",
+          "path": "public/data/mosques/kz/semey/semey-mosques/2027/april.json",
+          "sha256": "6ed8420be9ab5abe60306588b348ae260fa3211483f269dfdfb47ba1ca3bc7d2",
+          "rows": 30
+        },
+        {
+          "month": "august",
+          "path": "public/data/mosques/kz/semey/semey-mosques/2027/august.json",
+          "sha256": "ee2720fed054e5ac6030d4e7820df5f345c006ef8b54000c8a14732f312920a2",
+          "rows": 31
+        },
+        {
+          "month": "december",
+          "path": "public/data/mosques/kz/semey/semey-mosques/2027/december.json",
+          "sha256": "47454b7bfd61c8a0731fda45f8f7b29f3b3fdf9ad1c31764f07c40fe57682a32",
+          "rows": 31
+        },
+        {
+          "month": "february",
+          "path": "public/data/mosques/kz/semey/semey-mosques/2027/february.json",
+          "sha256": "d8a0b98225187d30f1f06e29ed0e4718e2bbf73696f39b58092668b0cb6d101f",
+          "rows": 28
+        },
+        {
+          "month": "july",
+          "path": "public/data/mosques/kz/semey/semey-mosques/2027/july.json",
+          "sha256": "4aca4c8ded34339a65ce1641d17cf14331fb07533a1efd76699bb9b58013c97b",
+          "rows": 31
+        },
+        {
+          "month": "june",
+          "path": "public/data/mosques/kz/semey/semey-mosques/2027/june.json",
+          "sha256": "09a4d5e8bcbdc6447f33dab0c935e65409e7814aa61f397e5c268d5e71401131",
+          "rows": 30
+        },
+        {
+          "month": "march",
+          "path": "public/data/mosques/kz/semey/semey-mosques/2027/march.json",
+          "sha256": "1124a4b44716f1f322af6b0f0f77b3d565320808bd075ebb2e903f4cdcd341ab",
+          "rows": 31
+        },
+        {
+          "month": "may",
+          "path": "public/data/mosques/kz/semey/semey-mosques/2027/may.json",
+          "sha256": "da6007f5711f26d499a29e93e926be2d870c0295d08eb0ac56a8720d1b94659f",
+          "rows": 31
+        },
+        {
+          "month": "november",
+          "path": "public/data/mosques/kz/semey/semey-mosques/2027/november.json",
+          "sha256": "b869419e40611a8cb2cfaa0d3ed299469dbd297295b9733517a0c50538136bc8",
+          "rows": 30
+        },
+        {
+          "month": "october",
+          "path": "public/data/mosques/kz/semey/semey-mosques/2027/october.json",
+          "sha256": "7978fa38a962da6c4eb0b6d46e67b220f3a879a9316a7a31fdcf282b237b2ef1",
+          "rows": 31
+        },
+        {
+          "month": "september",
+          "path": "public/data/mosques/kz/semey/semey-mosques/2027/september.json",
+          "sha256": "7db9d84aeef22890a9acd0d6beb1949c37eab0f792c1972b0fbca219eae72418",
+          "rows": 30
+        }
+      ]
+    },
+    "setif-mosques": {
+      "path": "public/data/mosques/dz/setif/setif-mosques/2027/january.json",
+      "source": {
+        "url": "https://marw.gov.dz/media/calendrier/1448/Alger.pdf",
+        "year": 2027,
+        "months": [
+          "january"
+        ],
+        "pages": [
+          8,
+          9
+        ],
+        "type": "official-visual-pdf-with-published-city-offsets",
+        "baseCity": "algiers",
+        "geoSource": "https://www.geonames.org/2481700/",
+        "dates": "2027-01-01/2027-01-31",
+        "extraction": "Directly read ministry PDF visually; no OCR. Column الزوال is the base Dhuhr; offset column labels explicitly call it الظهر.",
+        "signedMinuteOffsets": {
+          "fieldOrder": [
+            "fajr",
+            "shurooq",
+            "dhuhr",
+            "asr",
+            "maghrib",
+            "isha"
+          ],
+          "jan1to8": [
+            -10,
+            -10,
+            -9,
+            -7,
+            -7,
+            -8
+          ],
+          "jan9to31": [
+            -9,
+            -10,
+            -9,
+            -8,
+            -7,
+            -8
+          ]
+        }
+      },
+      "sha256": "c95a033674d6b2aa01ae38f9c068d5f5348eb91ed1204f18cef631e99dd03f61",
+      "country": "DZ",
+      "city": "Sétif",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "sfax-mosques": {
+      "path": "public/data/mosques/tn/sfax/sfax-mosques/2027/january.json",
+      "source": {
+        "type": "official-government-JSON",
+        "authority": "Tunisia National Institute of Meteorology (INM)",
+        "prayerPage": "https://www.meteo.tn/fr/heures-prieres",
+        "sunrisePage": "https://www.meteo.tn/fr/lever-coucher-soleil",
+        "prayerRequest": "https://www.meteo.tn/horaire_gouvernorat/{YYYY-MM-DD}/359/632",
+        "sunriseRequest": "https://www.meteo.tn/lever_coucher_gouvernorat/{YYYY-MM-DD}/359/632",
+        "dates": "2027-01-01/2027-01-31",
+        "notes": "Both INM sources return matching date, year, location IDs, and stable coordinates. Sunrise from INM solar timetable; five prayer times from INM prayer timetable."
+      },
+      "sha256": "fa20973d7f3128514194d67db4c86fa79382eab3f72aa31edc85f44417713cdb",
+      "country": "TN",
+      "city": "Sfax",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "shkoder-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11204/prayer-time-for-shkoder",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-shkoder-11204&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Shkod%C3%ABr",
+      "source_title": "Iskodra(shkoder) Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/shkoder/shkoder-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "dc05da7b84302530f36e64a2c8c88a27d971bb46e88b77c729373b10358c7c9d",
+      "country": "AL",
+      "city": "Shkodër",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "shymkent-mosques": {
+      "path": "public/data/mosques/kz/shymkent/shymkent-mosques/2027/january.json",
+      "source": "https://api.muftyat.kz/prayer-times/2027/42.368009/69.612769",
+      "sourceEvidence": "Dated calendar returned exact official named city and coordinates (Шымкент қаласы), national QMDB method; documented at https://namaz.muftyat.kz/kk/namaz/api/.",
+      "geodata": "https://api.muftyat.kz/cities/?search=%D0%A8%D1%8B%D0%BC%D0%BA%D0%B5%D0%BD%D1%82+%D2%9B%D0%B0%D0%BB%D0%B0%D1%81%D1%8B",
+      "year": 2027,
+      "month": "january",
+      "sha256": "e405ea5857e6c658e79a6898c83cc2356139492959cd94100f22a22ca6d87665",
+      "country": "KZ",
+      "city": "Shymkent",
+      "dates": "2027-01-01 through 2027-01-31",
+      "additionalExact2027Months": [
+        {
+          "month": "april",
+          "path": "public/data/mosques/kz/shymkent/shymkent-mosques/2027/april.json",
+          "sha256": "868a9c3cb55c955f7b9ab3d6f0cf47b246e024ec282025216c3e3ea7a9f28fee",
+          "rows": 30
+        },
+        {
+          "month": "august",
+          "path": "public/data/mosques/kz/shymkent/shymkent-mosques/2027/august.json",
+          "sha256": "80e91bc1d72b3fc76f95e495779a9299db3f251a8cab835acdff6b8b15a98945",
+          "rows": 31
+        },
+        {
+          "month": "december",
+          "path": "public/data/mosques/kz/shymkent/shymkent-mosques/2027/december.json",
+          "sha256": "dd8f00d8b5086d62ab153f59213343e4d31151daf06b0f3a0ecad9bea872795c",
+          "rows": 31
+        },
+        {
+          "month": "february",
+          "path": "public/data/mosques/kz/shymkent/shymkent-mosques/2027/february.json",
+          "sha256": "ed02a8734960c07d87d4c9815e54aca686c8064184c53388b2edacdf6dd593bc",
+          "rows": 28
+        },
+        {
+          "month": "july",
+          "path": "public/data/mosques/kz/shymkent/shymkent-mosques/2027/july.json",
+          "sha256": "8e586cf2ffc9bb78635dce5a70fb387e36e61610cfbf9a756031244893d2e32c",
+          "rows": 31
+        },
+        {
+          "month": "june",
+          "path": "public/data/mosques/kz/shymkent/shymkent-mosques/2027/june.json",
+          "sha256": "f68ab93d4808620c08a9741e6e11fce29e67c9be9c743fb194ae486a321e0eb9",
+          "rows": 30
+        },
+        {
+          "month": "march",
+          "path": "public/data/mosques/kz/shymkent/shymkent-mosques/2027/march.json",
+          "sha256": "b608d04114206f7476be00c9b7854383ca27057d49a08064d90117aa3e80e698",
+          "rows": 31
+        },
+        {
+          "month": "may",
+          "path": "public/data/mosques/kz/shymkent/shymkent-mosques/2027/may.json",
+          "sha256": "028b008c4d62364aa6a8df35a2775f1c91aef474ea054de4d79306b10063751b",
+          "rows": 31
+        },
+        {
+          "month": "november",
+          "path": "public/data/mosques/kz/shymkent/shymkent-mosques/2027/november.json",
+          "sha256": "cb7df5ab303e565c54891089ce94de8ecd7ebab42585bcd51487b3ec0cc562ae",
+          "rows": 30
+        },
+        {
+          "month": "october",
+          "path": "public/data/mosques/kz/shymkent/shymkent-mosques/2027/october.json",
+          "sha256": "8c30d7166eb31e22dd40d987ff2d1be24bfa4e4b4482fc1fd7a6a470b64aaefe",
+          "rows": 31
+        },
+        {
+          "month": "september",
+          "path": "public/data/mosques/kz/shymkent/shymkent-mosques/2027/september.json",
+          "sha256": "575ac926a08427d83d3d5654a5eb06ec02199dcba3eed4c8c69df59e974b785e",
+          "rows": 30
+        }
+      ]
+    },
+    "sousse-mosques": {
+      "path": "public/data/mosques/tn/sousse/sousse-mosques/2027/january.json",
+      "source": {
+        "type": "official-government-JSON",
+        "authority": "Tunisia National Institute of Meteorology (INM)",
+        "prayerPage": "https://www.meteo.tn/fr/heures-prieres",
+        "sunrisePage": "https://www.meteo.tn/fr/lever-coucher-soleil",
+        "prayerRequest": "https://www.meteo.tn/horaire_gouvernorat/{YYYY-MM-DD}/348/621",
+        "sunriseRequest": "https://www.meteo.tn/lever_coucher_gouvernorat/{YYYY-MM-DD}/348/621",
+        "dates": "2027-01-01/2027-01-31",
+        "notes": "Both INM sources return matching date, year, location IDs, and stable coordinates. Sunrise from INM solar timetable; five prayer times from INM prayer timetable."
+      },
+      "sha256": "3c73fb09741c70580efdbd11a6bc8103e44235423e053a3f71fc9bbf934d03a2",
+      "country": "TN",
+      "city": "Sousse",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "talas-mosques": {
+      "path": "public/data/mosques/kg/talas/talas-mosques/2027/january.json",
+      "source": "https://muftiyat.kg/kg/api/v1/calendar/5/?start=01-01-2027&end=31-01-2027",
+      "sourceEvidence": "National Muftiyat named-location ID 5 (Талас), exact Gregorian dates 1–31 January; documented at https://muftiyat.kg/kg/calendar/api/.",
+      "geodata": "https://download.geonames.org/export/dump/KG.zip GeoNames 1527299",
+      "year": 2027,
+      "month": "january",
+      "sha256": "5afc051310b35c2ae0f7fc53b933992aee972cfaabcbcd1f2b933cd7eb8b61bb",
+      "country": "KG",
+      "city": "Talas",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "taraz-mosques": {
+      "path": "public/data/mosques/kz/taraz/taraz-mosques/2027/january.json",
+      "source": "https://api.muftyat.kz/prayer-times/2027/42.883333/71.366667",
+      "sourceEvidence": "Dated calendar returned exact official named city and coordinates (Тараз қаласы), national QMDB method; documented at https://namaz.muftyat.kz/kk/namaz/api/.",
+      "geodata": "https://api.muftyat.kz/cities/?search=%D0%A2%D0%B0%D1%80%D0%B0%D0%B7+%D2%9B%D0%B0%D0%BB%D0%B0%D1%81%D1%8B",
+      "year": 2027,
+      "month": "january",
+      "sha256": "73b33f88e5225ac1ab21cb1b82e0231e966c80637e282f0b41f941bcd4e3ea57",
+      "country": "KZ",
+      "city": "Taraz",
+      "dates": "2027-01-01 through 2027-01-31",
+      "additionalExact2027Months": [
+        {
+          "month": "april",
+          "path": "public/data/mosques/kz/taraz/taraz-mosques/2027/april.json",
+          "sha256": "ccfbf3d6f000d4228088d2866e7ae1bd22ceea361d97bb77b07acbffe7c821ba",
+          "rows": 30
+        },
+        {
+          "month": "august",
+          "path": "public/data/mosques/kz/taraz/taraz-mosques/2027/august.json",
+          "sha256": "87d13718f291711687b63da3ebd01276a021b9e1fac2f6b8329236e69df0fce3",
+          "rows": 31
+        },
+        {
+          "month": "december",
+          "path": "public/data/mosques/kz/taraz/taraz-mosques/2027/december.json",
+          "sha256": "19d461f529c18bbbf1300d2dac6c17ddb20192331e1fcf8884b3753133dbc678",
+          "rows": 31
+        },
+        {
+          "month": "february",
+          "path": "public/data/mosques/kz/taraz/taraz-mosques/2027/february.json",
+          "sha256": "3152d59f11c93db133237532d1634a1d0bd65818c966cb587807866a283f3300",
+          "rows": 28
+        },
+        {
+          "month": "july",
+          "path": "public/data/mosques/kz/taraz/taraz-mosques/2027/july.json",
+          "sha256": "945957525c9e42b8215994d6509f737f5e599d21bdaeee5b94476eb015e2daa4",
+          "rows": 31
+        },
+        {
+          "month": "june",
+          "path": "public/data/mosques/kz/taraz/taraz-mosques/2027/june.json",
+          "sha256": "917baba2e93416c0abf2dbf4bde53b61a7028fd18b81031dd382f13918380495",
+          "rows": 30
+        },
+        {
+          "month": "march",
+          "path": "public/data/mosques/kz/taraz/taraz-mosques/2027/march.json",
+          "sha256": "ff9f407897844e19b206c0ca6f6007ad7d00bb15208361348129ac9cd9565f3d",
+          "rows": 31
+        },
+        {
+          "month": "may",
+          "path": "public/data/mosques/kz/taraz/taraz-mosques/2027/may.json",
+          "sha256": "57541cd8b27a94b7f32e28fbaff5d9daf863cf9c191d69e026f98aee063f117f",
+          "rows": 31
+        },
+        {
+          "month": "november",
+          "path": "public/data/mosques/kz/taraz/taraz-mosques/2027/november.json",
+          "sha256": "77b1641b65d9bdcfa783b87b139ccf48d0c86d205f74cc1f226322ef0f30238c",
+          "rows": 30
+        },
+        {
+          "month": "october",
+          "path": "public/data/mosques/kz/taraz/taraz-mosques/2027/october.json",
+          "sha256": "614e1726f0146e0631956ff13bf811fb6d9ed1b19df88bd400d1d3ebb2c03bd8",
+          "rows": 31
+        },
+        {
+          "month": "september",
+          "path": "public/data/mosques/kz/taraz/taraz-mosques/2027/september.json",
+          "sha256": "067d85549bc8dd5b8e2b3bfe1a7d66bcaccc75eb03b471a26427914a19f5a2c6",
+          "rows": 30
+        }
+      ]
+    },
+    "tirane-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11203/prayer-time-for-tirane",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-tirane-11203&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Tirana",
+      "source_title": "Tiran Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/tirane/tirane-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "c2d88ce51b0580dfde7d2711a62bca43407b101b1a3d4555e101ba2282ccfdd0",
+      "country": "AL",
+      "city": "Tirana",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "tizi-ouzou-mosques": {
+      "path": "public/data/mosques/dz/tizi-ouzou/tizi-ouzou-mosques/2027/january.json",
+      "source": {
+        "url": "https://marw.gov.dz/media/calendrier/1448/Alger.pdf",
+        "year": 2027,
+        "months": [
+          "january"
+        ],
+        "pages": [
+          8,
+          9
+        ],
+        "type": "official-visual-pdf-with-published-city-offsets",
+        "baseCity": "algiers",
+        "geoSource": "https://www.geonames.org/2475744/",
+        "dates": "2027-01-01/2027-01-31",
+        "extraction": "Directly read ministry PDF visually; no OCR. Column الزوال is the base Dhuhr; offset column labels explicitly call it الظهر.",
+        "signedMinuteOffsets": {
+          "fieldOrder": [
+            "fajr",
+            "shurooq",
+            "dhuhr",
+            "asr",
+            "maghrib",
+            "isha"
+          ],
+          "jan1to8": [
+            -4,
+            -4,
+            -4,
+            -3,
+            -3,
+            -3
+          ],
+          "jan9to31": [
+            -4,
+            -4,
+            -4,
+            -3,
+            -3,
+            -3
+          ]
+        }
+      },
+      "sha256": "ec713b7caab00d794087e67c518bf69467d255e69ac28130c57e2a665d42a470",
+      "country": "DZ",
+      "city": "Tizi Ouzou",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "tlemcen-mosques": {
+      "path": "public/data/mosques/dz/tlemcen/tlemcen-mosques/2027/january.json",
+      "source": {
+        "url": "https://marw.gov.dz/media/calendrier/1448/Djelfa.pdf",
+        "year": 2027,
+        "months": [
+          "january"
+        ],
+        "pages": [
+          8,
+          9
+        ],
+        "type": "official-visual-pdf-with-published-city-offsets",
+        "baseCity": "djelfa",
+        "geoSource": "https://www.geonames.org/2475687/",
+        "dates": "2027-01-01/2027-01-31",
+        "extraction": "Directly read ministry PDF visually; no OCR. Column الزوال is the base Dhuhr; offset column labels explicitly call it الظهر.",
+        "signedMinuteOffsets": {
+          "fieldOrder": [
+            "fajr",
+            "shurooq",
+            "dhuhr",
+            "asr",
+            "maghrib",
+            "isha"
+          ],
+          "jan1to8": [
+            19,
+            19,
+            19,
+            18,
+            18,
+            18
+          ],
+          "jan9to31": [
+            19,
+            19,
+            19,
+            18,
+            18,
+            19
+          ]
+        }
+      },
+      "sha256": "afbca89c03f742cf99cbb3ab85ad818530818a3ebe9c3027106d8f73d137e298",
+      "country": "DZ",
+      "city": "Tlemcen",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "tokmok-mosques": {
+      "path": "public/data/mosques/kg/tokmok/tokmok-mosques/2027/january.json",
+      "source": "https://muftiyat.kg/kg/api/v1/calendar/22/?start=01-01-2027&end=31-01-2027",
+      "sourceEvidence": "National Muftiyat named-location ID 22 (Токмок ш), exact Gregorian dates 1–31 January; documented at https://muftiyat.kg/kg/calendar/api/.",
+      "geodata": "https://download.geonames.org/export/dump/KG.zip GeoNames 1527199",
+      "year": 2027,
+      "month": "january",
+      "sha256": "dffdd427c068108a369ea00e78c74dacd804c0d6c51951e60d44d0e69c542828",
+      "country": "KG",
+      "city": "Tokmok",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "tunis-mosques": {
+      "path": "public/data/mosques/tn/tunis/tunis-mosques/2027/january.json",
+      "source": {
+        "type": "official-government-JSON",
+        "authority": "Tunisia National Institute of Meteorology (INM)",
+        "prayerPage": "https://www.meteo.tn/fr/heures-prieres",
+        "sunrisePage": "https://www.meteo.tn/fr/lever-coucher-soleil",
+        "prayerRequest": "https://www.meteo.tn/horaire_gouvernorat/{YYYY-MM-DD}/342/615",
+        "sunriseRequest": "https://www.meteo.tn/lever_coucher_gouvernorat/{YYYY-MM-DD}/342/615",
+        "dates": "2027-01-01/2027-01-31",
+        "notes": "Both INM sources return matching date, year, location IDs, and stable coordinates. Sunrise from INM solar timetable; five prayer times from INM prayer timetable."
+      },
+      "sha256": "db6944f4c6a15399330426378f62437af258b40189002c87374f19b251032022",
+      "country": "TN",
+      "city": "Tunis",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "tutong-mosques": {
+      "path": "public/data/mosques/bn/tutong/tutong-mosques/2027/january.json",
+      "source": "https://www.mora.gov.bn/wp-content/uploads/2026/12/Taqwim-2027.pdf#page=3",
+      "sourceEvidence": "Ministry annual 2027 Taqwim, Tutong district seat. Suboh / Syuruk / Zohor / Asar / Maghrib / Isyak; Ministry directs +1 minutes for Tutong. All rows read visually from the January image.",
+      "geodata": "https://download.geonames.org/export/dump/BN.zip GeoNames 1820071",
+      "year": 2027,
+      "month": "january",
+      "sha256": "04dd3e1b640ef789476aeff67bba93165dd4031d4fa60d9c7ea5659cc6d38a9d",
+      "country": "BN",
+      "city": "Tutong",
+      "dates": "2027-01-01 through 2027-01-31"
+    },
+    "vlore-mosques": {
+      "source": "https://namazvakitleri.diyanet.gov.tr/en-US/11210/prayer-time-for-vlore",
+      "authority": "Diyanet Presidency of Religious Affairs; national Albanian Muslim Community (KMSH) timetable source",
+      "authority_city_mapping": "https://namaz.kmsh.al/api/namaz/cities?country=al",
+      "authority_crosscheck": "https://namaz.kmsh.al/api/namaz/today?country=al&city=al-654-vlore-11210&date=2026-12-31",
+      "crosscheck": "KMSH explicitly attributes to Diyanet; all six 2026-12-31 rows exactly match on the public KMSH API and source Diyanet HTML. KMSH Jan 2027 API returned fallbackFromYear=2026 and is not used for January. January rows are read only from exact-dated Diyanet 2027 annual table.",
+      "coordinates_source": "https://en.wikipedia.org/wiki/Vlor%C3%AB",
+      "source_title": "Vlore Prayer Times | Presidency of Religious Affairs",
+      "path": "public/data/mosques/al/vlore/vlore-mosques/2027/january.json",
+      "year": 2027,
+      "month": "january",
+      "sha256": "73fe8387aa45d16cdc2ee3d8e659861de999e9261e2beec3c4e785b28e3961c9",
+      "country": "AL",
+      "city": "Vlorë",
+      "dates": "2027-01-01 through 2027-01-31"
+    }
+  }
+}

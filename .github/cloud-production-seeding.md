@@ -70,7 +70,8 @@ The final word may instead be identity-test (no writes). The relay validates
 the exact repository, caller, current deployed main SHA, source files, and
 absence of an outstanding seed run; mints a short-lived installation token
 restricted to this repository and Actions write; dispatches only the original
-seed-autonomous.yml; revokes that token; and never echoes comment text or
+seed-autonomous.yml with expected_sha pinned to the approved commit (an
+intervening push causes the original entry point to reject); revokes that token; and never echoes comment text or
 secrets. The original workflow still verifies exact bot identity and all
 source, coverage and production checks. Wait for each seed run to succeed
 before submitting another comment. Restrict the secret environment to main,
