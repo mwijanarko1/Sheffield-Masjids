@@ -2413,6 +2413,20 @@
       "website": "https://www.cicmi.org"
     },
     {
+      "id": "carlisle-islamic-centre",
+      "name": "Carlisle Islamic Centre",
+      "address": "1-3 Brook Street, Carlisle CA1 2JA, United Kingdom",
+      "lat": 54.8875009,
+      "lng": -2.9230677,
+      "slug": "carlisle-islamic-centre",
+      "citySlug": "carlisle",
+      "cityName": "Carlisle",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "isHidden": false,
+      "website": "https://www.carlisleislamiccentre.org/prayer-timetable"
+    },
+    {
       "id": "carteret-islamic-center",
       "name": "Carteret Islamic Center",
       "address": "525 Roosevelt Avenue, Carteret, NJ 07008",
