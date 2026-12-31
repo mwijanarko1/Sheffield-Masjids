@@ -4,9 +4,16 @@ import {
   SEED_ACTOR, SEED_ACTOR_ID, SEED_ISSUER, SEED_OWNER_ID, SEED_PROD, SEED_REPO,
   SEED_REPO_ID, SEED_WORKFLOW, requireSeedIdentity, validateSeedTargets, checkedMosque,
   checkedMonth, checkedCityMonth, assertNoCoverageLoss, assertSeedRegistryIdentity, assertNewCityIdentity,
-  assertUniqueCityRegistryIdentity,
+  assertUniqueCityRegistryIdentity, requireExpectedSeedSha,
 } from "./cloudSeedPolicy.ts";
 const sha="a".repeat(40);
+test("optional pinned relay SHA must match the actual checked out commit exactly",()=>{
+  assert.doesNotThrow(()=>requireExpectedSeedSha(undefined,sha));
+  assert.doesNotThrow(()=>requireExpectedSeedSha("",sha));
+  assert.doesNotThrow(()=>requireExpectedSeedSha(sha,sha));
+  assert.throws(()=>requireExpectedSeedSha("b".repeat(40),sha));
+  assert.throws(()=>requireExpectedSeedSha("main",sha));
+});
 const approved={issuer:SEED_ISSUER,repository:SEED_REPO,repository_id:SEED_REPO_ID,
   repository_owner_id:SEED_OWNER_ID,actor:SEED_ACTOR,actor_id:SEED_ACTOR_ID,
   event_name:"workflow_dispatch",ref:"refs/heads/main",

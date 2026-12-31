@@ -15,6 +15,10 @@ on:
         description: "Comma-separated month names; blank = all exact-year files"
         required: false
         type: string
+      expected_sha:
+        description: "Optional exact deployed main SHA for pinned relay dispatch"
+        required: false
+        type: string
       mode:
         description: "Identity/source probe (no writes), or production"
         required: true
@@ -57,6 +61,7 @@ jobs:
           SEED_SLUGS: ${{ inputs.slugs }}
           SEED_YEAR: ${{ inputs.year }}
           SEED_MONTHS: ${{ inputs.months }}
+          SEED_EXPECTED_SHA: ${{ inputs.expected_sha }}
           SEED_MODE: ${{ inputs.mode }}
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/seed-autonomous.mjs

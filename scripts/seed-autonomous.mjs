@@ -2,9 +2,10 @@ import { execFileSync } from "node:child_process";
 import { ConvexHttpClient } from "convex/browser";
 import { makeFunctionReference } from "convex/server";
 import { makePlan, verifyMain, verifyExact, refuseCoverageLoss } from "./cloud-seed.mjs";
-import { assertNewCityIdentity, assertSeedRegistryIdentity, SEED_ACTOR, SEED_AUDIENCE, SEED_PROD, SEED_REPO } from "../convex/lib/cloudSeedPolicy.ts";
+import { assertNewCityIdentity, assertSeedRegistryIdentity, requireExpectedSeedSha, SEED_ACTOR, SEED_AUDIENCE, SEED_PROD, SEED_REPO } from "../convex/lib/cloudSeedPolicy.ts";
 
 const sha=execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim();
+requireExpectedSeedSha(process.env.SEED_EXPECTED_SHA,sha);
 const plan=makePlan(process.cwd(),{slugs:process.env.SEED_SLUGS,year:process.env.SEED_YEAR,
   months:process.env.SEED_MONTHS,sha,allowCities:true});
 const targets=plan.entries.map(({mosque,files})=>({slug:mosque.slug,months:files.map(f=>f.month)}));

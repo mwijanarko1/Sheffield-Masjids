@@ -16,6 +16,9 @@ export function validSeedSlug(value: string): boolean {
 export function validSeedSha(value: string): boolean {
   return shaPattern.test(value);
 }
+export function requireExpectedSeedSha(expected: string | undefined, actual: string): void {
+  if (expected && (!validSeedSha(expected) || expected !== actual)) throw new Error("Expected seed commit mismatch");
+}
 
 // The Convex provider validates signature, audience, issuer and expiry before
 // an identity is returned. These signed claims restrict the trusted workload.

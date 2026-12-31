@@ -1,0 +1,31 @@
+name: Scoped seed dispatch relay
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: scoped-seed-dispatch-relay
+  cancel-in-progress: false
+jobs:
+  relay:
+    if: github.repository == 'mwijanarko1/Sheffield-Masjids' && github.ref == 'refs/heads/main' && github.event.issue.number == 489 && !github.event.issue.pull_request && github.event.comment.author_association == 'OWNER' && github.event.sender.id == 172283261 && github.event.sender.login == 'mwijanarko1' && github.event.comment.user.id == 172283261 && startsWith(github.event.comment.body, 'masjidly-seed ')
+    environment: autonomous-seed-dispatch
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - run: node --test scripts/seed-dispatch-relay.test.mjs
+      - name: Dispatch existing scoped workflow
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CLARA_SEED_APP_ID: ${{ vars.CLARA_SEED_APP_ID }}
+          CLARA_SEED_APP_PRIVATE_KEY: ${{ secrets.CLARA_SEED_APP_PRIVATE_KEY }}
+        run: node scripts/seed-dispatch-relay.mjs

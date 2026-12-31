@@ -54,3 +54,24 @@ registry fields, with exactYear:true. Afterwards check public dated API/page.
 No calculated or invented prayer times, fallback-year data, source anomalies,
 missing-month deletion, Ramadan, dev or full seed. Standard GitHub public
 ubuntu-latest runners only, no paid usage.
+
+## Durable dispatch relay
+
+The existing single-repository GitHub App may be used from an environment
+named autonomous-seed-dispatch, limited to the main branch. Configure the
+CLARA_SEED_APP_ID environment variable and CLARA_SEED_APP_PRIVATE_KEY
+environment secret in repository settings. Do not commit or comment any key.
+The relay workflow accepts only new comments on issue #489 from the verified
+repository owner (immutable account ID), with the exact command format:
+
+    masjidly-seed <current deployed main SHA> <year> <comma-separated months> <comma-separated slugs, max 10> production
+
+The final word may instead be identity-test (no writes). The relay validates
+the exact repository, caller, current deployed main SHA, source files, and
+absence of an outstanding seed run; mints a short-lived installation token
+restricted to this repository and Actions write; dispatches only the original
+seed-autonomous.yml; revokes that token; and never echoes comment text or
+secrets. The original workflow still verifies exact bot identity and all
+source, coverage and production checks. Wait for each seed run to succeed
+before submitting another comment. Restrict the secret environment to main,
+and revoke the App key or disable the relay workflow to stop dispatches.
