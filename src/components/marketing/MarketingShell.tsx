@@ -128,6 +128,7 @@ const FOOTER_BADGES = [
   { name: "VibeToYou", href: "https://vibetoyou.com", src: "https://vibetoyou.com/images/badge-dark.svg", width: 186, height: 56 },
   { name: "ConfettiSaaS", href: "https://confettisaas.com/saas/masjidly-com?ref=badge", src: "https://confettisaas.com/badge-dark.svg", width: 250, height: 54 },
   { name: "AlterBase", href: "https://alterbase.co/tool/masjidly", src: "https://alterbase.co/badge/alterbase-v1-dark.svg", width: 200, height: 50 },
+  { name: "SaaSRow", href: "https://saasrow.pwa.pit.world/for?site=masjidly.com", src: "https://saasrow.pwa.pit.world/for.svg?site=masjidly.com&theme=dark", width: 200, height: 44 },
 ];
 
 function SiteFooter({ fullReload }: { fullReload: boolean }) {
