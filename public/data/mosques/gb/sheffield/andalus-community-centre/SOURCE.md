@@ -39,3 +39,7 @@ Yearless `january.json` uses the same Sheffield entry times as Risalah/MWHS
 iqamah blocks follow MWHS January; Dhuhr `12:30`, Maghrib `Adhan+5`, and
 `jummah_iqamah` `12:30` keep Andalus congregation conventions from the published
 Nov/Dec pattern. Revisit when Andalus publishes its own January poster.
+
+## January 2027 congregation (1–10 January)
+
+Mosque display photographed Friday 1 January 2027 shows Fajr 07:15, Jumu'ah 12:30, Asr 14:00, Maghrib 16:06 (start 16:01), Isha 18:45. Masjidly maintainer supplied the photo and explicitly confirmed the same congregation schedule for 1–10 January inclusive, with ordinary Dhuhr 12:30 on non-Fridays, Maghrib five minutes after adhan, and Friday Jumu'ah 12:30. Friday ordinary Dhuhr is withheld. All start times remain unchanged. Do not extend congregation values to 11–31 January without confirmation; the public API checked 1 January still returns data last updated 27 December 2026.
