@@ -1,0 +1,3 @@
+# Al Furqan Islamic Centre Manchester
+
+Source: mosque-branded January 2027 poster (1 January to 7 February 2027), supplied by the Masjidly owner on 1 January. Identifies 42 Great Southern Street M14 4EZ, charity 1064859, https://alfurqanmcr.org/monthly-prayer (official website still showed December when checked). Visually transcribed. Poster has five beginning columns (no separate Maghrib start), so Maghrib adhan is withheld; the listed M/RIB under Jamaa's Time is preserved as congregation. Friday pairs explicitly printed; ordinary Friday Dhuhr withheld. The continuation covers 1–7 February only; dates after 7 February remain unconfirmed.
