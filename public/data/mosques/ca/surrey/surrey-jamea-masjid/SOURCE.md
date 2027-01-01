@@ -1,0 +1,3 @@
+# Timetable source
+
+Official BCMA Surrey Delta site https://org.thebcma.com/surreydelta/ links https://thebcma.com/upload/PDF/Surrey/SalahTimes.pdf. The one-page PDF was visually transcribed from the edition headed "January Timetable 2027/1448 AH (Time change)" (HTTP Last-Modified 31 December 2026, 19:25:18 GMT). All 31 dated rows and day-of-week labels verified. The source lists separate Asr 1 and Asr 2 and congregation times; both start times are retained. The printed note explicitly identifies Maghrib adhan as sunset+2 minutes: use printed Maghrib, not sunset; there is no separate Maghrib congregation column, so no iqamah is invented. Jumuah 13:25 / 14:20 is separately printed. All normal congregation times and prayer times validated in 24-hour form.

@@ -1,0 +1,3 @@
+# Timetable source
+
+Official mosque website https://masjidebilal.org.uk/ links the Dewsbury/Batley timetable. Its dated branded API https://dewsburysalaahtimes.com/management/api/v1/prayers/monthly-timetable.php?mosque_id=11&month=2027-01 identifies Masjid-e-Bilal, 105 Parker Road, Dewsbury. All 31 January 2027 rows include start and congregation times. The Friday dates include Dhuhr and 2nd Jummah, represented as two sittings on each row (Jan 1: 12:35 / 13:15; 8, 15, 22: 12:35 / 13:30; Jan 29: 12:35 / 14:00). Cross-checked date and first-day timings in the official branded HTML timetable https://dewsburysalaahtimes.com/?date=2027-01-01&mode=daily_timetable&mosque_id=11. All six prayer times and five congregation fields checked for chronological order.
