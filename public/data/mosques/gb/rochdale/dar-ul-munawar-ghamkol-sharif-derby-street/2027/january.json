@@ -1,0 +1,26 @@
+{
+  "month": "JANUARY",
+  "prayer_times": [
+    {
+      "date": 1,
+      "fajr": "-",
+      "shurooq": "08:25",
+      "dhuhr": "-",
+      "asr": "-",
+      "maghrib": "-",
+      "isha": "-"
+    }
+  ],
+  "iqamah_times": [
+    {
+      "date_range": "1",
+      "fajr": "-",
+      "dhuhr": "-",
+      "asr": "-",
+      "maghrib": "-",
+      "isha": "-",
+      "jummah": "13:30"
+    }
+  ],
+  "jummah_iqamah": ""
+}
