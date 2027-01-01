@@ -1,0 +1,3 @@
+# Masjid e Bilal, Prestwich
+
+Correct official website: https://www.masjidebilal.co.uk/ (52 Bury Old Road, Prestwich, Manchester M25 0ER). Official annual timetable https://www.masjidebilal.co.uk/prayer-times, public rendered data in https://www.masjidebilal.co.uk/_next/static/chunks/3s8zytbsc_xkt.js. Explicit Jan1 2027 homepage matches all fields, full 365 dates have 2027 weekdays; official app release notes confirm 2027 calendar. Single Maghrib column explicitly Start/Jamaat. Friday bayan/khutbah and prayer finish times are not congregation start, so Jumuah and ordinary Friday Dhuhr congregation withheld. Previous registry website pointed to Luton mosque and is replaced.
