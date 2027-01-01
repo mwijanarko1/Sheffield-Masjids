@@ -1,3 +1,5 @@
 # Makki Masjid, Longsight
 
 Official mosque-specific MasjidBox page https://masjidbox.com/prayer-times/makki-masjid-1676160203086, 125 Beresford Road, Manchester. Publicly rendered Friday 1 January 2027. Two Friday congregation sittings 13:20 / 14:15 (distinct from 13:00 / 13:45 khutbah). The matching official daily screen https://makkimasjid.org.uk/prayer-times confirms Dhuhr start 12:16 on 1 January; ordinary Friday congregation withheld. The site's January 2027 month selector appears to serve a prior-year template (Sunday 3/10/17/24/31 share the old Friday pattern and a stray February 29 row), so no further dates inferred.
+
+Registry coordinates corrected using the exact address 125 Beresford Road identified on the official contact page https://makkimasjid.org.uk/get-in-touch and the map pin https://www.nearestmosque.com/uk/manchester/makki-masjid (53.450315, -2.201744), independently corroborated within approximately 15 metres by https://prayersconnect.com/en/mosques/82667505-makki-masjid-manchester-england-united-kingdom/contact-us. Previous pin was in Sheffield.

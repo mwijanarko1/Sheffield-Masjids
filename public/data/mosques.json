@@ -6583,8 +6583,8 @@
       "id": "makki-masjid",
       "name": "Makki Masjid & Islamic Centre",
       "address": "125 Beresford Road, Levenshulme, Manchester M13 0TA, United Kingdom",
-      "lat": 53.35880234947287,
-      "lng": -1.4731258711643131,
+      "lat": 53.450315,
+      "lng": -2.201744,
       "slug": "makki-masjid",
       "citySlug": "manchester",
       "cityName": "Manchester",
@@ -7514,7 +7514,7 @@
     {
       "id": "masjid-bilal-cheetham",
       "name": "Masjid Bilal (Cheetham Hill)",
-      "address": "52 Bury Old Road, Cheetham Hill, Manchester, United Kingdom",
+      "address": "52 Bury Old Road, Prestwich, Manchester M25 0ER, United Kingdom",
       "lat": 53.515259,
       "lng": -2.248457,
       "slug": "masjid-bilal-cheetham",
@@ -7523,7 +7523,7 @@
       "countryCode": "GB",
       "countryName": "United Kingdom",
       "isHidden": false,
-      "website": "https://www.masjidbilal.uk"
+      "website": "https://www.masjidebilal.co.uk/"
     },
     {
       "id": "masjid-bilal-huddersfield",
