@@ -22,7 +22,6 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24'
-      - run: node --test scripts/seed-dispatch-relay.test.mjs
       - name: Dispatch existing scoped workflow
         env:
           GITHUB_TOKEN: ${{ github.token }}

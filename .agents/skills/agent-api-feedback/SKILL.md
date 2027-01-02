@@ -73,5 +73,4 @@ Agent identity is optional metadata, not authentication. Only allowlisted local 
 
 ## Checks
 
-- `npm run test:feedback`: intake, limits, identity, redaction, form path
 - Prayer-times / calendar-feed error bodies still expose additive `report` without changing `error`

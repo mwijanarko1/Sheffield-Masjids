@@ -16,6 +16,7 @@ const mosqueSummarySchema = z.object({
   country: z.string(),
   address: z.string(),
   url: z.string(),
+  website: z.string().optional(),
 });
 
 const searchOutputSchema = z.object({
