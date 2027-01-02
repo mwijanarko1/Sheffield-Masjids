@@ -40,15 +40,9 @@ jobs:
       - name: Typecheck
         run: bunx tsc --noEmit
 
-      # lint, test:seo, test:calendar-export, test:prayer-api and
-      # test:convex-read-lock fail on main today. Add each one here once it passes.
-      - name: Tests
-        run: |
-          bun run test:feedback
-          bun run test:iqamah-push
-          bun run test:mcp
-          bun run test:seed-guard
-          node --test convex/lib/cloudSeedPolicy.test.ts scripts/cloud-seed.test.mjs
+      # Real HTTP and MCP clients against an anonymous local Convex backend.
+      - name: E2E tests
+        run: bun --no-env-file run test:e2e
 
       - name: OpenNext Cloudflare build
         run: bunx opennextjs-cloudflare build

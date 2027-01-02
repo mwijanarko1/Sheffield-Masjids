@@ -82,7 +82,15 @@ MCP serves public prayer times without authentication. Both paths share a per-IP
 Plugin package for OpenAI directory submission lives in `openai-plugin/` (`plugin.json`, `mcp.json`, `skills/`, `assets/`). Zip that folder when uploading to [platform.openai.com/plugins](https://platform.openai.com/plugins).
 
 ```bash
-bun run test:mcp
+bun --no-env-file run test:e2e
+```
+
+## Timetable coverage report
+
+Lists complete, partial and missing mosques for one month from the repository files, with the missing dates. It does not read the live database.
+
+```bash
+python3 scripts/audit-monthly-coverage.py . --year 2027 --month 1 --output coverage.json
 ```
 
 ## Agent Prayer Times API

@@ -81,6 +81,7 @@ type MosqueRecord = {
   countryName?: string;
   timezone?: string;
   isHidden?: boolean;
+  website?: string;
 };
 
 export type PublishedMosqueSummary = {
@@ -90,6 +91,8 @@ export type PublishedMosqueSummary = {
   country: string;
   address: string;
   url: string;
+  /** The listing's own website, where the registry has one. */
+  website?: string;
 };
 
 export type PublishedPrayerTimes = {
@@ -231,6 +234,7 @@ export function summarizeMosque(mosque: MosqueRecord): PublishedMosqueSummary {
     country: mosque.countryName || "United Kingdom",
     address: mosque.address,
     url: `${getBaseUrl()}/mosques/${mosque.slug}`,
+    website: mosque.website || undefined,
   };
 }
 

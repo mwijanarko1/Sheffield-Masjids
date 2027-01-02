@@ -23,7 +23,7 @@ The package ID stays `sheffield-masjids` for compatibility; the listing name is 
 ## Local checks
 
 ```bash
-bun run test:mcp
+bun --no-env-file run test:e2e
 bun run dev
 # Then connect MCP Inspector to http://localhost:3000/mcp (Streamable HTTP)
 ```

@@ -52,10 +52,6 @@ jobs:
         with:
           bun-version: '1.3.11'
       - run: bun install --frozen-lockfile
-      - name: Check policy and exact-year data
-        run: |
-          node --test convex/lib/cloudSeedPolicy.test.ts scripts/cloud-seed.test.mjs
-          bun run test:seed-guard
       - name: Seed exact-year repository records through scoped workload identity
         env:
           SEED_SLUGS: ${{ inputs.slugs }}

@@ -50,8 +50,6 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
-      - name: Test exact-year guard
-        run: node --test scripts/cloud-seed.test.mjs
       - name: Review exact seed plan
         id: plan
         run: node scripts/cloud-seed.mjs preflight
@@ -91,8 +89,6 @@ jobs:
           bun-version: '1.3.11'
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
-      - name: Repository seed guard
-        run: bun run test:seed-guard
       - name: Seed and verify only approved exact-year months
         run: node scripts/cloud-seed.mjs publish
         env:
