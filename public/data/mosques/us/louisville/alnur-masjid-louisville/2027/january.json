@@ -329,6 +329,22 @@
       "asr": "15:30",
       "maghrib": "17:43",
       "isha": "19:30"
+    },
+    {
+      "date_range": "7",
+      "fajr": "06:52",
+      "dhuhr": "13:00",
+      "asr": "15:30",
+      "maghrib": "17:44",
+      "isha": "19:30"
+    },
+    {
+      "date_range": "8",
+      "fajr": "06:52",
+      "dhuhr": "-",
+      "asr": "15:30",
+      "maghrib": "17:45",
+      "isha": "19:30"
     }
   ],
   "jummah_iqamah": "13:40"
