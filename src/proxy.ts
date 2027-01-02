@@ -13,12 +13,8 @@ const EMBEDDABLE_PATHS = new Set(['/', '/prayer-times']);
 const WEB_APP_HOST = 'web.masjidly.com';
 // IndexNow key file (public/<key>.txt): served only on the canonical host.
 const INDEXNOW_KEY_PATH_RE = /^\/[a-f0-9]{32}\.txt$/;
-const MAIN_SITE_HOSTS = new Set([
-  'masjidly.com',
-  'www.masjidly.com',
-  'sheffieldmasjids.com',
-  'www.sheffieldmasjids.com',
-]);
+const LEGACY_SHEFFIELD_HOSTS = new Set(['sheffieldmasjids.com', 'www.sheffieldmasjids.com']);
+const MAIN_SITE_HOSTS = new Set(['masjidly.com', 'www.masjidly.com', ...LEGACY_SHEFFIELD_HOSTS]);
 // The app screens share localStorage, so they must all live on one origin.
 const WEB_APP_PATHS = new Map([
   ['/prayer-times', '/'],
@@ -139,6 +135,12 @@ function routeByHost(request: NextRequest, host: string): NextResponse | null {
   }
 
   if (!isWebApp && !local && !MAIN_SITE_HOSTS.has(host)) return null;
+
+  // Fallback for legacy requests that reach Next. The public Cloudflare rule
+  // must also handle this exact path before the domain-wide redirect.
+  if (LEGACY_SHEFFIELD_HOSTS.has(host) && (pathname === '/compare' || pathname === '/compare/')) {
+    return redirect(`${siteOrigin}/compare/gb/sheffield${search}`);
+  }
 
   if (!isWebApp) {
     // The main site has its own public comparison. The app screen stays on the web host.
