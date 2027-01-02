@@ -296,7 +296,7 @@
       "fajr": "06:15",
       "dhuhr": "12:25",
       "asr": "15:05",
-      "maghrib": "17:20",
+      "maghrib": "17:25",
       "isha": "19:00"
     },
     {
@@ -304,7 +304,7 @@
       "fajr": "06:15",
       "dhuhr": "12:25",
       "asr": "15:05",
-      "maghrib": "17:20",
+      "maghrib": "17:25",
       "isha": "19:00"
     },
     {
@@ -312,48 +312,48 @@
       "fajr": "06:15",
       "dhuhr": "12:25",
       "asr": "15:05",
-      "maghrib": "17:20",
+      "maghrib": "17:25",
       "isha": "19:00"
     },
     {
       "date_range": "5",
-      "fajr": "-",
-      "dhuhr": "-",
-      "asr": "-",
-      "maghrib": "-",
-      "isha": "-"
+      "fajr": "06:15",
+      "dhuhr": "12:25",
+      "asr": "15:05",
+      "maghrib": "17:25",
+      "isha": "19:00"
     },
     {
       "date_range": "6",
-      "fajr": "-",
-      "dhuhr": "-",
-      "asr": "-",
-      "maghrib": "-",
-      "isha": "-"
+      "fajr": "06:15",
+      "dhuhr": "12:25",
+      "asr": "15:05",
+      "maghrib": "17:25",
+      "isha": "19:00"
     },
     {
       "date_range": "7",
-      "fajr": "-",
-      "dhuhr": "-",
-      "asr": "-",
-      "maghrib": "-",
-      "isha": "-"
+      "fajr": "06:15",
+      "dhuhr": "12:25",
+      "asr": "15:05",
+      "maghrib": "17:25",
+      "isha": "19:00"
     },
     {
       "date_range": "8",
-      "fajr": "-",
+      "fajr": "06:15",
       "dhuhr": "-",
-      "asr": "-",
-      "maghrib": "-",
-      "isha": "-"
+      "asr": "15:05",
+      "maghrib": "17:25",
+      "isha": "19:00"
     },
     {
       "date_range": "9",
-      "fajr": "-",
-      "dhuhr": "-",
+      "fajr": "06:15",
+      "dhuhr": "12:25",
       "asr": "-",
-      "maghrib": "-",
-      "isha": "-"
+      "maghrib": "17:25",
+      "isha": "19:00"
     },
     {
       "date_range": "10",

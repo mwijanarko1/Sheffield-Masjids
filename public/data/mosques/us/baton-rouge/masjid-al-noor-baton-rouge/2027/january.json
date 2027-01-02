@@ -313,6 +313,38 @@
       "asr": "15:30",
       "maghrib": "17:20",
       "isha": "19:00"
+    },
+    {
+      "date_range": "5",
+      "fajr": "06:17",
+      "dhuhr": "12:30",
+      "asr": "15:30",
+      "maghrib": "17:21",
+      "isha": "19:00"
+    },
+    {
+      "date_range": "6",
+      "fajr": "06:17",
+      "dhuhr": "12:30",
+      "asr": "15:30",
+      "maghrib": "17:22",
+      "isha": "19:00"
+    },
+    {
+      "date_range": "7",
+      "fajr": "06:17",
+      "dhuhr": "12:30",
+      "asr": "15:30",
+      "maghrib": "17:23",
+      "isha": "19:00"
+    },
+    {
+      "date_range": "8",
+      "fajr": "06:17",
+      "dhuhr": "-",
+      "asr": "15:30",
+      "maghrib": "17:23",
+      "isha": "19:00"
     }
   ],
   "jummah_iqamah": "13:45"
