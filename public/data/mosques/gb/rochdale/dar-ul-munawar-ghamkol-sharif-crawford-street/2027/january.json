@@ -9,6 +9,15 @@
       "asr": "-",
       "maghrib": "-",
       "isha": "-"
+    },
+    {
+      "date": 2,
+      "fajr": "-",
+      "shurooq": "08:25",
+      "dhuhr": "-",
+      "asr": "-",
+      "maghrib": "-",
+      "isha": "-"
     }
   ],
   "iqamah_times": [
@@ -20,6 +29,14 @@
       "maghrib": "16:02",
       "isha": "18:45",
       "jummah": "13:15"
+    },
+    {
+      "date_range": "2",
+      "fajr": "07:00",
+      "dhuhr": "13:00",
+      "asr": "14:45",
+      "maghrib": "16:03",
+      "isha": "18:45"
     }
   ],
   "jummah_iqamah": ""
